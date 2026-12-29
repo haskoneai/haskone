@@ -8,7 +8,7 @@ Status: draft, 2026-12-19. Brings together the phase 1 plan ([phase-1-plan.md](p
 
 ### Before a first release
 
-- Make the GitHub repository `haskoneai/haskone` public, then set `repository` in `brands/haskone/brand.json`. Until then the website leaves out its source, issue and release links.
+- ~~Make the GitHub repository public~~: `haskoneai/haskoneai`, public since 2026-12-29. At the first release, set `repository` in `brands/haskone/brand.json` to it. Until then the website leaves out its source, issue and release links.
 - ~~Make `contact@hask.one` receive mail~~: done on 2026-12-26 with Cloudflare Email Routing ([website.md](../development/website.md)).
 - Create the update signing keys and enter the public keys and feeds in the brand file (maintainer only).
 - Choose code signing ([phase-1-plan.md](phase-1-plan.md#12-open-decisions)). Unsigned builds alarm some antivirus programs. Since Argus 0.9.2 the release workflow signs with evsign, a Chinese signing service, and stops without an account key ([signing.md](../development/signing.md)): open an account there, or have the workflow use another service.

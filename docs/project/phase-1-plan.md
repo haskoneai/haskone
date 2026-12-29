@@ -261,7 +261,7 @@ The site reads the same brand file as the app ([branding-and-theming.md](brandin
 
 | Decision | Options | Recommendation |
 | --- | --- | --- |
-| Product name and domain | Name: haskone, written in lowercase (2026-12-24, was Yankhara). Domain: hask.one. GitHub organization: github.com/haskoneai (2026-12-24); repository `haskoneai/haskone` (2026-12-25), private until the first release; `brand.json` `repository` stays empty until it is public, since setting it ends the website's unreleased mode and points update checks there | Needed before the website work and the first release |
+| Product name and domain | Name: haskone, written in lowercase (2026-12-24, was Yankhara). Domain: hask.one. GitHub organization: github.com/haskoneai (2026-12-24); repository `haskoneai/haskoneai` (recreated and made public on 2026-12-29; was the private `haskoneai/haskone` from 2026-12-25); `brand.json` `repository` stays empty until the first release, since setting it ends the website's unreleased mode and points update checks there | Needed before the website work and the first release |
 | UI toolkit | Decided: GPUI ([section 9](#9-user-interface-choice)) | |
 | Redis on Windows | No official Windows build. Options: a community build, Memurai (proprietary), Valkey via WSL, or leaving it out of phase 1 | Ship a well-known community build marked "community", or move Redis to phase 2 |
 | MySQL or MariaDB | Both offer Windows ZIPs | MariaDB first (GPL, no account needed to download); MySQL in phase 2 |
