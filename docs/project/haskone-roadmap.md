@@ -140,8 +140,8 @@ Phase 2 for levels 1 and 2, phase 3 for levels 3 and 4.
 | Phase | Content |
 | --- | --- |
 | **1** | M0–M5 from [phase-1-plan.md](phase-1-plan.md): Argus rebranded as haskone, plus the Dev module with diagnosis |
-| **2** | Linux; Insight without AI (slowdown timeline, weekly report); Clean (developer cleanup first); Guard's dev exposure checks; AI providers and MCP dev tools; network devices, sharing and AI routing ([network-and-ai.md](network-and-ai.md)); the Board, where agents, people and devices ask and tell ([board.md](board.md)); Brand Studio, a local editor for the brand folders ([branding-and-theming.md](branding-and-theming.md#brand-and-product-management-later)); AI agent activity levels 1 and 2 (idea 9) |
-| **3** | macOS; Dashboards (widget grid, mini overlay); Health trends; Guard's persistence and process watch; AI assistant panel; AI agent activity levels 3 and 4; Bench; several products: brand folders per product, product pages and their release repositories |
+| **2** | Linux ([multi-os.md](multi-os.md)); Insight without AI (slowdown timeline, weekly report); Clean (developer cleanup first); Guard's dev exposure checks; AI providers and MCP dev tools; network devices, sharing and AI routing ([network-and-ai.md](network-and-ai.md)); the Board, where agents, people and devices ask and tell ([board.md](board.md)); Brand Studio, a local editor for the brand folders ([branding-and-theming.md](branding-and-theming.md#brand-and-product-management-later)); AI agent activity levels 1 and 2 (idea 9) |
+| **3** | macOS ([multi-os.md](multi-os.md)); Dashboards (widget grid, mini overlay); Health trends; Guard's persistence and process watch; AI assistant panel; AI agent activity levels 3 and 4; Bench; several products: brand folders per product, product pages and their release repositories |
 | **4** | Gaming overlay; Fleet; external data sources for Dashboards |
 
 Ordering rule: features that use data haskone already collects come before features that need new collectors, servers or accounts.
