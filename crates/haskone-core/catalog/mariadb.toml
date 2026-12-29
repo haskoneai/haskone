@@ -1,0 +1,30 @@
+# MariaDB Server ZIPs for Windows from archive.mariadb.org, the long-term
+# support series. The SHA-256 values are from MariaDB's download API
+# (downloads.mariadb.org/rest-api/mariadb/<series>/latest/).
+id = "mariadb"
+name = "MariaDB"
+kind = "database"
+folder = "database"
+exe = "bin/mariadbd"
+ports = [3306]
+
+[[versions]]
+version = "11.4.14"
+[versions.windows-x64]
+url = "https://archive.mariadb.org/mariadb-11.4.14/winx64-packages/mariadb-11.4.14-winx64.zip"
+sha256 = "9d9b410eb7b65f6616f29d933d76ee90cf7af4ba179a2d437e0f09f5bf6650df"
+entry = "mariadb-11.4.14-winx64/bin/mariadbd.exe"
+
+[[versions]]
+version = "11.8.10"
+[versions.windows-x64]
+url = "https://archive.mariadb.org/mariadb-11.8.10/winx64-packages/mariadb-11.8.10-winx64.zip"
+sha256 = "05d04b46763ea3dc9111bfc82dc061e0a158c682a73d31ba34b13f2653c88d17"
+entry = "mariadb-11.8.10-winx64/bin/mariadbd.exe"
+
+[[versions]]
+version = "12.3.4"
+[versions.windows-x64]
+url = "https://archive.mariadb.org/mariadb-12.3.4/winx64-packages/mariadb-12.3.4-winx64.zip"
+sha256 = "178020ae8ff7d0caf77b5a3ad7e33e574e13001352d31b02503f97224e4b1f77"
+entry = "mariadb-12.3.4-winx64/bin/mariadbd.exe"

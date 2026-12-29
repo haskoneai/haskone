@@ -1,0 +1,19 @@
+# FreeLLMAPI (MIT), the router that puts many providers' free tiers behind
+# one OpenAI-compatible /v1 address: the portable Windows ZIP from its
+# GitHub releases. The SHA-256 is the one the release publishes (its
+# SHA256SUMS.txt and the asset's digest), checked against the download.
+# The stack runs the bundled server without the tray app
+# (crates/haskone-core/src/freellmapi.rs). Releases come often; a version
+# here is replaced when a newer one is checked.
+id = "freellmapi"
+name = "FreeLLMAPI"
+kind = "ai"
+exe = "FreeLLMAPI"
+ports = [31415]
+
+[[versions]]
+version = "0.16.84"
+[versions.windows-x64]
+url = "https://github.com/tashfeenahmed/freellmapi/releases/download/v0.16.84/FreeLLMAPI-0.16.84-win.zip"
+sha256 = "d7efa6b882c1476f7285c487759333e748435421b81a2b829514c6876385c0cd"
+entry = "FreeLLMAPI.exe"

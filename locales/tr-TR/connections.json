@@ -1,0 +1,146 @@
+{
+  "filter": {
+    "all": {
+      "label": "Tümü"
+    },
+    "listen": {
+      "label": "Dinleniyor"
+    },
+    "established": {
+      "label": "Kurulmuş"
+    }
+  },
+  "protocolFilter": {
+    "tcp": "TCP",
+    "tcp6": "TCPv6",
+    "udp": "UDP",
+    "udp6": "UDPv6"
+  },
+  "state": {
+    "listen": "Dinleniyor",
+    "established": "Kurulmuş",
+    "synSent": "SYN gönderildi",
+    "synReceived": "SYN alındı",
+    "finWait1": "Kapanıyor",
+    "finWait2": "Kapanıyor",
+    "closeWait": "Kapanma bekleniyor",
+    "closing": "Kapanıyor",
+    "lastAck": "Kapanıyor",
+    "timeWait": "Zaman beklemesi",
+    "closed": "Kapalı"
+  },
+  "menu": {
+    "end": "{name} işlemini sonlandır",
+    "close": "Bu bağlantıyı kapat",
+    "copyLocal": "Yerel adresi kopyala",
+    "copyRemote": "Uzak adresi kopyala"
+  },
+  "copied": {
+    "local": "Yerel adres",
+    "remote": "Uzak adres"
+  },
+  "search": "Bağlantı noktası, adres veya işlem, ör. 8080",
+  "column": {
+    "process": "İşlem",
+    "protocol": "Protokol",
+    "localAddress": "Yerel adres",
+    "localPort": "Yerel bağlantı noktası",
+    "remoteAddress": "Uzak adres",
+    "remotePort": "Uzak bağlantı noktası"
+  },
+  "exited": "Çıkış yaptı",
+  "unowned": "Sahibi olan işlem yok",
+  "loading": "Bağlantılar okunuyor…",
+  "noMatch": "Eşleşen bağlantı yok",
+  "noMatchPort": "Eşleşen bağlantı yok: {port} bağlantı noktasını kullanan bir program yok",
+  "clearFilter": "Filtreleri temizle",
+  "note": "İşlemine gitmek için bir bağlantıya çift tıklayın.",
+  "close": {
+    "failed": "{local} → {remote} bağlantısı kapatılamadı. {error}",
+    "error": {
+      "accessDeniedPrivileged": "Windows, yönetici haklarıyla bile işlemi reddetti."
+    }
+  },
+  "tile": {
+    "listening": "Dinlenen bağlantı noktaları",
+    "open": "{count} tanesi ağa açık",
+    "established": "Kurulu",
+    "remotes": "{count} uzak adres",
+    "udp": "UDP uç noktaları",
+    "udpNote": "Bağlantı durumu yok",
+    "processes": "İşlemler",
+    "processesNote": "Ağı kullanıyor"
+  },
+  "devices": {
+    "search": "Cihazlarda ara",
+    "group": "Bu ağda",
+    "looking": "Cihazlar aranıyor…",
+    "unsupported": "Bu sistem ağ komşuları listesini sunmuyor.",
+    "none": "Son zamanlarda bu bilgisayarla başka cihaz iletişim kurmadı.",
+    "about": "Bir cihaz bu bilgisayarla iletişim kurduğunda burada görünür. Cihaz ayrıntıları alınmazken haskone yalnızca Windows'un zaten bildiklerini okur ve cihazlara hiçbir şey göndermez.",
+    "aboutDiscovery": "Yanıt veren cihazlar kendi adlarını, modellerini ve sundukları özellikleri gösterir. Bu sayfa açıkken Windows birkaç dakikada bir bu ağdaki cihazlardan kendilerini tanıtmalarını ister ve çevrimiçi her cihaza ping atar.",
+    "asking": "Bu ağdaki cihazlardan ayrıntılar alınıyor… Yanıtlar yaklaşık yarım dakika içinde gelir.",
+    "discover": "Cihaz ayrıntılarını al",
+    "discoverStop": "Ayrıntı almayı durdur",
+    "discoverNote": "Varsayılan olarak kapalıdır. Açıkken Windows, hoparlör, TV ve yazıcı gibi cihazların adlarını, modellerini ve sundukları özellikleri söyleyebilmesi için yerel ağa kısa keşif iletileri gönderir ve çevrimiçi her cihaza bir kez ping atar. Hiçbir şey yerel ağın dışına çıkmaz.",
+    "address": "Adres",
+    "maker": "Üretici",
+    "model": "Model",
+    "offers": "Sunduğu",
+    "ping": "Ping yanıt süresi",
+    "pingMs": "{ms} ms",
+    "pingNone": "Ping'e yanıt vermiyor",
+    "talks": "Bu bilgisayardan bağlı",
+    "talksEach": "{name} ({count})",
+    "mac": "Donanım adresi",
+    "networkName": "Ağ adı",
+    "firstSeen": "İlk görülme",
+    "lastSeen": "Son görülme",
+    "online": "Çevrimiçi",
+    "away": "Son zamanlarda görülmedi",
+    "seen": "{time} görüldü",
+    "kind": {
+      "router": "Yönlendirici",
+      "made": "{maker} cihazı",
+      "phone": "Telefon veya tablet",
+      "googleCast": "Google Nest veya Chromecast",
+      "amazon": "Echo veya Fire TV",
+      "roku": "Roku oynatıcı",
+      "sonos": "Sonos hoparlör",
+      "networkBox": "{maker} ağ cihazı",
+      "device": "Cihaz"
+    },
+    "tile": {
+      "devices": "Cihazlar",
+      "online": "{count} çevrimiçi",
+      "noRouter": "Bulunamadı",
+      "thisPc": "Bu bilgisayar",
+      "thisPcNote": "Bu ağdaki adresi",
+      "private": "Özel adresler",
+      "privateNote": "Uydurma adresli"
+    },
+    "privateAbout": "Bu cihaz gizlilik için donanım adresini kendisi üretir; bu yüzden üreticisi bilinmez ve başka bir gün yeni cihaz olarak görünebilir.",
+    "rename": "Yeniden adlandır",
+    "namePlaceholder": "Bu cihazın adı",
+    "save": "Kaydet",
+    "type": {
+      "title": "Tür",
+      "router": "Yönlendirici",
+      "phone": "Telefon veya tablet",
+      "computer": "Bilgisayar",
+      "printer": "Yazıcı",
+      "screen": "TV",
+      "speaker": "Hoparlör",
+      "cast": "Medya cihazı",
+      "network": "Ağ cihazı",
+      "device": "Diğer"
+    },
+    "offer": {
+      "cast": "Yayınlama",
+      "airplay": "AirPlay",
+      "print": "Yazdırma",
+      "firetv": "Fire TV yayını",
+      "androidtv": "Android TV kumandası"
+    }
+  }
+}

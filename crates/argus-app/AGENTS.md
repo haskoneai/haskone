@@ -1,0 +1,9 @@
+# Agent notes for argus-app
+
+The repository root rules apply. For module responsibilities and the sampling/task mechanisms, see `docs/architecture/host.md`. This file lists only this crate's constraints and troubleshooting points.
+
+- Cross-platform gate (`pnpm check:portable`): command orchestration (`src/commands.rs`), host port traits (`src/ports.rs`), settings and preferences, and sampling control types stay platform-independent. Put `#[cfg(windows)]` on Win32 implementations, and do not return simulated success on non-Windows targets.
+- Launching a program with normal rights from an administrator process goes only through `argus_app::tasks` (which inherits the standard token through the desktop shell and rebuilds the environment). A filtered token from `CreateRestrictedToken(LUA_TOKEN)` still belongs to the elevated session (`QueryDosDevice` returns access denied, network drives differ), so use it only as a fallback when there is no shell.
+- Launches as administrator, as another user, as `SYSTEM`, as `TrustedInstaller`, and with "enable all privileges" never run through the background `ArgusPrivileged` service. Worker threads impersonate `SYSTEM` with `ImpersonationScope`, and must call `revert_now` before calling `CreateProcessWithTokenW`. The `RUNNING` mutex serializes only elevated or multi-identity tasks; normal-rights launches do not take the lock.
+- Troubleshooting the token source: if the log shows both `standard user (elevated split token)` (or `(no split token)`) and access denied for `paths.device_mapping`, the process is running under a filtered token. An instance launched through the shell is logged as `standard user (limited split token)`.
+- Download proxy presets are defined only in `PROXY_PRESETS` in `src/config.rs`. Before adding a proxy, test it with a real Release file and confirm that the returned content is byte-for-byte identical to a direct download.

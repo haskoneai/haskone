@@ -1,0 +1,58 @@
+/* The marketing pages' shell on top of global.css: a flat header across the
+   page, round buttons and the brand's typeface. Colours are in tokens.css. */
+.mast,
+.page {
+  --display: var(--brand-font);
+  font-family: var(--brand-font);
+}
+.mast {
+  top: 0;
+  margin-top: 0;
+  min-height: 64px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(14px);
+}
+.mast-inner,
+.mast.is-wide .mast-inner {
+  width: min(100% - 2 * var(--pad), 1240px);
+  min-width: 0;
+  max-width: none;
+  min-height: 64px;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.mast-nav {
+  margin-left: 14px;
+}
+.mast-nav a {
+  padding: 6px 8px;
+  border-radius: 999px;
+}
+.tool {
+  border-color: transparent;
+  border-radius: 999px;
+}
+.btn {
+  border-color: transparent;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+.btn:hover {
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+}
+.btn.is-primary {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: none;
+}
+.btn.is-primary:hover {
+  background: color-mix(in srgb, var(--ink) 84%, var(--bg));
+}
+.language-offer {
+  border-top: 1px solid var(--stroke-2);
+  border-radius: 18px;
+}

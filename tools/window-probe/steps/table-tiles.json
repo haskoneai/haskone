@@ -1,0 +1,11 @@
+{
+  "about": "Cards above the Services, Startup and Connections tables: four counts each, in light and dark; the table keeps scrolling below them.",
+  "window": [1100, 720],
+  "steps": [
+    { "control": { "page": "services", "theme": "light", "motion": "off", "pointerOutside": true }, "wait": 400, "capture": "services-light" },
+    { "control": { "page": "startup" }, "wait": 400, "capture": "startup-light" },
+    { "control": { "page": "network" }, "wait": 400, "capture": "connections-light" },
+    { "control": { "page": "services", "theme": "dark" }, "wait": 400, "capture": "services-dark" },
+    { "control": { "page": "network" }, "wait": 400, "capture": "connections-dark" }
+  ]
+}

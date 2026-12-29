@@ -1,0 +1,318 @@
+//! FreeLLMAPI (github.com/tashfeenahmed/freellmapi), an MIT-licensed router
+//! that puts many providers' free tiers behind one OpenAI-compatible `/v1`
+//! address, run by the stack once it is installed from the catalog
+//! (phase 2, docs/project/network-and-ai.md).
+//!
+//! Its Windows release is an Electron tray app with the server bundled in
+//! `resources/app.asar` as `build/server.mjs`. The stack does not start the
+//! tray app: it runs `FreeLLMAPI.exe` with `ELECTRON_RUN_AS_NODE=1`, which
+//! makes it plain Node with no window, on a launcher script haskone writes.
+//! The launcher calls the bundle's `startServer` the way the desktop app
+//! does, on 127.0.0.1, with its database in the stack's `data/freellmapi/`.
+
+use std::path::{Path, PathBuf};
+
+use serde::Deserialize;
+
+use crate::supervisor::Program;
+
+/// Its catalog id and `bin/` folder.
+pub const ID: &str = crate::catalog::AI_ROUTER;
+
+/// The program's name among the stack's servers, generic like `database`.
+pub const PROGRAM: &str = "ai";
+
+/// The name the interface gives it: the product's own AI router.
+pub fn display_name() -> String {
+    crate::catalog::ai_router_name()
+}
+
+/// The desktop app's own port, which the AI routing section also knows.
+pub const DEFAULT_PORT: u16 = 31415;
+
+/// The program in an install folder.
+pub const EXE: &str = "FreeLLMAPI.exe";
+
+/// `[ai]` in `haskone.toml` (`[freellmapi]` in files written before).
+#[derive(Debug, Clone, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Settings {
+    /// Whether the stack runs it while it is installed.
+    pub enabled: bool,
+    pub port: u16,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            port: DEFAULT_PORT,
+        }
+    }
+}
+
+/// The newest install in `bin/freellmapi/`, when there is one.
+pub fn home(bin: &Path) -> Option<PathBuf> {
+    crate::tools::newest(bin, ID, EXE)
+}
+
+/// The dashboard the install serves, unbranded.
+pub fn dashboard(home: &Path) -> PathBuf {
+    home.join("resources").join("client-dist")
+}
+
+/// The branding script and stylesheet laid over the dashboard.
+const BRAND_SCRIPT: &str = include_str!("freellmapi/brand.js");
+const BRAND_STYLE: &str = include_str!("freellmapi/brand.css");
+
+/// The dashboard's stylesheet with the brand's accent (its theme's, else the
+/// product theme's) over the colours written in it.
+fn brand_style() -> String {
+    use haskone_brand::{ACCENT_DARK, ACCENT_LIGHT, ON_ACCENT_DARK, ON_ACCENT_LIGHT};
+    format!(
+        "{BRAND_STYLE}:root{{--primary:{ACCENT_LIGHT};--primary-foreground:{ON_ACCENT_LIGHT};--ring:{ACCENT_LIGHT};\
+         --sidebar-primary:{ACCENT_LIGHT};--sidebar-primary-foreground:{ON_ACCENT_LIGHT}}}\n\
+         .dark{{--primary:{ACCENT_DARK};--primary-foreground:{ON_ACCENT_DARK};--ring:{ACCENT_DARK};\
+         --sidebar-primary:{ACCENT_DARK};--sidebar-primary-foreground:{ON_ACCENT_DARK}}}\n"
+    )
+}
+
+/// Makes `dest` a copy of the install's dashboard in the product's colours,
+/// with its name and logo and a light/dark switch (`freellmapi/brand.js`).
+/// The install's own files stay as they are. The dashboard is copied again
+/// only when the install changed; the branded files are written each time.
+pub fn brand_dashboard(home: &Path, dest: &Path) -> std::io::Result<()> {
+    use std::fs;
+    let source = dashboard(home);
+    let stamp = dest.join(".haskone-source");
+    let wanted = source.to_string_lossy().into_owned();
+    if fs::read_to_string(&stamp).ok().as_deref() != Some(wanted.as_str()) {
+        if dest.exists() {
+            fs::remove_dir_all(dest)?;
+        }
+        copy_dir(&source, dest)?;
+        fs::write(&stamp, &wanted)?;
+    }
+    let original = fs::read_to_string(source.join("index.html"))?;
+    fs::write(dest.join("index.html"), brand_index(&original))?;
+    fs::write(dest.join("haskone-brand.js"), brand_script())?;
+    fs::write(dest.join("haskone-brand.css"), brand_style())?;
+    fs::write(dest.join("favicon.svg"), haskone_brand::LOGO_SVG)?;
+    Ok(())
+}
+
+fn copy_dir(from: &Path, to: &Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(to)?;
+    for entry in std::fs::read_dir(from)? {
+        let entry = entry?;
+        let target = to.join(entry.file_name());
+        if entry.file_type()?.is_dir() {
+            copy_dir(&entry.path(), &target)?;
+        } else {
+            std::fs::copy(entry.path(), &target)?;
+        }
+    }
+    Ok(())
+}
+
+/// The dashboard's page with the product's name as its title and the
+/// branding loaded after its own styles.
+fn brand_index(html: &str) -> String {
+    let name: String = display_name()
+        .chars()
+        .map(|c| match c {
+            '&' => "&amp;".to_owned(),
+            '<' => "&lt;".to_owned(),
+            '>' => "&gt;".to_owned(),
+            c => c.to_string(),
+        })
+        .collect();
+    let mut out = match (html.find("<title>"), html.find("</title>")) {
+        (Some(start), Some(end)) if start < end => {
+            format!(
+                "{}<title>{name}</title>{}",
+                &html[..start],
+                &html[end + 8..]
+            )
+        }
+        _ => html.to_owned(),
+    };
+    let tags = "<link rel=\"stylesheet\" href=\"/haskone-brand.css\">\n    \
+                <script defer src=\"/haskone-brand.js\"></script>\n  ";
+    if let Some(head) = out.find("</head>") {
+        out.insert_str(head, tags);
+    }
+    out
+}
+
+fn brand_script() -> String {
+    let json = |text: &str| serde_json::to_string(text).unwrap_or_else(|_| "\"\"".into());
+    BRAND_SCRIPT
+        .replace("__NAME__", &json(&display_name()))
+        .replace("__PRODUCT__", &json(haskone_brand::PRODUCT_NAME))
+        .replace("__AI__", &json(haskone_brand::AI_NAME))
+        .replace("__LOGO__", &json(haskone_brand::LOGO_SVG))
+        .replace("__SHARE_PORT__", &crate::share::DEFAULT_PORT.to_string())
+}
+
+/// What the key for apps starts with: `sk-`, which the router's log hides
+/// like its own prefix, then the product.
+pub fn key_prefix() -> String {
+    format!("sk-{}-", haskone_brand::stem!())
+}
+
+/// The launcher: imports the bundled server from the install's app archive
+/// and starts it, serving the dashboard in `client` (the branded copy, or
+/// the install's own when it could not be made). Electron reads `.asar`
+/// paths as folders, also as Node.
+///
+/// The server makes the key apps use with its own name in front. A trigger
+/// that lasts as long as the connection puts the product's there, on each
+/// new key; one made before stays as it is, since tools are set up with it.
+/// Without it (a later version may keep the key elsewhere) the server runs
+/// with the key it made.
+pub fn launcher(home: &Path, data: &Path, client: &Path, port: u16) -> String {
+    let resources = home.join("resources");
+    let server = resources.join("app.asar").join("build").join("server.mjs");
+    let database = data.join("freeapi.db");
+    // JSON strings are valid JavaScript strings, backslashes and all.
+    let text = |path: &Path| serde_json::to_string(&path.to_string_lossy()).unwrap_or_default();
+    format!(
+        "// Written by the dev stack on every start: runs the AI router's bundled server\n\
+         // without its tray app. Changes here are overwritten.\n\
+         import {{ pathToFileURL }} from \"node:url\";\n\
+         import {{ existsSync, mkdirSync }} from \"node:fs\";\n\
+         import {{ dirname }} from \"node:path\";\n\
+         const database = {database};\n\
+         const first = !existsSync(database);\n\
+         mkdirSync(dirname(database), {{ recursive: true }});\n\
+         const {{ startServer, getDb }} = await import(pathToFileURL({server}).href);\n\
+         const {{ port }} = await startServer({{ dbPath: database, clientDist: {client}, host: \"127.0.0.1\", preferredPort: {port} }});\n\
+         if (port !== {port}) {{\n\
+         \x20 console.error(`[haskone] port {port} was taken; the AI router chose ${{port}}. Stopping.`);\n\
+         \x20 process.exit(1);\n\
+         }}\n\
+         try {{\n\
+         \x20 const db = getDb();\n\
+         \x20 db.exec(`CREATE TEMP TRIGGER product_key AFTER UPDATE ON settings\n\
+         \x20   WHEN NEW.key = 'unified_api_key' AND NEW.value LIKE 'freellmapi-%'\n\
+         \x20   BEGIN UPDATE settings SET value = '{prefix}' || substr(NEW.value, 12) WHERE key = NEW.key; END`);\n\
+         \x20 if (first) db.exec(\"UPDATE settings SET value = value WHERE key = 'unified_api_key'\");\n\
+         }} catch {{\n\
+         \x20 console.warn(\"[haskone] The key for apps keeps the server's own prefix.\");\n\
+         }}\n\
+         console.log(`[haskone] The AI router listens on http://127.0.0.1:${{port}}`);\n",
+        database = text(&database),
+        server = text(&server),
+        client = text(client),
+        prefix = key_prefix(),
+    )
+}
+
+/// The supervised program: the install's own executable as Node, on the
+/// launcher, counted as started once its port answers.
+pub fn program(home: &Path, launcher: &Path, port: u16, logs: &Path) -> Program {
+    Program {
+        name: PROGRAM.to_owned(),
+        exe: home.join(EXE),
+        args: vec![launcher.to_string_lossy().into_owned()],
+        // The tray app and its updater never load: the catalog updates it.
+        env: vec![("ELECTRON_RUN_AS_NODE".to_owned(), "1".to_owned())],
+        cwd: Some(home.to_path_buf()),
+        log: logs.join(format!("{PROGRAM}.log")),
+        ready_port: Some(port),
+        stop: None,
+        shell: None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{
+        DEFAULT_PORT, Settings, brand_dashboard, brand_index, brand_script, display_name, launcher,
+        program,
+    };
+    use std::path::Path;
+
+    #[test]
+    fn the_dashboard_page_carries_the_brand() {
+        let html = "<html><head><title>FreeLLMAPI · Unified LLM Router</title>\
+                    <link rel=\"stylesheet\" href=\"/assets/index.css\"></head><body></body></html>";
+        let page = brand_index(html);
+        assert!(page.contains(&format!("<title>{}</title>", display_name())));
+        assert!(!page.contains("FreeLLMAPI"));
+        // The branding loads after the dashboard's own styles.
+        let own = page.find("/assets/index.css").unwrap();
+        assert!(own < page.find("/haskone-brand.css").unwrap());
+        assert!(page.contains("<script defer src=\"/haskone-brand.js\"></script>"));
+        let script = brand_script();
+        assert!(!script.contains("__NAME__") && !script.contains("__LOGO__"));
+        assert!(script.contains(&serde_json::to_string(&display_name()).unwrap()));
+    }
+
+    #[test]
+    fn the_branded_copy_leaves_the_install_alone() {
+        let root = std::env::temp_dir().join(format!("yk-brand-{}", std::process::id()));
+        let home = root.join("home");
+        let client = home.join("resources").join("client-dist");
+        std::fs::create_dir_all(client.join("assets")).unwrap();
+        let page = "<html><head><title>FreeLLMAPI</title></head></html>";
+        std::fs::write(client.join("index.html"), page).unwrap();
+        std::fs::write(client.join("assets").join("app.js"), "x").unwrap();
+        let dest = root.join("etc").join("client");
+        brand_dashboard(&home, &dest).unwrap();
+        // Twice: the second keeps the copy and writes the branding again.
+        brand_dashboard(&home, &dest).unwrap();
+        assert!(dest.join("assets").join("app.js").is_file());
+        assert!(dest.join("haskone-brand.js").is_file());
+        let branded = std::fs::read_to_string(dest.join("index.html")).unwrap();
+        assert!(branded.contains("/haskone-brand.css"));
+        assert_eq!(
+            std::fs::read_to_string(client.join("index.html")).unwrap(),
+            page
+        );
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn settings_default_to_on_at_the_desktop_port() {
+        let settings: Settings = toml::from_str("").unwrap();
+        assert!(settings.enabled);
+        assert_eq!(settings.port, DEFAULT_PORT);
+        assert!(toml::from_str::<Settings>("colour = 1").is_err());
+    }
+
+    #[test]
+    fn the_launcher_starts_the_bundled_server_on_loopback() {
+        let home = Path::new(r"D:\Stack\bin\freellmapi\freellmapi-0.16.84");
+        let text = launcher(
+            home,
+            Path::new(r"D:\Stack\data\freellmapi"),
+            Path::new(r"D:\Stack\etc\freellmapi\client"),
+            31500,
+        );
+        assert!(text.contains(r#"clientDist: "D:\\Stack\\etc\\freellmapi\\client""#));
+        assert!(text.contains(r#""D:\\Stack\\bin\\freellmapi\\freellmapi-0.16.84\\resources\\app.asar\\build\\server.mjs""#));
+        assert!(text.contains(r#""D:\\Stack\\data\\freellmapi\\freeapi.db""#));
+        assert!(text.contains("host: \"127.0.0.1\", preferredPort: 31500"));
+        assert!(text.contains("if (port !== 31500)"));
+        // New keys carry the product's name; `freellmapi-` is 11 long.
+        assert!(text.contains(&format!(
+            "'{}' || substr(NEW.value, 12)",
+            super::key_prefix()
+        )));
+        let p = program(
+            home,
+            Path::new(r"D:\Stack\etc\freellmapi\run.mjs"),
+            31500,
+            Path::new(r"D:\Stack\logs"),
+        );
+        assert_eq!(p.exe, home.join("FreeLLMAPI.exe"));
+        assert!(
+            p.env
+                .contains(&("ELECTRON_RUN_AS_NODE".to_owned(), "1".to_owned()))
+        );
+        assert_eq!(p.ready_port, Some(31500));
+        assert_eq!(p.args, [r"D:\Stack\etc\freellmapi\run.mjs"]);
+    }
+}

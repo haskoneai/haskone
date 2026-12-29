@@ -1,0 +1,11 @@
+{
+  "$comment": "haskone's accent, laid over resources/theme.json by the app, its local pages and haskone Studio. The indigo of the logo, darkened in light mode and lightened in dark mode so text on it and in it reads at 4.5:1 or better.",
+  "light": {
+    "accent": "#5450e0",
+    "on-accent": "#ffffff"
+  },
+  "dark": {
+    "accent": "#9d9bff",
+    "on-accent": "#14123d"
+  }
+}

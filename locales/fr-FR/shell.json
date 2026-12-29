@@ -1,0 +1,194 @@
+{
+  "loadingProcesses": "Lecture des processus…",
+  "nav": {
+    "expand": "Développer la navigation",
+    "collapse": "Réduire la navigation",
+    "resize": "Redimensionner la navigation"
+  },
+  "page": {
+    "welcome": "Accueil",
+    "processes": "Processus",
+    "performance": "Performances",
+    "services": "Services",
+    "startup": "Démarrage",
+    "network": "Connexions",
+    "devices": "Appareils",
+    "stack": "Localhost",
+    "ai": "Intelligence",
+    "history": "Chronologie",
+    "components": "Composants",
+    "settings": "Paramètres",
+    "about": "À propos"
+  },
+  "pageTitle": "{page} (Ctrl+{key})",
+  "elevation": {
+    "admin": "Administrateur",
+    "service": "Service privilégié",
+    "standard": "Utilisateur standard"
+  },
+  "interval": {
+    "label": "Fréquence d’actualisation",
+    "option": "Toutes les {seconds} s"
+  },
+  "background": {
+    "notice": {
+      "minimized": "Lorsque la fenêtre est réduite, l’intervalle passe de {from} s à {to} s pour limiter la consommation en arrière-plan.",
+      "tray": "Dans la zone de notification, l’intervalle passe de {from} s à {to} s pour limiter la consommation en arrière-plan.",
+      "adjust": "Ajuster",
+      "quiet": "Ne plus rappeler"
+    }
+  },
+  "pause": "Suspendre l’actualisation",
+  "resume": "Reprendre l’actualisation",
+  "window": {
+    "onTop": "Toujours au premier plan",
+    "onTopOff": "Ne plus garder au premier plan"
+  },
+  "more": {
+    "label": "Autres actions",
+    "runTask": "Exécuter une nouvelle tâche…",
+    "fileLock": "Rechercher les processus utilisant un fichier…",
+    "fileLockDetail": "Ou déposer des fichiers",
+    "exportCsv": "Exporter la page actuelle au format CSV…",
+    "csvFile": "Fichiers CSV",
+    "csvSaved": "Fichier CSV exporté.",
+    "csvFailed": "Impossible d’enregistrer le fichier CSV. Vérifiez les droits d’écriture du dossier et si le fichier est en cours d’utilisation.",
+    "csvRows": {
+      "one": "{count} ligne",
+      "many": "{count} lignes",
+      "other": "{count} lignes"
+    }
+  },
+  "details": {
+    "label": "Volet Détails",
+    "mode": {
+      "open": "Toujours afficher",
+      "auto": "Afficher lorsqu’un processus est sélectionné",
+      "closed": "Masquer"
+    },
+    "current": "Volet Détails : {mode}",
+    "next": "Cliquez pour « {mode} » ; clic droit pour choisir"
+  },
+  "search": {
+    "processes": "Rechercher un nom, PID, un chemin ou un service",
+    "short": "Rechercher",
+    "clear": "Effacer la recherche"
+  },
+  "viewMode": {
+    "apps": {
+      "label": "Applications"
+    },
+    "tree": {
+      "label": "Arborescence"
+    },
+    "list": {
+      "label": "Liste"
+    },
+    "treemap": {
+      "label": "Répartition"
+    }
+  },
+  "status": {
+    "threads": "Threads",
+    "handles": "Handles",
+    "cached": "En cache",
+    "pagedPool": "Pool paginé",
+    "uptime": "Durée de fonctionnement",
+    "orderHeld": "Tri suspendu",
+    "orderHeldHint": "Le pointeur est sur la liste des processus : les lignes restent en place et les valeurs continuent d’être actualisées. Elles sont triées de nouveau dès que le pointeur quitte la liste.",
+    "paused": "Actualisation suspendue",
+    "holdHint": "Maintenez Ctrl enfoncée sur les pages Processus et Performances pour suspendre brièvement",
+    "interval": "Actualisation toutes les {seconds} s",
+    "version": "v{version}",
+    "versionHint": "{product} {version} · {build}\nCliquez pour voir les nouveautés de cette version ; faites un clic droit pour copier le numéro de version"
+  },
+  "star": {
+    "title": "Attribuer une étoile à {product} sur GitHub",
+    "body": "{product} est gratuit et open source. Une étoile sur GitHub aide d’autres personnes à le découvrir et encourage son développement.",
+    "open": "Ajouter une étoile sur GitHub",
+    "quiet": "Ne plus rappeler",
+    "off": "Le rappel d’étoile est désactivé. Il peut être réactivé dans les paramètres.",
+    "settings": "Ouvrir les paramètres"
+  },
+  "portable": {
+    "title": "Vous utilisez la version portable",
+    "body": "La version portable n’offre ni mises à jour intégrées, ni raccourci Démarrer, ni entrée de désinstallation Windows. Si vous activez le service privilégié, le démarrage administrateur ou le remplacement du Gestionnaire des tâches, nettoyez-les dans les paramètres avant de supprimer l’exécutable ; la version installée est recommandée au quotidien (réglages et historique conservés).",
+    "website": "Télécharger depuis le site Web",
+    "github": "Télécharger depuis GitHub"
+  },
+  "pickWindow": {
+    "label": "Trouver le processus d’une fenêtre",
+    "hint": "Maintenir et faire glisser vers une fenêtre, puis relâcher pour afficher son processus",
+    "dragNotice": "Maintenir le réticule enfoncé et le faire glisser vers une fenêtre cible, puis relâcher pour afficher son processus."
+  },
+  "themeSwitch": {
+    "label": "Thème : {theme}",
+    "next": "Cliquer pour passer à {theme}"
+  },
+  "welcome": {
+    "greeting": {
+      "morning": "Bonjour",
+      "afternoon": "Bon après-midi",
+      "evening": "Bonsoir",
+      "night": "Bonsoir, oiseau de nuit"
+    },
+    "mood": {
+      "calm": "Votre PC est calme.",
+      "busy": "Votre PC est occupé : processeur à {cpu}.",
+      "crowded": "La mémoire est presque pleine : {percent} utilisés."
+    },
+    "stack": {
+      "running": "Le serveur local fonctionne.",
+      "stopped": "Le serveur local est arrêté."
+    },
+    "tile": {
+      "processes": "{count} processus",
+      "memoryOf": "{used} sur {total}",
+      "aiPrograms": "Programmes d'IA en cours",
+      "uptimeNote": "Depuis le démarrage de Windows"
+    },
+    "weather": {
+      "title": "Météo",
+      "off": "Afficher la météo d'un lieu de votre choix.",
+      "choose": "Choisir un lieu",
+      "placeholder": "Ville ou commune",
+      "show": "Afficher",
+      "privacy": "Le nom du lieu est envoyé à Open-Meteo pour la prévision.",
+      "change": "Changer de lieu",
+      "turnOff": "Désactiver",
+      "notFound": "Aucun lieu nommé {place} n'a été trouvé.",
+      "failed": "La météo n'a pas pu être lue. Nouvel essai plus tard.",
+      "reading": "Lecture de la météo…",
+      "range": "de {low} à {high}",
+      "source": "{place} · Open-Meteo",
+      "sky": {
+        "clear": "Dégagé",
+        "partlyCloudy": "Partiellement nuageux",
+        "overcast": "Couvert",
+        "fog": "Brouillard",
+        "drizzle": "Bruine",
+        "rain": "Pluie",
+        "snow": "Neige",
+        "thunder": "Orage"
+      }
+    },
+    "attention": {
+      "none": "Rien ne demande votre attention.",
+      "failed": "Serveurs arrêtés sur une erreur : {count}",
+      "issues": "Problèmes du serveur local : {count}",
+      "memory": "La mémoire est presque pleine"
+    },
+    "actions": {
+      "askHask": "hask"
+    },
+    "recent": {
+      "title": "Projets récents",
+      "none": "Aucun projet pour l’instant. « Nouveau projet » en crée un.",
+      "all": "Tous les projets",
+      "justNow": "Modifié à l’instant",
+      "minutes": "Modifié il y a {count} min",
+      "hours": "Modifié il y a {count} h",
+      "days": "Modifié il y a {count} j"
+    }
+  }
+}

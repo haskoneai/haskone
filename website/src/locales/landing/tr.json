@@ -1,0 +1,217 @@
+{
+  "badge": "Geliştiriliyor",
+  "pill": [
+    "Önce Windows",
+    "Yol haritasına bakın"
+  ],
+  "headline": [
+    "Projeler, yapay zekâ ve",
+    "bilgisayarınız tek uygulamada"
+  ],
+  "lead": "Projelerinizi yerelde çalıştırın, yapay zekâ modellerinize tek adresten erişin ve her programın ne yaptığını görün. {product}, Windows için ücretsiz ve açık kaynaklı bir uygulamadır.",
+  "primary": {
+    "released": "Windows için indir",
+    "soon": "Belgeleri okuyun"
+  },
+  "secondary": "Neler var, görün",
+  "tabsLabel": "Uygulamanın sayfaları",
+  "tabs": [
+    {
+      "id": "demo",
+      "label": "Canlı demo",
+      "alt": "Uydurma verilerle çalışan bir uygulama demosu: sayfalarına ve düğmelerine tıklayabilirsiniz"
+    },
+    {
+      "id": "localhost",
+      "label": "Localhost",
+      "alt": "Localhost sayfası: yerel sunucular, işlemci ve bellek kullanımları, bugünkü istekler, sorunlar, projeler ve veritabanı"
+    },
+    {
+      "id": "projects",
+      "label": "Projeler",
+      "alt": "Projeler sekmesi: her projenin çatısı, adresi ve PHP sürümü ile düzenleyicide açma düğmesi"
+    },
+    {
+      "id": "intelligence",
+      "label": "Zekâ",
+      "alt": "Zekâ sayfası: bilgisayarda çalışan yapay zekâ programları ve son bir dakikadaki işlemci, grafik ve bellek kullanımları"
+    },
+    {
+      "id": "models",
+      "label": "Modeller",
+      "alt": "Modeller sekmesi: sağlayıcıya göre yapay zekâ modelleri, her biri için bir anahtar ve sıradakinin nasıl seçildiği"
+    },
+    {
+      "id": "processes",
+      "label": "İşlemler",
+      "alt": "İşlemler sayfası: her uygulama ve işlemin işlemci, bellek, disk ve ağ kullanımı"
+    }
+  ],
+  "liveLoading": "Demo uygulaması yükleniyor…",
+  "statement": {
+    "title": "Yapay zekâ, sizin kurallarınızla",
+    "body": "Ücretsiz kotaları, kendi anahtarlarınızı veya bu bilgisayarda çalışan modelleri tek bir yerel adresten kullanın. Hangi modelin yanıt verdiğini ve kaç token kullandığını görün, hepsini tek düğmeyle duraklatın.",
+    "link": "Nasıl çalışır?"
+  },
+  "features": {
+    "title": "Beş araç yerine tek uygulama",
+    "lead": "Hesap yok, telemetri yok. {product} ücretsiz ve açık kaynaklıdır.",
+    "items": {
+      "sites": [
+        "Her projenin kendi adresi var",
+        "Bir projeyi www klasörüne koyun; kendi .test adresinde açılır, yerel sertifikaya güvendiğinizde HTTPS de kullanılır. PHP ve Node projeleri yan yana çalışır."
+      ],
+      "ai": [
+        "Her model, tek adres",
+        "Claude Code ve diğer kodlama araçları tek tıkla bağlanır. Bir sağlayıcı meşgulse veya sınırını aştıysa sıradaki yanıt verir."
+      ],
+      "monitor": [
+        "Bilgisayarınızın ne yaptığını görün",
+        "Her işlem için canlı işlemci, bellek, disk, ağ ve grafik değerleri; geriye bakmak için de geçmiş."
+      ],
+      "studio": [
+        "Sevdiğiniz düzenleyicide açın",
+        "Her proje {product} Studio, VS Code, Cursor, PhpStorm veya yüklü başka bir düzenleyicide açılır."
+      ]
+    }
+  },
+  "inside": {
+    "title": "İçinde neler var",
+    "groups": [
+      {
+        "title": "Localhost",
+        "items": [
+          "Apache veya Nginx, proje başına PHP sürümü",
+          "MariaDB veya MySQL, phpMyAdmin ile",
+          "Node projeleri ve arka plan işçileri",
+          "Yerel .test alan adları ve HTTPS",
+          "Sunucuları sizin için indirir ve doğrular"
+        ]
+      },
+      {
+        "title": "Zekâ",
+        "items": [
+          "hask: yerel ve çevrimiçi modellerle sohbet",
+          "llama.cpp ile yerel modeller",
+          "Ücretsiz ve ücretli modeller tek listede",
+          "Kodlama ajanlarınızın tokenları ve oturumları",
+          "{product} yapay zekâsını duraklatan tek düğme"
+        ]
+      },
+      {
+        "title": "Bilgisayar izleme",
+        "items": [
+          "İşlemler, hizmetler ve başlangıç uygulamaları",
+          "Canlı işlemci, grafik, bellek, disk ve ağ grafikleri",
+          "Varsayılan olarak 30 günlük geçmiş",
+          "Bir dosyayı veya bağlantı noktasını kullanan program",
+          "Tepside, görev çubuğunda ve masaüstünde değerler"
+        ]
+      }
+    ]
+  },
+  "stage": {
+    "busy": "Bulut modeli · meşgul",
+    "answers": "Bu PC · yanıtlıyor",
+    "memory": "Bellek",
+    "open": "Şurada aç"
+  },
+  "uses": {
+    "title": "Neler yapabilirsiniz?",
+    "items": [
+      [
+        "Laragon'dan geçin",
+        "{product} için Laragon klasörünüzü gösterin. Sitelerinizi, bağlantı noktalarınızı ve arka plan görevlerinizi okur, orada hiçbir şeyi değiştirmez."
+      ],
+      [
+        "Neden başlamadığını öğrenin",
+        "Kullanımdaki bağlantı noktası veya kilitli dosya, onu tutan program ve çözüm yoluyla birlikte gösterilir."
+      ],
+      [
+        "Yapay zekâyı bilgisayarınızda tutun",
+        "Uygulama içinde bir model indirin ve onunla sohbet edin. Yerel modelde yazdıklarınız bilgisayardan hiç çıkmaz."
+      ],
+      [
+        "Yapay zekâ araçlarınız bilgisayarı görsün",
+        "Bilgisayar bilgilerini açın; Claude Code veya başka bir yapay zekâ istemcisi işlemleri, performansı ve geçmişi okuyabilir. Varsayılan olarak kapalıdır ve salt okunurdur."
+      ],
+      [
+        "Ne kadar yapay zekâ kullandığınızı görün",
+        "Modele göre token ve istek sayıları ile son yedi günün Claude Code ve Codex oturumları."
+      ],
+      [
+        "Bir yavaşlamaya geri dönüp bakın",
+        "Geçmişte bir an seçin ve o sırada en yoğun programları görün. Varsayılan olarak son 30 gün saklanır."
+      ]
+    ]
+  },
+  "download": {
+    "title": "{product} edinin",
+    "lead": "Ücretsiz ve açık kaynaklı. Hesap gerekmez.",
+    "platforms": [
+      [
+        "Windows 10 ve 11",
+        "x64 ve ARM64",
+        "İlk sürüm hazırlanıyor"
+      ],
+      [
+        "Linux",
+        "Sırada",
+        ""
+      ],
+      [
+        "macOS",
+        "Daha sonra planlanıyor",
+        ""
+      ]
+    ]
+  },
+  "faqTitle": "Sık sorulan sorular",
+  "faqs": [
+    [
+      "what",
+      "{product} nedir?",
+      "Üç şeyi birleştiren bir Windows uygulaması: projeleriniz için yerel bir web sunucusu, yapay zekâ modelleriniz ve araçlarınız için tek bir yer ve hızlı bir sistem izleyicisi."
+    ],
+    [
+      "when",
+      "Ne zaman indirebilirim?",
+      "Henüz bir sürüm yok. İlk sürüm çıktığında indirme sayfası yükleyiciyi ve taşınabilir sürümü sunacak."
+    ],
+    [
+      "free",
+      "Ücretsiz mi?",
+      "Evet. {product}, AGPL-3.0 lisanslı özgür bir yazılımdır ve tüm özellikleri içerir. Çevrimiçi yapay zekâ modelleri ücretli olabilir: yalnızca ücretli bir model eklerseniz sağlayıcısı sizi doğrudan ücretlendirir."
+    ],
+    [
+      "account",
+      "Hesap gerekiyor mu?",
+      "Hayır. Uygulama oturum açmadan çalışır ve telemetri yoktur. Eklediğiniz yapay zekâ sağlayıcıları kendi anahtarlarını isteyebilir."
+    ],
+    [
+      "laragon",
+      "Laragon'dan geçebilir miyim?",
+      "Evet. {product} Laragon klasörünüzü, sitelerinizi, bağlantı noktalarınızı ve arka plan görevlerinizi hiçbir şeyi değiştirmeden okur; elinizdeki PHP, Apache ve veritabanı sürümlerini de kullanabilir."
+    ],
+    [
+      "ai",
+      "Verilerim bir yapay zekâ şirketine gidiyor mu?",
+      "Yalnızca bir bulut modeli seçerseniz: o zaman mesajınız o sağlayıcıya gider. İndirdiğiniz modeller kendi bilgisayarınızda çalışır."
+    ],
+    [
+      "monitoring",
+      "Sistem izleyicisini kullanmak zorunda mıyım?",
+      "Hayır. Hangi izleme sekmelerinin görüneceğini tek tek veya topluca siz seçersiniz."
+    ],
+    [
+      "platforms",
+      "macOS ve Linux'ta çalışacak mı?",
+      "Önce Windows geliyor. Ardından Linux ve macOS planlanıyor."
+    ]
+  ],
+  "closing": {
+    "title": "Sıradaki projeniz burada başlıyor",
+    "body": "İlk sürüm hazırlanırken nasıl çalıştığını okuyun.",
+    "released": "Ücretsiz, açık kaynaklı ve birkaç dakikada hazır."
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "badge": "En desarrollo",
+  "pill": [
+    "Primero en Windows",
+    "Ver la hoja de ruta"
+  ],
+  "headline": [
+    "Proyectos, IA y",
+    "su PC en una app"
+  ],
+  "lead": "Ejecute sus proyectos en local, acceda a sus modelos de IA desde una sola dirección y vea qué hace cada programa. {product} es una aplicación gratuita y de código abierto para Windows.",
+  "primary": {
+    "released": "Descargar para Windows",
+    "soon": "Leer la documentación"
+  },
+  "secondary": "Ver qué incluye",
+  "tabsLabel": "Páginas de la aplicación",
+  "tabs": [
+    {
+      "id": "demo",
+      "label": "Demo en vivo",
+      "alt": "Una demo funcional de la aplicación con datos inventados: puede hacer clic en sus páginas y botones"
+    },
+    {
+      "id": "localhost",
+      "label": "Localhost",
+      "alt": "La página Localhost: los servidores locales con su uso de procesador y memoria, las solicitudes de hoy, los problemas, los proyectos y la base de datos"
+    },
+    {
+      "id": "projects",
+      "label": "Proyectos",
+      "alt": "La pestaña Proyectos: cada proyecto con su framework, dirección y versión de PHP, y un botón para abrirlo en un editor"
+    },
+    {
+      "id": "intelligence",
+      "label": "Inteligencia",
+      "alt": "La página Inteligencia: los programas de IA en ejecución en el PC, con su uso de procesador, gráficos y memoria en el último minuto"
+    },
+    {
+      "id": "models",
+      "label": "Modelos",
+      "alt": "La pestaña Modelos: modelos de IA por proveedor, con un interruptor para cada uno y cómo se elige el siguiente"
+    },
+    {
+      "id": "processes",
+      "label": "Procesos",
+      "alt": "La página Procesos: cada aplicación y proceso con su uso de procesador, memoria, disco y red"
+    }
+  ],
+  "liveLoading": "Cargando la aplicación de demostración…",
+  "statement": {
+    "title": "La IA, a su manera",
+    "body": "Use planes gratuitos, sus propias claves o modelos que se ejecutan en este PC, todo desde una única dirección local. Vea qué modelo respondió y cuántos tokens usó, y páuselo todo con un botón.",
+    "link": "Cómo funciona"
+  },
+  "features": {
+    "title": "Una aplicación para lo que antes requería cinco",
+    "lead": "Sin cuenta ni telemetría. {product} es gratuito y de código abierto.",
+    "items": {
+      "sites": [
+        "Cada proyecto tiene su propia dirección",
+        "Ponga un proyecto en la carpeta www y se abrirá en su propia dirección .test, con HTTPS en cuanto confíe en el certificado local. Los proyectos PHP y Node funcionan a la vez."
+      ],
+      "ai": [
+        "Cualquier modelo, una dirección",
+        "Claude Code y otras herramientas de programación se conectan con un clic. Si un proveedor está ocupado o ha superado su límite, responde el siguiente."
+      ],
+      "monitor": [
+        "Vea qué hace su PC",
+        "Datos en directo de procesador, memoria, disco, red y gráficos de cada proceso, además de un historial para mirar atrás."
+      ],
+      "studio": [
+        "Ábralo en su editor favorito",
+        "Cada proyecto se abre en {product} Studio, VS Code, Cursor, PhpStorm u otro editor que tenga instalado."
+      ]
+    }
+  },
+  "inside": {
+    "title": "Qué incluye",
+    "groups": [
+      {
+        "title": "Localhost",
+        "items": [
+          "Apache o Nginx, con una versión de PHP por proyecto",
+          "MariaDB o MySQL, con phpMyAdmin",
+          "Proyectos Node y procesos en segundo plano",
+          "Dominios locales .test y HTTPS",
+          "Servidores descargados y verificados por usted"
+        ]
+      },
+      {
+        "title": "Inteligencia",
+        "items": [
+          "hask, un chat con modelos locales y en línea",
+          "Modelos locales mediante llama.cpp",
+          "Modelos gratuitos y de pago en una sola lista",
+          "Tokens y sesiones de sus agentes de programación",
+          "Un botón que pausa la IA de {product}"
+        ]
+      },
+      {
+        "title": "Monitor del PC",
+        "items": [
+          "Procesos, servicios y aplicaciones de inicio",
+          "Gráficos en vivo de procesador, GPU, memoria, disco y red",
+          "30 días de historial de forma predeterminada",
+          "Qué programa ocupa un archivo o un puerto",
+          "Lecturas en la bandeja, la barra de tareas y el escritorio"
+        ]
+      }
+    ]
+  },
+  "stage": {
+    "busy": "Modelo en la nube · ocupado",
+    "answers": "Este PC · responde",
+    "memory": "Memoria",
+    "open": "Abrir en"
+  },
+  "uses": {
+    "title": "Qué puede hacer con él",
+    "items": [
+      [
+        "Pasarse desde Laragon",
+        "Indique a {product} su carpeta de Laragon. Lee sus sitios, puertos y procesos en segundo plano, y no cambia nada allí."
+      ],
+      [
+        "Averiguar por qué no arranca",
+        "Si un puerto está en uso o un archivo está bloqueado, le dice cuál es, qué programa lo retiene y cómo solucionarlo."
+      ],
+      [
+        "Mantener la IA en su PC",
+        "Descargue un modelo desde la aplicación y converse con él. Con un modelo local, lo que escribe nunca sale del equipo."
+      ],
+      [
+        "Dejar que sus herramientas de IA vean el PC",
+        "Active Información del PC y Claude Code u otro cliente de IA podrá leer procesos, rendimiento e historial. Está desactivada de forma predeterminada y es de solo lectura."
+      ],
+      [
+        "Ver cuánta IA usa",
+        "Tokens y solicitudes por modelo, y las sesiones de Claude Code y Codex de los últimos siete días."
+      ],
+      [
+        "Investigar una ralentización",
+        "Elija un momento del historial y vea qué programas consumían más. De forma predeterminada se guardan los últimos 30 días."
+      ]
+    ]
+  },
+  "download": {
+    "title": "Obtener {product}",
+    "lead": "Gratuito y de código abierto. Sin necesidad de cuenta.",
+    "platforms": [
+      [
+        "Windows 10 y 11",
+        "x64 y ARM64",
+        "Primera versión en preparación"
+      ],
+      [
+        "Linux",
+        "Próximamente",
+        ""
+      ],
+      [
+        "macOS",
+        "Previsto para más adelante",
+        ""
+      ]
+    ]
+  },
+  "faqTitle": "Preguntas frecuentes",
+  "faqs": [
+    [
+      "what",
+      "¿Qué es {product}?",
+      "Una aplicación para Windows que reúne tres cosas: un servidor web local para sus proyectos, un lugar para sus modelos y herramientas de IA y un monitor del sistema rápido."
+    ],
+    [
+      "when",
+      "¿Cuándo podré descargarlo?",
+      "Aún no hay ninguna versión publicada. La página de descarga ofrecerá el instalador y una versión portátil en cuanto salga la primera."
+    ],
+    [
+      "free",
+      "¿Es gratis?",
+      "Sí. {product} es software libre con licencia AGPL-3.0 e incluye todas las funciones. Los modelos de IA en línea pueden tener costo: cada proveedor le cobra directamente, y solo si usted añade uno de pago."
+    ],
+    [
+      "account",
+      "¿Necesito una cuenta?",
+      "No. La aplicación funciona sin iniciar sesión y no tiene telemetría. Los proveedores de IA que añada pueden necesitar su propia clave."
+    ],
+    [
+      "laragon",
+      "¿Puedo cambiarme desde Laragon?",
+      "Sí. {product} lee su carpeta de Laragon, sus sitios, puertos y procesos en segundo plano sin cambiar nada, y puede reutilizar las versiones de PHP, Apache y base de datos que ya tiene."
+    ],
+    [
+      "ai",
+      "¿Van mis datos a una empresa de IA?",
+      "Solo si elige un modelo en la nube: en ese caso, su mensaje va a ese proveedor. Los modelos que descarga se ejecutan en su propio PC."
+    ],
+    [
+      "monitoring",
+      "¿Tengo que usar el monitor del sistema?",
+      "No. Usted elige qué pestañas de supervisión mostrar, una a una o todas a la vez."
+    ],
+    [
+      "platforms",
+      "¿Funcionará en macOS y Linux?",
+      "Primero llega Windows. Linux y macOS están previstos después."
+    ]
+  ],
+  "closing": {
+    "title": "Su próximo proyecto empieza aquí",
+    "body": "Lea cómo funciona mientras toma forma la primera versión.",
+    "released": "Gratuito, de código abierto y listo en unos minutos."
+  }
+}

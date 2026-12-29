@@ -1,0 +1,723 @@
+/* The home page (views/Landing.tsx): airy sections of large soft cards, a face
+   that stands in the headline, and the app's window with a tab per page. */
+.landing {
+  --card: var(--surface-solid);
+  --ld-ring: 0 0 0 1px var(--stroke);
+  --ld-face: var(--brand-face);
+  overflow-x: clip;
+}
+.landing :is(h1, h2) {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+/* The system's Chinese font has no medium weight and would fall back to regular. */
+.landing:lang(zh) :is(h1, h2, h3) {
+  font-weight: 600;
+}
+.landing h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.375rem);
+  line-height: 1.12;
+}
+.ld-wide {
+  width: min(100% - 2 * var(--pad), 1240px);
+  margin-inline: auto;
+}
+.ld-narrow {
+  width: min(100% - 2 * var(--pad), 1024px);
+  margin-inline: auto;
+}
+.ld-section {
+  padding-block: clamp(48px, 6vw, 84px);
+}
+.ld-lead {
+  color: var(--ink-2);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.6;
+}
+.ld-mono {
+  font-family: var(--mono);
+}
+
+/* First screen. */
+.ld-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(48px, 7vw, 84px) clamp(56px, 8vw, 96px);
+  text-align: center;
+}
+.ld-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 6px 12px 6px 7px;
+  border-radius: 999px;
+  box-shadow: var(--ld-ring);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  transition: box-shadow 140ms ease;
+}
+.ld-pill:hover {
+  box-shadow: 0 0 0 1px var(--stroke-2);
+}
+.ld-pill b {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  color: var(--accent-text);
+  font-weight: 500;
+}
+.ld-pill-more {
+  color: var(--ink-3);
+}
+.ld-hero h1 {
+  font-size: clamp(2.375rem, 6.2vw, 4rem);
+  line-height: 1.06;
+}
+.ld-headline-face {
+  display: inline-block;
+  width: 1.02em;
+  height: 1.02em;
+  margin-inline: -0.04em;
+  color: var(--ld-face);
+  vertical-align: -0.17em;
+}
+.ld-hero > .ld-lead {
+  max-width: 41rem;
+  margin-top: 20px;
+}
+.ld-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* The window: a tab per page over the app's real pictures. */
+.ld-stage {
+  width: 100%;
+  margin-top: clamp(40px, 5vw, 60px);
+}
+.ld-tabs {
+  display: flex;
+  justify-content: safe center;
+  gap: 4px;
+  margin: 0 auto 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ld-tabs button {
+  flex: none;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease;
+}
+.ld-tabs button:hover {
+  color: var(--ink);
+}
+.ld-tabs button:focus-visible {
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+.ld-tabs button[aria-selected="true"] {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.ld-window {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--ld-window);
+  box-shadow:
+    0 0 0 1px var(--stroke-2),
+    0 34px 70px -34px var(--ld-shade);
+  text-align: left;
+  --ld-window: #f3f3f3;
+  --ld-shade: color-mix(in srgb, var(--brand-tile) 48%, transparent);
+}
+:root[data-theme="dark"] .ld-window {
+  --ld-window: #202020;
+  --ld-shade: rgb(0 0 0 / 0.8);
+}
+.ld-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 20px 0 16px;
+  color: var(--ink);
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.8125rem;
+}
+.ld-window-keys {
+  margin-left: auto;
+  opacity: 0.55;
+}
+.ld-shots {
+  display: grid;
+}
+.ld-shot {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 260ms ease,
+    visibility 0s 260ms;
+}
+.ld-shot[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 260ms ease;
+}
+.ld-shot img {
+  width: 100%;
+  height: auto;
+}
+:root[data-theme="dark"] .ld-shot [data-shot="light"],
+:root:not([data-theme="dark"]) .ld-shot [data-shot="dark"] {
+  display: none;
+}
+
+/* The assistant's card: the face leans in over the corner. */
+.ld-statement {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 22rem;
+  border-radius: 28px;
+  background: var(--card);
+}
+.ld-statement > div {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  padding: 44px 44% 44px clamp(24px, 4vw, 52px);
+}
+.ld-statement p {
+  max-width: 30rem;
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.ld-statement-face {
+  position: absolute;
+  right: 5%;
+  bottom: -9%;
+  width: min(38%, 25rem);
+  aspect-ratio: 1;
+  color: var(--ld-face);
+}
+.ld-statement-face svg,
+.ld-headline-face svg,
+.ld-closing-face svg {
+  overflow: visible;
+}
+.ld-closing-face svg {
+  height: auto;
+}
+
+/* Cards. */
+.ld-head {
+  display: grid;
+  gap: 14px;
+  max-width: 40rem;
+  margin: 0 auto clamp(32px, 4vw, 52px);
+  text-align: center;
+}
+.ld-head p {
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+}
+.ld-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.ld-uses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.ld-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(24px, 2.6vw, 34px);
+  border-radius: 28px;
+  background: var(--card);
+}
+.ld-card h3 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.ld-card p {
+  color: var(--ink-2);
+}
+.ld-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+.ld-list li {
+  display: flex;
+  gap: 10px;
+}
+.ld-list svg {
+  flex: none;
+  margin-top: 0.25em;
+  color: var(--accent-text);
+}
+.ld-figure {
+  display: grid;
+  align-items: center;
+  height: 13.5rem;
+  margin-top: auto;
+  padding: 18px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--bg);
+  box-shadow: var(--ld-ring);
+  font-size: 0.8125rem;
+  translate: 0 8px;
+}
+
+/* The pictures in the cards (stages.tsx). */
+.ld-sites {
+  display: grid;
+  gap: 8px;
+}
+.ld-sites li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--card);
+}
+.ld-sites i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  opacity: 0.5;
+}
+.ld-sites i[data-on] {
+  background: var(--series-net);
+  opacity: 1;
+}
+.ld-sites em {
+  margin-left: auto;
+  color: var(--ink-3);
+  font-style: normal;
+}
+.ld-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: 11px;
+  background: var(--card);
+  box-shadow: var(--ld-ring);
+  white-space: nowrap;
+}
+.ld-chip.is-main {
+  background: var(--ink);
+  color: var(--bg);
+}
+.ld-chip.is-busy {
+  color: var(--ink-3);
+  text-decoration: line-through;
+}
+.ld-chip.is-live {
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+.ld-route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ld-route-ends {
+  display: grid;
+  gap: 10px;
+}
+.ld-wire {
+  flex: 0 1 34px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--stroke-2) 50%, transparent 0) 0 0 / 8px 100%;
+}
+.ld-monitor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  height: 100%;
+}
+.ld-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  min-height: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--card);
+}
+.ld-bars span {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(var(--brand-top), var(--brand-foot));
+  transform-origin: bottom;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ld-bars span {
+    animation: ld-load 2.8s ease-in-out infinite;
+  }
+}
+[data-still] .ld-bars span {
+  animation-play-state: paused;
+}
+@keyframes ld-load {
+  50% {
+    transform: scaleY(0.72);
+  }
+}
+.ld-monitor dl {
+  display: grid;
+  align-content: space-evenly;
+  min-width: 5.5rem;
+}
+.ld-monitor dt {
+  color: var(--ink-3);
+}
+.ld-monitor dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+.ld-open {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+}
+.ld-open ul {
+  min-width: 12rem;
+  padding: 5px;
+  border-radius: 13px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--stroke-2);
+}
+.ld-open li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 11px;
+  border-radius: 9px;
+}
+.ld-open li:first-child {
+  background: var(--surface-2);
+}
+
+/* Platforms and questions: heading beside a list. */
+.ld-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 64px;
+  align-items: start;
+}
+.ld-split > div > .ld-lead {
+  margin-top: 14px;
+}
+.ld-platforms {
+  display: grid;
+  gap: 12px;
+}
+.ld-platforms li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--card);
+  transition: background-color 140ms ease;
+}
+.ld-platforms li[data-now]:hover {
+  background: color-mix(in srgb, var(--accent) 9%, var(--card));
+}
+.ld-platforms :is(a, b) {
+  display: block;
+  font-weight: 500;
+  text-decoration: none;
+}
+.ld-platforms a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+}
+.ld-platforms small {
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+}
+.ld-platforms em {
+  color: var(--accent-text);
+  font-size: 0.8125rem;
+  font-style: normal;
+  text-align: right;
+}
+.ld-faqs details {
+  border-bottom: 1px solid var(--stroke-2);
+}
+.ld-faqs summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.ld-faqs summary::-webkit-details-marker {
+  display: none;
+}
+.ld-faqs summary svg {
+  flex: none;
+  color: var(--ink-3);
+  transition: rotate 280ms var(--ease);
+}
+.ld-faqs details[open]:not(.is-closing) summary svg {
+  rotate: 45deg;
+}
+.ld-faqs p {
+  padding-bottom: 22px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+/* The art beside the platforms and the questions, in the split sections'
+   otherwise empty first column. */
+.ld-art-screen {
+  position: relative;
+  width: min(100%, 300px);
+  margin-top: 36px;
+  aspect-ratio: 4 / 3;
+}
+.ld-art-screen img {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  translate: -50% 0;
+  border-radius: 22%;
+}
+.ld-art-frame {
+  fill: var(--card);
+  stroke: var(--stroke-2);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.ld-art-glass {
+  fill: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+.ld-art-stand {
+  stroke: var(--stroke-2);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.ld-art-area {
+  fill: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.ld-art-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+}
+.ld-faq-side {
+  display: grid;
+  gap: 36px;
+  align-content: start;
+}
+.ld-ask {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  max-width: 380px;
+}
+.ld-ask-face {
+  display: block;
+  flex: none;
+  width: 64px;
+  height: 64px;
+}
+.ld-ask-bubble {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 20px 20px 20px 6px;
+  background: var(--card);
+}
+.ld-ask-bubble p {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ld-art-line {
+    animation: ld-reading 6s var(--ease) infinite;
+  }
+}
+@keyframes ld-reading {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  40%, 85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* The end: the face looks over the footer's edge. */
+.ld-closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(40px, 6vw, 72px);
+  text-align: center;
+}
+.ld-closing > p {
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+.ld-closing-face {
+  display: block;
+  width: min(100%, 36rem);
+  aspect-ratio: 1.75;
+  margin-top: 40px;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--ink) 34%, transparent);
+}
+
+@media (max-width: 860px) {
+  .ld-features,
+  .ld-uses,
+  .ld-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ld-statement > div {
+    padding: 32px 24px 15rem;
+  }
+  .ld-statement-face {
+    width: 15rem;
+  }
+}
+@media (max-width: 560px) {
+  .ld-tabs {
+    justify-content: flex-start;
+    margin-inline: calc(-1 * var(--pad));
+    padding-inline: var(--pad);
+  }
+  .ld-window {
+    border-radius: 14px;
+  }
+  .ld-pill-more {
+    display: none;
+  }
+  /* The picture keeps a size that can be read; its left part shows. */
+  .ld-shots {
+    overflow: hidden;
+  }
+  .ld-shot img {
+    width: 640px;
+    max-width: none;
+  }
+  .ld-route {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ld-wire {
+    display: none;
+  }
+  .ld-route-ends {
+    gap: 6px;
+  }
+  .ld-figure {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ld-hero > * {
+    animation: ld-settle 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .ld-hero > h1 {
+    animation-duration: 700ms;
+  }
+  .ld-hero > .ld-lead {
+    animation-delay: 90ms;
+  }
+  .ld-hero > .ld-actions {
+    animation-delay: 160ms;
+  }
+  .ld-hero > .ld-stage {
+    animation-delay: 240ms;
+  }
+}
+@keyframes ld-settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+/* The live demo's tab (HeroTabs.tsx `LiveTab`): here, not with the demo's
+   own styles, which arrive only with its code. */
+/* While the demo's code loads: the Localhost picture, dimmed, with a note. */
+.ld-live-wait {
+  position: relative;
+}
+.ld-live-wait img {
+  opacity: 0.55;
+  filter: saturate(0.7);
+}
+.ld-live-note {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.ld-live-note i {
+  width: 14px;
+  height: 14px;
+  border: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: ld-live-spin 800ms linear infinite;
+}
+@keyframes ld-live-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-live-note i {
+    animation: none;
+  }
+}

@@ -1,0 +1,30 @@
+# Node.js, from nodejs.org: the long-term support lines, for Node apps the
+# stack runs and proxies (`[sites.<name>] command`). Their npm comes with
+# them. The SHA-256 values are the ones Node publishes in SHASUMS256.txt
+# beside each release.
+id = "node"
+name = "Node.js"
+kind = "language"
+exe = "node"
+
+[[versions]]
+version = "26.15.1"
+[versions.windows-x64]
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
+sha256 = "d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e"
+entry = "node-v26.15.1-win-x64/node.exe"
+[versions.windows-arm64]
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-arm64.zip"
+sha256 = "41319cc1ed09ff2ec785fcc23343867d03e9479c5ebed3546a7fa50fb220729a"
+entry = "node-v26.15.1-win-arm64/node.exe"
+
+[[versions]]
+version = "24.24.0"
+[versions.windows-x64]
+url = "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip"
+sha256 = "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc"
+entry = "node-v24.24.0-win-x64/node.exe"
+[versions.windows-arm64]
+url = "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-arm64.zip"
+sha256 = "e182bd1026a6811c5ef22d8380dcc0bbb78006f752ee911f830f9b418e0da22f"
+entry = "node-v24.24.0-win-arm64/node.exe"

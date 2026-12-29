@@ -1,0 +1,175 @@
+/* The landing page, in the app's theme (resources/theme.json): window and
+   layer colours, Segoe UI Variable at 13 px, 8 px cards, the tab
+   track, and motion at 167/250 ms on the app's ease-out curve. The
+   theme is data-theme on <html>, set before the first paint by the script
+   in the head: the system's, or the one picked in the title bar. */
+:root{color-scheme:light;--accent:#0067c0;--ink:#1b1c22;--ink2:#5b5f6d;--ink3:#8e92a0;--bg:#f3f3f3;--layer:rgb(255 255 255/.5);--layer2:rgb(255 255 255/.78);
+--hover:rgb(0 0 0/.04);--stroke:rgb(0 0 0/.075);--stroke2:rgb(0 0 0/.14);--control:rgb(255 255 255/.72);--ok:#1f9d55;--warn:#c27a00;--bad:#c42b1c;
+--cpu:#0a8bbd;--mem:#6a52ec;--ease:cubic-bezier(.1,.9,.2,1);--med:167ms;--slow:250ms}
+:root[data-theme=dark]{color-scheme:dark;--accent:#4cc2ff;--ink:#f1f2f6;--ink2:#a9adbb;--ink3:#6f7384;--bg:#202020;--layer:rgb(255 255 255/.035);
+--layer2:rgb(255 255 255/.06);--hover:rgb(255 255 255/.045);--stroke:rgb(255 255 255/.07);--stroke2:rgb(255 255 255/.12);
+--control:rgb(255 255 255/.06);--ok:#4fd18b;--warn:#f4b446;--bad:#ff6a5c;--cpu:#46cff4;--mem:#9b8cff}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:72px;transition:background-color var(--slow) var(--ease)}
+/* While the theme changes, every colour eases with the page (the class is
+   on for one transition only, so hovers keep their own timing). */
+html.fade *{transition:background-color var(--slow) var(--ease),border-color var(--slow) var(--ease),color var(--slow) var(--ease),fill var(--slow) var(--ease),stroke var(--slow) var(--ease)!important}
+body{margin:0;color:var(--ink);font:13px/1.4 "Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+main,footer,.top-inner{max-width:72rem;margin:0 auto;padding:0 32px}
+
+/* Title bar and tabs */
+.top{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.top-inner{display:flex;align-items:center;gap:28px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand b{font-size:14px;font-weight:600}
+.brand small{color:var(--ink2);font-size:12px}
+/* The brand's logo (brands/<brand>/logo.svg), at the app's title bar size */
+.mark{flex:none;width:30px;height:30px;transition:transform var(--slow) var(--ease)}
+.brand:hover .mark{transform:rotate(-6deg) scale(1.06)}
+.tabs{display:flex;gap:2px;padding:3px;border-radius:8px;border:1px solid var(--stroke);background:var(--layer);min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs a{display:flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:5px;color:var(--ink2);white-space:nowrap;transition:color var(--med) var(--ease),background-color var(--med) var(--ease)}
+.tabs a:hover{background:var(--hover);color:var(--ink)}
+.tabs a.on{color:var(--ink);font-weight:500;background:var(--layer2)}
+.tabs a.on .glyph{color:var(--accent)}
+.glyph{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Theme button: one icon for the pick; the next one turns in on a click */
+.theme{position:relative;display:grid;place-items:center;flex:none;width:36px;height:36px;margin-left:auto;padding:0;border-radius:8px;
+background:var(--control);border:1px solid var(--stroke);color:var(--ink);cursor:pointer;
+transition:background-color var(--med) var(--ease),border-color var(--med) var(--ease),transform var(--med) var(--ease)}
+.theme:hover{background:var(--layer2);border-color:var(--stroke2)}
+.theme:active{transform:scale(.94)}
+.theme:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.theme svg{grid-area:1/1;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;
+opacity:0;transform:rotate(-90deg) scale(.6);transition:opacity var(--med) var(--ease),transform var(--slow) var(--ease)}
+[data-pick=system] .t-system,[data-pick=light] .t-light,[data-pick=dark] .t-dark{opacity:1;transform:none}
+
+/* Sections and cards */
+section{margin-top:24px}
+h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:600}
+.count{min-width:20px;height:18px;padding:0 6px;border-radius:9px;background:var(--layer2);border:1px solid var(--stroke);color:var(--ink2);font-size:11px;font-weight:500;display:inline-grid;place-items:center}
+.card{position:relative;background:var(--layer);border:1px solid var(--stroke);border-radius:8px;
+transition:background-color var(--med) var(--ease),border-color var(--med) var(--ease),transform var(--med) var(--ease);
+animation:enter var(--slow) var(--ease) both;animation-delay:calc(var(--i,0)*22ms)}
+a.card:hover,article.card:hover{background:var(--layer2);border-color:var(--stroke2)}
+.card:active{transform:scale(.995)}
+@keyframes enter{from{opacity:0;transform:translateY(6px) scale(.96)}}
+.text{display:flex;flex-direction:column;min-width:0}
+.text b{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+small{color:var(--ink2);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* The greeting for the hour, over how the server stands */
+.greet{margin:0 0 2px;color:var(--ink2);font-size:13px;font-weight:500;letter-spacing:.01em}
+
+/* How the server stands: a heading, so it does not read as a button */
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:12px;color:var(--ink2)}
+h1{margin:0;color:var(--ink);font:600 20px/1.3 "Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ink3);transition:background-color var(--med) var(--ease)}
+.status .dot{width:10px;height:10px}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}
+.dot.busy{width:12px;height:12px;background:none;border:2px solid var(--accent);border-right-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.path{min-width:0;color:var(--ink2);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Tiles: the figure on the left, its curve on the right */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{display:flex;align-items:center;gap:12px;padding:12px 14px;min-width:0}
+.fig{display:flex;flex-direction:column;flex:none;min-width:0;max-width:100%}
+.tile .label{color:var(--ink2);font-size:12px}
+.tile .value{margin:2px 0;font:600 20px/1.25 "Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.curve{display:block;min-width:0;height:34px;overflow:visible}
+.tile .curve{flex:1;width:0}
+.curve .line{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.curve.cpu .line{stroke:var(--cpu)}.curve.cpu .area{fill:color-mix(in srgb,var(--cpu) 22%,transparent)}
+.curve.mem .line{stroke:var(--mem)}.curve.mem .area{fill:color-mix(in srgb,var(--mem) 28%,transparent)}
+.curve.req .line{stroke:var(--accent)}.curve.req .area{fill:color-mix(in srgb,var(--accent) 22%,transparent)}
+.curve path{transition:d var(--slow) var(--ease)}
+
+/* Tables: one card, a row for each server or gateway */
+.table{overflow:hidden}
+.table:active{transform:none}
+.thead,.row{display:grid;grid-template-columns:minmax(170px,1.2fr) 110px minmax(0,2fr) 110px 64px 84px;align-items:center;gap:12px;padding:0 16px}
+.thead{height:32px;color:var(--ink2);font-size:12px;border-bottom:1px solid var(--stroke)}
+.thead span:nth-child(n+5),.num{text-align:right}
+.row{min-height:44px;transition:background-color var(--med) var(--ease)}
+.row+.row{border-top:1px solid var(--stroke)}
+.row:hover{background:var(--hover)}
+.gateway{grid-template-columns:minmax(170px,1.2fr) 110px minmax(0,2fr) 270px}
+.name{display:flex;align-items:center;gap:10px;min-width:0}
+.name b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.state{display:flex;align-items:center;gap:8px}
+.about{font-size:13px}
+.row .curve{width:100%;height:22px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.none{color:var(--ink2);padding:16px}
+
+/* AI gateways: buttons as in the app's cards */
+.acts{display:flex;gap:6px;margin-left:auto}
+.use{margin-top:12px;padding:16px 18px}.use-title{display:block;margin-bottom:10px}
+.use ol{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.use li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.use li>span{min-width:64px;color:var(--ink2)}.use small{color:var(--ink2)}
+.use .btn.small{padding:2px 10px;min-height:26px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:4px;border:1px solid var(--stroke);border-bottom-color:var(--stroke2);
+background:var(--control);color:var(--ink);font:inherit;cursor:pointer;white-space:nowrap;
+transition:background-color var(--med) var(--ease),border-color var(--med) var(--ease),transform var(--med) var(--ease)}
+.btn:hover{background:var(--layer2);border-color:var(--stroke2)}
+.btn:active{transform:scale(.97)}
+/* The main action: a wash of the accent with its edge, as in the app */
+.btn.primary{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:color-mix(in srgb,var(--accent) 38%,transparent);color:color-mix(in srgb,var(--accent) 60%,var(--ink))}
+.btn.primary:hover{background:color-mix(in srgb,var(--accent) 24%,transparent)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+
+/* Logos */
+.logo,.chip-logo{flex:none;display:grid;place-items:center;color:var(--c)}
+.logo{width:36px;height:36px;border-radius:8px;background:color-mix(in srgb,var(--c) 12%,transparent)}
+.logo svg{width:20px;height:20px;fill:currentColor}
+.row .logo{width:24px;height:24px;background:none}.row .logo svg{width:20px;height:20px}
+.plain{color:var(--ink2)}.logo .glyph{fill:none}
+.chip-logo{width:16px;height:16px}.chip-logo svg{width:14px;height:14px;fill:currentColor}
+.letter{color:var(--ink2);background:var(--layer2);font-weight:600;font-size:15px}
+.brand-logo{background:none}.brand-logo .mark{width:26px;height:26px}
+[data-theme=dark] .logo,[data-theme=dark] .chip-logo{color:var(--cd)}
+[data-theme=dark] .logo{background:color-mix(in srgb,var(--cd) 14%,transparent)}
+[data-theme=dark] .row .logo{background:none}[data-theme=dark] .letter{color:var(--ink2)}
+
+/* Projects and tools */
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.bar h2{margin:0}
+.search{position:relative;display:block;flex:none;width:min(280px,50%);margin-left:auto}
+.search svg{position:absolute;left:10px;top:9px;width:14px;height:14px;fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-linecap:round}
+#filter{width:100%;height:32px;padding:0 12px 0 32px;border-radius:4px;border:1px solid var(--stroke);border-bottom-color:var(--stroke2);background:var(--control);color:var(--ink);font:inherit;outline:none;
+transition:border-color var(--med) var(--ease),box-shadow var(--med) var(--ease),background-color var(--med) var(--ease)}
+#filter:focus{background:var(--layer2);border-bottom-color:var(--accent);box-shadow:inset 0 -1px 0 var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+article.card{padding:14px 16px 12px}
+.open,.tool{display:flex;gap:12px;align-items:center;min-width:0}
+.open::before{content:"";position:absolute;inset:0;border-radius:8px}
+article .text b{padding-right:64px}
+.tool{padding:10px 14px 10px 10px;min-width:240px}
+.tool .glyph{margin-left:auto;color:var(--ink3);transition:color var(--med) var(--ease)}
+.tool:hover .glyph{color:var(--accent)}
+[hidden]{display:none!important}
+.kind{position:absolute;top:14px;right:16px;font-size:11px;color:var(--ink3)}
+.links{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.links a{height:24px;display:inline-flex;align-items:center;padding:0 8px;border-radius:4px;font-size:12px;color:var(--ink2);background:var(--control);border:1px solid var(--stroke);
+transition:color var(--med) var(--ease),border-color var(--med) var(--ease),background-color var(--med) var(--ease)}
+.links a:hover{color:var(--accent);border-color:var(--stroke2);background:var(--layer2)}
+.empty{padding:32px;text-align:center}
+.empty b{font-size:14px;font-weight:500}
+.empty p{color:var(--ink2);margin:6px 0 0}
+code{font:12px "Cascadia Mono","Cascadia Code",Consolas,monospace;background:var(--layer2);border:1px solid var(--stroke);border-radius:4px;padding:0 4px}
+footer{color:var(--ink2);padding-top:32px;padding-bottom:40px;font-size:12px}
+footer p{margin:0}
+.made{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:20px!important;padding-top:16px;border-top:1px solid var(--stroke)}
+.made .mark{width:18px;height:18px}
+.made b{color:var(--ink);font-weight:600}
+.links-line{margin-left:auto}
+.made a{color:var(--ink2);border-bottom:1px solid var(--stroke2);transition:color var(--med) var(--ease),border-color var(--med) var(--ease)}
+.made a:hover{color:var(--accent);border-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}.thead,.row{grid-template-columns:minmax(150px,1fr) 100px 64px 84px}.thead span:nth-child(3),.thead span:nth-child(4),.row .about,.row .curve{display:none}.gateway{grid-template-columns:minmax(150px,1fr) 100px 270px}.tabs a span{display:none}}
+@media (max-width:560px){main,footer,.top-inner{padding:0 16px}.top-inner{gap:12px}.brand small,.brand b{display:none}.tabs a{padding:0 9px}.path{display:none}.search{width:100%}.bar{flex-wrap:wrap}.tiles{gap:8px}.tile .curve{display:none}.thead,.row{grid-template-columns:minmax(0,1fr) 92px 56px}.thead span:last-child,.row .num:last-child{display:none}.gateway{grid-template-columns:1fr auto;padding:10px 16px}.gateway .acts{grid-column:1/-1;margin:0;flex-wrap:wrap}}

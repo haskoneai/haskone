@@ -1,0 +1,19 @@
+{
+  "about": "检查主题文件卡片：内置主题与文件夹中的主题列表；选用 Forest 后强调色与工具栏高度随之改变（浅色、深色）；选用 Broken 时卡片列出跳过的值（未知键、不可更改的字号、无效颜色、深色对比度不足）且深色模式保留内置颜色；选回内置后恢复原样。Unreadable 不是 JSON，只在列表中出现。",
+  "run": {
+    "themes": {
+      "forest": {"name": "Forest", "light": {"accent": "#0b6e4f"}, "dark": {"accent": "rgb(120 220 180)"}, "layout": {"toolbarHeight": 56}},
+      "broken": {"name": "Broken", "fontSize": 20, "sparkle": true, "light": {"accent": "not a colour"}, "dark": {"ink": "#202020"}},
+      "unreadable": "{ not json"
+    }
+  },
+  "steps": [
+    {"control":{"page":"settings","settingsSection":"language","theme":"light"},"probe":"size 1240 800","wait":800,"capture":"built-in"},
+    {"control":{"preference":{"themeFile":"forest"}},"wait":900,"capture":"forest-light"},
+    {"control":{"theme":"dark"},"wait":800,"capture":"forest-dark"},
+    {"control":{"page":"processes","view":"list"},"wait":900,"capture":"forest-processes"},
+    {"control":{"page":"settings","settingsSection":"language","preference":{"themeFile":"broken"}},"wait":900,"capture":"broken-dark"},
+    {"control":{"theme":"light"},"wait":800,"capture":"broken-light"},
+    {"control":{"preference":{"themeFile":null}},"wait":900,"capture":"restored"}
+  ]
+}

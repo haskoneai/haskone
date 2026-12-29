@@ -1,0 +1,193 @@
+{
+  "loadingProcesses": "İşlemler okunuyor…",
+  "nav": {
+    "expand": "Gezinmeyi genişlet",
+    "collapse": "Gezinmeyi daralt",
+    "resize": "Gezinmeyi yeniden boyutlandır"
+  },
+  "page": {
+    "welcome": "Hoş geldiniz",
+    "processes": "İşlemler",
+    "performance": "Performans",
+    "services": "Hizmetler",
+    "startup": "Başlangıç",
+    "network": "Bağlantılar",
+    "devices": "Cihazlar",
+    "stack": "Localhost",
+    "ai": "Zekâ",
+    "history": "Zaman çizelgesi",
+    "components": "Bileşenler",
+    "settings": "Ayarlar",
+    "about": "Hakkında"
+  },
+  "pageTitle": "{page} (Ctrl+{key})",
+  "elevation": {
+    "admin": "Yönetici",
+    "service": "Ayrıcalıklı hizmet",
+    "standard": "Standart kullanıcı"
+  },
+  "interval": {
+    "label": "Yenileme hızı",
+    "option": "Her {seconds} sn"
+  },
+  "background": {
+    "notice": {
+      "minimized": "Pencere simge durumundayken {product}, kaynak tasarrufu için her {from} sn yerine her {to} sn'de bir yenilendi.",
+      "tray": "{product} sistem tepsisindeyken, kaynak tasarrufu için her {from} sn yerine her {to} sn'de bir yenilendi.",
+      "adjust": "Ayarla",
+      "quiet": "Bana hatırlatma"
+    }
+  },
+  "pause": "Güncellemeleri duraklat",
+  "resume": "Güncellemeleri sürdür",
+  "window": {
+    "onTop": "Her zaman üstte",
+    "onTopOff": "Her zaman üstte'yi kapat"
+  },
+  "more": {
+    "label": "Diğer eylemler",
+    "runTask": "Yeni görev çalıştır…",
+    "fileLock": "Bir dosyayı kullanan işlemleri bul…",
+    "fileLockDetail": "Ya da dosyaları bırakın",
+    "exportCsv": "Geçerli sayfayı CSV olarak dışa aktar…",
+    "csvFile": "CSV dosyaları",
+    "csvSaved": "CSV dosyası dışa aktarıldı.",
+    "csvFailed": "CSV dosyası kaydedilemedi. Klasörün yazılabilir olduğunu ve dosyanın kullanımda olmadığını denetleyin.",
+    "csvRows": {
+      "one": "{count} satır",
+      "other": "{count} satır"
+    }
+  },
+  "details": {
+    "label": "Ayrıntılar bölmesi",
+    "mode": {
+      "open": "Her zaman göster",
+      "auto": "Bir işlem seçildiğinde göster",
+      "closed": "Gizle"
+    },
+    "current": "Ayrıntılar bölmesi: {mode}",
+    "next": "“{mode}” için tıklayın; seçmek için sağ tıklayın"
+  },
+  "search": {
+    "processes": "Ad, PID, yol veya hizmet ara",
+    "short": "Ara",
+    "clear": "Aramayı temizle"
+  },
+  "viewMode": {
+    "apps": {
+      "label": "Uygulamalar"
+    },
+    "tree": {
+      "label": "Ağaç"
+    },
+    "list": {
+      "label": "Liste"
+    },
+    "treemap": {
+      "label": "Dağılım"
+    }
+  },
+  "status": {
+    "threads": "İş parçacıkları",
+    "handles": "Tanıtıcılar",
+    "cached": "Önbellekte",
+    "pagedPool": "Disk belleğine alınan havuz",
+    "uptime": "Çalışma süresi",
+    "orderHeld": "Sıralama duraklatıldı",
+    "orderHeldHint": "İşaretçi işlem listesinin üzerinde: değerler güncellenirken satırlar yerinde kalır ve işaretçi listeden ayrılınca yeniden sıralanır.",
+    "paused": "Güncellemeler duraklatıldı",
+    "holdHint": "Kısa süreliğine duraklatmak için İşlemler veya Performans sayfasında Ctrl tuşunu basılı tutun",
+    "interval": "Her {seconds} sn'de güncellenir",
+    "version": "v{version}",
+    "versionHint": "{product} {version} · {build}\nBu sürümdeki yenilikleri görmek için tıklayın; sürüm numarasını kopyalamak için sağ tıklayın"
+  },
+  "star": {
+    "title": "{product}'a GitHub'da yıldız verin",
+    "body": "{product} ücretsiz ve açık kaynaklıdır. GitHub'da verilen bir yıldız, daha fazla kişinin onu bulmasına ve geliştirmenin sürmesine yardımcı olur.",
+    "open": "GitHub'da yıldız ver",
+    "quiet": "Bana hatırlatma",
+    "off": "Yıldız hatırlatıcısı kapatıldı. Ayarlar'dan yeniden açılabilir.",
+    "settings": "Ayarlar'ı aç"
+  },
+  "portable": {
+    "title": "Bu, taşınabilir sürüm",
+    "body": "Taşınabilir sürümde uygulama içi güncelleme, Başlat kısayolu ve Windows kaldırma girdisi yoktur. Ayrıcalıklı hizmeti, yönetici başlatmayı veya Görev Yöneticisi değiştirmesini açtıysanız dosyayı silmeden önce Ayarlar'dan temizleyin; günlük kullanım için yüklü sürüm önerilir (ayarlar ve geçmiş korunur).",
+    "website": "Web sitesinden indir",
+    "github": "GitHub'dan indir"
+  },
+  "pickWindow": {
+    "label": "Pencerenin işlemini bul",
+    "hint": "Basılı tutup bir pencerenin üzerine sürükleyin, ardından işlemini bulmak için bırakın",
+    "dragNotice": "Artı imlecini basılı tutup hedef pencerenin üzerine sürükleyin, ardından işlemini bulmak için bırakın."
+  },
+  "themeSwitch": {
+    "label": "Tema: {theme}",
+    "next": "{theme} temasına geçmek için tıklayın"
+  },
+  "welcome": {
+    "greeting": {
+      "morning": "Günaydın",
+      "afternoon": "Tünaydın",
+      "evening": "İyi akşamlar",
+      "night": "Merhaba, gece kuşu"
+    },
+    "mood": {
+      "calm": "Bilgisayarınız sakin.",
+      "busy": "Bilgisayarınız meşgul: işlemci {cpu}.",
+      "crowded": "Bellek neredeyse dolu: {percent} kullanımda."
+    },
+    "stack": {
+      "running": "Yerel sunucu çalışıyor.",
+      "stopped": "Yerel sunucu durduruldu."
+    },
+    "tile": {
+      "processes": "{count} işlem",
+      "memoryOf": "{used} / {total}",
+      "aiPrograms": "Çalışan yapay zekâ programları",
+      "uptimeNote": "Windows başladığından beri"
+    },
+    "weather": {
+      "title": "Hava durumu",
+      "off": "Seçtiğiniz bir yerin hava durumunu görün.",
+      "choose": "Yer seçin",
+      "placeholder": "Şehir veya kasaba",
+      "show": "Göster",
+      "privacy": "Tahmin için yerin adı Open-Meteo'ya gönderilir.",
+      "change": "Yeri değiştir",
+      "turnOff": "Kapat",
+      "notFound": "{place} adında bir yer bulunamadı.",
+      "failed": "Hava durumu okunamadı. Daha sonra yeniden denenecek.",
+      "reading": "Hava durumu okunuyor…",
+      "range": "{low} ile {high} arası",
+      "source": "{place} · Open-Meteo",
+      "sky": {
+        "clear": "Açık",
+        "partlyCloudy": "Parçalı bulutlu",
+        "overcast": "Kapalı",
+        "fog": "Sis",
+        "drizzle": "Çisenti",
+        "rain": "Yağmur",
+        "snow": "Kar",
+        "thunder": "Gök gürültülü fırtına"
+      }
+    },
+    "attention": {
+      "none": "İlgilenmeniz gereken bir şey yok.",
+      "failed": "Hatayla duran sunucular: {count}",
+      "issues": "Yerel sunucudaki sorunlar: {count}",
+      "memory": "Bellek neredeyse dolu"
+    },
+    "actions": {
+      "askHask": "hask"
+    },
+    "recent": {
+      "title": "Son projeler",
+      "none": "Henüz proje yok. “Yeni proje” bir tane oluşturur.",
+      "all": "Tüm projeler",
+      "justNow": "Az önce değişti",
+      "minutes": "{count} dk önce değişti",
+      "hours": "{count} sa önce değişti",
+      "days": "{count} gün önce değişti"
+    }
+  }
+}

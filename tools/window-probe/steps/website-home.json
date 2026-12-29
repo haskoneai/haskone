@@ -1,0 +1,1594 @@
+{
+ "about": "The pictures of the website's home page (website/src/images/landing, made by website/scripts/home-shots.mjs): every page healthy, with made-up projects. Run it in English.",
+ "window": [
+  1240,
+  800
+ ],
+ "steps": [
+  {
+   "control": {
+    "page": "stack",
+    "theme": "light"
+   },
+   "wait": 600,
+   "settle": false
+  },
+  {
+   "control": {
+    "data": {
+     "devStackFindings": {
+      "root": "D:\\haskone",
+      "setUp": true,
+      "cliFound": true,
+      "running": true,
+      "servers": [
+       {
+        "name": "php-1",
+        "state": "running",
+        "pid": 2071,
+        "port": 9100
+       },
+       {
+        "name": "php-2",
+        "state": "running",
+        "pid": 8264,
+        "port": 9101
+       },
+       {
+        "name": "php-3",
+        "state": "running",
+        "pid": 4690,
+        "port": 9102
+       },
+       {
+        "name": "database",
+        "state": "running",
+        "pid": 3190,
+        "port": 3306
+       },
+       {
+        "name": "apache",
+        "state": "running",
+        "pid": 57,
+        "port": 80
+       }
+      ],
+      "sites": [
+       {
+        "name": "contoso-shop",
+        "folder": "D:\\haskone\\www\\contoso-shop",
+        "address": "https://contoso-shop.test",
+        "testAddress": "https://contoso-shop.test",
+        "php": "8.3",
+        "phpVersion": "8.3.38",
+        "framework": "laravel"
+       },
+       {
+        "name": "fabrikam-blog",
+        "folder": "D:\\haskone\\www\\fabrikam-blog",
+        "address": "https://fabrikam-blog.test",
+        "testAddress": "https://fabrikam-blog.test",
+        "php": "",
+        "framework": "wordpress"
+       },
+       {
+        "name": "phpmyadmin",
+        "folder": "D:\\haskone\\bin\\phpmyadmin\\phpmyadmin-5.2.3",
+        "address": "https://phpmyadmin.test",
+        "testAddress": "https://phpmyadmin.test",
+        "php": "",
+        "framework": "phpmyadmin"
+       },
+       {
+        "name": "tailspin-web",
+        "folder": "D:\\haskone\\www\\tailspin-web",
+        "address": "https://tailspin-web.test",
+        "testAddress": "https://tailspin-web.test",
+        "php": "",
+        "framework": "nextdotjs",
+        "appPort": 3100,
+        "appCommand": "npm run dev",
+        "appDetected": true
+       },
+       {
+        "name": "wingtip-ui",
+        "folder": "D:\\haskone\\www\\wingtip-ui",
+        "address": "https://wingtip-ui.test",
+        "testAddress": "https://wingtip-ui.test",
+        "php": "",
+        "framework": "vite",
+        "appDetected": true
+       }
+      ],
+      "findings": [],
+      "database": "mariadb",
+      "settings": {
+       "httpPort": 80,
+       "httpsPort": 443,
+       "databasePort": 13307,
+       "www": "D:\\haskone\\www",
+       "domain": "test"
+      },
+      "editors": [
+       {
+        "id": "studio",
+        "name": "haskone Studio"
+       },
+       {
+        "id": "vscode",
+        "name": "VS Code"
+       },
+       {
+        "id": "cursor",
+        "name": "Cursor"
+       },
+       {
+        "id": "zed",
+        "name": "Zed"
+       },
+       {
+        "id": "phpstorm",
+        "name": "PhpStorm"
+       },
+       {
+        "id": "sublime",
+        "name": "Sublime Text"
+       },
+       {
+        "id": "antigravity",
+        "name": "Antigravity"
+       }
+      ],
+      "services": [
+       {
+        "id": "php",
+        "name": "PHP",
+        "enabled": true,
+        "versions": [
+         {
+          "name": "8.5.14",
+          "state": "available"
+         },
+         {
+          "name": "8.4.29",
+          "state": "inUse"
+         },
+         {
+          "name": "8.3.38",
+          "state": "installed"
+         },
+         {
+          "name": "8.2.37",
+          "state": "available"
+         }
+        ]
+       },
+       {
+        "id": "apache",
+        "name": "Apache HTTP Server",
+        "enabled": true,
+        "versions": [
+         {
+          "name": "2.4.72",
+          "state": "inUse"
+         }
+        ]
+       },
+       {
+        "id": "nginx",
+        "name": "Nginx",
+        "enabled": false,
+        "versions": [
+         {
+          "name": "1.31.11",
+          "state": "available"
+         },
+         {
+          "name": "1.30.9",
+          "state": "available"
+         }
+        ]
+       },
+       {
+        "id": "mariadb",
+        "name": "MariaDB",
+        "enabled": true,
+        "versions": [
+         {
+          "name": "12.3.4",
+          "state": "available"
+         },
+         {
+          "name": "11.8.10",
+          "state": "inUse"
+         },
+         {
+          "name": "11.4.14",
+          "state": "installed"
+         }
+        ]
+       },
+       {
+        "id": "phpmyadmin",
+        "name": "phpMyAdmin",
+        "enabled": true,
+        "versions": [
+         {
+          "name": "5.2.3",
+          "state": "inUse"
+         }
+        ]
+       },
+       {
+        "id": "composer",
+        "name": "Composer",
+        "enabled": true,
+        "versions": [
+         {
+          "name": "2.11.4",
+          "state": "available"
+         }
+        ]
+       },
+       {
+        "id": "freellmapi",
+        "name": "haskone AI",
+        "enabled": true,
+        "versions": [
+         {
+          "name": "0.16.84",
+          "state": "inUse"
+         }
+        ]
+       }
+      ],
+      "ai": [
+       {
+        "id": "freellmapi",
+        "name": "haskone AI",
+        "port": 31415,
+        "api": "http://127.0.0.1:31415/v1",
+        "dashboard": "http://127.0.0.1:31415",
+        "models": 79,
+        "router": true
+       },
+       {
+        "id": "llamacpp",
+        "name": "llama.cpp",
+        "port": 31416,
+        "api": "http://127.0.0.1:31416/v1",
+        "dashboard": "http://127.0.0.1:31416",
+        "models": 2,
+        "linked": true,
+        "localModels": [
+         {
+          "name": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M",
+          "size": 4683073536,
+          "loaded": true
+         },
+         {
+          "name": "bartowski/Llama-3.2-1B-Instruct-GGUF:Q4_K_M",
+          "size": 807694464
+         }
+        ]
+       }
+      ],
+      "aiTools": [
+       {
+        "id": "claude-code",
+        "name": "Claude Code",
+        "maker": "Anthropic",
+        "kind": "cli",
+        "version": "2.0.14",
+        "hasSettings": true,
+        "connectable": true
+       },
+       {
+        "id": "codex",
+        "name": "Codex CLI",
+        "maker": "OpenAI",
+        "kind": "cli",
+        "version": "0.41.0",
+        "hasSettings": true,
+        "openaiCompatible": true,
+        "connectable": true,
+        "connected": true
+       },
+       {
+        "id": "claude-desktop",
+        "name": "Claude",
+        "maker": "Anthropic",
+        "kind": "app"
+       }
+      ],
+      "testNames": true,
+      "httpsTrusted": true,
+      "figures": {
+       "hours": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        14,
+        38,
+        61,
+        44,
+        27
+       ],
+       "failed": 0,
+       "database": 188743680,
+       "disk": 1288490188
+      }
+     },
+     "devStackLogs": {
+      "programs": [
+       "apache",
+       "database",
+       "php"
+      ],
+      "entries": [
+       {
+        "program": "apache",
+        "at": 1798229636000,
+        "text": "200  GET /shop/cart",
+        "wrong": false
+       },
+       {
+        "program": "apache",
+        "at": 1798229631000,
+        "text": "404  GET /shop/images/winter.webp",
+        "wrong": true
+       },
+       {
+        "program": "php",
+        "at": 1798229609000,
+        "text": "PHP Warning:  Undefined variable $total in D:\\haskone\\www\\contoso-shop\\cart.php on line 42\nStack trace:\n#0 D:\\haskone\\www\\contoso-shop\\index.php(12): cart()\n#1 {main}",
+        "wrong": true
+       },
+       {
+        "program": "apache",
+        "at": 1798229608000,
+        "text": "200  POST /shop/cart",
+        "wrong": false
+       },
+       {
+        "program": "apache",
+        "at": 1798229580000,
+        "text": "200  GET /blog/",
+        "wrong": false
+       },
+       {
+        "program": "apache",
+        "at": 1798229545000,
+        "text": "304  GET /blog/style.css",
+        "wrong": false
+       },
+       {
+        "program": "database",
+        "at": 1798229240000,
+        "text": "3 [Warning] Aborted connection 3 to db: 'shop' (Got timeout reading communication packets)",
+        "wrong": true
+       },
+       {
+        "program": "php",
+        "at": 1798229238000,
+        "text": "ready on port 9100",
+        "wrong": false
+       },
+       {
+        "program": "apache",
+        "at": 1798229237000,
+        "text": "ready on port 80",
+        "wrong": false
+       },
+       {
+        "program": "database",
+        "at": 1798229235000,
+        "text": "0 [Note] Server socket created on IP: '127.0.0.1'.",
+        "wrong": false
+       },
+       {
+        "program": "database",
+        "at": 1798229231000,
+        "text": "starting D:\\haskone\\bin\\mariadb\\bin\\mariadbd.exe",
+        "wrong": false
+       }
+      ]
+     }
+    }
+   },
+   "wait": 600,
+   "settle": false
+  },
+  {
+   "control": {
+    "sample": {
+     "at": -2000,
+     "set": {
+      "/processes/9/cpu": 0.4,
+      "/processes/15/cpu": 1.2,
+      "/processes/30/cpu": 0.1,
+      "/processes/51/cpu": 0.6
+     }
+    }
+   },
+   "wait": 300,
+   "settle": false
+  },
+  {
+   "control": {
+    "sample": {
+     "at": -1000,
+     "set": {
+      "/processes/9/cpu": 2.6,
+      "/processes/15/cpu": 0.8,
+      "/processes/30/cpu": 0.3,
+      "/processes/51/cpu": 0.6
+     }
+    }
+   },
+   "wait": 300,
+   "settle": false
+  },
+  {
+   "control": {
+    "sample": {
+     "at": 0,
+     "set": {
+      "/processes/9/cpu": 1.1,
+      "/processes/15/cpu": 3.4,
+      "/processes/30/cpu": 0.2,
+      "/processes/51/cpu": 0.6
+     }
+    }
+   },
+   "wait": 300,
+   "settle": false
+  },
+  {
+   "control": {
+    "theme": "light",
+    "pointerOutside": true
+   },
+   "wait": 900,
+   "capture": "localhost-light",
+   "settle": false
+  },
+  {
+   "control": {
+    "theme": "dark",
+    "pointerOutside": true
+   },
+   "wait": 900,
+   "capture": "localhost-dark",
+   "settle": false
+  },
+  {
+   "control": {
+    "clickAnchor": "stack-nav-projects"
+   },
+   "wait": 700,
+   "settle": false
+  },
+  {
+   "control": {
+    "theme": "light",
+    "pointerOutside": true
+   },
+   "wait": 900,
+   "capture": "projects-light",
+   "settle": false
+  },
+  {
+   "control": {
+    "theme": "dark",
+    "pointerOutside": true
+   },
+   "wait": 900,
+   "capture": "projects-dark",
+   "settle": false
+  },
+  {
+   "control": {
+    "page": "ai",
+    "theme": "light"
+   },
+   "wait": 500,
+   "settle": false
+  },
+  {
+   "control": {
+    "data": {
+     "settings": {
+      "aiAccess": true
+     },
+     "aiAccess": {
+      "listening": true,
+      "failure": null,
+      "program": "C:\\Program Files\\Argus\\argus.exe",
+      "args": [
+       "--mcp"
+      ],
+      "last": {
+       "at": 1796365800000,
+       "client": "Claude Code"
+      }
+     },
+     "devStack": {
+      "root": "D:\\Dev\\haskone",
+      "setUp": true,
+      "cliFound": true,
+      "running": true,
+      "servers": [
+       {
+        "name": "ai",
+        "state": "running",
+        "pid": 4690,
+        "port": 31415
+       },
+       {
+        "name": "llamacpp",
+        "state": "running",
+        "pid": 3190,
+        "port": 31416
+       }
+      ],
+      "sites": [],
+      "findings": [],
+      "database": "mariadb",
+      "settings": {
+       "httpPort": 8080,
+       "httpsPort": 8443,
+       "databasePort": 13307,
+       "www": "D:\\Dev\\haskone\\www",
+       "domain": "test"
+      },
+      "editors": [
+       {
+        "id": "studio",
+        "name": "haskone Studio"
+       },
+       {
+        "id": "vscode",
+        "name": "VS Code"
+       },
+       {
+        "id": "cursor",
+        "name": "Cursor"
+       },
+       {
+        "id": "zed",
+        "name": "Zed"
+       },
+       {
+        "id": "phpstorm",
+        "name": "PhpStorm"
+       },
+       {
+        "id": "sublime",
+        "name": "Sublime Text"
+       },
+       {
+        "id": "antigravity",
+        "name": "Antigravity"
+       }
+      ],
+      "services": [
+       {
+        "id": "freellmapi",
+        "name": "haskone AI",
+        "enabled": true,
+        "versions": [
+         {
+          "name": "0.16.84",
+          "state": "inUse"
+         }
+        ]
+       },
+       {
+        "id": "llamacpp",
+        "name": "llama.cpp",
+        "enabled": true,
+        "versions": [
+         {
+          "name": "b13368",
+          "state": "inUse"
+         }
+        ]
+       }
+      ],
+      "ai": [
+       {
+        "id": "freellmapi",
+        "name": "haskone AI",
+        "port": 31415,
+        "api": "http://127.0.0.1:31415/v1",
+        "dashboard": "http://127.0.0.1:31415",
+        "models": 79,
+        "router": true
+       },
+       {
+        "id": "llamacpp",
+        "name": "llama.cpp",
+        "port": 31416,
+        "api": "http://127.0.0.1:31416/v1",
+        "dashboard": "http://127.0.0.1:31416",
+        "models": 4,
+        "linked": true,
+        "localModels": [
+         {
+          "name": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M",
+          "size": 4683073536,
+          "loaded": true
+         },
+         {
+          "name": "bartowski/Llama-3.2-1B-Instruct-GGUF:Q4_K_M",
+          "size": 807694464
+         },
+         {
+          "name": "qwen2.5-0.5b-instruct-q4_k_m",
+          "size": 491400064,
+          "own": true
+         },
+         {
+          "name": "ggml-org/gemma-3-4b-it-GGUF:Q4_K_M",
+          "size": 3341008960,
+          "loading": true
+         }
+        ]
+       },
+       {
+        "id": "ollama",
+        "name": "Ollama",
+        "port": 11434,
+        "api": "http://127.0.0.1:11434/v1",
+        "version": "0.12.3",
+        "models": 2
+       }
+      ],
+      "aiTools": [
+       {
+        "id": "claude-code",
+        "name": "Claude Code",
+        "maker": "Anthropic",
+        "kind": "cli",
+        "version": "2.0.14",
+        "hasSettings": true,
+        "connectable": true
+       },
+       {
+        "id": "codex",
+        "name": "Codex CLI",
+        "maker": "OpenAI",
+        "kind": "cli",
+        "version": "0.41.0",
+        "hasSettings": true,
+        "openaiCompatible": true,
+        "connectable": true,
+        "connected": true
+       },
+       {
+        "id": "claude-desktop",
+        "name": "Claude",
+        "maker": "Anthropic",
+        "kind": "app"
+       }
+      ],
+      "testNames": false,
+      "httpsTrusted": false,
+      "aiRunners": [
+       {
+        "id": "ollama",
+        "name": "Ollama",
+        "installed": true,
+        "models": [
+         {
+          "name": "llama3.2:1b",
+          "size": 1321098329
+         },
+         {
+          "name": "qwen3:8b",
+          "size": 5225388164
+         }
+        ]
+       },
+       {
+        "id": "lmstudio",
+        "name": "LM Studio",
+        "installed": true,
+        "models": [
+         {
+          "name": "lmstudio-community/Mistral-7B-Instruct-v0.3-Q4_K_M",
+          "size": 4372811936
+         }
+        ]
+       },
+       {
+        "id": "jan",
+        "name": "Jan",
+        "installed": true,
+        "models": []
+       },
+       {
+        "id": "huggingface",
+        "name": "Hugging Face",
+        "installed": false,
+        "models": [
+         {
+          "name": "contoso/Tiny-1B-Q8_0",
+          "size": 1100000000
+         }
+        ]
+       }
+      ],
+      "aiPull": {
+       "name": "Qwen/Qwen3-8B-GGUF:Q4_K_M",
+       "done": 2100000000,
+       "total": 5027783488
+      }
+     },
+     "devAiActivity": {
+      "talks": [
+       {
+        "pid": 9220,
+        "service": "Anthropic",
+        "logo": "claude",
+        "connections": 3
+       },
+       {
+        "pid": 9346,
+        "service": "OpenAI",
+        "connections": 1
+       },
+       {
+        "pid": 9591,
+        "service": "Hugging Face",
+        "connections": 2
+       }
+      ],
+      "sessions": [
+       {
+        "agent": "claude-code",
+        "project": "contoso-shop",
+        "model": "claude-sonnet-4-5",
+        "started": 1796357880000,
+        "last": 1796365680000,
+        "tokens": {
+         "input": 4120000,
+         "output": 912000,
+         "cached": 86400000,
+         "answers": 1840
+        },
+        "tokensLately": {
+         "input": 4120000,
+         "output": 912000,
+         "cached": 86400000,
+         "answers": 1840
+        }
+       },
+       {
+        "agent": "codex",
+        "project": "fabrikam-blog",
+        "model": "gpt-5-codex",
+        "started": 1796268600000,
+        "last": 1796272200000,
+        "tokens": {
+         "input": 380000,
+         "output": 64200,
+         "cached": 5100000,
+         "answers": 212
+        },
+        "tokensLately": {
+         "input": 380000,
+         "output": 64200,
+         "cached": 5100000,
+         "answers": 212
+        }
+       },
+       {
+        "agent": "claude-code",
+        "project": "northwind-api",
+        "started": 1796182200000,
+        "last": 1796183640000
+       }
+      ],
+      "usage": [
+       {
+        "model": "gemini-2.5-flash",
+        "provider": "google",
+        "requests": 1284,
+        "inputTokens": 2410000,
+        "outputTokens": 318000
+       },
+       {
+        "model": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M",
+        "provider": "llama.cpp",
+        "requests": 212,
+        "inputTokens": 480000,
+        "outputTokens": 96000
+       },
+       {
+        "model": "gpt-4o-mini",
+        "provider": "github",
+        "requests": 57,
+        "inputTokens": 61000,
+        "outputTokens": 12400
+       }
+      ]
+     }
+    }
+   },
+   "wait": 500,
+   "settle": false
+  },
+  {
+   "control": {
+    "sample": {
+     "at": -4000,
+     "set": {
+      "/processes/57/name": "claude.exe",
+      "/processes/57/path": "C:\\Users\\Contoso\\.local\\bin\\claude.exe",
+      "/processes/58/name": "codex.exe",
+      "/processes/58/path": "C:\\Tools\\codex.exe",
+      "/processes/61/name": "Cursor.exe",
+      "/processes/61/path": "C:\\Tools\\Cursor.exe",
+      "/processes/57/cpu": 1.2,
+      "/processes/58/cpu": 0.4,
+      "/processes/61/cpu": 0.8,
+      "/processes/15/cpu": 6,
+      "/processes/15/gpu": 22
+     }
+    }
+   },
+   "wait": 300,
+   "settle": false
+  },
+  {
+   "control": {
+    "sample": {
+     "at": -3000,
+     "set": {
+      "/processes/57/name": "claude.exe",
+      "/processes/57/path": "C:\\Users\\Contoso\\.local\\bin\\claude.exe",
+      "/processes/58/name": "codex.exe",
+      "/processes/58/path": "C:\\Tools\\codex.exe",
+      "/processes/61/name": "Cursor.exe",
+      "/processes/61/path": "C:\\Tools\\Cursor.exe",
+      "/processes/57/cpu": 4.6,
+      "/processes/58/cpu": 0.9,
+      "/processes/61/cpu": 1.1,
+      "/processes/15/cpu": 18,
+      "/processes/15/gpu": 71
+     }
+    }
+   },
+   "wait": 300,
+   "settle": false
+  },
+  {
+   "control": {
+    "sample": {
+     "at": -2000,
+     "set": {
+      "/processes/57/name": "claude.exe",
+      "/processes/57/path": "C:\\Users\\Contoso\\.local\\bin\\claude.exe",
+      "/processes/58/name": "codex.exe",
+      "/processes/58/path": "C:\\Tools\\codex.exe",
+      "/processes/61/name": "Cursor.exe",
+      "/processes/61/path": "C:\\Tools\\Cursor.exe",
+      "/processes/57/cpu": 2.1,
+      "/processes/58/cpu": 3.2,
+      "/processes/61/cpu": 0.6,
+      "/processes/15/cpu": 24,
+      "/processes/15/gpu": 88
+     }
+    }
+   },
+   "wait": 300,
+   "settle": false
+  },
+  {
+   "control": {
+    "sample": {
+     "at": -1000,
+     "set": {
+      "/processes/57/name": "claude.exe",
+      "/processes/57/path": "C:\\Users\\Contoso\\.local\\bin\\claude.exe",
+      "/processes/58/name": "codex.exe",
+      "/processes/58/path": "C:\\Tools\\codex.exe",
+      "/processes/61/name": "Cursor.exe",
+      "/processes/61/path": "C:\\Tools\\Cursor.exe",
+      "/processes/57/cpu": 7.4,
+      "/processes/58/cpu": 1.6,
+      "/processes/61/cpu": 0.9,
+      "/processes/15/cpu": 21,
+      "/processes/15/gpu": 84
+     }
+    }
+   },
+   "wait": 300,
+   "settle": false
+  },
+  {
+   "control": {
+    "sample": {
+     "at": 0,
+     "set": {
+      "/processes/57/name": "claude.exe",
+      "/processes/57/path": "C:\\Users\\Contoso\\.local\\bin\\claude.exe",
+      "/processes/58/name": "codex.exe",
+      "/processes/58/path": "C:\\Tools\\codex.exe",
+      "/processes/61/name": "Cursor.exe",
+      "/processes/61/path": "C:\\Tools\\Cursor.exe",
+      "/processes/57/cpu": 3.8,
+      "/processes/58/cpu": 2.2,
+      "/processes/61/cpu": 0.7,
+      "/processes/15/cpu": 12,
+      "/processes/15/gpu": 46
+     }
+    }
+   },
+   "wait": 300,
+   "settle": false
+  },
+  {
+   "control": {
+    "theme": "light",
+    "pointerOutside": true
+   },
+   "wait": 900,
+   "capture": "intelligence-light",
+   "settle": false
+  },
+  {
+   "control": {
+    "theme": "dark",
+    "pointerOutside": true
+   },
+   "wait": 900,
+   "capture": "intelligence-dark",
+   "settle": false
+  },
+  {
+   "control": {
+    "page": "ai",
+    "theme": "light",
+    "pointerOutside": true,
+    "data": {
+     "devStack": {
+      "root": "D:\\Dev\\haskone",
+      "setUp": true,
+      "cliFound": true,
+      "running": true,
+      "servers": [
+       {
+        "name": "ai",
+        "state": "running",
+        "pid": 4690,
+        "port": 31415
+       },
+       {
+        "name": "llamacpp",
+        "state": "running",
+        "pid": 3190,
+        "port": 31416
+       }
+      ],
+      "sites": [],
+      "findings": [],
+      "database": "mariadb",
+      "settings": {
+       "httpPort": 8080,
+       "httpsPort": 8443,
+       "databasePort": 13307,
+       "www": "D:\\Dev\\haskone\\www",
+       "domain": "test"
+      },
+      "editors": [
+       {
+        "id": "studio",
+        "name": "haskone Studio"
+       },
+       {
+        "id": "vscode",
+        "name": "VS Code"
+       },
+       {
+        "id": "cursor",
+        "name": "Cursor"
+       },
+       {
+        "id": "zed",
+        "name": "Zed"
+       },
+       {
+        "id": "phpstorm",
+        "name": "PhpStorm"
+       },
+       {
+        "id": "sublime",
+        "name": "Sublime Text"
+       },
+       {
+        "id": "antigravity",
+        "name": "Antigravity"
+       }
+      ],
+      "services": [
+       {
+        "id": "freellmapi",
+        "name": "haskone AI",
+        "enabled": true,
+        "versions": [
+         {
+          "name": "0.16.84",
+          "state": "inUse"
+         }
+        ]
+       },
+       {
+        "id": "llamacpp",
+        "name": "llama.cpp",
+        "enabled": true,
+        "versions": [
+         {
+          "name": "b13368",
+          "state": "inUse"
+         }
+        ]
+       }
+      ],
+      "ai": [
+       {
+        "id": "freellmapi",
+        "name": "haskone AI",
+        "port": 31415,
+        "api": "http://127.0.0.1:31415/v1",
+        "dashboard": "http://127.0.0.1:31415",
+        "models": 79,
+        "router": true
+       },
+       {
+        "id": "llamacpp",
+        "name": "llama.cpp",
+        "port": 31416,
+        "api": "http://127.0.0.1:31416/v1",
+        "dashboard": "http://127.0.0.1:31416",
+        "models": 4,
+        "linked": true,
+        "localModels": [
+         {
+          "name": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M",
+          "size": 4683073536,
+          "loaded": true
+         },
+         {
+          "name": "bartowski/Llama-3.2-1B-Instruct-GGUF:Q4_K_M",
+          "size": 807694464
+         },
+         {
+          "name": "qwen2.5-0.5b-instruct-q4_k_m",
+          "size": 491400064,
+          "own": true
+         },
+         {
+          "name": "ggml-org/gemma-3-4b-it-GGUF:Q4_K_M",
+          "size": 3341008960,
+          "loading": true
+         }
+        ]
+       },
+       {
+        "id": "ollama",
+        "name": "Ollama",
+        "port": 11434,
+        "api": "http://127.0.0.1:11434/v1",
+        "version": "0.12.3",
+        "models": 2
+       }
+      ],
+      "aiTools": [
+       {
+        "id": "claude-code",
+        "name": "Claude Code",
+        "maker": "Anthropic",
+        "kind": "cli",
+        "version": "2.0.14",
+        "hasSettings": true,
+        "connectable": true
+       },
+       {
+        "id": "codex",
+        "name": "Codex CLI",
+        "maker": "OpenAI",
+        "kind": "cli",
+        "version": "0.41.0",
+        "hasSettings": true,
+        "openaiCompatible": true,
+        "connectable": true,
+        "connected": true
+       },
+       {
+        "id": "claude-desktop",
+        "name": "Claude",
+        "maker": "Anthropic",
+        "kind": "app"
+       }
+      ],
+      "testNames": false,
+      "httpsTrusted": false,
+      "aiRunners": [
+       {
+        "id": "ollama",
+        "name": "Ollama",
+        "installed": true,
+        "models": [
+         {
+          "name": "llama3.2:1b",
+          "size": 1321098329
+         },
+         {
+          "name": "qwen3:8b",
+          "size": 5225388164
+         }
+        ]
+       },
+       {
+        "id": "lmstudio",
+        "name": "LM Studio",
+        "installed": true,
+        "models": [
+         {
+          "name": "lmstudio-community/Mistral-7B-Instruct-v0.3-Q4_K_M",
+          "size": 4372811936
+         }
+        ]
+       },
+       {
+        "id": "jan",
+        "name": "Jan",
+        "installed": true,
+        "models": []
+       },
+       {
+        "id": "huggingface",
+        "name": "Hugging Face",
+        "installed": false,
+        "models": [
+         {
+          "name": "contoso/Tiny-1B-Q8_0",
+          "size": 1100000000
+         }
+        ]
+       }
+      ],
+      "aiPull": {
+       "name": "Qwen/Qwen3-8B-GGUF:Q4_K_M",
+       "done": 2100000000,
+       "total": 5027783488
+      }
+     },
+     "devAiRouter": {
+      "look": {
+       "strategy": "balanced",
+       "appKey": "sk-haskone-••••••••4f2a",
+       "free": [
+        "Contoso Free"
+       ],
+       "providers": [
+        {
+         "id": "google",
+         "name": "Google AI Studio",
+         "models": 9,
+         "page": "https://contoso.example/keys",
+         "note": ""
+        },
+        {
+         "id": "groq",
+         "name": "Groq",
+         "models": 6,
+         "page": "https://contoso.example/keys",
+         "note": ""
+        },
+        {
+         "id": "mistral",
+         "name": "Mistral",
+         "models": 5,
+         "page": "https://contoso.example/keys",
+         "note": "Free use may train its models."
+        },
+        {
+         "id": "openrouter",
+         "name": "OpenRouter",
+         "models": 24,
+         "page": "https://contoso.example/keys",
+         "note": ""
+        },
+        {
+         "id": "contosofree",
+         "name": "Contoso Free",
+         "keyless": true,
+         "models": 3,
+         "page": "",
+         "note": ""
+        },
+        {
+         "id": "contososearch",
+         "name": "Contoso Search",
+         "search": true,
+         "models": 0,
+         "page": "https://contoso.example/keys",
+         "note": ""
+        }
+       ],
+       "keys": [
+        {
+         "id": 1,
+         "provider": "google",
+         "label": "",
+         "masked": "AIza...x9Qe",
+         "status": "healthy",
+         "enabled": true,
+         "requests": 1284,
+         "tokens": 2728000
+        },
+        {
+         "id": 2,
+         "provider": "groq",
+         "label": "Work",
+         "masked": "gsk_...1a2b",
+         "status": "rate_limited",
+         "enabled": true,
+         "requests": 341,
+         "tokens": 702000
+        },
+        {
+         "id": 3,
+         "provider": "mistral",
+         "label": "",
+         "masked": "4fQw...77Zs",
+         "status": "invalid",
+         "enabled": false,
+         "requests": 0,
+         "tokens": 0,
+         "error": "HTTP 401"
+        }
+       ],
+       "models": [
+        {
+         "id": 1,
+         "kind": "chat",
+         "name": "Gemini 2.5 Flash",
+         "model": "gemini-2.5-flash",
+         "provider": "google",
+         "enabled": true,
+         "keys": 1,
+         "order": 1,
+         "context": 1048576,
+         "tools": true,
+         "quota": "1000/day",
+         "requestsPerMinute": 30,
+         "requestsPerDay": 1000,
+         "vision": true
+        },
+        {
+         "id": 2,
+         "kind": "chat",
+         "name": "Llama 3.3 70B",
+         "model": "llama-3.3-70b",
+         "provider": "groq",
+         "enabled": true,
+         "keys": 1,
+         "order": 2,
+         "context": 131072,
+         "tools": true,
+         "quota": "1000/day",
+         "requestsPerMinute": 30,
+         "requestsPerDay": 1000
+        },
+        {
+         "id": 3,
+         "kind": "chat",
+         "name": "Mistral Small",
+         "model": "mistral-small",
+         "provider": "mistral",
+         "enabled": true,
+         "keys": 0,
+         "order": 3,
+         "context": 131072,
+         "tools": true,
+         "quota": "1000/day",
+         "requestsPerMinute": 30,
+         "requestsPerDay": 1000
+        },
+        {
+         "id": 4,
+         "kind": "chat",
+         "name": "Qwen3 Coder",
+         "model": "qwen3-coder",
+         "provider": "openrouter",
+         "enabled": false,
+         "keys": 0,
+         "order": 4,
+         "context": 131072,
+         "tools": true,
+         "quota": "1000/day",
+         "requestsPerMinute": 30,
+         "requestsPerDay": 1000
+        },
+        {
+         "id": 5,
+         "kind": "chat",
+         "name": "GPT-oss 120B",
+         "model": "gpt-oss-120b",
+         "provider": "groq",
+         "enabled": true,
+         "keys": 1,
+         "order": 5,
+         "context": 131072,
+         "tools": true,
+         "quota": "1000/day",
+         "requestsPerMinute": 30,
+         "requestsPerDay": 1000
+        },
+        {
+         "id": 1,
+         "kind": "image",
+         "name": "Contoso Image XL",
+         "model": "contoso-image-xl",
+         "provider": "contosofree",
+         "enabled": true,
+         "keys": 1,
+         "order": 0,
+         "context": null,
+         "tools": false,
+         "quota": "1000/day",
+         "requestsPerMinute": 30,
+         "requestsPerDay": 1000
+        },
+        {
+         "id": 2,
+         "kind": "transcription",
+         "name": "Whisper Large v3",
+         "model": "whisper-large-v3",
+         "provider": "groq",
+         "enabled": true,
+         "keys": 1,
+         "order": 0,
+         "context": null,
+         "tools": false,
+         "quota": "1000/day",
+         "requestsPerMinute": 30,
+         "requestsPerDay": 1000
+        }
+       ]
+      },
+      "usage": {
+       "range": "7d",
+       "requests": 1682,
+       "successRate": 97.2,
+       "inputTokens": 3195800,
+       "outputTokens": 437320,
+       "latencyMs": 1240,
+       "slowMs": 4300,
+       "firstWordMs": 420,
+       "saved": 11.84,
+       "timeline": [
+        {
+         "at": "2026-11-28",
+         "requests": 120,
+         "failed": 2,
+         "tokens": 252000
+        },
+        {
+         "at": "2026-11-29",
+         "requests": 310,
+         "failed": 4,
+         "tokens": 651000
+        },
+        {
+         "at": "2026-11-30",
+         "requests": 96,
+         "failed": 0,
+         "tokens": 201600
+        },
+        {
+         "at": "2026-12-01",
+         "requests": 402,
+         "failed": 21,
+         "tokens": 844200
+        },
+        {
+         "at": "2026-12-02",
+         "requests": 288,
+         "failed": 6,
+         "tokens": 604800
+        },
+        {
+         "at": "2026-12-03",
+         "requests": 0,
+         "failed": 0,
+         "tokens": 0
+        },
+        {
+         "at": "2026-12-04",
+         "requests": 466,
+         "failed": 14,
+         "tokens": 978600
+        }
+       ],
+       "providers": [
+        {
+         "name": "google",
+         "provider": "",
+         "requests": 1284,
+         "successRate": 97.2,
+         "latencyMs": 1240,
+         "inputTokens": 2439600,
+         "outputTokens": 333840
+        },
+        {
+         "name": "groq",
+         "provider": "",
+         "requests": 341,
+         "successRate": 97.2,
+         "latencyMs": 1240,
+         "inputTokens": 647900,
+         "outputTokens": 88660
+        },
+        {
+         "name": "mistral",
+         "provider": "",
+         "requests": 57,
+         "successRate": 97.2,
+         "latencyMs": 1240,
+         "inputTokens": 108300,
+         "outputTokens": 14820
+        }
+       ],
+       "apps": [
+        {
+         "name": "Claude Code",
+         "provider": "",
+         "requests": 902,
+         "successRate": 97.2,
+         "latencyMs": 1240,
+         "inputTokens": 1713800,
+         "outputTokens": 234520
+        },
+        {
+         "name": "Codex CLI",
+         "provider": "",
+         "requests": 511,
+         "successRate": 97.2,
+         "latencyMs": 1240,
+         "inputTokens": 970900,
+         "outputTokens": 132860
+        },
+        {
+         "name": "contoso-shop",
+         "provider": "",
+         "requests": 269,
+         "successRate": 97.2,
+         "latencyMs": 1240,
+         "inputTokens": 511100,
+         "outputTokens": 69940
+        }
+       ],
+       "models": [
+        {
+         "name": "gemini-2.5-flash",
+         "provider": "google",
+         "requests": 1284,
+         "successRate": 97.2,
+         "latencyMs": 1240,
+         "inputTokens": 2439600,
+         "outputTokens": 333840
+        },
+        {
+         "name": "llama-3.3-70b",
+         "provider": "groq",
+         "requests": 341,
+         "successRate": 97.2,
+         "latencyMs": 1240,
+         "inputTokens": 647900,
+         "outputTokens": 88660
+        },
+        {
+         "name": "mistral-small",
+         "provider": "mistral",
+         "requests": 57,
+         "successRate": 97.2,
+         "latencyMs": 1240,
+         "inputTokens": 108300,
+         "outputTokens": 14820
+        }
+       ]
+      },
+      "chat": {
+       "running": false,
+       "said": [
+        {
+         "user": true,
+         "text": "How do I list the sites this server runs?"
+        },
+        {
+         "user": false,
+         "model": "gemini-2.5-flash",
+         "text": "Run this in a terminal:\n\n```sh\nhaskone-dev sites\n```\n\nIt prints each site with its **address** and folder."
+        },
+        {
+         "user": true,
+         "text": "And stop one?"
+        },
+        {
+         "user": false,
+         "model": "",
+         "text": "",
+         "error": "HTTP 429"
+        }
+       ]
+      },
+      "failed": false
+     }
+    }
+   },
+   "wait": 700,
+   "settle": false
+  },
+  {
+   "control": {
+    "clickAnchor": "ai-nav-router"
+   },
+   "wait": 700,
+   "settle": false
+  },
+  {
+   "control": {
+    "theme": "light",
+    "pointerOutside": true
+   },
+   "wait": 900,
+   "capture": "models-light",
+   "settle": false
+  },
+  {
+   "control": {
+    "theme": "dark",
+    "pointerOutside": true
+   },
+   "wait": 900,
+   "capture": "models-dark",
+   "settle": false
+  },
+  {
+   "control": {
+    "page": "processes",
+    "theme": "light"
+   },
+   "wait": 900,
+   "settle": false
+  },
+  {
+   "control": {
+    "theme": "light",
+    "pointerOutside": true
+   },
+   "wait": 900,
+   "capture": "processes-light",
+   "settle": false
+  },
+  {
+   "control": {
+    "theme": "dark",
+    "pointerOutside": true
+   },
+   "wait": 900,
+   "capture": "processes-dark",
+   "settle": false
+  }
+ ]
+}

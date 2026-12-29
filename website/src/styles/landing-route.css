@@ -1,0 +1,2 @@
+/* The home page's own styles, in the site's layer like every other route's. */
+@import "./landing.css" layer(site);

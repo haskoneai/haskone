@@ -1,0 +1,146 @@
+{
+  "filter": {
+    "all": {
+      "label": "Tous"
+    },
+    "listen": {
+      "label": "En écoute"
+    },
+    "established": {
+      "label": "Établie"
+    }
+  },
+  "protocolFilter": {
+    "tcp": "TCP",
+    "tcp6": "TCPv6",
+    "udp": "UDP",
+    "udp6": "UDPv6"
+  },
+  "state": {
+    "listen": "En écoute",
+    "established": "Établie",
+    "synSent": "SYN envoyé",
+    "synReceived": "SYN reçu",
+    "finWait1": "Fermeture",
+    "finWait2": "Fermeture",
+    "closeWait": "En attente de fermeture",
+    "closing": "Fermeture",
+    "lastAck": "Fermeture",
+    "timeWait": "Temps d’attente",
+    "closed": "Fermée"
+  },
+  "menu": {
+    "end": "Terminer {name}",
+    "close": "Fermer cette connexion",
+    "copyLocal": "Copier l’adresse locale",
+    "copyRemote": "Copier l’adresse distante"
+  },
+  "copied": {
+    "local": "adresse locale",
+    "remote": "adresse distante"
+  },
+  "search": "Port, adresse ou processus, par ex. 8080",
+  "column": {
+    "process": "Processus",
+    "protocol": "Protocole",
+    "localAddress": "Adresse locale",
+    "localPort": "Port local",
+    "remoteAddress": "Adresse distante",
+    "remotePort": "Port distant"
+  },
+  "exited": "Terminé",
+  "unowned": "Aucun processus associé",
+  "loading": "Lecture des connexions…",
+  "noMatch": "Aucune connexion correspondante",
+  "noMatchPort": "Aucune connexion correspondante : aucun programme n’utilise le port {port}",
+  "clearFilter": "Effacer les filtres",
+  "note": "Double-cliquez sur une connexion pour accéder à son processus.",
+  "close": {
+    "failed": "Impossible de fermer la connexion {local} → {remote}. {error}",
+    "error": {
+      "accessDeniedPrivileged": "Windows a refusé l’opération, même avec les droits d’administrateur."
+    }
+  },
+  "tile": {
+    "listening": "Ports en écoute",
+    "open": "{count} ouverts au réseau",
+    "established": "Établies",
+    "remotes": "{count} adresses distantes",
+    "udp": "Points de terminaison UDP",
+    "udpNote": "Sans état de connexion",
+    "processes": "Processus",
+    "processesNote": "Utilisent le réseau"
+  },
+  "devices": {
+    "search": "Rechercher des appareils",
+    "group": "Sur ce réseau",
+    "looking": "Recherche d’appareils…",
+    "unsupported": "Ce système ne fournit pas la liste de ses voisins réseau.",
+    "none": "Aucun autre appareil n’a communiqué avec ce PC récemment.",
+    "about": "Un appareil apparaît ici dès qu’il communique avec ce PC. Sans les détails des appareils, haskone lit seulement ce que Windows sait déjà et n’envoie rien aux appareils.",
+    "aboutDiscovery": "Les appareils qui répondent affichent leur nom, leur modèle et ce qu’ils proposent. Toutes les quelques minutes, tant que cette page est ouverte, Windows demande aux appareils de ce réseau de se décrire et envoie un ping à chacun de ceux en ligne.",
+    "asking": "Obtention des détails des appareils de ce réseau… Les réponses arrivent en une trentaine de secondes.",
+    "discover": "Obtenir les détails des appareils",
+    "discoverStop": "Arrêter d’obtenir les détails",
+    "discoverNote": "Désactivé par défaut. Tant qu’il est activé, Windows envoie de courts messages de découverte sur le réseau local pour que les appareils comme les enceintes, les téléviseurs et les imprimantes donnent leur nom, leur modèle et ce qu’ils proposent, et envoie un ping à chaque appareil en ligne. Rien ne quitte le réseau local.",
+    "address": "Adresse",
+    "maker": "Fabricant",
+    "model": "Modèle",
+    "offers": "Propose",
+    "ping": "Répond au ping en",
+    "pingMs": "{ms} ms",
+    "pingNone": "Ne répond pas aux pings",
+    "talks": "Connecté depuis ce PC",
+    "talksEach": "{name} ({count})",
+    "mac": "Adresse matérielle",
+    "networkName": "Nom réseau",
+    "firstSeen": "Vu pour la première fois",
+    "lastSeen": "Vu pour la dernière fois",
+    "online": "En ligne",
+    "away": "Pas vu récemment",
+    "seen": "Vu le {time}",
+    "kind": {
+      "router": "Routeur",
+      "made": "Appareil {maker}",
+      "phone": "Téléphone ou tablette",
+      "googleCast": "Google Nest ou Chromecast",
+      "amazon": "Echo ou Fire TV",
+      "roku": "Lecteur Roku",
+      "sonos": "Enceinte Sonos",
+      "networkBox": "Boîtier réseau {maker}",
+      "device": "Appareil"
+    },
+    "tile": {
+      "devices": "Appareils",
+      "online": "{count} en ligne",
+      "noRouter": "Introuvable",
+      "thisPc": "Ce PC",
+      "thisPcNote": "Son adresse sur ce réseau",
+      "private": "Adresses privées",
+      "privateNote": "Adresse inventée"
+    },
+    "privateAbout": "Cet appareil invente son adresse matérielle pour protéger sa vie privée : son fabricant est donc inconnu et il peut apparaître comme nouveau un autre jour.",
+    "rename": "Renommer",
+    "namePlaceholder": "Nom de cet appareil",
+    "save": "Enregistrer",
+    "type": {
+      "title": "Type",
+      "router": "Routeur",
+      "phone": "Téléphone ou tablette",
+      "computer": "Ordinateur",
+      "printer": "Imprimante",
+      "screen": "Téléviseur",
+      "speaker": "Enceinte",
+      "cast": "Appareil multimédia",
+      "network": "Boîtier réseau",
+      "device": "Autre"
+    },
+    "offer": {
+      "cast": "Diffusion",
+      "airplay": "AirPlay",
+      "print": "Impression",
+      "firetv": "Diffusion Fire TV",
+      "androidtv": "Télécommande Android TV"
+    }
+  }
+}

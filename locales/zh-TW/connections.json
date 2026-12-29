@@ -1,0 +1,146 @@
+{
+  "filter": {
+    "all": {
+      "label": "全部"
+    },
+    "listen": {
+      "label": "接聽"
+    },
+    "established": {
+      "label": "已建立連線"
+    }
+  },
+  "protocolFilter": {
+    "tcp": "TCP",
+    "tcp6": "TCPv6",
+    "udp": "UDP",
+    "udp6": "UDPv6"
+  },
+  "state": {
+    "listen": "接聽",
+    "established": "已建立連線",
+    "synSent": "正在連線",
+    "synReceived": "正在接受",
+    "finWait1": "正在關閉",
+    "finWait2": "正在關閉",
+    "closeWait": "等候關閉",
+    "closing": "正在關閉",
+    "lastAck": "正在關閉",
+    "timeWait": "等候逾時",
+    "closed": "已關閉"
+  },
+  "menu": {
+    "end": "結束 {name}",
+    "close": "中斷此連線",
+    "copyLocal": "複製本機位址",
+    "copyRemote": "複製遠端位址"
+  },
+  "copied": {
+    "local": "本機位址",
+    "remote": "遠端位址"
+  },
+  "search": "連接埠、位址或處理程序，例如 8080",
+  "column": {
+    "process": "處理程序",
+    "protocol": "通訊協定",
+    "localAddress": "本機位址",
+    "localPort": "本機連接埠",
+    "remoteAddress": "遠端位址",
+    "remotePort": "遠端連接埠"
+  },
+  "exited": "已結束",
+  "loading": "正在讀取連線…",
+  "noMatch": "沒有相符的連線",
+  "noMatchPort": "沒有相符的連線：沒有程式在使用連接埠 {port}",
+  "clearFilter": "清除篩選",
+  "note": "按兩下連線即可前往對應的處理程序。",
+  "unowned": "無所屬處理程序",
+  "close": {
+    "failed": "無法中斷連線 {local} → {remote}。{error}",
+    "error": {
+      "accessDeniedPrivileged": "即使以系統管理員權限執行，Windows 仍拒絕了此操作。"
+    }
+  },
+  "tile": {
+    "listening": "接聽連接埠",
+    "open": "{count} 個對網路開放",
+    "established": "已建立",
+    "remotes": "{count} 個遠端位址",
+    "udp": "UDP 端點",
+    "udpNote": "無連線狀態",
+    "processes": "處理程序",
+    "processesNote": "正在使用網路"
+  },
+  "devices": {
+    "search": "搜尋裝置",
+    "group": "此網路上",
+    "looking": "正在尋找裝置…",
+    "unsupported": "此系統不提供網路鄰居清單。",
+    "none": "最近沒有其他裝置與這台電腦通訊。",
+    "about": "裝置與這台電腦通訊後就會顯示在這裡。未取得裝置詳細資訊時，haskone 只讀取 Windows 已知的資訊，不向裝置傳送任何內容。",
+    "aboutDiscovery": "回應的裝置會顯示自己的名稱、型號與提供的功能。此頁開啟期間，Windows 每隔幾分鐘請此網路上的裝置介紹自己，並 ping 每台在線裝置。",
+    "asking": "正在從此網路上的裝置取得詳細資訊…… 約半分鐘內會有回應。",
+    "discover": "取得裝置詳細資訊",
+    "discoverStop": "停止取得詳細資訊",
+    "discoverNote": "預設關閉。開啟後，Windows 會在本機網路上傳送簡短的探索訊息，讓喇叭、電視、印表機等裝置說出自己的名稱、型號與提供的功能，並對每台在線裝置 ping 一次。不會有任何內容離開本機網路。",
+    "address": "位址",
+    "maker": "製造商",
+    "model": "型號",
+    "offers": "提供",
+    "ping": "Ping 回應時間",
+    "pingMs": "{ms} 毫秒",
+    "pingNone": "不回應 ping",
+    "talks": "本機連線的程式",
+    "talksEach": "{name}（{count}）",
+    "mac": "硬體位址",
+    "networkName": "網路名稱",
+    "firstSeen": "首次發現",
+    "lastSeen": "最後發現",
+    "online": "上線",
+    "away": "最近未出現",
+    "seen": "{time} 出現",
+    "kind": {
+      "router": "路由器",
+      "made": "{maker} 裝置",
+      "phone": "手機或平板",
+      "googleCast": "Google Nest 或 Chromecast",
+      "amazon": "Echo 或 Fire TV",
+      "roku": "Roku 播放器",
+      "sonos": "Sonos 喇叭",
+      "networkBox": "{maker} 網路盒",
+      "device": "裝置"
+    },
+    "tile": {
+      "devices": "裝置",
+      "online": "{count} 台上線",
+      "noRouter": "找不到",
+      "thisPc": "這台電腦",
+      "thisPcNote": "它在此網路上的位址",
+      "private": "私人位址",
+      "privateNote": "使用自造位址"
+    },
+    "privateAbout": "此裝置為保護隱私而自行產生硬體位址，因此無法得知製造商，日後也可能顯示為新裝置。",
+    "rename": "重新命名",
+    "namePlaceholder": "此裝置的名稱",
+    "save": "儲存",
+    "type": {
+      "title": "類型",
+      "router": "路由器",
+      "phone": "手機或平板",
+      "computer": "電腦",
+      "printer": "印表機",
+      "screen": "電視",
+      "speaker": "喇叭",
+      "cast": "媒體裝置",
+      "network": "網路設備",
+      "device": "其他"
+    },
+    "offer": {
+      "cast": "投放",
+      "airplay": "AirPlay",
+      "print": "列印",
+      "firetv": "Fire TV 投放",
+      "androidtv": "Android TV 遙控"
+    }
+  }
+}

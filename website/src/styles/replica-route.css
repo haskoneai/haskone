@@ -1,0 +1,5 @@
+/* The restored app replica in the home page's first tab (landing/LiveApp.tsx),
+   loaded only with it, in the site's layer. */
+@import "../components/replica/replica.css" layer(site);
+@import "../components/replica/curve.css" layer(site);
+@import "./replica-live.css" layer(site);

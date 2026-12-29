@@ -1,0 +1,43 @@
+{
+  "$comment": "haskone's brand (named Yankhara until 2026-12-24; the app reads a stack, settings and AI connections left under the earlier names). Read at build time by the website and, from M0, by the app (docs/project/branding-and-theming.md). Empty strings and lists mean 'not set yet'.",
+  "productName": "haskone",
+  "shortName": "haskone",
+  "aiName": "hask",
+  "identifier": "dev.haskone.app",
+  "executable": "haskone",
+  "publisher": "haskone contributors",
+  "copyright": "© 2026 haskone contributors. Based on Argus, © 2026 Argus contributors.",
+  "tagline": "Your PC, your local server and your AI tools, in one fast app.",
+  "description": "haskone is a free, open-source Windows app that joins a local web server (Apache or Nginx, PHP and MariaDB, with .test sites and HTTPS), one place for AI models and tools, and a fast task manager with performance history.",
+  "homepage": "https://hask.one",
+  "repository": "",
+  "contactEmail": "contact@hask.one",
+  "upstream": {
+    "name": "Argus",
+    "repository": "https://github.com/Ray-lea/Argus"
+  },
+  "community": [],
+  "sponsors": [],
+  "logo": "logo.svg",
+  "logoColors": {
+    "tile": "#4a93f0",
+    "tileTop": "#6d6bff",
+    "tileFoot": "#22c3dc",
+    "dotsTop": "#8a8aff",
+    "dotsFoot": "#2ed3e0",
+    "dotsFootLight": "#0e95a3",
+    "dawnTop": "#8a6bff",
+    "dawnFoot": "#ff9e7a",
+    "duskTop": "#7a5cff",
+    "duskFoot": "#ff7ab0",
+    "nightTop": "#3f3db0",
+    "nightFoot": "#1b8fb5"
+  },
+  "updates": {
+    "feeds": [],
+    "downloads": [],
+    "pubkey": "",
+    "pqPubkeys": [],
+    "pqRequired": false
+  }
+}

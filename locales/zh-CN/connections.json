@@ -1,0 +1,146 @@
+{
+  "filter": {
+    "all": {
+      "label": "全部"
+    },
+    "listen": {
+      "label": "监听"
+    },
+    "established": {
+      "label": "已连接"
+    }
+  },
+  "protocolFilter": {
+    "tcp": "TCP",
+    "tcp6": "TCPv6",
+    "udp": "UDP",
+    "udp6": "UDPv6"
+  },
+  "state": {
+    "listen": "监听",
+    "established": "已连接",
+    "synSent": "正在连接",
+    "synReceived": "正在接受",
+    "finWait1": "正在关闭",
+    "finWait2": "正在关闭",
+    "closeWait": "等待关闭",
+    "closing": "正在关闭",
+    "lastAck": "正在关闭",
+    "timeWait": "等待超时",
+    "closed": "已关闭"
+  },
+  "menu": {
+    "end": "结束 {name}",
+    "close": "断开此连接",
+    "copyLocal": "复制本地地址",
+    "copyRemote": "复制远程地址"
+  },
+  "copied": {
+    "local": "本地地址",
+    "remote": "远程地址"
+  },
+  "search": "端口、地址或进程，例如 8080",
+  "column": {
+    "process": "进程",
+    "protocol": "协议",
+    "localAddress": "本地地址",
+    "localPort": "本地端口",
+    "remoteAddress": "远程地址",
+    "remotePort": "远程端口"
+  },
+  "exited": "已退出",
+  "unowned": "无所属进程",
+  "loading": "正在读取连接…",
+  "noMatch": "没有匹配的连接",
+  "noMatchPort": "没有匹配的连接：没有程序在使用端口 {port}",
+  "clearFilter": "清除筛选",
+  "note": "双击连接可转到对应进程。",
+  "close": {
+    "failed": "无法断开连接 {local} → {remote}。{error}",
+    "error": {
+      "accessDeniedPrivileged": "即使以管理员权限执行，Windows 仍拒绝了此操作。"
+    }
+  },
+  "tile": {
+    "listening": "监听端口",
+    "open": "{count} 个对网络开放",
+    "established": "已建立",
+    "remotes": "{count} 个远程地址",
+    "udp": "UDP 端点",
+    "udpNote": "无连接状态",
+    "processes": "进程",
+    "processesNote": "正在使用网络"
+  },
+  "devices": {
+    "search": "搜索设备",
+    "group": "此网络上",
+    "looking": "正在查找设备…",
+    "unsupported": "此系统不提供网络邻居列表。",
+    "none": "最近没有其他设备与这台电脑通信。",
+    "about": "设备与这台电脑通信后就会显示在这里。未获取设备详情时，haskone 只读取 Windows 已知的信息，不向设备发送任何内容。",
+    "aboutDiscovery": "回应的设备会显示自己的名称、型号和提供的功能。此页打开期间，Windows 每隔几分钟请本网络上的设备介绍自己，并 ping 每台在线设备。",
+    "asking": "正在从本网络上的设备获取详情…… 约半分钟内会有回应。",
+    "discover": "获取设备详情",
+    "discoverStop": "停止获取详情",
+    "discoverNote": "默认关闭。开启后，Windows 会在本地网络上发送简短的发现消息，让音箱、电视、打印机等设备说出自己的名称、型号和提供的功能，并对每台在线设备 ping 一次。不会有任何内容离开本地网络。",
+    "address": "地址",
+    "maker": "制造商",
+    "model": "型号",
+    "offers": "提供",
+    "ping": "Ping 响应时间",
+    "pingMs": "{ms} 毫秒",
+    "pingNone": "不响应 ping",
+    "talks": "本机连接的程序",
+    "talksEach": "{name}（{count}）",
+    "mac": "硬件地址",
+    "networkName": "网络名称",
+    "firstSeen": "首次发现",
+    "lastSeen": "最后发现",
+    "online": "在线",
+    "away": "最近未出现",
+    "seen": "{time} 出现",
+    "kind": {
+      "router": "路由器",
+      "made": "{maker} 设备",
+      "phone": "手机或平板",
+      "googleCast": "Google Nest 或 Chromecast",
+      "amazon": "Echo 或 Fire TV",
+      "roku": "Roku 播放器",
+      "sonos": "Sonos 音箱",
+      "networkBox": "{maker} 网络盒",
+      "device": "设备"
+    },
+    "tile": {
+      "devices": "设备",
+      "online": "{count} 台在线",
+      "noRouter": "未找到",
+      "thisPc": "这台电脑",
+      "thisPcNote": "它在此网络上的地址",
+      "private": "私有地址",
+      "privateNote": "使用自造地址"
+    },
+    "privateAbout": "此设备为保护隐私而自行生成硬件地址，因此无法得知制造商，以后也可能显示为新设备。",
+    "rename": "重命名",
+    "namePlaceholder": "此设备的名称",
+    "save": "保存",
+    "type": {
+      "title": "类型",
+      "router": "路由器",
+      "phone": "手机或平板",
+      "computer": "电脑",
+      "printer": "打印机",
+      "screen": "电视",
+      "speaker": "音箱",
+      "cast": "媒体设备",
+      "network": "网络设备",
+      "device": "其他"
+    },
+    "offer": {
+      "cast": "投屏",
+      "airplay": "AirPlay",
+      "print": "打印",
+      "firetv": "Fire TV 投屏",
+      "androidtv": "Android TV 遥控"
+    }
+  }
+}

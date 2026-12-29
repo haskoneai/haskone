@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a new feature or an improvement to a feature
+labels: ["enhancement", "needs-triage"]
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the existing issues first. Write one request in each issue. For a broken feature or a display problem, use "Bug report". Write in English.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case and problem
+      description: What task do you want to do? Which step is difficult now? For an existing feature, give the page and the haskone version.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Expected result
+      description: Describe the operation and the result that you expect. Put implementation ideas in the next field.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References and more information (optional)
+      description: |
+        Add reference software, sketches or demos, and tell which part to use. You can also give the current workaround and the related environment, for example the resolution, the scaling or the hardware models. Drag attachments here.

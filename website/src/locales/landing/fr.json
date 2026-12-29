@@ -1,0 +1,217 @@
+{
+  "badge": "En développement",
+  "pill": [
+    "D’abord sur Windows",
+    "Voir la feuille de route"
+  ],
+  "headline": [
+    "Projets, IA et",
+    "votre PC en une app"
+  ],
+  "lead": "Faites tourner vos projets en local, accédez à vos modèles d’IA par une seule adresse et voyez ce que fait chaque programme. {product} est une application Windows gratuite et open source.",
+  "primary": {
+    "released": "Télécharger pour Windows",
+    "soon": "Lire la documentation"
+  },
+  "secondary": "Voir ce qu’elle contient",
+  "tabsLabel": "Pages de l’application",
+  "tabs": [
+    {
+      "id": "demo",
+      "label": "Démo en direct",
+      "alt": "Une démo fonctionnelle de l’application avec des valeurs fictives : ses pages et boutons sont cliquables"
+    },
+    {
+      "id": "localhost",
+      "label": "Localhost",
+      "alt": "La page Localhost : les serveurs locaux avec leur utilisation du processeur et de la mémoire, les requêtes du jour, les problèmes, les projets et la base de données"
+    },
+    {
+      "id": "projects",
+      "label": "Projets",
+      "alt": "L’onglet Projets : chaque projet avec son framework, son adresse et sa version de PHP, et un bouton pour l’ouvrir dans un éditeur"
+    },
+    {
+      "id": "intelligence",
+      "label": "Intelligence",
+      "alt": "La page Intelligence : les programmes d’IA en cours d’exécution sur le PC, avec leur utilisation du processeur, de la carte graphique et de la mémoire sur la dernière minute"
+    },
+    {
+      "id": "models",
+      "label": "Modèles",
+      "alt": "L’onglet Modèles : les modèles d’IA par fournisseur, avec un interrupteur pour chacun et la façon dont le suivant est choisi"
+    },
+    {
+      "id": "processes",
+      "label": "Processus",
+      "alt": "La page Processus : chaque application et processus avec son utilisation du processeur, de la mémoire, du disque et du réseau"
+    }
+  ],
+  "liveLoading": "Chargement de l’application de démonstration…",
+  "statement": {
+    "title": "L’IA à vos conditions",
+    "body": "Utilisez des offres gratuites, vos propres clés ou des modèles qui tournent sur ce PC, le tout via une seule adresse locale. Voyez quel modèle a répondu et combien de jetons il a utilisés, et mettez tout en pause d’un seul bouton.",
+    "link": "Comment ça marche"
+  },
+  "features": {
+    "title": "Une application là où il en fallait cinq",
+    "lead": "Ni compte, ni télémétrie. {product} est gratuit et open source.",
+    "items": {
+      "sites": [
+        "Chaque projet a sa propre adresse",
+        "Placez un projet dans le dossier www et il s’ouvre à sa propre adresse .test, en HTTPS dès que vous approuvez le certificat local. Les projets PHP et Node fonctionnent côte à côte."
+      ],
+      "ai": [
+        "Tous les modèles, une adresse",
+        "Claude Code et d’autres outils de programmation se connectent en un clic. Quand un fournisseur est occupé ou a atteint sa limite, le suivant répond."
+      ],
+      "monitor": [
+        "Voyez ce que fait votre PC",
+        "Processeur, mémoire, disque, réseau et carte graphique en direct pour chaque processus, avec un historique pour revenir en arrière."
+      ],
+      "studio": [
+        "Ouvrez-le dans votre éditeur préféré",
+        "Chaque projet s’ouvre dans {product} Studio, VS Code, Cursor, PhpStorm ou un autre éditeur installé."
+      ]
+    }
+  },
+  "inside": {
+    "title": "Ce qu’elle contient",
+    "groups": [
+      {
+        "title": "Localhost",
+        "items": [
+          "Apache ou Nginx, avec une version de PHP par projet",
+          "MariaDB ou MySQL, avec phpMyAdmin",
+          "Projets Node et tâches d’arrière-plan",
+          "Domaines locaux .test et HTTPS",
+          "Serveurs téléchargés et vérifiés pour vous"
+        ]
+      },
+      {
+        "title": "Intelligence",
+        "items": [
+          "hask, une discussion avec des modèles locaux et en ligne",
+          "Modèles locaux avec llama.cpp",
+          "Modèles gratuits et payants dans une seule liste",
+          "Jetons et sessions de vos agents de code",
+          "Un bouton qui met en pause l’IA de {product}"
+        ]
+      },
+      {
+        "title": "Surveillance du PC",
+        "items": [
+          "Processus, services et applications au démarrage",
+          "Courbes en direct : processeur, GPU, mémoire, disque et réseau",
+          "30 jours d’historique par défaut",
+          "Quel programme occupe un fichier ou un port",
+          "Mesures dans la zone de notification, la barre des tâches et sur le bureau"
+        ]
+      }
+    ]
+  },
+  "stage": {
+    "busy": "Modèle cloud · occupé",
+    "answers": "Ce PC · répond",
+    "memory": "Mémoire",
+    "open": "Ouvrir dans"
+  },
+  "uses": {
+    "title": "Ce que vous pouvez en faire",
+    "items": [
+      [
+        "Passer de Laragon à {product}",
+        "Indiquez votre dossier Laragon à {product}. Il lit vos sites, ports et tâches de fond, et n’y change rien."
+      ],
+      [
+        "Savoir pourquoi ça ne démarre pas",
+        "Un port occupé ou un fichier verrouillé est signalé, avec le programme qui le retient et un moyen de corriger le problème."
+      ],
+      [
+        "Garder l’IA sur votre PC",
+        "Téléchargez un modèle dans l’application et discutez avec lui. Avec un modèle local, vos mots ne quittent jamais l’ordinateur."
+      ],
+      [
+        "Laisser vos outils d’IA voir le PC",
+        "Activez Infos PC : Claude Code ou un autre client d’IA peut alors lire les processus, les performances et l’historique. Désactivé par défaut, en lecture seule."
+      ],
+      [
+        "Voir combien d’IA vous utilisez",
+        "Jetons et requêtes par modèle, et les sessions Claude Code et Codex des sept derniers jours."
+      ],
+      [
+        "Revenir sur un ralentissement",
+        "Choisissez un moment de l’historique et voyez quels programmes étaient les plus actifs. Les 30 derniers jours sont conservés par défaut."
+      ]
+    ]
+  },
+  "download": {
+    "title": "Obtenir {product}",
+    "lead": "Gratuit et open source. Aucun compte requis.",
+    "platforms": [
+      [
+        "Windows 10 et 11",
+        "x64 et ARM64",
+        "Première version en préparation"
+      ],
+      [
+        "Linux",
+        "Prochaine étape",
+        ""
+      ],
+      [
+        "macOS",
+        "Prévu plus tard",
+        ""
+      ]
+    ]
+  },
+  "faqTitle": "Questions fréquentes",
+  "faqs": [
+    [
+      "what",
+      "Qu’est-ce que {product} ?",
+      "Une application Windows qui réunit trois choses : un serveur web local pour vos projets, un seul endroit pour vos modèles et outils d’IA, et un moniteur système rapide."
+    ],
+    [
+      "when",
+      "Quand pourrai-je le télécharger ?",
+      "Aucune version n’est encore publiée. La page de téléchargement proposera le programme d’installation et une version portable dès la sortie de la première."
+    ],
+    [
+      "free",
+      "Est-ce gratuit ?",
+      "Oui. {product} est un logiciel libre sous licence AGPL-3.0, toutes fonctions comprises. Les modèles d’IA en ligne peuvent être payants : leur fournisseur vous facture directement, et seulement si vous en ajoutez un payant."
+    ],
+    [
+      "account",
+      "Ai-je besoin d’un compte ?",
+      "Non. L’application fonctionne sans connexion à un compte et sans télémétrie. Les fournisseurs d’IA que vous ajoutez peuvent demander leur propre clé."
+    ],
+    [
+      "laragon",
+      "Puis-je passer de Laragon à {product} ?",
+      "Oui. {product} lit votre dossier Laragon, vos sites, ports et tâches de fond sans rien y modifier, et peut réutiliser les versions de PHP, d’Apache et de la base de données que vous avez déjà."
+    ],
+    [
+      "ai",
+      "Mes données sont-elles envoyées à une entreprise d’IA ?",
+      "Seulement si vous choisissez un modèle cloud : votre message est alors envoyé à ce fournisseur. Les modèles que vous téléchargez s’exécutent sur votre propre PC."
+    ],
+    [
+      "monitoring",
+      "Dois-je utiliser le moniteur système ?",
+      "Non. Vous choisissez les onglets de surveillance à afficher, un par un ou tous à la fois."
+    ],
+    [
+      "platforms",
+      "Fonctionnera-t-il sur macOS et Linux ?",
+      "Windows vient en premier. Linux et macOS sont prévus ensuite."
+    ]
+  ],
+  "closing": {
+    "title": "Votre prochain projet commence ici",
+    "body": "Découvrez comment ça marche pendant que la première version prend forme.",
+    "released": "Gratuit, open source et prêt en quelques minutes."
+  }
+}

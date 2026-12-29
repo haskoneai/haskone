@@ -1,0 +1,22 @@
+# Nginx for Windows from nginx.org. nginx.org signs its files with PGP but
+# publishes no SHA-256: these values were computed from the files downloaded
+# on 2026-12-20, and pin them from then on.
+id = "nginx"
+name = "Nginx"
+kind = "web"
+exe = "nginx"
+ports = [80, 443]
+
+[[versions]]
+version = "1.30.9"
+[versions.windows-x64]
+url = "https://nginx.org/download/nginx-1.30.9.zip"
+sha256 = "db2abd0f1a9fcee92a07ecaeb929a721fe40efe1171ea8cecb3317297791559a"
+entry = "nginx-1.30.9/nginx.exe"
+
+[[versions]]
+version = "1.31.11"
+[versions.windows-x64]
+url = "https://nginx.org/download/nginx-1.31.11.zip"
+sha256 = "1913c83d49159b2624106da6337095d34d835056ce585b91dd3aa76178f16538"
+entry = "nginx-1.31.11/nginx.exe"

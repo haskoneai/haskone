@@ -1,0 +1,63 @@
+/* The replica brings its own title bar, so the tab's drawn one steps aside
+   while it shows. The panel keeps the pictures' height plus that bar
+   (1860 × 1134 and 44 px), so the window does not change size between tabs. */
+.ld-window:has(.ld-shot[data-active] .ld-live) .ld-window-bar {
+  display: none;
+}
+/* The height is set from the scroller's width: container units read the
+   content box, so a height made of padding would measure as nothing. */
+.ld-live-scroll {
+  container-type: inline-size;
+}
+.ld-live {
+  position: relative;
+  width: 100%;
+  height: calc(100cqw * 1134 / 1860 + 44px);
+  container-type: size;
+  overflow: clip;
+}
+/* Desktop pixels: the window at its own size on a wide page, scaled down on a
+   narrower one, never laid out below 1240 px wide. */
+.ld-live-desk {
+  --dw: max(1240px, 100cqw);
+  --k: tan(atan2(100cqw, var(--dw)));
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--dw);
+  height: calc(var(--dw) * tan(atan2(100cqh, 100cqw)));
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+}
+.ld-live-desk > .argus-app {
+  width: 100%;
+  height: 100%;
+}
+/* The tab's frame is the window's: the replica's own frame goes flat inside it. */
+.ld-live .a-window {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* A phone: the window keeps a size that can be read and scrolls sideways. */
+@media (max-width: 760px) {
+  .ld-live-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .ld-live {
+    width: 900px;
+    height: calc(900px * 1134 / 1860 + 44px);
+  }
+}
+/* haskone's Localhost and Intelligence pages inside the replica (landing/HeroLive.tsx `LivePage`). */
+.lv-embed {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+.lv-embed .lv-app {
+  height: 100%;
+  padding: 0 calc(var(--u) * 4);
+  background: transparent;
+}

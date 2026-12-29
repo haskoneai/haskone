@@ -1,0 +1,217 @@
+{
+  "badge": "In Entwicklung",
+  "pill": [
+    "Zuerst für Windows",
+    "Zur Roadmap"
+  ],
+  "headline": [
+    "Projekte, KI und",
+    "Ihr PC in einer App"
+  ],
+  "lead": "Betreiben Sie Ihre Projekte lokal, erreichen Sie Ihre KI-Modelle über eine Adresse und sehen Sie, was jedes Programm tut. {product} ist eine kostenlose Open-Source-App für Windows.",
+  "primary": {
+    "released": "Für Windows herunterladen",
+    "soon": "Dokumentation lesen"
+  },
+  "secondary": "Das steckt drin",
+  "tabsLabel": "Seiten der App",
+  "tabs": [
+    {
+      "id": "demo",
+      "label": "Live-Demo",
+      "alt": "Eine funktionierende Demo der App mit erfundenen Werten: Seiten und Schaltflächen lassen sich anklicken"
+    },
+    {
+      "id": "localhost",
+      "label": "Localhost",
+      "alt": "Die Seite „Localhost“: die lokalen Server mit Prozessor- und Speichernutzung, Anfragen von heute, Problemen, Projekten und der Datenbank"
+    },
+    {
+      "id": "projects",
+      "label": "Projekte",
+      "alt": "Der Tab „Projekte“: jedes Projekt mit Framework, Adresse und PHP-Version sowie einer Schaltfläche zum Öffnen im Editor"
+    },
+    {
+      "id": "intelligence",
+      "label": "Intelligenz",
+      "alt": "Die Seite „Intelligenz“: die auf dem PC laufenden KI-Programme mit Prozessor-, Grafik- und Speichernutzung der letzten Minute"
+    },
+    {
+      "id": "models",
+      "label": "Modelle",
+      "alt": "Der Tab „Modelle“: KI-Modelle nach Anbieter, jeweils mit Schalter, und wie das nächste ausgewählt wird"
+    },
+    {
+      "id": "processes",
+      "label": "Prozesse",
+      "alt": "Die Seite „Prozesse“: jede App und jeder Prozess mit Prozessor-, Speicher-, Datenträger- und Netzwerknutzung"
+    }
+  ],
+  "liveLoading": "Demo-App wird geladen …",
+  "statement": {
+    "title": "KI nach Ihren Regeln",
+    "body": "Nutzen Sie kostenlose Kontingente, eigene Schlüssel oder Modelle, die auf diesem PC laufen, alles über eine lokale Adresse. Sehen Sie, welches Modell geantwortet und wie viele Tokens es verbraucht hat, und pausieren Sie alles mit einem Klick.",
+    "link": "So funktioniert es"
+  },
+  "features": {
+    "title": "Eine App statt fünf",
+    "lead": "Kein Konto, keine Telemetrie. {product} ist kostenlos und Open Source.",
+    "items": {
+      "sites": [
+        "Jedes Projekt hat seine eigene Adresse",
+        "Legen Sie ein Projekt in den Ordner www, und es öffnet sich unter einer eigenen .test-Adresse, mit HTTPS, sobald Sie dem lokalen Zertifikat vertrauen. PHP- und Node-Projekte laufen nebeneinander."
+      ],
+      "ai": [
+        "Jedes Modell, eine Adresse",
+        "Claude Code und andere Coding-Tools verbinden sich mit einem Klick. Ist ein Anbieter ausgelastet oder sein Limit erreicht, antwortet der nächste."
+      ],
+      "monitor": [
+        "Sehen, was Ihr PC tut",
+        "Aktuelle Werte zu Prozessor, Arbeitsspeicher, Datenträger, Netzwerk und Grafik für jeden Prozess, dazu ein Verlauf zum Zurückblicken."
+      ],
+      "studio": [
+        "Öffnen im Editor Ihrer Wahl",
+        "Jedes Projekt öffnet sich in {product} Studio, VS Code, Cursor, PhpStorm oder einem anderen installierten Editor."
+      ]
+    }
+  },
+  "inside": {
+    "title": "Was drinsteckt",
+    "groups": [
+      {
+        "title": "Localhost",
+        "items": [
+          "Apache oder Nginx, PHP-Version je Projekt wählbar",
+          "MariaDB oder MySQL, mit phpMyAdmin",
+          "Node-Projekte und Hintergrund-Worker",
+          "Lokale .test-Domains und HTTPS",
+          "Server werden für Sie geladen und geprüft"
+        ]
+      },
+      {
+        "title": "Intelligenz",
+        "items": [
+          "hask, ein Chat mit lokalen und Online-Modellen",
+          "Lokale Modelle über llama.cpp",
+          "Kostenlose und kostenpflichtige Modelle in einer Liste",
+          "Tokens und Sitzungen Ihrer Coding-Agenten",
+          "Eine Schaltfläche, die die KI von {product} pausiert"
+        ]
+      },
+      {
+        "title": "PC-Überwachung",
+        "items": [
+          "Prozesse, Dienste und Autostart-Apps",
+          "Live-Kurven für Prozessor, Grafik, Arbeitsspeicher, Datenträger und Netzwerk",
+          "Standardmäßig 30 Tage Verlauf",
+          "Welches Programm eine Datei oder einen Port belegt",
+          "Messwerte im Infobereich, in der Taskleiste und auf dem Desktop"
+        ]
+      }
+    ]
+  },
+  "stage": {
+    "busy": "Cloud-Modell · ausgelastet",
+    "answers": "Dieser PC · antwortet",
+    "memory": "Speicher",
+    "open": "Öffnen in"
+  },
+  "uses": {
+    "title": "Was Sie damit tun können",
+    "items": [
+      [
+        "Von Laragon umsteigen",
+        "Geben Sie {product} Ihren Laragon-Ordner an. Es liest Websites, Ports und Worker und ändert dort nichts."
+      ],
+      [
+        "Herausfinden, warum etwas nicht startet",
+        "Ein belegter Port oder eine gesperrte Datei wird benannt, zusammen mit dem Programm, das sie belegt, und einer Lösung."
+      ],
+      [
+        "KI auf Ihrem PC behalten",
+        "Laden Sie in der App ein Modell herunter und chatten Sie damit. Mit einem lokalen Modell verlassen Ihre Worte den Computer nie."
+      ],
+      [
+        "KI-Tools Einblick in den PC geben",
+        "Aktivieren Sie die PC-Einblicke, und Claude Code oder ein anderer KI-Client kann Prozesse, Leistung und Verlauf lesen. Standardmäßig aus und nur lesend."
+      ],
+      [
+        "Sehen, wie viel KI Sie nutzen",
+        "Tokens und Anfragen je Modell sowie die Sitzungen von Claude Code und Codex der letzten sieben Tage."
+      ],
+      [
+        "Eine Verlangsamung nachverfolgen",
+        "Wählen Sie einen Zeitpunkt im Verlauf und sehen Sie, welche Programme am aktivsten waren. Standardmäßig bleiben 30 Tage gespeichert."
+      ]
+    ]
+  },
+  "download": {
+    "title": "{product} holen",
+    "lead": "Kostenlos und Open Source. Kein Konto nötig.",
+    "platforms": [
+      [
+        "Windows 10 und 11",
+        "x64 und ARM64",
+        "Erste Version in Arbeit"
+      ],
+      [
+        "Linux",
+        "Als Nächstes geplant",
+        ""
+      ],
+      [
+        "macOS",
+        "Für später geplant",
+        ""
+      ]
+    ]
+  },
+  "faqTitle": "Häufige Fragen",
+  "faqs": [
+    [
+      "what",
+      "Was ist {product}?",
+      "Eine Windows-App, die drei Dinge verbindet: einen lokalen Webserver für Ihre Projekte, einen Ort für Ihre KI-Modelle und -Tools und einen schnellen Systemmonitor."
+    ],
+    [
+      "when",
+      "Wann kann ich es herunterladen?",
+      "Es gibt noch keine Veröffentlichung. Sobald die erste Version erscheint, bietet die Download-Seite das Installationsprogramm und eine portable Version an."
+    ],
+    [
+      "free",
+      "Ist es kostenlos?",
+      "Ja. {product} ist freie Software unter der AGPL-3.0-Lizenz, alle Funktionen inklusive. Online-KI-Modelle können Geld kosten: Der jeweilige Anbieter rechnet direkt mit Ihnen ab, und nur, wenn Sie ein kostenpflichtiges Modell hinzufügen."
+    ],
+    [
+      "account",
+      "Brauche ich ein Konto?",
+      "Nein. Die App funktioniert ohne Anmeldung, und es gibt keine Telemetrie. KI-Anbieter, die Sie hinzufügen, benötigen möglicherweise einen eigenen Schlüssel."
+    ],
+    [
+      "laragon",
+      "Kann ich von Laragon wechseln?",
+      "Ja. {product} liest Ihren Laragon-Ordner, Websites, Ports und Worker, ohne dort etwas zu ändern, und kann vorhandene PHP-, Apache- und Datenbankversionen weiterverwenden."
+    ],
+    [
+      "ai",
+      "Gehen meine Daten an ein KI-Unternehmen?",
+      "Nur wenn Sie ein Cloud-Modell wählen: Dann geht Ihre Nachricht an diesen Anbieter. Heruntergeladene Modelle laufen auf Ihrem eigenen PC."
+    ],
+    [
+      "monitoring",
+      "Muss ich den Systemmonitor verwenden?",
+      "Nein. Sie wählen einzeln oder auf einmal, welche Monitoring-Tabs angezeigt werden."
+    ],
+    [
+      "platforms",
+      "Wird es unter macOS und Linux laufen?",
+      "Windows kommt zuerst. Linux und macOS sind danach geplant."
+    ]
+  ],
+  "closing": {
+    "title": "Ihr nächstes Projekt beginnt hier",
+    "body": "Lesen Sie, wie es funktioniert, während die erste Version entsteht.",
+    "released": "Kostenlos, Open Source und in wenigen Minuten bereit."
+  }
+}

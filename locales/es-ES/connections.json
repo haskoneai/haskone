@@ -1,0 +1,146 @@
+{
+  "filter": {
+    "all": {
+      "label": "Todos"
+    },
+    "listen": {
+      "label": "Escuchando"
+    },
+    "established": {
+      "label": "Establecida"
+    }
+  },
+  "protocolFilter": {
+    "tcp": "TCP",
+    "tcp6": "TCPv6",
+    "udp": "UDP",
+    "udp6": "UDPv6"
+  },
+  "state": {
+    "listen": "Escuchando",
+    "established": "Establecida",
+    "synSent": "SYN enviado",
+    "synReceived": "SYN recibido",
+    "finWait1": "Cerrando",
+    "finWait2": "Cerrando",
+    "closeWait": "Esperando el cierre",
+    "closing": "Cerrando",
+    "lastAck": "Cerrando",
+    "timeWait": "Tiempo de espera",
+    "closed": "Cerrada"
+  },
+  "menu": {
+    "end": "Finalizar {name}",
+    "close": "Cerrar esta conexión",
+    "copyLocal": "Copiar dirección local",
+    "copyRemote": "Copiar dirección remota"
+  },
+  "copied": {
+    "local": "dirección local",
+    "remote": "dirección remota"
+  },
+  "search": "Puerto, dirección o proceso, p. ej., 8080",
+  "column": {
+    "process": "Proceso",
+    "protocol": "Protocolo",
+    "localAddress": "Dirección local",
+    "localPort": "Puerto local",
+    "remoteAddress": "Dirección remota",
+    "remotePort": "Puerto remoto"
+  },
+  "exited": "Finalizado",
+  "unowned": "Sin proceso asociado",
+  "loading": "Leyendo conexiones…",
+  "noMatch": "No hay conexiones coincidentes",
+  "noMatchPort": "No hay conexiones coincidentes: ningún programa está utilizando el puerto {port}",
+  "clearFilter": "Borrar filtros",
+  "note": "Haga doble clic en una conexión para ir a su proceso.",
+  "close": {
+    "failed": "No se pudo cerrar la conexión {local} → {remote}. {error}",
+    "error": {
+      "accessDeniedPrivileged": "Windows rechazó la operación, incluso con permisos de administrador."
+    }
+  },
+  "tile": {
+    "listening": "Puertos a la escucha",
+    "open": "{count} abiertos a la red",
+    "established": "Establecidas",
+    "remotes": "{count} direcciones remotas",
+    "udp": "Extremos UDP",
+    "udpNote": "Sin estado de conexión",
+    "processes": "Procesos",
+    "processesNote": "Usan la red"
+  },
+  "devices": {
+    "search": "Buscar dispositivos",
+    "group": "En esta red",
+    "looking": "Buscando dispositivos…",
+    "unsupported": "Este sistema no proporciona su lista de vecinos de red.",
+    "none": "Ningún otro dispositivo se ha comunicado con este PC últimamente.",
+    "about": "Un dispositivo aparece aquí cuando se comunica con este PC. Sin los detalles de dispositivos, haskone solo lee lo que Windows ya sabe y no envía nada a los dispositivos.",
+    "aboutDiscovery": "Los dispositivos que responden muestran su nombre, modelo y lo que ofrecen. Cada pocos minutos, mientras esta página está abierta, Windows pide a los dispositivos de esta red que se describan y hace un ping a cada uno conectado.",
+    "asking": "Obteniendo detalles de los dispositivos de esta red… Las respuestas llegan en aproximadamente medio minuto.",
+    "discover": "Obtener detalles de dispositivos",
+    "discoverStop": "Dejar de obtener detalles",
+    "discoverNote": "Desactivado de forma predeterminada. Mientras está activado, Windows envía breves mensajes de detección a la red local para que dispositivos como altavoces, televisores e impresoras indiquen su nombre, modelo y lo que ofrecen, y hace un ping a cada dispositivo conectado. Nada sale de la red local.",
+    "address": "Dirección",
+    "maker": "Fabricante",
+    "model": "Modelo",
+    "offers": "Ofrece",
+    "ping": "Responde al ping en",
+    "pingMs": "{ms} ms",
+    "pingNone": "No responde a pings",
+    "talks": "Conectado desde este PC",
+    "talksEach": "{name} ({count})",
+    "mac": "Dirección física",
+    "networkName": "Nombre de red",
+    "firstSeen": "Visto por primera vez",
+    "lastSeen": "Visto por última vez",
+    "online": "En línea",
+    "away": "Sin actividad reciente",
+    "seen": "Visto el {time}",
+    "kind": {
+      "router": "Router",
+      "made": "Dispositivo {maker}",
+      "phone": "Teléfono o tableta",
+      "googleCast": "Google Nest o Chromecast",
+      "amazon": "Echo o Fire TV",
+      "roku": "Reproductor Roku",
+      "sonos": "Altavoz Sonos",
+      "networkBox": "Equipo de red {maker}",
+      "device": "Dispositivo"
+    },
+    "tile": {
+      "devices": "Dispositivos",
+      "online": "{count} en línea ahora",
+      "noRouter": "No encontrado",
+      "thisPc": "Este PC",
+      "thisPcNote": "Su dirección en esta red",
+      "private": "Direcciones privadas",
+      "privateNote": "Con dirección inventada"
+    },
+    "privateAbout": "Este dispositivo inventa su dirección física por privacidad, así que su fabricante es desconocido y puede aparecer como nuevo otro día.",
+    "rename": "Cambiar nombre",
+    "namePlaceholder": "Nombre para este dispositivo",
+    "save": "Guardar",
+    "type": {
+      "title": "Tipo",
+      "router": "Router",
+      "phone": "Teléfono o tableta",
+      "computer": "Ordenador",
+      "printer": "Impresora",
+      "screen": "Televisor",
+      "speaker": "Altavoz",
+      "cast": "Dispositivo multimedia",
+      "network": "Equipo de red",
+      "device": "Otro"
+    },
+    "offer": {
+      "cast": "Transmisión",
+      "airplay": "AirPlay",
+      "print": "Impresión",
+      "firetv": "Transmisión a Fire TV",
+      "androidtv": "Mando de Android TV"
+    }
+  }
+}

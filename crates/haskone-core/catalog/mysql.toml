@@ -1,0 +1,30 @@
+# MySQL Community Server ZIPs for Windows from Oracle's CDN: the 8.4 and
+# 9.7 long-term support series. Oracle publishes MD5 sums and GPG
+# signatures only; each SHA-256 here was taken from a ZIP whose signature
+# checked out against the MySQL Release Engineering key
+# (BCA4 3417 C3B4 85DD 128E  C6D4 B7B3 B788 A8D3 785C, from
+# repo.mysql.com/RPM-GPG-KEY-mysql-2025) and whose MD5 matched Oracle's.
+# Oracle moves superseded releases to its archive, so a version here is
+# replaced when it goes.
+id = "mysql"
+name = "MySQL"
+kind = "database"
+folder = "database"
+exe = "bin/mysqld"
+ports = [3306]
+
+[[versions]]
+version = "8.4.13"
+[versions.windows-x64]
+url = "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13-winx64.zip"
+mirrors = ["https://cdn.mysql.com/archives/mysql-8.4/mysql-8.4.13-winx64.zip"]
+sha256 = "e9cd98b1d23f122987b1afca26ad942efec5891481103d48ae3cde237fa3ea54"
+entry = "mysql-8.4.13-winx64/bin/mysqld.exe"
+
+[[versions]]
+version = "9.7.4"
+[versions.windows-x64]
+url = "https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.4-winx64.zip"
+mirrors = ["https://cdn.mysql.com/archives/mysql-9.7/mysql-9.7.4-winx64.zip"]
+sha256 = "641bdaf01004927194c561b956f14f915a3166c9b0f9b1b5464ae63152bf4b96"
+entry = "mysql-9.7.4-winx64/bin/mysqld.exe"

@@ -1,0 +1,146 @@
+{
+  "filter": {
+    "all": {
+      "label": "すべて"
+    },
+    "listen": {
+      "label": "待ち受け中"
+    },
+    "established": {
+      "label": "確立済み"
+    }
+  },
+  "protocolFilter": {
+    "tcp": "TCP",
+    "tcp6": "TCPv6",
+    "udp": "UDP",
+    "udp6": "UDPv6"
+  },
+  "state": {
+    "listen": "待ち受け中",
+    "established": "確立済み",
+    "synSent": "接続中",
+    "synReceived": "接続を受け入れ中",
+    "finWait1": "切断中",
+    "finWait2": "切断中",
+    "closeWait": "切断待ち",
+    "closing": "切断中",
+    "lastAck": "切断中",
+    "timeWait": "タイムアウト待ち",
+    "closed": "切断済み"
+  },
+  "menu": {
+    "end": "{name} を終了",
+    "close": "この接続を閉じる",
+    "copyLocal": "ローカルアドレスをコピー",
+    "copyRemote": "リモートアドレスをコピー"
+  },
+  "copied": {
+    "local": "ローカルアドレス",
+    "remote": "リモートアドレス"
+  },
+  "search": "ポート、アドレス、プロセス（例：8080）",
+  "column": {
+    "process": "プロセス",
+    "protocol": "プロトコル",
+    "localAddress": "ローカル アドレス",
+    "localPort": "ローカル ポート",
+    "remoteAddress": "リモート アドレス",
+    "remotePort": "リモート ポート"
+  },
+  "exited": "終了済み",
+  "unowned": "所有プロセスなし",
+  "loading": "接続を読み取り中…",
+  "noMatch": "一致する接続がありません",
+  "noMatchPort": "一致する接続がありません：ポート {port} を使用しているプログラムはありません",
+  "clearFilter": "フィルターを解除",
+  "note": "接続をダブルクリックすると対応するプロセスに移動します。",
+  "close": {
+    "failed": "接続 {local} → {remote} を閉じられませんでした。{error}",
+    "error": {
+      "accessDeniedPrivileged": "管理者権限で実行しても、Windows はこの操作を拒否しました。"
+    }
+  },
+  "tile": {
+    "listening": "待ち受けポート",
+    "open": "うち {count} 個はネットワークに公開",
+    "established": "確立済み",
+    "remotes": "リモート アドレス {count} 個",
+    "udp": "UDP エンドポイント",
+    "udpNote": "接続状態なし",
+    "processes": "プロセス",
+    "processesNote": "ネットワークを使用中"
+  },
+  "devices": {
+    "search": "デバイスを検索",
+    "group": "このネットワーク上",
+    "looking": "デバイスを探しています…",
+    "unsupported": "このシステムはネットワーク近隣の一覧を提供しません。",
+    "none": "最近この PC と通信したほかのデバイスはありません。",
+    "about": "デバイスはこの PC と通信するとここに表示されます。デバイスの詳細を取得しない間、haskone は Windows が既に知っている情報だけを読み、デバイスには何も送りません。",
+    "aboutDiscovery": "応答したデバイスは自身の名前、モデル、提供する機能を表示します。このページを開いている間、Windows が数分ごとにこのネットワーク上のデバイスに自己紹介を求め、オンラインの各デバイスに ping を送ります。",
+    "asking": "このネットワーク上のデバイスから詳細を取得しています… 30 秒ほどで応答が届きます。",
+    "discover": "デバイスの詳細を取得",
+    "discoverStop": "詳細の取得を停止",
+    "discoverNote": "既定ではオフです。オンの間、Windows はローカル ネットワークに短い検出メッセージを送り、スピーカー、テレビ、プリンターなどのデバイスが名前、モデル、提供する機能を答えられるようにし、オンラインの各デバイスに 1 回 ping を送ります。ローカル ネットワークの外には何も送られません。",
+    "address": "アドレス",
+    "maker": "メーカー",
+    "model": "モデル",
+    "offers": "提供する機能",
+    "ping": "ping の応答時間",
+    "pingMs": "{ms} ミリ秒",
+    "pingNone": "ping に応答しない",
+    "talks": "この PC から接続中",
+    "talksEach": "{name}（{count}）",
+    "mac": "ハードウェア アドレス",
+    "networkName": "ネットワーク名",
+    "firstSeen": "初回検出",
+    "lastSeen": "最終検出",
+    "online": "オンライン",
+    "away": "最近は未検出",
+    "seen": "{time} に検出",
+    "kind": {
+      "router": "ルーター",
+      "made": "{maker} のデバイス",
+      "phone": "スマートフォンまたはタブレット",
+      "googleCast": "Google Nest または Chromecast",
+      "amazon": "Echo または Fire TV",
+      "roku": "Roku プレーヤー",
+      "sonos": "Sonos スピーカー",
+      "networkBox": "{maker} ネットワーク機器",
+      "device": "デバイス"
+    },
+    "tile": {
+      "devices": "デバイス",
+      "online": "{count} 台がオンライン",
+      "noRouter": "見つかりません",
+      "thisPc": "この PC",
+      "thisPcNote": "このネットワークでのアドレス",
+      "private": "プライベート アドレス",
+      "privateNote": "作られたアドレス"
+    },
+    "privateAbout": "このデバイスはプライバシーのためにハードウェア アドレスを自分で作るため、メーカーはわからず、別の日に新しいデバイスとして表示されることがあります。",
+    "rename": "名前を変更",
+    "namePlaceholder": "このデバイスの名前",
+    "save": "保存",
+    "type": {
+      "title": "種類",
+      "router": "ルーター",
+      "phone": "スマホ・タブレット",
+      "computer": "コンピューター",
+      "printer": "プリンター",
+      "screen": "テレビ",
+      "speaker": "スピーカー",
+      "cast": "メディア機器",
+      "network": "ネットワーク機器",
+      "device": "その他"
+    },
+    "offer": {
+      "cast": "キャスト",
+      "airplay": "AirPlay",
+      "print": "印刷",
+      "firetv": "Fire TV へのキャスト",
+      "androidtv": "Android TV リモコン"
+    }
+  }
+}

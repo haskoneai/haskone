@@ -1,0 +1,66 @@
+name: Bug report
+description: A feature fails, haskone crashes or hangs, the display is wrong, haskone uses too many resources, or a server or site on the Localhost page does not start or work
+labels: ["bug", "needs-triage"]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Diagnostic logs are required. Issues without logs will be closed directly.**
+
+        Search the open and closed issues first. Write one problem in each report. For a wrong or missing value, use "Incorrect reading". Report security vulnerabilities privately as the security policy (`.github/SECURITY.md`) tells. Write in English.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: |
+        Give the actual result and the expected result. Include the full error message and error code. For a crash or hang, tell if haskone closed, only haskone stopped responding, Windows froze or a blue screen occurred. Tell if the system recovered automatically. For the Localhost page (Apache, PHP, MariaDB/MySQL, Nginx servers and sites), give the server or site and its version.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and frequency
+      description: |
+        Give the page, the actions and the frequency. For a window problem, tell how haskone was opened (executable, shortcut, tray or taskbar icon) and the previous window state. For an intermittent problem, a freeze or a blue screen, describe the last occurrence. Do not cause the problem again to complete this form.
+      placeholder: |
+        Frequency: Every time / Sometimes / Once
+        Window state: Visible / Minimized / In tray
+        If it started after an update, last version that worked:
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic information
+      description: |
+        On the About page, click "Copy diagnostic information" and paste the result here. Older versions do not have this button. If haskone cannot start, enter the items that the placeholder shows, and write "Not sure" for unknown items. Find the version in haskone.exe → Properties → Details. Run winver to find the Windows version.
+      placeholder: |
+        Full haskone version: 0.5.0+800.g123abcd
+        Windows version: Windows 11 24H2 (26100.4061)
+        Installation: Installed / Portable / Built from source
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and attachments
+      description: |
+        On the About page, click "Open log folder". If haskone cannot start, enter `%LOCALAPPDATA%\dev.haskone.app\logs\diagnostics` in the File Explorer address bar. Attach `argus.log` and the `argus.1.log` to `argus.3.log` files that include the time of the problem, and give the time and the time zone. Issues without logs will be closed directly. For a Replace Task Manager problem, also attach `taskmgr.log`. For an installation failure, attach the log that the error window shows. For a Localhost problem, also attach the output of `haskone-dev diagnose` and the stack's `logs` folder (open it with the Logs button on the Localhost page).
+        For a crash, a freeze or a blue screen, attach the Reliability Monitor records from the same time (Win+R → `perfmon /rel`). Include the event sources and IDs, the stop code and the driver file names. Drag screenshots, recordings and logs here. Before you submit, remove unrelated account names, device identifiers and paths. Keep the error codes and times.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Additional environment (optional)
+      description: |
+        Add related information that the diagnostic information does not include:
+
+        - Display: multiple monitors, Remote Desktop, HDR or graphics control panel settings.
+        - Resource use: process name, metric, measurement tool, value and duration.
+        - Other software or devices: name, version or model, for example security software or USB devices.
+
+        In older versions, clear the selection on the Processes page. Then click "Copy PC specifications as text" in the details pane and paste the hardware details.

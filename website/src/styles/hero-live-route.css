@@ -1,0 +1,2 @@
+/* The live demo's styles, loaded only when it is shown, in the site's layer. */
+@import "./hero-live.css" layer(site);

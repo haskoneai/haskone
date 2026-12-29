@@ -1,0 +1,152 @@
+# Intelligence
+
+The Intelligence page shows and controls the AI on this computer in one place: the AI programs that run, what your coding agents did and how many tokens they used, the models and keys you use, and the AI tools installed. It has nine tabs: Overview, hask, Models, Keys, Usage, Local AI, Activity, Tools and PC insights. The search box in the title bar filters the tab shown. Overview says first whether AI is on, off or paused.
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../docs/images/guide/intelligence-en-dark.png">
+<img src="../../docs/images/guide/intelligence-en-light.png" alt="Intelligence page, Overview tab: the AI programs running, among them Claude Code, Codex CLI and haskone AI, each with a small live chart, and the CPU, GPU and memory curves of the one selected">
+</picture>
+
+## Overview
+
+Overview is laid out like the [Performance](performance.md) page. On the left is a list: **All AI** first, then each AI program that runs, with its CPU, memory and a small live chart. On the right are the moving CPU, GPU and memory charts of the one selected, and its figures. For all programs together these include the tokens your coding agents used and the requests haskone AI served in the last seven days; for one program its processes, how long it has run, its tokens when it is a coding agent haskone can read, the AI services it is connected to, and **Show in Processes**. Click a row, or use ↑ and ↓; Esc goes back to all programs.
+
+The list knows coding agents (Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI, Qwen Code, OpenCode, Aider, Goose), assistant apps (Claude, ChatGPT, Copilot, Perplexity), editors (Cursor, Windsurf, Antigravity) and model runners (haskone AI, which counts the local servers the stack runs behind it, such as llama.cpp, then Ollama, LM Studio, KoboldCpp, Jan). The figures include everything the program started, such as a build that an agent runs. The charts start when the page opens, and have a gap for the time it was closed; for earlier readings use [Timeline](history.md).
+
+## Pausing All AI
+
+**Pause all AI**, at the top right on every tab, stops haskone AI and its local models (llama.cpp, when the local server runs it) and turns off [PC insights](#pc-insights). Your web servers keep running, and so do programs you started yourself, such as Claude Code or Ollama; the page keeps listing them. Tools connected to haskone AI get no answer until you resume.
+
+**Resume AI** turns back on what was on before: PC insights stays off if it was off. The pause lasts across restarts of haskone and of the local server. The button shows once the local server is set up on the Localhost page.
+
+A local server that was started by an older haskone version ignores the pause until you stop and start it once.
+
+## hask
+
+hask, the chat on the **Chat** tab, talks to any model through haskone AI. How to use it, choose a model and what happens to your messages is on its own page: [hask](../hask/README.md).
+
+## Models
+
+The Models, Keys and Usage tabs are still in progress: they show when [Labs](settings/monitoring.md#labs) is on in Settings.
+
+The models haskone AI can use, by kind: chat, images, speech, transcription, embeddings and others. **Ready to use** lists those with a working key, and the switch at the end of a row takes a model out of the rotation. **Needs an API key** lists the rest, with **Add key**. Click a row for its limits, its size and its name for other programs.
+
+**All**, **Free** and **Paid** filter the list by what a model costs, with how many of each are ready. Many models are in both: they have a free allowance, and the provider bills what goes beyond it if your account there can pay. The Cost column says **Free, then paid** for those. **Paid** also has the models of an address you added yourself, unless it is on this computer.
+
+haskone knows this from the provider, not from your account: whether you are billed depends on your plan there. Set a spending limit on the provider's website if you add a key that can pay.
+
+Models **On volunteers' computers** run through AI Horde on the computers of people who offer them. Whoever's computer answers can read your message, so keep private text away from them, or turn AI Horde off on the Keys tab.
+
+**Pick models by** sets which model answers when a program asks for the automatic one: balanced, the smartest, the fastest, the most reliable, or your own order (**Put first** in a model's details).
+
+## Keys
+
+**Key for your apps** is the one key that programs on this computer use with haskone AI's address. It starts with the product's name, as in `sk-haskone-…`; one made by an earlier version keeps its old form until you make a new one. **New key** replaces it: the tools you connected here get the new one, any other program needs it from you.
+
+Below are the providers whose key you added, with the requests of this month and whether the key works, and then those you can add. **Get a key** opens the provider's page. haskone AI keeps the keys encrypted on this computer, and haskone shows only their first and last characters.
+
+Some providers need no key. They stay off until you turn them on, since your questions then go to them under their terms.
+
+**Add your own**, under **Your own endpoints**, adds an account you already pay for: OpenAI, Anthropic, DeepSeek or xAI from the list, or **Other** for any address that answers like OpenAI's API. Enter the API key, and if you like a name and the models to use, separated by commas. Left empty, haskone AI asks the provider for its list and adds every chat model it offers.
+
+The address must start with `https://`, so that the key is not sent unencrypted; only an address on this computer or your own network may use `http://`. The provider bills you for what you use, and its models show as **Paid** on the Models tab.
+
+## Usage
+
+Requests, tokens, how many succeeded, how long answers took and what the free tiers saved you against paid prices, for a day up to all time, with a chart and a table by app, provider and model. Only what goes through haskone AI is counted.
+
+The dashboard in the browser (**Dashboard** on the Overview and Tools tabs) remains for what these tabs do not have yet: answers merged from several models, provider quotas, editing your own endpoints, client profiles, and limits or proxies per key.
+
+## Sharing on Your Network
+
+haskone AI can serve other devices on your network: family members' laptops, staff at a small business, or guests in their rooms. Each person or device gets a **sharing key** of its own. A key can have a limit of requests and tokens a day and an end date, and you can turn it off at any time. Your own key never leaves this PC: haskone checks the sharing key, then asks haskone AI with your key in its place.
+
+Manage sharing on the **Shared** page of the dashboard, next to **hask**:
+
+- **Share on this network** starts sharing. The first time, Windows asks for administrator approval to add a firewall rule that lets devices on **private** networks reach haskone on port 31416. Public networks stay closed. **Stop sharing** closes the port to the network again.
+- **New key** makes a key with a name, an end date (or never) and optional daily limits. The key is shown once. **Copy for a guest** copies a short note with a link that signs the device in, and the address and key for their own apps.
+- **Keys** lists every key with what it used today against its limits, its totals, when and from which addresses it was last used, and when it ends. **Turn off** stops a key without deleting it.
+
+On another device, opening the address from the Shared page shows a guest version of hask: chat with a choice of model, the key's usage today and when it ends, and the address and key for OpenAI-compatible apps. The dashboard itself and the Shared page open only on the PC that shares. Opening the same address on that PC goes to the full dashboard.
+
+Daily counts start again at local midnight. Sharing works while the local server runs, and stays on when the server starts again. The keys and their usage stay in the stack's data folder.
+
+## Activity
+
+The tiles add up the connections, the sessions, their tokens and the requests. Click a column header in the table below them to sort, or a row for its details.
+
+- **Connections to AI services.** Which programs are connected right now to a known AI service, and how many connections they have.
+- **Agent sessions.** The Claude Code and Codex sessions of the last seven days: project folder, model, how long, tokens, and when they were last active. Click one for its answers and its tokens in, out and from cache.
+- **Model usage.** Requests and tokens per model through haskone AI in the last seven days, as haskone AI counts them. Requests that a program sends straight to a provider are not counted.
+
+### Tokens
+
+The counts are the ones Claude Code and Codex write in their own session files, and include Claude Code's subagents. The Tokens column adds tokens in and tokens out.
+
+| Figure | Meaning |
+| --- | --- |
+| Tokens in | Text the model read for the first time, including what it wrote to the provider's cache |
+| Tokens out | Text the model wrote, its thinking included |
+| From cache | Text read again from the provider's cache. A long session reads its whole conversation again with every answer, so this is by far the largest figure; providers charge much less for it |
+| Answers | Replies of the model, the steps between tool calls included |
+
+A session's figures cover all of it, also the part older than seven days; the tile counts the last seven days only. Session files can be hundreds of megabytes, so after haskone starts, the first count can take a few looks, ten seconds apart; until then a session shows "…". A session resumed as a copy may count the copied part twice. haskone shows no cost: prices depend on your plan and provider.
+
+### How Activity Is Found
+
+Everything is read on this computer with normal rights, and only while the page shows. Nothing is sent anywhere or written to disk.
+
+| Shown | Read from |
+| --- | --- |
+| Running programs | The process list haskone already has: file name, folder and, for tools that npm installed, the package folder in the command line |
+| Connections | The Connections page's list, matched with the addresses in Windows' own DNS cache. No lookup is made |
+| Agent sessions | The session files in `.claude\projects` and `.codex\sessions` in your user folder. haskone picks out the time, the folder's name, the model's name and the token counts; prompts, answers and file contents in them are not kept or shown |
+| Model usage | haskone AI's own statistics: counts only |
+
+Limits: a program known under another file name is not recognized. A connection is missed when Windows no longer has the service's address in its cache, or when the program does its own lookups or uses a proxy or VPN; services that share an address can be mistaken for each other.
+
+## Local AI
+
+This tab is for models that run on this computer. [llama.cpp](dev-stack.md#llamacpp-local-models) runs them; without it the tab has an **Install** button. The tiles show how many models are on this computer and what they take on the disk (those of other apps included), the model in memory, llama.cpp's memory, the graphics card's memory and the requests of the last seven days.
+
+| Group | What it has |
+| --- | --- |
+| On Hugging Face | The results of your search, once you typed in the box and pressed Enter or **Search**: free GGUF models, the most downloaded first, with the size of the usual file (Q4_K_M). A whole name such as `bartowski/Llama-3.2-1B-Instruct-GGUF:Q4_K_M` is downloaded at once |
+| On this PC | Your models, with **Load** and **Unload** to put one in memory or take it out. Click one to copy its name, open its page or remove it. **Chat**, at the top right, opens llama.cpp's own chat page |
+| In other apps | The models that other apps keep on this computer (see below) |
+| Suggested models | Known good models from small to large, for chat, coding, or text and images |
+| Other model runners | Ollama, LM Studio, Jan, GPT4All and KoboldCpp: **Running**, with the address other programs can use when they answer on one, or **Installed**, with **Open** to start the app |
+
+**Runs on** says before you download whether a model fits in your graphics card's memory (fast), needs the processor too (slower), or is too large for this PC.
+
+To use GGUF files you already have, set their folder as `models_dir` (see [llama.cpp](dev-stack.md#llamacpp-local-models)).
+
+## Models of Other Apps
+
+haskone finds these apps where their installers put them, also when they are closed, and lists the models they downloaded:
+
+| App | Where its models are looked for |
+| --- | --- |
+| Ollama | `.ollama\models` in your user folder, or the folder in `OLLAMA_MODELS` |
+| LM Studio | `.lmstudio\models` or `.cache\lm-studio\models`, and the folder chosen in LM Studio's settings |
+| Jan | `Jan\data` in `%APPDATA%` |
+| GPT4All | `nomic.ai\GPT4All` in `%LOCALAPPDATA%` |
+| Hugging Face's shared cache | `.cache\huggingface\hub`, or the folder in `HF_HUB_CACHE` or `HF_HOME`: GGUF files only |
+
+Only names and sizes are read. haskone does not run, move or delete these models; use them in the app that keeps them. An app or a model folder that was moved somewhere else by hand is not found.
+
+## Tools
+
+The first row is haskone AI, the router: its state, address and dashboard. Below it are the AI coding tools and assistant apps installed on this computer, including Claude Code and Codex when only a code editor's extension brings them, with **Connect** for those that can use haskone AI. See [haskone AI (the AI router)](dev-stack.md#haskone-ai-the-ai-router).
+
+## PC insights
+
+PC insights gives the AI app you already use the facts about this PC. An AI app can see what runs on your PC now, but not what happened before. haskone records that, so with **Let your AI apps answer questions about this PC** on, you can ask your AI app questions such as:
+
+- "Why was my PC slow at 3 pm?"
+- "Which program has used the most memory this week?"
+- "What starts with Windows, and what of it can I turn off?"
+- "Why doesn't my shop project open?"
+- "Which errors did PHP write in the last hour?"
+
+The app answers from haskone's readings and history, and from the state, issues and logs of the local web server. It can only read them, not end a process, start a server or change a setting. PC insights is off by default. For the setup and what can be read, see [PC insights](settings/ai-access.md).

@@ -1,0 +1,25 @@
+# llama.cpp (MIT), which runs GGUF models on this computer and downloads
+# them from Hugging Face: the Vulkan Windows ZIPs of the build the latest
+# stable release names (v1.2.0 -> b13368, its nightly-tag.txt). The Vulkan
+# build loads its GPU backend when a Vulkan driver is there (NVIDIA, AMD,
+# Intel) and falls back to the CPU builds it carries. The SHA-256 is the
+# asset's digest from the release, checked against the download. The stack
+# runs `llama-server` in router mode on 127.0.0.1 with its models in
+# data/models (crates/haskone-core/src/llamacpp.rs); haskone AI serves them
+# through the router's one address.
+id = "llamacpp"
+name = "llama.cpp"
+kind = "ai"
+exe = "llama-server"
+ports = [31416]
+
+[[versions]]
+version = "b13368"
+[versions.windows-x64]
+url = "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-vulkan-x64.zip"
+sha256 = "77549767d85ad0fa04d8c5823394baad7b24ee032e2f444b065c65d51e125a07"
+entry = "llama-server.exe"
+[versions.windows-arm64]
+url = "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-vulkan-arm64.zip"
+sha256 = "2ec662c8493b390b331fd7ac5162a7841f8c41555422f30767326817c0947400"
+entry = "llama-server.exe"

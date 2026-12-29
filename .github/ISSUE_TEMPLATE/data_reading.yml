@@ -1,0 +1,47 @@
+name: Incorrect reading
+description: A CPU, memory, disk, network, GPU, sensor or process value is wrong or missing
+labels: ["bug", "needs-triage"]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Diagnostic logs are required. Issues without logs will be closed directly.**
+
+        Use this form when a value in haskone is wrong, missing or different from a reference tool. For a failure, a layout problem or high resource use by haskone, use "Bug report". Search the existing issues first. Write in English.
+  - type: textarea
+    id: reading
+    attributes:
+      label: Incorrect value
+      description: |
+        Give the location of the value, the haskone value and the expected value. Use a reference tool to read the same metric at the same time. Give the tool name, the tool version and the metric name.
+      placeholder: |
+        Location: Performance → CPU → Speed
+        haskone value: 9.0 GHz
+        Reference value: 4.7 GHz (HWiNFO64 8.x, Core Clocks)
+        Workload: Idle / Game / Build
+        Occurrence: Always / Sometimes / After a specific action
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic information
+      description: |
+        On the About page, click "Copy diagnostic information" and paste the result here. The permissions, the privileged service and the kernel sensors control the source of some values. Older versions do not have this button. In this condition, give the full haskone version, the Windows version, the permissions and the state of the privileged service and the kernel sensors.
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Logs and screenshots
+      description: |
+        On the About page, click "Open log folder", or open `%LOCALAPPDATA%\dev.haskone.app\logs\diagnostics`. Attach `argus.log` and the `argus.1.log` to `argus.3.log` files that include the time of the problem, and give the time and the time zone. Issues without logs will be closed directly. Also attach screenshots of haskone and the reference tool from the same time. Drag files here. Before you submit, remove unrelated account names, device identifiers and paths. Keep the error codes and times.
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Related hardware (optional)
+      description: |
+        Give the models that the diagnostic information does not include, for example the motherboard or laptop model, the BIOS version, the network adapter or the battery. In older versions, clear the selection on the Processes page. Then click "Copy PC specifications as text" in the details pane. Remove device IDs, product IDs and serial numbers.

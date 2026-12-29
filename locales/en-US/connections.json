@@ -1,0 +1,146 @@
+{
+  "filter": {
+    "all": {
+      "label": "All"
+    },
+    "listen": {
+      "label": "Listening"
+    },
+    "established": {
+      "label": "Established"
+    }
+  },
+  "protocolFilter": {
+    "tcp": "TCP",
+    "tcp6": "TCPv6",
+    "udp": "UDP",
+    "udp6": "UDPv6"
+  },
+  "state": {
+    "listen": "Listening",
+    "established": "Established",
+    "synSent": "SYN sent",
+    "synReceived": "SYN received",
+    "finWait1": "Closing",
+    "finWait2": "Closing",
+    "closeWait": "Close wait",
+    "closing": "Closing",
+    "lastAck": "Closing",
+    "timeWait": "Time wait",
+    "closed": "Closed"
+  },
+  "menu": {
+    "end": "End {name}",
+    "close": "Close this connection",
+    "copyLocal": "Copy local address",
+    "copyRemote": "Copy remote address"
+  },
+  "copied": {
+    "local": "local address",
+    "remote": "remote address"
+  },
+  "search": "Port, address or process, e.g. 8080",
+  "column": {
+    "process": "Process",
+    "protocol": "Protocol",
+    "localAddress": "Local address",
+    "localPort": "Local port",
+    "remoteAddress": "Remote address",
+    "remotePort": "Remote port"
+  },
+  "exited": "Exited",
+  "unowned": "No owning process",
+  "loading": "Reading connections…",
+  "noMatch": "No matching connections",
+  "noMatchPort": "No matching connections: no program is using port {port}",
+  "clearFilter": "Clear filters",
+  "note": "Double-click a connection to go to its process.",
+  "close": {
+    "failed": "Couldn't close the connection {local} → {remote}. {error}",
+    "error": {
+      "accessDeniedPrivileged": "Windows denied the operation, even with administrator rights."
+    }
+  },
+  "tile": {
+    "listening": "Listening ports",
+    "open": "{count} open to the network",
+    "established": "Established",
+    "remotes": "{count} remote addresses",
+    "udp": "UDP endpoints",
+    "udpNote": "No connection state",
+    "processes": "Processes",
+    "processesNote": "Using the network"
+  },
+  "devices": {
+    "search": "Search devices",
+    "group": "On this network",
+    "looking": "Looking for devices…",
+    "unsupported": "This system does not give its list of network neighbours.",
+    "none": "No other device has talked to this PC lately.",
+    "about": "A device shows up here once it talks to this PC. Without device details, haskone only reads what Windows already knows and sends nothing to the devices.",
+    "aboutDiscovery": "Devices that answer show their own names, models and what they offer. Every few minutes while this page is open, Windows asks the devices on this network to describe themselves and pings each one online.",
+    "asking": "Getting details from the devices on this network… Answers come within about half a minute.",
+    "discover": "Get device details",
+    "discoverStop": "Stop getting details",
+    "discoverNote": "Off by default. While on, Windows sends short discovery messages on the local network so that devices such as speakers, TVs and printers can say their names, models and what they offer, and each device online gets one ping. Nothing leaves the local network.",
+    "address": "Address",
+    "maker": "Maker",
+    "model": "Model",
+    "offers": "Offers",
+    "ping": "Answers a ping in",
+    "pingMs": "{ms} ms",
+    "pingNone": "Doesn't answer pings",
+    "talks": "Connected from this PC",
+    "talksEach": "{name} ({count})",
+    "mac": "Hardware address",
+    "networkName": "Network name",
+    "firstSeen": "First seen",
+    "lastSeen": "Last seen",
+    "online": "Online",
+    "away": "Not seen lately",
+    "seen": "Seen {time}",
+    "kind": {
+      "router": "Router",
+      "made": "{maker} device",
+      "phone": "Phone or tablet",
+      "googleCast": "Google Nest or Chromecast",
+      "amazon": "Echo or Fire TV",
+      "roku": "Roku player",
+      "sonos": "Sonos speaker",
+      "networkBox": "{maker} network box",
+      "device": "Device"
+    },
+    "tile": {
+      "devices": "Devices",
+      "online": "{count} online now",
+      "noRouter": "Not found",
+      "thisPc": "This PC",
+      "thisPcNote": "Its address on this network",
+      "private": "Private addresses",
+      "privateNote": "With a made-up address"
+    },
+    "privateAbout": "This device makes up its hardware address for privacy, so its maker is unknown and it may show up as new on another day.",
+    "rename": "Rename",
+    "namePlaceholder": "Name for this device",
+    "save": "Save",
+    "type": {
+      "title": "Type",
+      "router": "Router",
+      "phone": "Phone or tablet",
+      "computer": "Computer",
+      "printer": "Printer",
+      "screen": "TV",
+      "speaker": "Speaker",
+      "cast": "Media device",
+      "network": "Network box",
+      "device": "Other"
+    },
+    "offer": {
+      "cast": "Casting",
+      "airplay": "AirPlay",
+      "print": "Printing",
+      "firetv": "Fire TV casting",
+      "androidtv": "Android TV remote"
+    }
+  }
+}

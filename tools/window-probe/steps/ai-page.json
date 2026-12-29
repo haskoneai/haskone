@@ -1,0 +1,787 @@
+{
+  "about": "检查“智能”页：标签与“暂停所有 AI”按钮在上。概览与性能页同一布局：左侧为全部 AI 程序及各程序（带实时小图），右侧为所选项的 CPU、GPU、内存实时曲线与读数（指标由 `sample` 写入模拟快照的进程，程序按可执行文件或本地服务器的 PID 认出）；单击一行切换。活动、本地 AI 与工具是可排序、可搜索的表格，选中一行显示详情：活动列出与 AI 服务的连接、智能体会话（含 token 数）与模型用量；本地 AI 列出 llama.cpp 的模型（已加载、加载中、自有文件、下载中）、其他应用（Ollama、LM Studio 等，无论是否打开）保存的模型、推荐模型、Hugging Face 搜索结果与其他模型运行程序；工具列出 haskone AI 与已安装的 AI 工具。hask 标签由 ai-access 检查。单击暂停发出 `dev_ai_pause`。随后检查暂停、无数据时的空状态、窄窗口，以及设置页指向此处的卡片。",
+  "window": [
+    1280,
+    960
+  ],
+  "steps": [
+    {
+      "control": {
+        "page": "ai",
+        "theme": "light",
+        "pointerOutside": true
+      },
+      "wait": 500,
+      "capture": "looking-light"
+    },
+    {
+      "control": {
+        "data": {
+          "settings": {
+            "aiAccess": true
+          },
+          "aiAccess": {
+            "listening": true,
+            "failure": null,
+            "program": "C:\\Program Files\\Argus\\argus.exe",
+            "args": [
+              "--mcp"
+            ],
+            "last": {
+              "at": 1796365800000,
+              "client": "Claude Code"
+            }
+          },
+          "devStack": {
+            "root": "D:\\Dev\\haskone",
+            "setUp": true,
+            "cliFound": true,
+            "running": true,
+            "servers": [
+              {
+                "name": "ai",
+                "state": "running",
+                "pid": 4690,
+                "port": 31415
+              },
+              {
+                "name": "llamacpp",
+                "state": "running",
+                "pid": 3190,
+                "port": 31416
+              }
+            ],
+            "sites": [],
+            "findings": [],
+            "database": "mariadb",
+            "settings": {
+              "httpPort": 8080,
+              "httpsPort": 8443,
+              "databasePort": 13307,
+              "www": "D:\\Dev\\haskone\\www",
+              "domain": "test"
+            },
+            "editors": [
+              {
+                "id": "studio",
+                "name": "haskone Studio"
+              },
+              {
+                "id": "vscode",
+                "name": "VS Code"
+              },
+              {
+                "id": "cursor",
+                "name": "Cursor"
+              },
+              {
+                "id": "zed",
+                "name": "Zed"
+              },
+              {
+                "id": "phpstorm",
+                "name": "PhpStorm"
+              },
+              {
+                "id": "sublime",
+                "name": "Sublime Text"
+              },
+              {
+                "id": "antigravity",
+                "name": "Antigravity"
+              }
+            ],
+            "services": [
+              {
+                "id": "freellmapi",
+                "name": "haskone AI",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "0.16.84",
+                    "state": "inUse"
+                  }
+                ]
+              },
+              {
+                "id": "llamacpp",
+                "name": "llama.cpp",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "b13368",
+                    "state": "inUse"
+                  }
+                ]
+              }
+            ],
+            "ai": [
+              {
+                "id": "freellmapi",
+                "name": "haskone AI",
+                "port": 31415,
+                "api": "http://127.0.0.1:31415/v1",
+                "dashboard": "http://127.0.0.1:31415",
+                "models": 79,
+                "router": true
+              },
+              {
+                "id": "llamacpp",
+                "name": "llama.cpp",
+                "port": 31416,
+                "api": "http://127.0.0.1:31416/v1",
+                "dashboard": "http://127.0.0.1:31416",
+                "models": 4,
+                "linked": true,
+                "localModels": [
+                  {
+                    "name": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M",
+                    "size": 4683073536,
+                    "loaded": true
+                  },
+                  {
+                    "name": "bartowski/Llama-3.2-1B-Instruct-GGUF:Q4_K_M",
+                    "size": 807694464
+                  },
+                  {
+                    "name": "qwen2.5-0.5b-instruct-q4_k_m",
+                    "size": 491400064,
+                    "own": true
+                  },
+                  {
+                    "name": "ggml-org/gemma-3-4b-it-GGUF:Q4_K_M",
+                    "size": 3341008960,
+                    "loading": true
+                  }
+                ]
+              },
+              {
+                "id": "ollama",
+                "name": "Ollama",
+                "port": 11434,
+                "api": "http://127.0.0.1:11434/v1",
+                "version": "0.12.3",
+                "models": 2
+              }
+            ],
+            "aiTools": [
+              {
+                "id": "claude-code",
+                "name": "Claude Code",
+                "maker": "Anthropic",
+                "kind": "cli",
+                "version": "2.0.14",
+                "hasSettings": true,
+                "connectable": true
+              },
+              {
+                "id": "codex",
+                "name": "Codex CLI",
+                "maker": "OpenAI",
+                "kind": "cli",
+                "version": "0.41.0",
+                "hasSettings": true,
+                "openaiCompatible": true,
+                "connectable": true,
+                "connected": true
+              },
+              {
+                "id": "claude-desktop",
+                "name": "Claude",
+                "maker": "Anthropic",
+                "kind": "app"
+              }
+            ],
+            "testNames": false,
+            "httpsTrusted": false,
+            "aiRunners": [
+              {
+                "id": "ollama",
+                "name": "Ollama",
+                "installed": true,
+                "models": [
+                  {
+                    "name": "llama3.2:1b",
+                    "size": 1321098329
+                  },
+                  {
+                    "name": "qwen3:8b",
+                    "size": 5225388164
+                  }
+                ]
+              },
+              {
+                "id": "lmstudio",
+                "name": "LM Studio",
+                "installed": true,
+                "models": [
+                  {
+                    "name": "lmstudio-community/Mistral-7B-Instruct-v0.3-Q4_K_M",
+                    "size": 4372811936
+                  }
+                ]
+              },
+              {
+                "id": "jan",
+                "name": "Jan",
+                "installed": true,
+                "models": []
+              },
+              {
+                "id": "huggingface",
+                "name": "Hugging Face",
+                "installed": false,
+                "models": [
+                  {
+                    "name": "contoso/Tiny-1B-Q8_0",
+                    "size": 1100000000
+                  }
+                ]
+              }
+            ],
+            "aiPull": {
+              "name": "Qwen/Qwen3-8B-GGUF:Q4_K_M",
+              "done": 2100000000,
+              "total": 5027783488
+            }
+          },
+          "devAiActivity": {
+            "talks": [
+              {
+                "pid": 9220,
+                "service": "Anthropic",
+                "logo": "claude",
+                "connections": 3
+              },
+              {
+                "pid": 9346,
+                "service": "OpenAI",
+                "connections": 1
+              },
+              {
+                "pid": 9591,
+                "service": "Hugging Face",
+                "connections": 2
+              }
+            ],
+            "sessions": [
+              {
+                "agent": "claude-code",
+                "project": "contoso-shop",
+                "model": "claude-sonnet-4-5",
+                "started": 1796357880000,
+                "last": 1796365680000,
+                "tokens": {
+                  "input": 4120000,
+                  "output": 912000,
+                  "cached": 86400000,
+                  "answers": 1840
+                },
+                "tokensLately": {
+                  "input": 4120000,
+                  "output": 912000,
+                  "cached": 86400000,
+                  "answers": 1840
+                }
+              },
+              {
+                "agent": "codex",
+                "project": "fabrikam-blog",
+                "model": "gpt-5-codex",
+                "started": 1796268600000,
+                "last": 1796272200000,
+                "tokens": {
+                  "input": 380000,
+                  "output": 64200,
+                  "cached": 5100000,
+                  "answers": 212
+                },
+                "tokensLately": {
+                  "input": 380000,
+                  "output": 64200,
+                  "cached": 5100000,
+                  "answers": 212
+                }
+              },
+              {
+                "agent": "claude-code",
+                "project": "northwind-api",
+                "started": 1796182200000,
+                "last": 1796183640000
+              }
+            ],
+            "usage": [
+              {
+                "model": "gemini-2.5-flash",
+                "provider": "google",
+                "requests": 1284,
+                "inputTokens": 2410000,
+                "outputTokens": 318000
+              },
+              {
+                "model": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M",
+                "provider": "llama.cpp",
+                "requests": 212,
+                "inputTokens": 480000,
+                "outputTokens": 96000
+              },
+              {
+                "model": "gpt-4o-mini",
+                "provider": "github",
+                "requests": 57,
+                "inputTokens": 61000,
+                "outputTokens": 12400
+              }
+            ]
+          }
+        }
+      },
+      "wait": 500,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -4000,
+          "set": {
+            "/processes/57/name": "claude.exe",
+            "/processes/57/path": "C:\\Users\\Contoso\\.local\\bin\\claude.exe",
+            "/processes/58/name": "codex.exe",
+            "/processes/58/path": "C:\\Tools\\codex.exe",
+            "/processes/61/name": "Cursor.exe",
+            "/processes/61/path": "C:\\Tools\\Cursor.exe",
+            "/processes/57/cpu": 1.2,
+            "/processes/58/cpu": 0.4,
+            "/processes/61/cpu": 0.8,
+            "/processes/15/cpu": 6,
+            "/processes/15/gpu": 22
+          }
+        }
+      },
+      "wait": 300,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -3000,
+          "set": {
+            "/processes/57/name": "claude.exe",
+            "/processes/57/path": "C:\\Users\\Contoso\\.local\\bin\\claude.exe",
+            "/processes/58/name": "codex.exe",
+            "/processes/58/path": "C:\\Tools\\codex.exe",
+            "/processes/61/name": "Cursor.exe",
+            "/processes/61/path": "C:\\Tools\\Cursor.exe",
+            "/processes/57/cpu": 4.6,
+            "/processes/58/cpu": 0.9,
+            "/processes/61/cpu": 1.1,
+            "/processes/15/cpu": 18,
+            "/processes/15/gpu": 71
+          }
+        }
+      },
+      "wait": 300,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -2000,
+          "set": {
+            "/processes/57/name": "claude.exe",
+            "/processes/57/path": "C:\\Users\\Contoso\\.local\\bin\\claude.exe",
+            "/processes/58/name": "codex.exe",
+            "/processes/58/path": "C:\\Tools\\codex.exe",
+            "/processes/61/name": "Cursor.exe",
+            "/processes/61/path": "C:\\Tools\\Cursor.exe",
+            "/processes/57/cpu": 2.1,
+            "/processes/58/cpu": 3.2,
+            "/processes/61/cpu": 0.6,
+            "/processes/15/cpu": 24,
+            "/processes/15/gpu": 88
+          }
+        }
+      },
+      "wait": 300,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": -1000,
+          "set": {
+            "/processes/57/name": "claude.exe",
+            "/processes/57/path": "C:\\Users\\Contoso\\.local\\bin\\claude.exe",
+            "/processes/58/name": "codex.exe",
+            "/processes/58/path": "C:\\Tools\\codex.exe",
+            "/processes/61/name": "Cursor.exe",
+            "/processes/61/path": "C:\\Tools\\Cursor.exe",
+            "/processes/57/cpu": 7.4,
+            "/processes/58/cpu": 1.6,
+            "/processes/61/cpu": 0.9,
+            "/processes/15/cpu": 21,
+            "/processes/15/gpu": 84
+          }
+        }
+      },
+      "wait": 300,
+      "settle": false
+    },
+    {
+      "control": {
+        "sample": {
+          "at": 0,
+          "set": {
+            "/processes/57/name": "claude.exe",
+            "/processes/57/path": "C:\\Users\\Contoso\\.local\\bin\\claude.exe",
+            "/processes/58/name": "codex.exe",
+            "/processes/58/path": "C:\\Tools\\codex.exe",
+            "/processes/61/name": "Cursor.exe",
+            "/processes/61/path": "C:\\Tools\\Cursor.exe",
+            "/processes/57/cpu": 3.8,
+            "/processes/58/cpu": 2.2,
+            "/processes/61/cpu": 0.7,
+            "/processes/15/cpu": 12,
+            "/processes/15/gpu": 46
+          }
+        }
+      },
+      "wait": 300,
+      "settle": false
+    },
+    {
+      "control": {
+        "pointerOutside": true
+      },
+      "wait": 500,
+      "inspect": "layout",
+      "label": "sections",
+      "expect": {
+        "sections.ai": "overview"
+      },
+      "capture": "overview-light",
+      "settle": false,
+      "audit": true
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-row-program:claude-code",
+        "pointerOutside": true
+      },
+      "settle": false,
+      "audit": true,
+      "capture": "program-pane-light",
+      "wait": 700
+    },
+    {
+      "control": {
+        "keys": [
+          "escape"
+        ],
+        "pointerOutside": true
+      },
+      "settle": false,
+      "wait": 700
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-pause"
+      },
+      "wait": 300,
+      "settle": false,
+      "inspect": "layout",
+      "label": "pause",
+      "expect": {
+        "skippedRequest.command": "dev_ai_pause"
+      }
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-nav-activity",
+        "pointerOutside": true
+      },
+      "wait": 700,
+      "settle": false,
+      "audit": true,
+      "capture": "activity-light"
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-row-session:claude-code:contoso-shop:1796357880000",
+        "pointerOutside": true
+      },
+      "settle": false,
+      "audit": true,
+      "capture": "session-pane-light",
+      "wait": 700
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-nav-models",
+        "pointerOutside": true
+      },
+      "wait": 700,
+      "settle": false,
+      "audit": true,
+      "capture": "models-light"
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-row-model:bartowski/Llama-3.2-1B-Instruct-GGUF:Q4_K_M",
+        "pointerOutside": true
+      },
+      "wait": 700,
+      "settle": false,
+      "audit": true,
+      "capture": "model-pane-light"
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-row-kept:ollama:llama3.2:1b",
+        "pointerOutside": true
+      },
+      "wait": 700,
+      "settle": false,
+      "audit": true,
+      "capture": "kept-pane-light"
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-nav-tools",
+        "pointerOutside": true
+      },
+      "wait": 700,
+      "settle": false,
+      "audit": true,
+      "capture": "tools-light"
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-nav-access",
+        "pointerOutside": true
+      },
+      "wait": 700,
+      "settle": false,
+      "audit": true,
+      "capture": "insights-light"
+    },
+    {
+      "control": {
+        "theme": "dark",
+        "clickAnchor": "ai-nav-overview",
+        "pointerOutside": true
+      },
+      "wait": 900,
+      "settle": false,
+      "audit": true,
+      "capture": "overview-dark"
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-nav-activity",
+        "pointerOutside": true
+      },
+      "settle": false,
+      "audit": true,
+      "capture": "activity-dark",
+      "wait": 700
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-nav-models",
+        "pointerOutside": true
+      },
+      "wait": 700,
+      "settle": false,
+      "audit": true,
+      "capture": "models-dark"
+    },
+    {
+      "note": "Paused: its servers are gone and access is off."
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-nav-overview",
+        "pointerOutside": true,
+        "data": {
+          "settings": {
+            "aiAccess": false
+          },
+          "aiAccess": {
+            "listening": false,
+            "failure": null,
+            "program": "C:\\Program Files\\Argus\\argus.exe",
+            "args": [
+              "--mcp"
+            ],
+            "last": {
+              "at": 1796365800000,
+              "client": "Claude Code"
+            }
+          },
+          "devStack": {
+            "root": "D:\\Dev\\haskone",
+            "setUp": true,
+            "cliFound": true,
+            "running": true,
+            "servers": [],
+            "sites": [],
+            "findings": [],
+            "database": "mariadb",
+            "settings": {
+              "httpPort": 8080,
+              "httpsPort": 8443,
+              "databasePort": 13307,
+              "www": "D:\\Dev\\haskone\\www",
+              "domain": "test"
+            },
+            "editors": [
+              {
+                "id": "studio",
+                "name": "haskone Studio"
+              },
+              {
+                "id": "vscode",
+                "name": "VS Code"
+              },
+              {
+                "id": "cursor",
+                "name": "Cursor"
+              },
+              {
+                "id": "zed",
+                "name": "Zed"
+              },
+              {
+                "id": "phpstorm",
+                "name": "PhpStorm"
+              },
+              {
+                "id": "sublime",
+                "name": "Sublime Text"
+              },
+              {
+                "id": "antigravity",
+                "name": "Antigravity"
+              }
+            ],
+            "services": [
+              {
+                "id": "freellmapi",
+                "name": "haskone AI",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "0.16.84",
+                    "state": "inUse"
+                  }
+                ]
+              }
+            ],
+            "ai": [],
+            "aiTools": [
+              {
+                "id": "claude-code",
+                "name": "Claude Code",
+                "maker": "Anthropic",
+                "kind": "cli",
+                "version": "2.0.14",
+                "hasSettings": true,
+                "connectable": true
+              },
+              {
+                "id": "codex",
+                "name": "Codex CLI",
+                "maker": "OpenAI",
+                "kind": "cli",
+                "version": "0.41.0",
+                "hasSettings": true,
+                "openaiCompatible": true,
+                "connectable": true,
+                "connected": true
+              },
+              {
+                "id": "claude-desktop",
+                "name": "Claude",
+                "maker": "Anthropic",
+                "kind": "app"
+              }
+            ],
+            "testNames": false,
+            "httpsTrusted": false,
+            "aiPaused": true
+          }
+        }
+      },
+      "wait": 700,
+      "settle": false,
+      "audit": true,
+      "capture": "paused-dark"
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-pause"
+      },
+      "wait": 300,
+      "settle": false,
+      "inspect": "layout",
+      "label": "resume",
+      "expect": {
+        "skippedRequest.command": "dev_ai_pause"
+      }
+    },
+    {
+      "note": "Nothing found: no router, no connection, no session."
+    },
+    {
+      "control": {
+        "data": {
+          "devAiActivity": {
+            "talks": [],
+            "sessions": [],
+            "usage": null
+          }
+        }
+      },
+      "wait": 600,
+      "settle": false
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-nav-activity",
+        "pointerOutside": true
+      },
+      "settle": false,
+      "audit": true,
+      "capture": "empty-activity-dark",
+      "wait": 700
+    },
+    {
+      "note": "Settings has the switch of PC insights, and leads to its tab."
+    },
+    {
+      "control": {
+        "page": "settings",
+        "settingsSection": "ai",
+        "pointerOutside": true
+      },
+      "wait": 700,
+      "settle": false,
+      "audit": true,
+      "capture": "settings-ai-dark"
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-open-access"
+      },
+      "wait": 900,
+      "settle": false,
+      "inspect": "layout",
+      "label": "opened",
+      "expect": {
+        "page": "ai",
+        "sections.ai": "access"
+      }
+    }
+  ]
+}

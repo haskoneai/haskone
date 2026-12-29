@@ -1,0 +1,37 @@
+{
+  "$comment": "A fictional brand for tests (HASKONE_BRAND=contoso): every address is fictional (contoso, .example hosts, RFC 2606). It also shows a brand with a repository, a website and update hosts filled in. Never build a release from it.",
+  "productName": "Contoso Stack",
+  "shortName": "Contoso",
+  "aiName": "contoso",
+  "identifier": "example.contoso.stack",
+  "executable": "contoso-stack",
+  "publisher": "Contoso contributors",
+  "copyright": "© 2026 Contoso contributors. Based on haskone and Argus.",
+  "tagline": "A fictional brand for tests.",
+  "description": "Contoso Stack is a fictional brand used by the tests of the brand loader, the website and the release scripts.",
+  "homepage": "https://contoso.example",
+  "repository": "https://github.com/contoso/haskone",
+  "contactEmail": "",
+  "upstream": {
+    "name": "haskone",
+    "repository": "https://github.com/contoso/haskone-upstream"
+  },
+  "community": [],
+  "sponsors": [],
+  "logo": "logo.svg",
+  "logoColors": {
+    "tile": "#202020",
+    "tileTop": "#303030",
+    "tileFoot": "#141414",
+    "dotsTop": "#4cc2ff",
+    "dotsFoot": "#a0e8ff",
+    "dotsFootLight": "#0067c0"
+  },
+  "updates": {
+    "feeds": ["https://update.contoso.example"],
+    "downloads": ["https://dl.contoso.example"],
+    "pubkey": "",
+    "pqPubkeys": [],
+    "pqRequired": false
+  }
+}

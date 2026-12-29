@@ -1,0 +1,25 @@
+[package]
+name = "haskone-core"
+description = "Platform-neutral haskone dev-environment logic: service catalog, versions, sites"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+rcgen = { version = "0.14.12", features = ["x509-parser"] }
+time = "0.3"
+memchr = "2"
+x509-parser = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+toml = "0.8"
+haskone-brand = { path = "../haskone-brand" }
+haskone-platform = { path = "../haskone-platform" }
+zip = { version = "9.10.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+sha2 = "0.11"
+getrandom = "0.3"
+toml_edit = "0.25.22"
+
+[dev-dependencies]
+x509-parser = { version = "0.18", features = ["verify"] }

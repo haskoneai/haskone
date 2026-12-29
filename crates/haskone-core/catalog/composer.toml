@@ -1,0 +1,15 @@
+# Composer, PHP's package manager, from getcomposer.org. The download is the
+# program itself (composer.phar), run with the stack's own PHP through
+# bin\composer.cmd or `haskone-dev composer`. The SHA-256 values are the
+# ones Composer publishes beside each release (composer.phar.sha256sum).
+id = "composer"
+name = "Composer"
+kind = "tool"
+exe = "composer.phar"
+
+[[versions]]
+version = "2.11.4"
+[versions.windows-x64]
+url = "https://getcomposer.org/download/2.11.4/composer.phar"
+sha256 = "564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de"
+entry = "composer.phar"

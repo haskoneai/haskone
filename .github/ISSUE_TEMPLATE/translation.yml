@@ -1,0 +1,55 @@
+name: Translation issue
+description: Text is translated wrongly, not translated or cut off, or a new language is necessary
+labels: ["translation", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for the text in the app, the installer, the changelog and the website. Simplified Chinese (`zh-CN`) is the source text. You can also send a pull request that changes `locales/`. Refer to the localization guide (`docs/development/i18n.md`). Write in English.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - 繁體中文 (zh-TW)
+        - English (en-US)
+        - Español (es-ES)
+        - Deutsch (de-DE)
+        - 日本語 (ja-JP)
+        - 한국어 (ko-KR)
+        - Français (fr-FR)
+        - Русский (ru-RU)
+        - Türkçe (tr-TR)
+        - Português (Brasil) (pt-BR)
+        - עברית (he-IL)
+        - Українська (uk-UA)
+        - العربية (ar-SA)
+        - 简体中文 (zh-CN)
+        - New language
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Give the page, the dialog or the setting. For the website, give the URL.
+      placeholder: Settings → Permissions → Kernel sensors
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Current text and suggestion
+      description: |
+        Copy the current text, write the suggested translation and give the reason. For a new language, give the language name. Tell if you can help to translate or review.
+      placeholder: |
+        Current:
+        Suggested:
+        Reason:
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot and version (optional)
+      description: Attach a screenshot and give the haskone version. For cut-off or overlapping text, also give the UI scale and the font size.

@@ -1,0 +1,16 @@
+{
+  "about": "检查“设备”页：模拟快照 `netDevices` 中虚构的路由器、电脑、打印机、手机（含隐藏硬件地址的设备）、电视、音箱（自述名称与型号）与一台最近未出现的设备。上方卡片为设备数与在线数、路由器、这台电脑的地址与私有地址数，表格按路由器、在线、地址排序，选中一行显示详情与“重命名”。随后检查重命名框、音箱的“型号”、打开“询问设备名称”后的按钮与说明、深色、搜索与窄窗口。",
+  "window": [1280, 860],
+  "steps": [
+    {"control": {"page": "devices", "theme": "light", "pointerOutside": true}, "wait": 900, "inspect": "layout", "label": "list", "expect": {"page": "devices"}, "audit": true, "capture": "devices-light"},
+    {"control": {"clickAnchor": "devices-row-02:00:5e:10:00:14", "pointerOutside": true}, "wait": 600, "capture": "devices-selected-light"},
+    {"control": {"clickAnchor": "devices-row-06:1b:2c:3d:4e:5f", "pointerOutside": true}, "wait": 600, "capture": "devices-private-light"},
+    {"control": {"clickAnchor": "device-rename", "pointerOutside": true}, "wait": 500, "capture": "devices-renaming-light"},
+    {"control": {"keys": ["escape"]}, "wait": 400},
+    {"control": {"clickAnchor": "devices-row-02:00:5e:10:00:65", "pointerOutside": true}, "wait": 600, "capture": "devices-speaker-light"},
+    {"control": {"clickAnchor": "device-discovery-note", "pointerOutside": true}, "wait": 900, "capture": "devices-discovery-light"},
+    {"control": {"theme": "dark"}, "wait": 600, "capture": "devices-dark"},
+    {"control": {"query": "printer"}, "wait": 600, "capture": "devices-search-dark"},
+    {"probe": "size 760 700", "wait": 1500, "capture": "devices-narrow-dark"}
+  ]
+}

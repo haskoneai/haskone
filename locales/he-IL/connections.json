@@ -1,0 +1,146 @@
+{
+  "filter": {
+    "all": {
+      "label": "הכל"
+    },
+    "listen": {
+      "label": "מאזין"
+    },
+    "established": {
+      "label": "מחובר"
+    }
+  },
+  "protocolFilter": {
+    "tcp": "TCP",
+    "tcp6": "TCPv6",
+    "udp": "UDP",
+    "udp6": "UDPv6"
+  },
+  "state": {
+    "listen": "מאזין",
+    "established": "מחובר",
+    "synSent": "SYN נשלח",
+    "synReceived": "SYN התקבל",
+    "finWait1": "בסגירה",
+    "finWait2": "בסגירה",
+    "closeWait": "ממתין לסגירה",
+    "closing": "בסגירה",
+    "lastAck": "בסגירה",
+    "timeWait": "ממתין לפקיעת זמן",
+    "closed": "סגור"
+  },
+  "menu": {
+    "end": "סיים את {name}",
+    "close": "סגור חיבור זה",
+    "copyLocal": "העתק כתובת מקומית",
+    "copyRemote": "העתק כתובת מרוחקת"
+  },
+  "copied": {
+    "local": "כתובת מקומית",
+    "remote": "כתובת מרוחקת"
+  },
+  "search": "יציאה, כתובת או תהליך, לדוגמה 8080",
+  "column": {
+    "process": "תהליך",
+    "protocol": "פרוטוקול",
+    "localAddress": "כתובת מקומית",
+    "localPort": "יציאה מקומית",
+    "remoteAddress": "כתובת מרוחקת",
+    "remotePort": "יציאה מרוחקת"
+  },
+  "exited": "הסתיים",
+  "unowned": "אין תהליך בעלים",
+  "loading": "קורא חיבורים…",
+  "noMatch": "אין חיבורים תואמים",
+  "noMatchPort": "אין חיבורים תואמים: אף תוכנית אינה משתמשת ביציאה {port}",
+  "clearFilter": "נקה מסננים",
+  "note": "לחיצה כפולה על חיבור עוברת לתהליך שלו.",
+  "close": {
+    "failed": "לא ניתן היה לסגור את החיבור {local} ← {remote}. {error}",
+    "error": {
+      "accessDeniedPrivileged": "Windows דחה את הפעולה, גם עם הרשאות מנהל מערכת."
+    }
+  },
+  "tile": {
+    "listening": "יציאות מאזינות",
+    "open": "{count} פתוחות לרשת",
+    "established": "מבוססים",
+    "remotes": "{count} כתובות מרוחקות",
+    "udp": "נקודות קצה של UDP",
+    "udpNote": "ללא מצב חיבור",
+    "processes": "תהליכים",
+    "processesNote": "משתמשים ברשת"
+  },
+  "devices": {
+    "search": "חיפוש מכשירים",
+    "group": "ברשת הזו",
+    "looking": "מחפש מכשירים…",
+    "unsupported": "המערכת הזו לא מספקת את רשימת שכני הרשת.",
+    "none": "אף מכשיר אחר לא תקשר עם המחשב הזה לאחרונה.",
+    "about": "מכשיר מופיע כאן ברגע שהוא מתקשר עם המחשב הזה. בלי פרטי מכשירים, haskone קורא רק את מה ש-Windows כבר יודע ולא שולח דבר למכשירים.",
+    "aboutDiscovery": "מכשירים שעונים מציגים את שמם, הדגם שלהם ומה הם מציעים. כל כמה דקות, כל עוד הדף פתוח, Windows מבקש מהמכשירים ברשת הזו לתאר את עצמם ושולח פינג לכל מכשיר מחובר.",
+    "asking": "מקבל פרטים מהמכשירים ברשת הזו… התשובות מגיעות תוך כחצי דקה.",
+    "discover": "קבל פרטי מכשירים",
+    "discoverStop": "הפסק לקבל פרטים",
+    "discoverNote": "כבוי כברירת מחדל. כשהוא פועל, Windows שולח הודעות גילוי קצרות ברשת המקומית כדי שמכשירים כמו רמקולים, טלוויזיות ומדפסות יוכלו לומר את שמם, הדגם שלהם ומה הם מציעים, ושולח פינג אחד לכל מכשיר מחובר. שום דבר לא יוצא מהרשת המקומית.",
+    "address": "כתובת",
+    "maker": "יצרן",
+    "model": "דגם",
+    "offers": "מציע",
+    "ping": "עונה לפינג תוך",
+    "pingMs": "{ms} מ״ש",
+    "pingNone": "לא עונה לפינג",
+    "talks": "מחובר מהמחשב הזה",
+    "talksEach": "{name} ({count})",
+    "mac": "כתובת חומרה",
+    "networkName": "שם ברשת",
+    "firstSeen": "נראה לראשונה",
+    "lastSeen": "נראה לאחרונה",
+    "online": "מחובר",
+    "away": "לא נראה לאחרונה",
+    "seen": "נראה {time}",
+    "kind": {
+      "router": "נתב",
+      "made": "מכשיר {maker}",
+      "phone": "טלפון או טאבלט",
+      "googleCast": "Google Nest או Chromecast",
+      "amazon": "Echo או Fire TV",
+      "roku": "נגן Roku",
+      "sonos": "רמקול Sonos",
+      "networkBox": "התקן רשת של {maker}",
+      "device": "מכשיר"
+    },
+    "tile": {
+      "devices": "מכשירים",
+      "online": "{count} מחוברים כעת",
+      "noRouter": "לא נמצא",
+      "thisPc": "המחשב הזה",
+      "thisPcNote": "הכתובת שלו ברשת הזו",
+      "private": "כתובות פרטיות",
+      "privateNote": "עם כתובת בדויה"
+    },
+    "privateAbout": "המכשיר הזה ממציא את כתובת החומרה שלו למען פרטיות, ולכן היצרן לא ידוע והוא עשוי להופיע כמכשיר חדש ביום אחר.",
+    "rename": "שינוי שם",
+    "namePlaceholder": "שם למכשיר הזה",
+    "save": "שמירה",
+    "type": {
+      "title": "סוג",
+      "router": "נתב",
+      "phone": "טלפון או טאבלט",
+      "computer": "מחשב",
+      "printer": "מדפסת",
+      "screen": "טלוויזיה",
+      "speaker": "רמקול",
+      "cast": "מכשיר מדיה",
+      "network": "התקן רשת",
+      "device": "אחר"
+    },
+    "offer": {
+      "cast": "שידור",
+      "airplay": "AirPlay",
+      "print": "הדפסה",
+      "firetv": "שידור ל-Fire TV",
+      "androidtv": "שלט Android TV"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# hask
+
+hask is an AI assistant that talks to any model: free ones, paid ones with your own keys, or one that runs on your computer. Today it lives on the **Intelligence** page in haskone, and it needs haskone AI, the model router that comes with haskone. An app of its own is planned; until then, getting haskone gets you hask.
+
+## Chatting
+
+Open **Intelligence → Chat**. Enter sends the message, and Shift+Enter starts a new line. A new chat offers a few ways to begin: a click puts the start of the question into the message box, for you to finish. hask's face looks toward the pointer and blinks; it stays still when Windows is set to show fewer animations. While an answer is being written, a small face stands by it.
+
+Each answer names the model that gave it. **Copy** and **Ask again** are under the answer: asking again replaces the last answer, with the model chosen now. **Stop** ends an answer that is being written, and **New chat** starts over.
+
+## Choosing a Model
+
+The button at the bottom left of the message box names the model asked. **Automatic** lets haskone AI pick one for each question. The list has every model that is ready, each with its providers and what it costs. Search it by model or provider, or show only free or paid models. The arrow keys and Enter work too. **Manage models** opens the Models tab.
+
+Models come from haskone AI: see [Models](../guide/ai.md#models) and [Keys](../guide/ai.md#keys) for adding providers and keys, and [Local AI](../guide/ai.md#local-ai) for models that run on this computer without the internet.
+
+## Pausing
+
+The switch at the top of the Intelligence page pauses all AI on this computer, hask included: see [Pausing all AI](../guide/ai.md#pausing-all-ai).
+
+## Privacy
+
+Your messages go to the provider of the model that answers, or stay on this computer when a local model answers. The conversation is kept in memory until you close haskone; it is not saved. Provider keys are stored encrypted by haskone AI on this computer and sent only to their provider. See the [privacy policy](../../PRIVACY.md).
+
+## License
+
+hask is part of haskone's source and shares its license, AGPL-3.0.

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>__AI__ · __PRODUCT__</title>
+<style>
+/* The guest page of haskone AI sharing: what another device on the network
+   sees. The product's colours, with the brand's accent filled in; no outside files. */
+:root{--bg:#f6f7fb;--card:#fff;--fg:#141824;--muted:#5d6577;--line:#e2e5ee;--accent:__ACCENT_LIGHT__;--on:__ON_ACCENT_LIGHT__;--bubble:#eef1f8;--bad:#c4314b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#171b23;--fg:#e9ecf3;--muted:#9aa3b5;--line:#272d39;--accent:__ACCENT_DARK__;--on:__ON_ACCENT_DARK__;--bubble:#1f2430;--bad:#ff6b81}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+header b{font-size:16px}
+header .who{margin-left:auto;color:var(--muted);font-size:13px}
+.face{width:28px;height:28px;flex:none}
+.face.big{width:76px;height:76px;margin:0 auto 10px;display:block}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:20px;max-width:1180px;width:100%;margin:0 auto}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.chat{display:flex;flex-direction:column;min-height:60vh}
+.log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:var(--accent);color:var(--on)}
+.ai{align-self:flex-start;background:var(--bubble)}
+.err{align-self:center;color:var(--bad);font-size:13px}
+.empty{margin:auto;text-align:center;color:var(--muted);max-width:320px}
+.empty p:nth-of-type(2){color:var(--fg);font-weight:600;margin-bottom:4px}
+.greet{margin:0 0 4px;font-size:22px;font-weight:650;color:var(--fg)}
+form.ask{display:flex;gap:8px;margin-top:12px}
+textarea,input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+textarea{resize:none;height:46px}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+button{font:inherit;border:0;border-radius:10px;padding:9px 16px;background:var(--accent);color:var(--on);cursor:pointer;white-space:nowrap}
+button.quiet{background:transparent;color:var(--accent);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+h2{font-size:14px;margin:0 0 10px}
+.side{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:6px 0 4px}
+.row span:last-child{color:var(--muted)}
+.meter{height:6px;border-radius:3px;background:var(--bubble);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.meter i.full{background:var(--bad)}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border-radius:6px;padding:2px 6px;word-break:break-all}
+.sign{max-width:420px;margin:12vh auto;text-align:center}
+.sign form{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.hidden{display:none!important}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 5.3s infinite}
+.look{animation:look 11s ease-in-out infinite}
+@keyframes blink{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+@keyframes look{0%,30%{transform:none}36%,52%{transform:translate(3px,-2px)}58%,74%{transform:none}80%,92%{transform:translate(-3px,1px)}}
+@media (prefers-reduced-motion:reduce){.blink,.look{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="face" viewBox="0 0 100 100" aria-hidden="true"><use href="#hask"/></svg>
+  <b>__AI__</b>
+  <span class="who" id="who"></span>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d6bff"/><stop offset="1" stop-color="#22c3dc"/></linearGradient>
+    <g id="hask">
+      <path d="M17 6H59A35 35 0 0 1 94 41V83A11 11 0 0 1 83 94H17A11 11 0 0 1 6 83V17A11 11 0 0 1 17 6Z" fill="url(#tile)"/>
+      <g class="look"><g class="blink" fill="#fff"><rect x="30" y="37" width="14" height="14" rx="7"/><rect x="56" y="37" width="14" height="14" rx="7"/></g>
+      <path d="M43 60Q50 64 57 60" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+    </g>
+  </defs>
+</svg>
+
+<section class="sign hidden" id="sign">
+  <svg class="face big" viewBox="0 0 100 100" aria-hidden="true"><use href="#hask"/></svg>
+  <p class="greet" data-greet></p>
+  <h1 style="font-size:22px;margin:0">__AI__ on this network</h1>
+  <p class="note">Shared from a PC running __PRODUCT__. Enter the sharing key its owner gave you.</p>
+  <form id="signForm">
+    <input id="keyInput" autocomplete="off" spellcheck="false" placeholder="sk-…-share-…" aria-label="Sharing key">
+    <button>Continue</button>
+    <p class="note" id="signError" role="alert"></p>
+  </form>
+</section>
+
+<main class="hidden" id="app">
+  <section class="card chat">
+    <div class="log" id="log" aria-live="polite">
+      <div class="empty" id="empty">
+        <svg class="face big" viewBox="0 0 100 100" aria-hidden="true"><use href="#hask"/></svg>
+        <p class="greet" data-greet></p>
+        <p>Ask __AI__ anything.</p>
+        <p>Your messages go to the PC that shares this, and from there to the model it picks.</p>
+      </div>
+    </div>
+    <form class="ask" id="askForm">
+      <textarea id="prompt" placeholder="Message __AI__…" aria-label="Message"></textarea>
+      <button id="send">Send</button>
+    </form>
+  </section>
+  <aside class="side">
+    <section class="card">
+      <h2>Model</h2>
+      <select id="model" aria-label="Model"><option value="auto">Automatic</option></select>
+    </section>
+    <section class="card">
+      <h2>Your key</h2>
+      <div id="usage"></div>
+      <p class="note" id="ends"></p>
+    </section>
+    <section class="card">
+      <h2>Use it in your own apps</h2>
+      <div class="row"><span>Address</span></div>
+      <code id="api"></code>
+      <div class="row"><span>Key</span></div>
+      <code id="keyShown"></code>
+      <p class="note">Any app that takes an OpenAI-compatible address works with these.</p>
+      <p style="margin:12px 0 0"><button class="quiet" id="signOut">Use another key</button></p>
+    </section>
+  </aside>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var STORE = "haskone-share-key";
+  var key = null;
+  var messages = [];
+  var busy = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // The greeting for the hour, with the app's parts of the day.
+  function greet() {
+    var hour = new Date().getHours();
+    var text = hour >= 5 && hour < 12 ? "Good morning"
+      : hour >= 12 && hour < 18 ? "Good afternoon"
+      : hour >= 18 && hour < 23 ? "Good evening" : "Hello, night owl";
+    document.querySelectorAll("[data-greet]").forEach(function (node) { node.textContent = text; });
+  }
+  greet();
+  setInterval(greet, 60000);
+
+  function stored() { try { return localStorage.getItem(STORE); } catch (e) { return null; } }
+  function remember(value) { try { value ? localStorage.setItem(STORE, value) : localStorage.removeItem(STORE); } catch (e) {} }
+  function headers() { return { "Authorization": "Bearer " + key, "Content-Type": "application/json" }; }
+  function number(n) { return Number(n || 0).toLocaleString(); }
+  function when(seconds) { return new Date(seconds * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }); }
+
+  function meter(label, used, most) {
+    var box = document.createElement("div");
+    var row = document.createElement("div");
+    row.className = "row";
+    var a = document.createElement("span"); a.textContent = label;
+    var b = document.createElement("span"); b.textContent = number(used) + (most ? " of " + number(most) : "") + " today";
+    row.append(a, b);
+    box.append(row);
+    if (most) {
+      var bar = document.createElement("div"); bar.className = "meter";
+      var fill = document.createElement("i");
+      var share = Math.min(1, used / most);
+      fill.style.width = (share * 100).toFixed(1) + "%";
+      if (share >= 1) fill.className = "full";
+      bar.append(fill); box.append(bar);
+    }
+    return box;
+  }
+
+  function showUsage(me) {
+    $("who").textContent = me.name;
+    var usage = $("usage");
+    usage.replaceChildren(
+      meter("Requests", me.usage.requestsToday, me.requestsPerDay),
+      meter("Tokens", me.usage.tokensToday, me.tokensPerDay)
+    );
+    $("ends").textContent = me.expires ? "Works until " + when(me.expires) + "." : "Does not expire.";
+  }
+
+  function refresh() {
+    return fetch("/haskone/me", { headers: headers() }).then(function (answer) {
+      return answer.json().then(function (body) {
+        if (!answer.ok) throw new Error(body.error && body.error.message || "This key does not work here.");
+        showUsage(body);
+        return body;
+      });
+    });
+  }
+
+  function models() {
+    fetch("/v1/models", { headers: headers() }).then(function (a) { return a.ok ? a.json() : null; }).then(function (body) {
+      if (!body || !body.data) return;
+      var select = $("model");
+      body.data.forEach(function (m) {
+        if (!m.id || m.id === "auto") return;
+        var option = document.createElement("option");
+        option.value = option.textContent = m.id;
+        select.append(option);
+      });
+    }).catch(function () {});
+  }
+
+  function enter(value) {
+    key = value;
+    return refresh().then(function () {
+      remember(value);
+      $("sign").classList.add("hidden");
+      $("app").classList.remove("hidden");
+      $("api").textContent = location.origin + "/v1";
+      $("keyShown").textContent = value.slice(0, 14) + "…" + value.slice(-4);
+      models();
+      $("prompt").focus();
+    });
+  }
+
+  function signIn(error) {
+    key = null;
+    $("app").classList.add("hidden");
+    $("sign").classList.remove("hidden");
+    $("signError").textContent = error || "";
+    $("keyInput").focus();
+  }
+
+  function bubble(kind, text) {
+    $("empty").classList.add("hidden");
+    var node = document.createElement("div");
+    node.className = "msg " + kind;
+    node.textContent = text;
+    $("log").append(node);
+    $("log").scrollTop = $("log").scrollHeight;
+    return node;
+  }
+
+  function ask(text) {
+    busy = true; $("send").disabled = true;
+    messages.push({ role: "user", content: text });
+    bubble("me", text);
+    var reply = bubble("ai", "…");
+    var said = "";
+    fetch("/v1/chat/completions", {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({ model: $("model").value, stream: true, messages: messages }),
+    }).then(function (answer) {
+      if (!answer.ok) {
+        return answer.json().then(function (body) { throw new Error(body.error && body.error.message || "The request failed."); },
+          function () { throw new Error("The request failed (" + answer.status + ")."); });
+      }
+      var reader = answer.body.getReader();
+      var decoder = new TextDecoder();
+      var buffer = "";
+      function pump() {
+        return reader.read().then(function (part) {
+          if (part.done) return;
+          buffer += decoder.decode(part.value, { stream: true });
+          var lines = buffer.split("\n");
+          buffer = lines.pop();
+          lines.forEach(function (line) {
+            if (line.indexOf("data:") !== 0) return;
+            var data = line.slice(5).trim();
+            if (!data || data === "[DONE]") return;
+            try {
+              var chunk = JSON.parse(data);
+              var delta = chunk.choices && chunk.choices[0] && chunk.choices[0].delta;
+              if (delta && delta.content) { said += delta.content; reply.textContent = said; $("log").scrollTop = $("log").scrollHeight; }
+            } catch (e) {}
+          });
+          return pump();
+        });
+      }
+      return pump();
+    }).then(function () {
+      if (!said) reply.textContent = "(no answer)";
+      messages.push({ role: "assistant", content: said });
+    }).catch(function (e) {
+      reply.remove();
+      messages.pop();
+      bubble("err", e.message);
+    }).then(function () {
+      busy = false; $("send").disabled = false;
+      refresh().catch(function () {});
+    });
+  }
+
+  $("signForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var value = $("keyInput").value.trim();
+    if (!value) return;
+    enter(value).catch(function (e) { signIn(e.message); });
+  });
+  $("askForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var text = $("prompt").value.trim();
+    if (!text || busy) return;
+    $("prompt").value = "";
+    ask(text);
+  });
+  $("prompt").addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); $("askForm").requestSubmit(); }
+  });
+  $("signOut").addEventListener("click", function () { remember(null); messages = []; signIn(); });
+
+  // A key in the address (`#key=…`, from a link or QR code the owner
+  // shared) signs in and is then taken out of the address.
+  var linked = /[#&]key=([^&]+)/.exec(location.hash);
+  if (linked) window.history.replaceState(null, "", location.pathname);
+  var first = linked ? decodeURIComponent(linked[1]) : stored();
+  if (first) enter(first).catch(function (e) { remember(null); signIn(e.message); });
+  else signIn();
+})();
+</script>
+</body>
+</html>

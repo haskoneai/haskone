@@ -1,0 +1,575 @@
+// The product's branding over FreeLLMAPI's dashboard, written by haskone
+// into its copy of the dashboard on every start (changes are overwritten).
+// It shows the product's name and logo where the dashboard shows its own,
+// and adds a light/dark switch to the header that uses the dashboard's own
+// theme setting (`theme` in localStorage: system, light or dark).
+(function () {
+  "use strict";
+  var NAME = __NAME__;
+  var PRODUCT = __PRODUCT__;
+  var AI = __AI__;
+  var LOGO = __LOGO__;
+  var SHARE_PORT = __SHARE_PORT__;
+  // A new key gets the product's name in front once it is stored (the
+  // launcher's trigger), so the answer to making one is read back.
+  var fetched = window.fetch;
+  window.fetch = function (input, init) {
+    var address = String(input && input.url ? input.url : input);
+    var made = fetched.apply(window, arguments);
+    if (!/\/api\/settings\/api-key\/regenerate$/.test(address)) return made;
+    return made.then(function (answer) {
+      if (!answer.ok) return answer;
+      var headers = (init && init.headers) || (input && input.headers) || {};
+      return fetched.call(window, address.replace(/\/regenerate$/, ""), { headers: headers });
+    });
+  };
+
+  var KEY = "theme";
+  var ORDER = ["system", "light", "dark"];
+  var LABEL = { system: "System theme", light: "Light theme", dark: "Dark theme" };
+  var ICONS =
+    '<svg data-c="system" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1.5"/><path d="M6 14h4M8 11v3"/></svg>' +
+    '<svg data-c="light" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>' +
+    '<svg data-c="dark" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>';
+  var dark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function choice() {
+    var stored = null;
+    try { stored = localStorage.getItem(KEY); } catch (e) {}
+    return stored === "light" || stored === "dark" ? stored : "system";
+  }
+
+  function apply(pick) {
+    var isDark = pick === "dark" || (pick === "system" && dark.matches);
+    var root = document.documentElement;
+    root.classList.toggle("dark", isDark);
+    root.style.colorScheme = isDark ? "dark" : "light";
+    root.dataset.themeChoice = pick;
+    var button = document.querySelector(".yk-theme");
+    if (button) {
+      var next = ORDER[(ORDER.indexOf(pick) + 1) % ORDER.length];
+      button.dataset.pick = pick;
+      button.title = LABEL[pick] + " (click for " + LABEL[next].toLowerCase() + ")";
+      button.setAttribute("aria-label", button.title);
+    }
+  }
+
+  function cycle() {
+    var next = ORDER[(ORDER.indexOf(choice()) + 1) % ORDER.length];
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    apply(next);
+    // The dashboard's own theme setting follows the stored value.
+    try { window.dispatchEvent(new StorageEvent("storage", { key: KEY, newValue: next })); } catch (e) {}
+  }
+
+  // The name in any spelling, as a word of its own: not inside an address,
+  // a package or a key (`freellmapi.co`, `npx freellmapi`, `freellmapi-…`
+  // must keep working, so code samples are left alone too).
+  var WORD = /(^|[^\w./@-])free\s?llm\s?api(?![\w./-])/gi;
+  // Wording that speaks of free models only: the router takes paid keys and
+  // local models too.
+  var PHRASES = [
+    [/\bone free-model gateway\b/g, "one AI gateway"],
+    [/\bfree-model gateway\b/g, "AI gateway"],
+  ];
+  function reword(text) {
+    // The chat page is the product's assistant: its name in the menu and
+    // as the page's title.
+    if (/^\s*Playground\s*$/.test(text)) return text.replace("Playground", AI);
+    var out = text.replace(WORD, function (_, before) { return before + NAME; });
+    for (var i = 0; i < PHRASES.length; i++) out = out.replace(PHRASES[i][0], PHRASES[i][1]);
+    return out;
+  }
+  // Text the dashboard shows, outside code samples and form fields.
+  var SKIP = /^(SCRIPT|STYLE|CODE|PRE|TEXTAREA|INPUT|KBD|SAMP)$/;
+  var ATTRIBUTES = ["title", "aria-label", "placeholder", "alt"];
+  function rename(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      var parent = node.parentNode;
+      if (!parent || SKIP.test(parent.nodeName) || (parent.closest && parent.closest("code, pre"))) continue;
+      var text = reword(node.nodeValue);
+      if (text !== node.nodeValue) node.nodeValue = text;
+    }
+    var labelled = root.querySelectorAll("[title], [aria-label], [placeholder], [alt]");
+    for (var i = 0; i < labelled.length; i++) {
+      for (var j = 0; j < ATTRIBUTES.length; j++) {
+        var value = labelled[i].getAttribute(ATTRIBUTES[j]);
+        if (value && /free\s?llm\s?api|free-model/i.test(value)) {
+          labelled[i].setAttribute(ATTRIBUTES[j], reword(value));
+        }
+      }
+    }
+    var title = reword(document.title);
+    if (title !== document.title) document.title = title;
+  }
+
+  // The dashboard's mark is a dot before its name: the product's logo there.
+  function logo() {
+    var spans = document.querySelectorAll("span.font-semibold");
+    for (var i = 0; i < spans.length; i++) {
+      var dot = spans[i].previousElementSibling;
+      if (spans[i].textContent === NAME && dot && dot.classList.contains("rounded-full")
+          && dot.classList.contains("size-2")) {
+        var mark = document.createElement("span");
+        mark.className = "yk-logo";
+        mark.setAttribute("aria-hidden", "true");
+        mark.innerHTML = LOGO;
+        dot.replaceWith(mark);
+      }
+    }
+  }
+
+  // The header's last button that shows (its menu; narrow and wide layouts
+  // each have one, and the other is hidden).
+  function lastShown(header) {
+    var buttons = header ? header.querySelectorAll("button:not(.yk-theme)") : [];
+    for (var i = buttons.length - 1; i >= 0; i--) {
+      if (buttons[i].getClientRects().length) return buttons[i];
+    }
+    return null;
+  }
+
+  // The switch sits in the header before its menu button; a page without a
+  // header gets it in the corner.
+  function switcher() {
+    var existing = document.querySelector(".yk-theme");
+    if (existing && (existing.classList.contains("yk-corner") || existing.getClientRects().length)) return;
+    // Its spot was hidden when the layout changed: placed again.
+    if (existing) existing.remove();
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "yk-theme";
+    button.innerHTML = ICONS;
+    button.addEventListener("click", cycle);
+    var last = lastShown(document.querySelector("header"));
+    if (last && last.parentNode) {
+      last.parentNode.insertBefore(button, last);
+    } else {
+      button.classList.add("yk-corner");
+      document.body.appendChild(button);
+    }
+    apply(choice());
+  }
+
+  // FreeLLMAPI's paid service is not part of the product: its page and the
+  // links to it go, and the page itself leads home.
+  function premium() {
+    if (/^\/premium\/?$/.test(window.location.pathname)) {
+      window.history.replaceState(null, "", "/");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
+    var links = document.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute("href") || "";
+      if (/(^|\/)premium\/?$/.test(href) || /freellmapi\.co\b/.test(href)) {
+        var item = links[i].closest("li") || links[i];
+        item.style.display = "none";
+      }
+    }
+  }
+
+  // Its setup commands run FreeLLMAPI's own package: the product sets tools
+  // up itself (Connect on the Intelligence page's Keys tab), so the
+  // commands give way to a note that says so.
+  var SETUP = "In " + PRODUCT + ", open the Intelligence page's Keys tab and press Connect next to "
+    + "Claude Code, Codex, OpenCode or Aider: it writes their settings for this address and key.";
+  function setup() {
+    var blocks = document.querySelectorAll("pre, code");
+    for (var i = 0; i < blocks.length; i++) {
+      var block = blocks[i];
+      if (!/^\s*npx\s+freellmapi\b/.test(block.textContent || "")) continue;
+      var box = block.closest("pre") || block.parentElement || block;
+      if (box.dataset.ykSetup) continue;
+      box.dataset.ykSetup = "1";
+      box.style.display = "none";
+      var note = document.createElement("p");
+      note.className = "yk-setup";
+      note.textContent = SETUP;
+      box.parentNode.insertBefore(note, box);
+    }
+  }
+
+  // The assistant's face (the app's hask: the logo's tile with eyes and a
+  // smile) over the empty chat. Its gradient follows the time of day like
+  // the app's; it blinks, glances and breathes (CSS, still with reduced
+  // motion).
+  var TIMES = [
+    [5, 8, "#8a6bff", "#ff9e7a"],
+    [8, 17, "#6d6bff", "#22c3dc"],
+    [17, 20, "#7a5cff", "#ff7ab0"],
+  ];
+  function face() {
+    var hour = new Date().getHours();
+    var top = "#3f3db0", foot = "#1b8fb5";
+    for (var i = 0; i < TIMES.length; i++) {
+      if (hour >= TIMES[i][0] && hour < TIMES[i][1]) { top = TIMES[i][2]; foot = TIMES[i][3]; }
+    }
+    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'
+      + '<defs><linearGradient id="yk-hask" x1="0" y1="0" x2="1" y2="1">'
+      + '<stop offset="0" stop-color="' + top + '"/><stop offset="1" stop-color="' + foot + '"/>'
+      + '</linearGradient></defs><g class="yk-breath">'
+      + '<path d="M17 6H59A35 35 0 0 1 94 41V83A11 11 0 0 1 83 94H17A11 11 0 0 1 6 83V17A11 11 0 0 1 17 6Z" fill="url(#yk-hask)"/>'
+      + '<g class="yk-look"><g class="yk-eyes" fill="#fff">'
+      + '<rect x="30" y="37" width="14" height="14" rx="7"/><rect x="56" y="37" width="14" height="14" rx="7"/>'
+      + '</g><path d="M43 60Q50 64 57 60" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
+      + '</g></g></svg>';
+  }
+  // The greeting for the hour, with the same parts of the day as the app's
+  // Welcome page (5-12 morning, 12-18 afternoon, then evening).
+  function greeting() {
+    var hour = new Date().getHours();
+    return hour >= 5 && hour < 12 ? "Good morning"
+      : hour >= 12 && hour < 18 ? "Good afternoon"
+      : hour >= 18 && hour < 23 ? "Good evening" : "Hello, night owl";
+  }
+  function avatar() {
+    if (!/^\/playground\/?$/.test(window.location.pathname)) return;
+    var titles = document.querySelectorAll("div.space-y-2.max-w-sm > p.text-base.font-medium");
+    for (var i = 0; i < titles.length; i++) {
+      var box = titles[i].parentNode;
+      var hello = box.querySelector(".yk-greet");
+      if (hello) {
+        if (hello.textContent !== greeting()) hello.textContent = greeting();
+        continue;
+      }
+      var mark = document.createElement("div");
+      mark.className = "yk-hask";
+      mark.innerHTML = face();
+      hello = document.createElement("p");
+      hello.className = "yk-greet";
+      hello.textContent = greeting();
+      box.insertBefore(mark, titles[i]);
+      box.insertBefore(hello, titles[i]);
+    }
+  }
+
+  // The Shared page: keys for other devices on the network, with their
+  // limits, ends and usage, and the switch that shares haskone AI there.
+  // It talks to the sharing gateway on this PC (haskone_core::share),
+  // which answers only this PC and the dashboard's own pages.
+  var SHARE_API = "http://127.0.0.1:" + SHARE_PORT + "/haskone/share";
+  var SHARED_PATH = "/shared";
+  var sharedState = null;
+  var sharedError = "";
+  var madeKey = null;
+  var sharedTimer = 0;
+
+  function el(tag, props, children) {
+    var node = document.createElement(tag);
+    if (props) for (var name in props) {
+      if (name === "text") node.textContent = props[name];
+      else if (name === "on") for (var ev in props.on) node.addEventListener(ev, props.on[ev]);
+      else node.setAttribute(name, props[name]);
+    }
+    (children || []).forEach(function (c) { if (c) node.append(c); });
+    return node;
+  }
+  function count(n) { return Number(n || 0).toLocaleString(); }
+  function stamp(seconds) {
+    return seconds ? new Date(seconds * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "—";
+  }
+  function ago(seconds) {
+    if (!seconds) return "Never used";
+    var s = Math.max(0, Date.now() / 1000 - seconds);
+    if (s < 60) return "Just now";
+    if (s < 3600) return Math.floor(s / 60) + " min ago";
+    if (s < 86400) return Math.floor(s / 3600) + " h ago";
+    return Math.floor(s / 86400) + " d ago";
+  }
+
+  function shareCall(method, path, body) {
+    return fetch(SHARE_API + path, {
+      method: method,
+      headers: body ? { "Content-Type": "application/json" } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+    }).then(function (answer) {
+      return answer.json().catch(function () { return {}; }).then(function (data) {
+        if (!answer.ok) throw new Error(data.error && data.error.message || "The request failed (" + answer.status + ").");
+        return data;
+      });
+    }, function () {
+      throw new Error("Sharing is not running. Stop and start the local server in " + PRODUCT + " to turn it on.");
+    });
+  }
+
+  function loadShared() {
+    return shareCall("GET", "").then(function (data) {
+      sharedState = data; sharedError = "";
+    }, function (e) { sharedError = e.message; }).then(drawShared);
+  }
+
+  function meterRow(label, used, most) {
+    var share = most ? Math.min(1, used / most) : 0;
+    return el("div", { class: "yk-meter-row" }, [
+      el("div", { class: "yk-meter-text" }, [
+        el("span", { text: label }),
+        el("span", { text: count(used) + (most ? " / " + count(most) : "") }),
+      ]),
+      most ? el("div", { class: "yk-meter" }, [
+        el("i", { class: share >= 1 ? "full" : "", style: "width:" + (share * 100).toFixed(1) + "%" }),
+      ]) : null,
+    ]);
+  }
+
+  function guestText(key, entry) {
+    var lines = [AI + " on this network, from " + PRODUCT + ".", ""];
+    if (sharedState && sharedState.address) {
+      lines.push("Open: " + sharedState.address + "/#key=" + key, "");
+      lines.push("Or in your own apps (OpenAI-compatible):", "Address: " + sharedState.api, "Key: " + key);
+    } else {
+      lines.push("Key: " + key);
+    }
+    if (entry.expires) lines.push("", "Works until " + stamp(entry.expires) + ".");
+    return lines.join("\n");
+  }
+
+  function copyButton(label, text) {
+    var button = el("button", { type: "button", class: "yk-btn quiet", text: label });
+    button.addEventListener("click", function () {
+      navigator.clipboard.writeText(text).then(function () {
+        button.textContent = "Copied";
+        setTimeout(function () { button.textContent = label; }, 1500);
+      });
+    });
+    return button;
+  }
+
+  function sharingCard() {
+    var s = sharedState;
+    var busyNote = el("p", { class: "yk-note", text: "" });
+    var toggle = el("button", { type: "button", class: "yk-btn" + (s.on ? " quiet" : ""), text: s.on ? "Stop sharing" : "Share on this network" });
+    toggle.addEventListener("click", function () {
+      toggle.disabled = true;
+      if (!s.on && !s.firewall) busyNote.textContent = "Windows is asking for administrator approval…";
+      shareCall("POST", s.on ? "/off" : "/on").then(function (data) {
+        sharedState = data; sharedError = "";
+      }, function (e) { sharedError = e.message; }).then(drawShared);
+    });
+    return el("section", { class: "yk-card" }, [
+      el("div", { class: "yk-card-head" }, [
+        el("div", {}, [
+          el("h2", { text: s.on ? "Shared on this network" : "Not shared" }),
+          el("p", { class: "yk-note", text: s.on
+            ? "Devices on your private network can use " + AI + " with a key from below."
+            : "Only this PC can use " + AI + " now." }),
+        ]),
+        toggle,
+      ]),
+      s.address ? el("div", { class: "yk-address" }, [
+        el("div", {}, [el("span", { class: "yk-label", text: "Page for devices" }), el("code", { text: s.address })]),
+        el("div", {}, [el("span", { class: "yk-label", text: "Address for apps" }), el("code", { text: s.api })]),
+      ]) : el("p", { class: "yk-note", text: "This PC is not on a private network, so there is nothing to share on." }),
+      !s.firewall && !s.on ? el("p", { class: "yk-note", text:
+        "The first time, Windows asks for administrator approval to let devices on private networks reach "
+        + PRODUCT + " on port " + s.port + ". Public networks stay closed." }) : null,
+      busyNote,
+    ]);
+  }
+
+  function newKeyCard() {
+    var name = el("input", { placeholder: "Room 12, Front desk, Alex's laptop…", maxlength: "60", "aria-label": "Name" });
+    var days = el("select", { "aria-label": "Ends" }, [
+      ["0", "Never"], ["1", "In 1 day"], ["3", "In 3 days"], ["7", "In 7 days"], ["30", "In 30 days"], ["90", "In 90 days"],
+    ].map(function (o) { return el("option", { value: o[0], text: o[1] }); }));
+    var requests = el("input", { type: "number", min: "0", placeholder: "No limit", "aria-label": "Requests a day" });
+    var tokens = el("input", { type: "number", min: "0", step: "1000", placeholder: "No limit", "aria-label": "Tokens a day" });
+    var make = el("button", { type: "submit", class: "yk-btn", text: "Make key" });
+    var form = el("form", { class: "yk-form" }, [
+      el("label", {}, [el("span", { class: "yk-label", text: "Name" }), name]),
+      el("label", {}, [el("span", { class: "yk-label", text: "Ends" }), days]),
+      el("label", {}, [el("span", { class: "yk-label", text: "Requests a day" }), requests]),
+      el("label", {}, [el("span", { class: "yk-label", text: "Tokens a day" }), tokens]),
+      make,
+    ]);
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      make.disabled = true;
+      var number = function (input) { var n = parseInt(input.value, 10); return n > 0 ? n : null; };
+      shareCall("POST", "/keys", {
+        name: name.value, days: parseInt(days.value, 10) || null,
+        requestsPerDay: number(requests), tokensPerDay: number(tokens),
+      }).then(function (data) {
+        madeKey = data;
+        return loadShared();
+      }, function (e) { sharedError = e.message; drawShared(); });
+    });
+    var children = [
+      el("h2", { text: "New key" }),
+      el("p", { class: "yk-note", text: "One key per person, room or device: each has its own limits and can be turned off on its own." }),
+      form,
+    ];
+    if (madeKey) {
+      children.push(el("div", { class: "yk-made" }, [
+        el("p", { text: "The key for “" + madeKey.entry.name + "”. It is shown only now: copy it before you leave this page." }),
+        el("code", { text: madeKey.key }),
+        el("div", { class: "yk-actions" }, [
+          copyButton("Copy key", madeKey.key),
+          copyButton("Copy for a guest", guestText(madeKey.key, madeKey.entry)),
+          el("button", { type: "button", class: "yk-btn quiet", text: "Done", on: { click: function () { madeKey = null; drawShared(); } } }),
+        ]),
+      ]));
+    }
+    return el("section", { class: "yk-card" }, children);
+  }
+
+  function keyRow(k) {
+    var ended = k.expires && k.expires * 1000 <= Date.now();
+    var state = k.revoked ? "Off" : ended ? "Ended" : "On";
+    var toggle = el("button", { type: "button", class: "yk-btn quiet small", text: k.revoked ? "Turn on" : "Turn off" });
+    toggle.addEventListener("click", function () {
+      shareCall("POST", "/keys/" + k.id + (k.revoked ? "/restore" : "/revoke")).then(function (data) {
+        sharedState = data;
+      }, function (e) { sharedError = e.message; }).then(drawShared);
+    });
+    var remove = el("button", { type: "button", class: "yk-btn quiet small danger", text: "Delete" });
+    remove.addEventListener("click", function () {
+      if (!window.confirm("Delete the key “" + k.name + "”? Devices that use it stop working.")) return;
+      shareCall("DELETE", "/keys/" + k.id).then(function (data) {
+        sharedState = data;
+      }, function (e) { sharedError = e.message; }).then(drawShared);
+    });
+    var where = k.usage.lastAddress ? " · " + k.usage.lastAddress : "";
+    return el("tr", {}, [
+      el("td", {}, [
+        el("div", { class: "yk-name", text: k.name }),
+        el("div", { class: "yk-sub", text: "…" + k.ends + " · made " + stamp(k.made) }),
+      ]),
+      el("td", {}, [el("span", { class: "yk-pill " + state.toLowerCase(), text: state })]),
+      el("td", { class: "yk-today" }, [
+        meterRow("Requests", k.usage.requestsToday, k.requestsPerDay),
+        meterRow("Tokens", k.usage.tokensToday, k.tokensPerDay),
+      ]),
+      el("td", {}, [
+        el("div", { text: count(k.usage.requests) + " requests" }),
+        el("div", { class: "yk-sub", text: count(k.usage.tokens) + " tokens" }),
+      ]),
+      el("td", {}, [
+        el("div", { text: ago(k.usage.lastSeen) }),
+        el("div", { class: "yk-sub", text: (k.usage.addresses || []).length > 1
+          ? k.usage.addresses.length + " devices" + where : where.replace(" · ", "") }),
+      ]),
+      el("td", { text: k.expires ? stamp(k.expires) : "Never" }),
+      el("td", { class: "yk-row-actions" }, [toggle, remove]),
+    ]);
+  }
+
+  function keysCard() {
+    var keys = sharedState.keys || [];
+    var body = keys.length
+      ? el("div", { class: "yk-table-wrap" }, [el("table", { class: "yk-table" }, [
+          el("thead", {}, [el("tr", {}, ["Name", "State", "Today", "In all", "Last used", "Ends", ""].map(function (h) {
+            return el("th", { text: h });
+          }))]),
+          el("tbody", {}, keys.map(keyRow)),
+        ])])
+      : el("p", { class: "yk-note", text: "No keys yet. Make one above for each person or device." });
+    return el("section", { class: "yk-card" }, [el("h2", { text: "Keys" }), body]);
+  }
+
+  function drawShared() {
+    var page = document.querySelector(".yk-shared");
+    if (!page) return;
+    var children = [
+      el("p", { class: "yk-greet", text: greeting() }),
+      el("h1", { text: "Shared" }),
+      el("p", { class: "yk-note lead", text: "Let people on your network use " + AI
+        + ", each with a key of their own, daily limits and an end date. Your own key never leaves this PC." }),
+    ];
+    if (sharedError) children.push(el("p", { class: "yk-error", role: "alert", text: sharedError }));
+    if (sharedState) children.push(sharingCard(), newKeyCard(), keysCard());
+    page.replaceChildren.apply(page, children);
+  }
+
+  function sharedLink(header) {
+    var hask = header.querySelector('a[href="/playground"]');
+    if (!hask) return;
+    var link = header.querySelector("a.yk-shared-link");
+    var here = window.location.pathname === SHARED_PATH;
+    if (!link) {
+      link = el("a", { href: SHARED_PATH, text: "Shared" });
+      link.classList.add("yk-shared-link");
+      link.addEventListener("click", function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        window.history.pushState(null, "", SHARED_PATH);
+        window.dispatchEvent(new PopStateEvent("popstate"));
+        schedule();
+      });
+      var after = hask.parentElement && hask.parentElement.classList.contains("gap-0.5") ? hask.parentElement : hask;
+      after.after(link);
+    }
+    link.className = "yk-shared-link relative text-sm px-1 py-4 transition-colors "
+      + (here ? "text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-foreground"
+        : "text-muted-foreground hover:text-foreground");
+  }
+
+  function shared() {
+    var header = document.querySelector("header");
+    if (header) sharedLink(header);
+    var main = document.querySelector("main");
+    var page = document.querySelector(".yk-shared");
+    var here = window.location.pathname === SHARED_PATH;
+    if (!here) {
+      if (page) {
+        page.remove();
+        if (main) for (var i = 0; i < main.children.length; i++) main.children[i].style.display = "";
+        clearInterval(sharedTimer);
+        sharedTimer = 0;
+        madeKey = null;
+      }
+      return;
+    }
+    if (!main) return;
+    // The dashboard draws its page for unknown addresses: hidden under ours.
+    for (var j = 0; j < main.children.length; j++) {
+      if (!main.children[j].classList.contains("yk-shared")) main.children[j].style.display = "none";
+    }
+    if (!page) {
+      page = el("div", { class: "yk-shared" });
+      main.append(page);
+      drawShared();
+      loadShared();
+      sharedTimer = setInterval(function () {
+        if (!document.hidden && !madeKey && !document.activeElement.closest(".yk-form")) loadShared();
+      }, 5000);
+      document.title = "Shared · " + NAME;
+    }
+  }
+  window.addEventListener("popstate", function () { schedule(); });
+
+  var queued = false;
+  function update() {
+    queued = false;
+    if (!document.body) return;
+    rename(document.body);
+    logo();
+    premium();
+    setup();
+    avatar();
+    shared();
+    // A header drawn later replaces the corner switch.
+    var corner = document.querySelector(".yk-theme.yk-corner");
+    if (corner && lastShown(document.querySelector("header"))) corner.remove();
+    switcher();
+  }
+  function schedule() {
+    if (!queued) {
+      queued = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
+  apply(choice());
+  dark.addEventListener("change", function () { if (choice() === "system") apply("system"); });
+  window.addEventListener("resize", schedule);
+  new MutationObserver(schedule).observe(document.documentElement, {
+    childList: true, subtree: true, characterData: true,
+  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", schedule);
+  } else {
+    schedule();
+  }
+})();

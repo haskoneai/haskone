@@ -1,0 +1,15 @@
+# phpMyAdmin, the database's web interface, from files.phpmyadmin.net. It
+# runs on the stack's own PHP as the built-in site phpmyadmin.localhost. The
+# SHA-256 values are the ones phpMyAdmin publishes beside each archive
+# (<archive>.sha256).
+id = "phpmyadmin"
+name = "phpMyAdmin"
+kind = "tool"
+exe = "index.php"
+
+[[versions]]
+version = "5.2.3"
+[versions.windows-x64]
+url = "https://files.phpmyadmin.net/phpMyAdmin/5.2.3/phpMyAdmin-5.2.3-all-languages.zip"
+sha256 = "2d2e13c735366d318425c78e4ee2cc8fc648d77faba3ddea2cd516e43885733f"
+entry = "phpMyAdmin-5.2.3-all-languages/index.php"

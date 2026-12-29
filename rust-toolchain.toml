@@ -1,0 +1,6 @@
+# haskone builds with the MSVC toolchain on Windows (the Windows SDK, HLSL
+# shaders and the MSVC runtime). "stable" resolves to the host's triple, so
+# machines whose default toolchain is windows-gnu still build with MSVC here.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

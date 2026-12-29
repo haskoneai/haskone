@@ -1,0 +1,217 @@
+{
+  "badge": "In development",
+  "pill": [
+    "Windows first",
+    "See the roadmap"
+  ],
+  "headline": [
+    "Code, AI and",
+    "your PC in one app"
+  ],
+  "lead": "Run your projects locally, reach your AI models through one address, and see what every program is doing. {product} is a free, open-source app for Windows.",
+  "primary": {
+    "released": "Download for Windows",
+    "soon": "Read the docs"
+  },
+  "secondary": "See what's inside",
+  "tabsLabel": "Pages of the app",
+  "tabs": [
+    {
+      "id": "demo",
+      "label": "Live demo",
+      "alt": "A working demo of the app with made-up readings: click its pages and buttons"
+    },
+    {
+      "id": "localhost",
+      "label": "Localhost",
+      "alt": "The Localhost page: the local servers with their processor and memory use, today's requests, issues, builds and the database"
+    },
+    {
+      "id": "projects",
+      "label": "Builds",
+      "alt": "The Builds tab: each build with its framework, address and PHP version, and a button that opens it in an editor"
+    },
+    {
+      "id": "intelligence",
+      "label": "Intelligence",
+      "alt": "The Intelligence page: the AI programs running on the PC, with their processor, graphics and memory use over the last minute"
+    },
+    {
+      "id": "models",
+      "label": "Models",
+      "alt": "The Models tab: AI models by provider, with a switch for each and how the next one is picked"
+    },
+    {
+      "id": "processes",
+      "label": "Processes",
+      "alt": "The Processes page: every app and process with its processor, memory, disk and network use"
+    }
+  ],
+  "liveLoading": "Loading the demo app…",
+  "statement": {
+    "title": "AI that works on your terms",
+    "body": "Use free tiers, your own keys or models that run on this PC, all through one local address. See which model answered and how many tokens it used, and pause all of it with one button.",
+    "link": "How it works"
+  },
+  "features": {
+    "title": "One app for what used to take five",
+    "lead": "No account and no telemetry. {product} is free and open source.",
+    "items": {
+      "sites": [
+        "Every project gets its own address",
+        "Put a project in the www folder and it opens at its own .test address, with HTTPS once you trust the local certificate. PHP and Node projects run side by side."
+      ],
+      "ai": [
+        "Any model, one address",
+        "Claude Code and other coding tools connect with one click. When a provider is busy or over its limit, the next one answers."
+      ],
+      "monitor": [
+        "See what your PC is doing",
+        "Live processor, memory, disk, network and graphics readings for every process, plus history to look back on."
+      ],
+      "studio": [
+        "Open it in the editor you like",
+        "Every project opens in {product} Studio, VS Code, Cursor, PhpStorm or another editor you have installed."
+      ]
+    }
+  },
+  "inside": {
+    "title": "What's inside",
+    "groups": [
+      {
+        "title": "Localhost",
+        "items": [
+          "Apache or Nginx, with a PHP version per project",
+          "MariaDB or MySQL, with phpMyAdmin",
+          "Node projects and background workers",
+          "Local .test domains and HTTPS",
+          "Servers downloaded and checked for you"
+        ]
+      },
+      {
+        "title": "Intelligence",
+        "items": [
+          "hask, a chat with local and online models",
+          "Local models through llama.cpp",
+          "Free and paid models in one list",
+          "Tokens and sessions of your coding agents",
+          "One button that pauses {product}'s AI"
+        ]
+      },
+      {
+        "title": "PC monitor",
+        "items": [
+          "Processes, services and startup apps",
+          "Live processor, graphics, memory, disk and network charts",
+          "30 days of history by default",
+          "Which program holds a file or a port",
+          "Readings in the tray, on the taskbar and on the desktop"
+        ]
+      }
+    ]
+  },
+  "uses": {
+    "title": "What you can do with it",
+    "items": [
+      [
+        "Move over from Laragon",
+        "Point {product} at your Laragon folder. It reads your sites, ports and workers, and changes nothing there."
+      ],
+      [
+        "Find out why it won't start",
+        "A port in use or a locked file is named, together with the program that holds it and a way to fix it."
+      ],
+      [
+        "Keep AI on your PC",
+        "Download a model inside the app and chat with it. With a local model, your words never leave the computer."
+      ],
+      [
+        "Let your AI tools see the PC",
+        "Turn on PC insights, and Claude Code or another AI client can read processes, performance and history. It is off by default and read-only."
+      ],
+      [
+        "See how much AI you use",
+        "Tokens and requests by model, and the Claude Code and Codex sessions of the last seven days."
+      ],
+      [
+        "Look back at a slowdown",
+        "Pick a moment in the history and see which programs were busiest. The last 30 days are kept by default."
+      ]
+    ]
+  },
+  "download": {
+    "title": "Get {product}",
+    "lead": "Free and open source. No account needed.",
+    "platforms": [
+      [
+        "Windows 10 and 11",
+        "x64 and ARM64",
+        "First release in progress"
+      ],
+      [
+        "Linux",
+        "Planned next",
+        ""
+      ],
+      [
+        "macOS",
+        "Planned later",
+        ""
+      ]
+    ]
+  },
+  "faqTitle": "FAQ",
+  "faqs": [
+    [
+      "what",
+      "What is {product}?",
+      "A Windows app that joins three things: a local web server for your projects, one place for your AI models and tools, and a fast system monitor."
+    ],
+    [
+      "when",
+      "When can I download it?",
+      "There is no release yet. The download page will offer the installer and a portable version as soon as the first one is out."
+    ],
+    [
+      "free",
+      "Is it free?",
+      "Yes. {product} is free software under the AGPL-3.0 license, with every feature included. Online AI models can cost money: their providers bill you directly, and only if you add a paid one."
+    ],
+    [
+      "account",
+      "Do I need an account?",
+      "No. The app works without signing in, and there is no telemetry. AI providers you add may need their own key."
+    ],
+    [
+      "laragon",
+      "Can I switch from Laragon?",
+      "Yes. {product} reads your Laragon folder, sites, ports and workers without changing anything there, and can reuse the PHP, Apache and database builds you already have."
+    ],
+    [
+      "ai",
+      "Does my data go to an AI company?",
+      "Only if you choose a cloud model: then your message goes to that provider. Models you download run on your own PC."
+    ],
+    [
+      "monitoring",
+      "Do I have to use the system monitor?",
+      "No. You choose which monitoring tabs to show, one by one or all at once."
+    ],
+    [
+      "platforms",
+      "Will it run on macOS and Linux?",
+      "Windows comes first. Linux and macOS are planned after it."
+    ]
+  ],
+  "closing": {
+    "title": "Your next project starts here",
+    "body": "Read how it works while the first release takes shape.",
+    "released": "Free, open source, and ready in a few minutes."
+  },
+  "stage": {
+    "busy": "Cloud model · busy",
+    "answers": "On this PC · answers",
+    "memory": "Memory",
+    "open": "Open in"
+  }
+}
