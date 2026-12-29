@@ -2,7 +2,7 @@
   "sections": {
     "language": "語言與外觀",
     "startup": "啟動與背景",
-    "monitoring": "電腦監控",
+    "monitoring": "系統監控",
     "hotkey": "快速鍵",
     "privilege": "權限",
     "motion": "動畫",
@@ -37,7 +37,7 @@
     "top": "頂部"
   },
   "monitoring": {
-    "title": "電腦監控",
+    "title": "系統監控",
     "desc": "顯示或全部隱藏監控這台電腦的索引標籤。Localhost 與智慧一律保留。指向已隱藏索引標籤的連結仍可開啟它。",
     "processes": "執行中的程式及其使用量，並可結束程式。",
     "performance": "處理器、記憶體、磁碟、網路與顯示卡的即時圖表。",

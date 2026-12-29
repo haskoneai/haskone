@@ -2,7 +2,7 @@
   "sections": {
     "language": "언어 및 모양",
     "startup": "시작 및 시스템 트레이",
-    "monitoring": "PC 모니터링",
+    "monitoring": "시스템 모니터",
     "hotkey": "바로 가기 키",
     "privilege": "권한",
     "motion": "애니메이션",
@@ -59,7 +59,7 @@
     "top": "상단"
   },
   "monitoring": {
-    "title": "PC 모니터링",
+    "title": "시스템 모니터",
     "desc": "이 PC를 살펴보는 탭을 표시하거나 모두 숨깁니다. Localhost와 인텔리전스는 항상 남아 있습니다. 숨긴 탭으로 가는 링크는 계속 열립니다.",
     "processes": "실행 중인 프로그램과 사용량을 보고 프로그램을 끝냅니다.",
     "performance": "프로세서, 메모리, 디스크, 네트워크, 그래픽의 실시간 차트입니다.",

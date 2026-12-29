@@ -1,4 +1,4 @@
-//! PC monitoring: one switch over the pages that watch the PC, and one for
+//! System monitor: one switch over the pages that watch the PC, and one for
 //! each of them (`argus_view_logic::page_tabs`). They show and hide tabs;
 //! recording, rules and alerts have settings of their own and go on. Labs,
 //! last, shows the features still in progress: the Devices page and the AI

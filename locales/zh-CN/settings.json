@@ -2,7 +2,7 @@
   "sections": {
     "language": "语言与外观",
     "startup": "启动与后台",
-    "monitoring": "电脑监控",
+    "monitoring": "系统监控",
     "hotkey": "快捷键",
     "privilege": "权限",
     "motion": "动画",
@@ -59,7 +59,7 @@
     "top": "顶部"
   },
   "monitoring": {
-    "title": "电脑监控",
+    "title": "系统监控",
     "desc": "显示或全部隐藏监控这台电脑的标签页。Localhost 与智能始终保留。指向已隐藏标签页的链接仍可打开它。",
     "processes": "正在运行的程序及其占用，并可结束程序。",
     "performance": "处理器、内存、磁盘、网络与显卡的实时图表。",

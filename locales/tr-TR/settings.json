@@ -2,7 +2,7 @@
   "sections": {
     "language": "Dil ve görünüm",
     "startup": "Başlangıç ve sistem tepsisi",
-    "monitoring": "Bilgisayar izleme",
+    "monitoring": "Sistem izleyicisi",
     "hotkey": "Klavye kısayolları",
     "privilege": "İzinler",
     "motion": "Animasyonlar",
@@ -59,7 +59,7 @@
     "top": "Üst"
   },
   "monitoring": {
-    "title": "Bilgisayar izleme",
+    "title": "Sistem izleyicisi",
     "desc": "Bu bilgisayarı izleyen sekmeleri gösterir veya hepsini gizler. Localhost ve Zekâ her zaman kalır. Gizli bir sekmeye giden bağlantı onu yine açar.",
     "processes": "Çalışan programlar, kullandıkları kaynaklar ve sonlandırılmaları.",
     "performance": "İşlemci, bellek, disk, ağ ve ekran kartının canlı grafikleri.",

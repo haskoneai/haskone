@@ -1,5 +1,5 @@
 //! Which pages the navigation shows: the pages that watch the PC can be
-//! hidden one by one, or all together with the PC monitoring switch.
+//! hidden one by one, or all together with the System monitor switch.
 //!
 //! Hiding a page only takes its tab away. Something that leads to a hidden
 //! page (a link, a notification) still opens it, and its tab stays while it

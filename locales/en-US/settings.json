@@ -2,7 +2,7 @@
   "sections": {
     "language": "Language and appearance",
     "startup": "Startup and tray",
-    "monitoring": "PC monitoring",
+    "monitoring": "System monitor",
     "hotkey": "Keyboard shortcuts",
     "privilege": "Permissions",
     "motion": "Animations",
@@ -59,7 +59,7 @@
     "top": "Top"
   },
   "monitoring": {
-    "title": "PC monitoring",
+    "title": "System monitor",
     "desc": "Shows the tabs that watch this PC, or hides them all. Localhost and Intelligence always stay. A link to a hidden tab still opens it.",
     "processes": "Running programs, what they use, and ending them.",
     "performance": "Live charts of the processor, memory, disks, network and graphics.",

@@ -1,6 +1,6 @@
-# PC monitoring
+# System monitor
 
-This page describes the **PC monitoring** section on the Settings page: the switches that show or hide the tabs that watch this PC.
+This page describes the **System monitor** section on the Settings page: the switches that show or hide the tabs that watch this PC.
 
 ## Switches
 
@@ -8,7 +8,7 @@ The switches, their state in a new installation and what each tab shows:
 
 | Setting | New installation | What the tab shows |
 | --- | --- | --- |
-| PC monitoring | On | Shows the tabs switched on below, or hides them all. Also in the page bar's **⋯** menu |
+| System monitor | On | Shows the tabs switched on below, or hides them all. Also in the page bar's **⋯** menu |
 | Processes | Off | Running programs, what they use, and ending them; see [Processes](../processes.md) |
 | Performance | On | Live charts of the processor, memory, disks, network and graphics; see [Performance](../performance.md) |
 | Services | Off | Windows services; see [Services](../services.md#services-page) |
@@ -18,7 +18,7 @@ The switches, their state in a new installation and what each tab shows:
 
 An installation in use from before these switches keeps every tab. Localhost, Intelligence, Components, Settings and About always stay.
 
-- Turning **PC monitoring** off keeps your choice of tabs for when you turn it on again. If no tab was chosen, Performance and Timeline come on.
+- Turning **System monitor** off keeps your choice of tabs for when you turn it on again. If no tab was chosen, Performance and Timeline come on.
 - Hiding the tab you are on takes you to the page set in [Open on](startup.md).
 - Whatever leads to a hidden tab still opens it, such as **Show in Processes**, a notification, or Ctrl+F on a page without a search box. Its tab stays until you leave it.
 - Ctrl+1 to Ctrl+9, Ctrl+0 and Ctrl+Tab count only the tabs shown.

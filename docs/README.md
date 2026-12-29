@@ -25,7 +25,7 @@ haskone is a fork of [Argus](https://github.com/Ray-lea/Argus); most of these pa
 - [Settings](guide/settings.md): layout, search, general behavior, and importing or exporting settings
   - [Language and appearance](guide/settings/appearance.md): display language, regional format, theme, navigation bar, UI scaling, and Processes page display
   - [Startup and background](guide/settings/startup.md): launch at sign-in, the page it opens on, system tray, and Components entry
-  - [PC monitoring](guide/settings/monitoring.md): showing and hiding the tabs that watch this PC
+  - [System monitor](guide/settings/monitoring.md): showing and hiding the tabs that watch this PC
   - [Keyboard shortcuts](guide/settings/shortcuts.md): changing and disabling global shortcuts, key combination rules, and conflict notices
   - [Permissions](guide/settings/permissions.md): running as administrator, program folder permissions, and the privileged service
   - [Kernel sensors](guide/settings/kernel-sensors.md): setting up and upgrading the PawnIO driver, troubleshooting, readings, and turning off

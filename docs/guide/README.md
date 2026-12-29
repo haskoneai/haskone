@@ -97,7 +97,7 @@ The portable version shows a one-time notice about edition differences and downl
 
 ## Pages
 
-The navigation bar lists the following pages in order. A new installation shows Welcome, Performance, Localhost, Intelligence, Timeline, Components, Settings and About; Processes, Services, Startup and Connections are switched on in [PC monitoring](settings/monitoring.md). An installation in use from before these switches keeps every tab. The shortcuts count the tabs shown; the table gives them with every tab on:
+The navigation bar lists the following pages in order. A new installation shows Welcome, Performance, Localhost, Intelligence, Timeline, Components, Settings and About; Processes, Services, Startup and Connections are switched on in [System monitor](settings/monitoring.md). An installation in use from before these switches keeps every tab. The shortcuts count the tabs shown; the table gives them with every tab on:
 
 | Page | Shortcut | Contents |
 | --- | --- | --- |

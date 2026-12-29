@@ -2,7 +2,7 @@
   "sections": {
     "language": "Langue et apparence",
     "startup": "Démarrage et zone de notification",
-    "monitoring": "Surveillance du PC",
+    "monitoring": "Moniteur système",
     "hotkey": "Raccourcis clavier",
     "privilege": "Autorisations",
     "motion": "Animations",
@@ -59,7 +59,7 @@
     "top": "En haut"
   },
   "monitoring": {
-    "title": "Surveillance du PC",
+    "title": "Moniteur système",
     "desc": "Affiche les onglets qui surveillent ce PC, ou les masque tous. Localhost et Intelligence restent toujours. Un lien vers un onglet masqué l’ouvre quand même.",
     "processes": "Programmes en cours, leur consommation et leur arrêt.",
     "performance": "Graphiques en direct du processeur, de la mémoire, des disques, du réseau et de la carte graphique.",

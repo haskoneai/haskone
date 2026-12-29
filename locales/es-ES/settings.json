@@ -2,7 +2,7 @@
   "sections": {
     "language": "Idioma y apariencia",
     "startup": "Inicio y bandeja",
-    "monitoring": "Supervisión del PC",
+    "monitoring": "Monitor del sistema",
     "hotkey": "Atajos de teclado",
     "privilege": "Permisos",
     "motion": "Animaciones",
@@ -59,7 +59,7 @@
     "top": "Superior"
   },
   "monitoring": {
-    "title": "Supervisión del PC",
+    "title": "Monitor del sistema",
     "desc": "Muestra las pestañas que supervisan este PC o las oculta todas. Localhost e Inteligencia siempre permanecen. Un enlace a una pestaña oculta la sigue abriendo.",
     "processes": "Programas en ejecución, lo que consumen y cómo finalizarlos.",
     "performance": "Gráficos en directo del procesador, la memoria, los discos, la red y la tarjeta gráfica.",

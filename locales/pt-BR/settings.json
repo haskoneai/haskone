@@ -2,7 +2,7 @@
   "sections": {
     "language": "Idioma e aparência",
     "startup": "Inicialização e bandeja",
-    "monitoring": "Monitoramento do PC",
+    "monitoring": "Monitor do sistema",
     "hotkey": "Atalhos de teclado",
     "privilege": "Permissões",
     "motion": "Animações",
@@ -59,7 +59,7 @@
     "top": "Superior"
   },
   "monitoring": {
-    "title": "Monitoramento do PC",
+    "title": "Monitor do sistema",
     "desc": "Mostra as guias que monitoram este PC ou oculta todas. Localhost e Inteligência sempre permanecem. Um link para uma guia oculta ainda a abre.",
     "processes": "Programas em execução, o que consomem e como encerrá-los.",
     "performance": "Gráficos ao vivo do processador, da memória, dos discos, da rede e da placa de vídeo.",

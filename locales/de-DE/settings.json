@@ -2,7 +2,7 @@
   "sections": {
     "language": "Sprache und Aussehen",
     "startup": "Autostart und Infobereich",
-    "monitoring": "PC-Überwachung",
+    "monitoring": "Systemmonitor",
     "hotkey": "Tastenkombinationen",
     "privilege": "Berechtigungen",
     "motion": "Animationen",
@@ -59,7 +59,7 @@
     "top": "Oben"
   },
   "monitoring": {
-    "title": "PC-Überwachung",
+    "title": "Systemmonitor",
     "desc": "Zeigt die Tabs, die diesen PC überwachen, oder blendet alle aus. Localhost und Intelligenz bleiben immer. Ein Link zu einem ausgeblendeten Tab öffnet ihn weiterhin.",
     "processes": "Laufende Programme, ihr Verbrauch und das Beenden.",
     "performance": "Live-Diagramme für Prozessor, Arbeitsspeicher, Datenträger, Netzwerk und Grafik.",

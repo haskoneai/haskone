@@ -45,7 +45,7 @@ The window is divided into four areas from top to bottom:
 | Page area | Content of the active page; the page bar holds page-specific controls and the **More actions** menu |
 | Status bar | Version number, system counters, refresh controls, and permission indicator |
 
-haskone opens on the [Welcome](../guide/README.md#welcome) page. A new installation shows Welcome, Performance, Localhost, Intelligence and Timeline; switch on Processes, Services, Startup and Connections under **Settings → PC monitoring** (see [PC monitoring](../guide/settings/monitoring.md)). Press Ctrl+1 through Ctrl+9, or Ctrl+0 for the tenth, to jump directly to a tab, counting the ones shown, or press Ctrl+Tab and Ctrl+Shift+Tab to cycle forward and backward. See [Window layout](../guide/README.md#window-layout) for details on each area.
+haskone opens on the [Welcome](../guide/README.md#welcome) page. A new installation shows Welcome, Performance, Localhost, Intelligence and Timeline; switch on Processes, Services, Startup and Connections under **Settings → System monitor** (see [System monitor](../guide/settings/monitoring.md)). Press Ctrl+1 through Ctrl+9, or Ctrl+0 for the tenth, to jump directly to a tab, counting the ones shown, or press Ctrl+Tab and Ctrl+Shift+Tab to cycle forward and backward. See [Window layout](../guide/README.md#window-layout) for details on each area.
 
 ## 4. Inspect and end processes
 
@@ -56,7 +56,7 @@ The Processes page lists running programs and their resource usage.
 
 Follow these steps to find and end a process:
 
-1. Switch on **Processes** under **Settings → PC monitoring** if its tab is not shown, then open the **Processes** page.
+1. Switch on **Processes** under **Settings → System monitor** if its tab is not shown, then open the **Processes** page.
 2. Press Ctrl+F and type the program's name to search.
 3. Select the target process and press Enter to view its details.
 4. Press Delete or Alt+E to end the process, then confirm in the dialog.
