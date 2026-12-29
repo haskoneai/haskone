@@ -5,10 +5,10 @@
     "Zur Roadmap"
   ],
   "headline": [
-    "Projekte, KI und",
-    "Ihr PC in einer App"
+    "Ein schneller lokaler Server",
+    "für jedes Projekt"
   ],
-  "lead": "Betreiben Sie Ihre Projekte lokal, erreichen Sie Ihre KI-Modelle über eine Adresse und sehen Sie, was jedes Programm tut. {product} ist eine kostenlose Open-Source-App für Windows.",
+  "lead": "Apache oder Nginx, PHP und MariaDB oder MySQL mit einem Klick. Jedes Projekt bekommt seine eigene .test-Adresse, und wenn etwas nicht startet, sagt {product} Ihnen, warum. Kostenlos und Open Source.",
   "primary": {
     "released": "Für Windows herunterladen",
     "soon": "Dokumentation lesen"
@@ -37,11 +37,6 @@
       "alt": "Die Seite „Intelligenz“: die auf dem PC laufenden KI-Programme mit Prozessor-, Grafik- und Speichernutzung der letzten Minute"
     },
     {
-      "id": "models",
-      "label": "Modelle",
-      "alt": "Der Tab „Modelle“: KI-Modelle nach Anbieter, jeweils mit Schalter, und wie das nächste ausgewählt wird"
-    },
-    {
       "id": "processes",
       "label": "Prozesse",
       "alt": "Die Seite „Prozesse“: jede App und jeder Prozess mit Prozessor-, Speicher-, Datenträger- und Netzwerknutzung"
@@ -49,8 +44,8 @@
   ],
   "liveLoading": "Demo-App wird geladen …",
   "statement": {
-    "title": "KI nach Ihren Regeln",
-    "body": "Nutzen Sie kostenlose Kontingente, eigene Schlüssel oder Modelle, die auf diesem PC laufen, alles über eine lokale Adresse. Sehen Sie, welches Modell geantwortet und wie viele Tokens es verbraucht hat, und pausieren Sie alles mit einem Klick.",
+    "title": "Seiten, die einfach starten",
+    "body": "Legen Sie ein Projekt in den Ordner www, und es öffnet sich unter seiner eigenen Adresse. Ist ein Port belegt oder eine Datei gesperrt, nennt {product} das Programm, das sie hält, und schlägt eine Lösung vor. Sie kommen von Laragon? Ihre Seiten, Ports und Hintergrunddienste kommen mit.",
     "link": "So funktioniert es"
   },
   "features": {
@@ -62,8 +57,8 @@
         "Legen Sie ein Projekt in den Ordner www, und es öffnet sich unter einer eigenen .test-Adresse, mit HTTPS, sobald Sie dem lokalen Zertifikat vertrauen. PHP- und Node-Projekte laufen nebeneinander."
       ],
       "ai": [
-        "Jedes Modell, eine Adresse",
-        "Claude Code und andere Coding-Tools verbinden sich mit einem Klick. Ist ein Anbieter ausgelastet oder sein Limit erreicht, antwortet der nächste."
+        "Mit KI auf Ihrem PC chatten",
+        "Fragen Sie {aiName} zu Ihren Projekten, mit einem Modell auf diesem PC oder online. Mehrere Anbieter über eine Adresse zu nutzen, finden Sie unter Labs."
       ],
       "monitor": [
         "Sehen, was Ihr PC tut",
@@ -93,7 +88,7 @@
         "items": [
           "hask, ein Chat mit lokalen und Online-Modellen",
           "Lokale Modelle über llama.cpp",
-          "Kostenlose und kostenpflichtige Modelle in einer Liste",
+          "Routing und Schlüssel für viele Anbieter, unter Labs",
           "Tokens und Sitzungen Ihrer Coding-Agenten",
           "Eine Schaltfläche, die die KI von {product} pausiert"
         ]
@@ -171,7 +166,7 @@
     [
       "what",
       "Was ist {product}?",
-      "Eine Windows-App, die drei Dinge verbindet: einen lokalen Webserver für Ihre Projekte, einen Ort für Ihre KI-Modelle und -Tools und einen schnellen Systemmonitor."
+      "Ein lokaler Webserver: Apache oder Nginx, PHP und MariaDB oder MySQL, mit einer .test-Adresse für jedes Projekt. Dazu kommen ein schneller Systemmonitor und KI-Werkzeuge, die Sie einschalten können."
     ],
     [
       "when",

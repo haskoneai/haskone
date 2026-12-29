@@ -19,8 +19,6 @@ import intelligenceDark from "@/images/landing/intelligence-dark.webp";
 import intelligenceLight from "@/images/landing/intelligence-light.webp";
 import localhostDark from "@/images/landing/localhost-dark.webp";
 import localhostLight from "@/images/landing/localhost-light.webp";
-import modelsDark from "@/images/landing/models-dark.webp";
-import modelsLight from "@/images/landing/models-light.webp";
 import processesDark from "@/images/landing/processes-dark.webp";
 import processesLight from "@/images/landing/processes-light.webp";
 import projectsDark from "@/images/landing/projects-dark.webp";
@@ -40,7 +38,6 @@ const pictures: Record<string, [StaticImageData, StaticImageData]> = {
   localhost: [localhostLight, localhostDark],
   intelligence: [intelligenceLight, intelligenceDark],
   projects: [projectsLight, projectsDark],
-  models: [modelsLight, modelsDark],
   processes: [processesLight, processesDark],
 };
 const shotsFor = (t: LandingWords): HeroShot[] =>
@@ -180,12 +177,12 @@ export function Landing({ lang }: { lang: Language }) {
           <HeroTabs label={t.tabsLabel} name={brand.productName} logo={brandLogo} shots={shotsFor(t)} live={hero === "live"} wait={t.liveLoading} />
         </section>
 
-        <section className="ld-wide" id="intelligence" aria-labelledby="statement-title">
+        <section className="ld-wide" id="local-server" aria-labelledby="statement-title">
           <div className="ld-statement">
             <div>
               <h2 id="statement-title">{t.statement.title}</h2>
               <p>{words(t.statement.body)}</p>
-              <SiteLink lang={lang} className="text-link" href={docsBaseFor(lang) + "guide/ai/"}>
+              <SiteLink lang={lang} className="text-link" href={docsBaseFor(lang) + "guide/dev-stack/"}>
                 {t.statement.link}
                 <Icon name="arrow" size={14} />
               </SiteLink>

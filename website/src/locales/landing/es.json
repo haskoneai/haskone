@@ -5,10 +5,10 @@
     "Ver la hoja de ruta"
   ],
   "headline": [
-    "Proyectos, IA y",
-    "su PC en una app"
+    "Un servidor local rápido",
+    "para cada proyecto"
   ],
-  "lead": "Ejecute sus proyectos en local, acceda a sus modelos de IA desde una sola dirección y vea qué hace cada programa. {product} es una aplicación gratuita y de código abierto para Windows.",
+  "lead": "Apache o Nginx, PHP y MariaDB o MySQL con un clic. Cada proyecto tiene su propia dirección .test y, si algo no arranca, {product} le dice por qué. Gratis y de código abierto.",
   "primary": {
     "released": "Descargar para Windows",
     "soon": "Leer la documentación"
@@ -37,11 +37,6 @@
       "alt": "La página Inteligencia: los programas de IA en ejecución en el PC, con su uso de procesador, gráficos y memoria en el último minuto"
     },
     {
-      "id": "models",
-      "label": "Modelos",
-      "alt": "La pestaña Modelos: modelos de IA por proveedor, con un interruptor para cada uno y cómo se elige el siguiente"
-    },
-    {
       "id": "processes",
       "label": "Procesos",
       "alt": "La página Procesos: cada aplicación y proceso con su uso de procesador, memoria, disco y red"
@@ -49,8 +44,8 @@
   ],
   "liveLoading": "Cargando la aplicación de demostración…",
   "statement": {
-    "title": "La IA, a su manera",
-    "body": "Use planes gratuitos, sus propias claves o modelos que se ejecutan en este PC, todo desde una única dirección local. Vea qué modelo respondió y cuántos tokens usó, y páuselo todo con un botón.",
+    "title": "Sitios que simplemente arrancan",
+    "body": "Ponga un proyecto en la carpeta www y se abre en su propia dirección. Si un puerto está ocupado o un archivo bloqueado, {product} nombra el programa que lo retiene y propone una solución. ¿Viene de Laragon? Sus sitios, puertos y procesos de fondo le acompañan.",
     "link": "Cómo funciona"
   },
   "features": {
@@ -62,8 +57,8 @@
         "Ponga un proyecto en la carpeta www y se abrirá en su propia dirección .test, con HTTPS en cuanto confíe en el certificado local. Los proyectos PHP y Node funcionan a la vez."
       ],
       "ai": [
-        "Cualquier modelo, una dirección",
-        "Claude Code y otras herramientas de programación se conectan con un clic. Si un proveedor está ocupado o ha superado su límite, responde el siguiente."
+        "Hable con la IA en su PC",
+        "Pregunte a {aiName} por sus proyectos, con un modelo que se ejecuta en este PC o en línea. Usar varios proveedores a través de una sola dirección está en Labs."
       ],
       "monitor": [
         "Vea qué hace su PC",
@@ -93,7 +88,7 @@
         "items": [
           "hask, un chat con modelos locales y en línea",
           "Modelos locales mediante llama.cpp",
-          "Modelos gratuitos y de pago en una sola lista",
+          "Enrutamiento y claves para muchos proveedores, en Labs",
           "Tokens y sesiones de sus agentes de programación",
           "Un botón que pausa la IA de {product}"
         ]
@@ -171,7 +166,7 @@
     [
       "what",
       "¿Qué es {product}?",
-      "Una aplicación para Windows que reúne tres cosas: un servidor web local para sus proyectos, un lugar para sus modelos y herramientas de IA y un monitor del sistema rápido."
+      "Un servidor web local: Apache o Nginx, PHP y MariaDB o MySQL, con una dirección .test para cada proyecto. También incluye un monitor del sistema rápido y herramientas de IA que puede activar."
     ],
     [
       "when",

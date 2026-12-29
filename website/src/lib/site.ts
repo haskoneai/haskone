@@ -167,16 +167,16 @@ export const text = withLanguages({
 // What the product is: the home page's head tags and lead, the structured data and llms.txt.
 export const about = withLanguages({
   zh: {
-    title: "{product} · Windows 本地网站服务器、AI 与电脑监控",
+    title: "{product} · 快速的本地网站服务器",
     description:
-      "免费开源的 Windows 应用：为本地网站运行 Apache 或 Nginx、PHP 与 MariaDB，使用任何 AI 模型，并看清电脑上每个进程在做什么。",
-    lead: "{product} 把本地 Web 开发环境、AI 模型与工具的统一入口，以及快速的任务管理器合为一体。网站服务器、PHP 与数据库一键启动，启动失败时直接告诉你原因；进程、性能与历史一目了然。",
+      "免费开源的本地服务器：Apache 或 Nginx、PHP 与 MariaDB 或 MySQL，每个项目一个 .test 地址，并内置电脑监控。先支持 Windows，其他系统随后推出。",
+    lead: "{product} 是一个快速的本地 Web 开发环境。网站服务器、PHP 与数据库一键启动，每个项目都有自己的地址，启动失败时直接告诉你原因。内置的任务管理器让进程、性能与历史一目了然。",
   },
   en: {
-    title: "{product} · Local web server, AI and PC monitor for Windows",
+    title: "{product} · Fast local web server",
     description:
-      "Free, open-source Windows app: run Apache or Nginx, PHP and MariaDB for your local sites, use any AI model, and see what every process on your PC does.",
-    lead: "{product} joins a local web development environment, one place for AI models and tools, and a fast task manager. Start the web server, PHP and the database with one click and learn why when something will not start; see processes, performance and their history at a glance.",
+      "Free, open-source local server: Apache or Nginx, PHP and MariaDB or MySQL, a .test address for every project, and a built-in PC monitor. Windows first, more systems to follow.",
+    lead: "{product} is a fast local web development environment. Start the web server, PHP and the database with one click, give every project its own address, and learn why when something will not start. A built-in task manager shows processes, performance and their history.",
   },
 });
 export const jsonLd = (data: unknown) =>

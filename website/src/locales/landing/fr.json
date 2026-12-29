@@ -5,10 +5,10 @@
     "Voir la feuille de route"
   ],
   "headline": [
-    "Projets, IA et",
-    "votre PC en une app"
+    "Un serveur local rapide",
+    "pour chaque projet"
   ],
-  "lead": "Faites tourner vos projets en local, accédez à vos modèles d’IA par une seule adresse et voyez ce que fait chaque programme. {product} est une application Windows gratuite et open source.",
+  "lead": "Apache ou Nginx, PHP et MariaDB ou MySQL en un clic. Chaque projet a sa propre adresse .test et, si quelque chose ne démarre pas, {product} vous dit pourquoi. Gratuit et open source.",
   "primary": {
     "released": "Télécharger pour Windows",
     "soon": "Lire la documentation"
@@ -37,11 +37,6 @@
       "alt": "La page Intelligence : les programmes d’IA en cours d’exécution sur le PC, avec leur utilisation du processeur, de la carte graphique et de la mémoire sur la dernière minute"
     },
     {
-      "id": "models",
-      "label": "Modèles",
-      "alt": "L’onglet Modèles : les modèles d’IA par fournisseur, avec un interrupteur pour chacun et la façon dont le suivant est choisi"
-    },
-    {
       "id": "processes",
       "label": "Processus",
       "alt": "La page Processus : chaque application et processus avec son utilisation du processeur, de la mémoire, du disque et du réseau"
@@ -49,8 +44,8 @@
   ],
   "liveLoading": "Chargement de l’application de démonstration…",
   "statement": {
-    "title": "L’IA à vos conditions",
-    "body": "Utilisez des offres gratuites, vos propres clés ou des modèles qui tournent sur ce PC, le tout via une seule adresse locale. Voyez quel modèle a répondu et combien de jetons il a utilisés, et mettez tout en pause d’un seul bouton.",
+    "title": "Des sites qui démarrent, tout simplement",
+    "body": "Placez un projet dans le dossier www et il s’ouvre à sa propre adresse. Si un port est pris ou un fichier verrouillé, {product} nomme le programme qui le retient et propose une solution. Vous venez de Laragon ? Vos sites, ports et tâches de fond vous suivent.",
     "link": "Comment ça marche"
   },
   "features": {
@@ -62,8 +57,8 @@
         "Placez un projet dans le dossier www et il s’ouvre à sa propre adresse .test, en HTTPS dès que vous approuvez le certificat local. Les projets PHP et Node fonctionnent côte à côte."
       ],
       "ai": [
-        "Tous les modèles, une adresse",
-        "Claude Code et d’autres outils de programmation se connectent en un clic. Quand un fournisseur est occupé ou a atteint sa limite, le suivant répond."
+        "Discutez avec l’IA sur votre PC",
+        "Interrogez {aiName} sur vos projets, avec un modèle qui tourne sur ce PC ou en ligne. Faire passer plusieurs fournisseurs par une seule adresse se trouve dans Labs."
       ],
       "monitor": [
         "Voyez ce que fait votre PC",
@@ -93,7 +88,7 @@
         "items": [
           "hask, une discussion avec des modèles locaux et en ligne",
           "Modèles locaux avec llama.cpp",
-          "Modèles gratuits et payants dans une seule liste",
+          "Routage et clés pour de nombreux fournisseurs, dans Labs",
           "Jetons et sessions de vos agents de code",
           "Un bouton qui met en pause l’IA de {product}"
         ]
@@ -171,7 +166,7 @@
     [
       "what",
       "Qu’est-ce que {product} ?",
-      "Une application Windows qui réunit trois choses : un serveur web local pour vos projets, un seul endroit pour vos modèles et outils d’IA, et un moniteur système rapide."
+      "Un serveur web local : Apache ou Nginx, PHP et MariaDB ou MySQL, avec une adresse .test pour chaque projet. Il comprend aussi un moniteur système rapide et des outils d’IA que vous pouvez activer."
     ],
     [
       "when",

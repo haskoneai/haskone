@@ -5,10 +5,10 @@
     "See the roadmap"
   ],
   "headline": [
-    "Code, AI and",
-    "your PC in one app"
+    "A fast local server",
+    "for every project"
   ],
-  "lead": "Run your projects locally, reach your AI models through one address, and see what every program is doing. {product} is a free, open-source app for Windows.",
+  "lead": "Apache or Nginx, PHP and MariaDB or MySQL with one click. Every project gets its own .test address, and when something won't start, {product} tells you why. Free and open source.",
   "primary": {
     "released": "Download for Windows",
     "soon": "Read the docs"
@@ -37,11 +37,6 @@
       "alt": "The Intelligence page: the AI programs running on the PC, with their processor, graphics and memory use over the last minute"
     },
     {
-      "id": "models",
-      "label": "Models",
-      "alt": "The Models tab: AI models by provider, with a switch for each and how the next one is picked"
-    },
-    {
       "id": "processes",
       "label": "Processes",
       "alt": "The Processes page: every app and process with its processor, memory, disk and network use"
@@ -49,8 +44,8 @@
   ],
   "liveLoading": "Loading the demo app…",
   "statement": {
-    "title": "AI that works on your terms",
-    "body": "Use free tiers, your own keys or models that run on this PC, all through one local address. See which model answered and how many tokens it used, and pause all of it with one button.",
+    "title": "Sites that just start",
+    "body": "Put a project in the www folder and it opens at its own address. When a port is taken or a file is locked, {product} names the program that holds it and offers a fix. Coming from Laragon? Your sites, ports and workers come along.",
     "link": "How it works"
   },
   "features": {
@@ -62,8 +57,8 @@
         "Put a project in the www folder and it opens at its own .test address, with HTTPS once you trust the local certificate. PHP and Node projects run side by side."
       ],
       "ai": [
-        "Any model, one address",
-        "Claude Code and other coding tools connect with one click. When a provider is busy or over its limit, the next one answers."
+        "Chat with AI on your PC",
+        "Ask {aiName} about your projects, with a model that runs on this PC or online. Sending several providers through one address is in Labs."
       ],
       "monitor": [
         "See what your PC is doing",
@@ -93,7 +88,7 @@
         "items": [
           "hask, a chat with local and online models",
           "Local models through llama.cpp",
-          "Free and paid models in one list",
+          "Routing and keys for many providers, in Labs",
           "Tokens and sessions of your coding agents",
           "One button that pauses {product}'s AI"
         ]
@@ -165,7 +160,7 @@
     [
       "what",
       "What is {product}?",
-      "A Windows app that joins three things: a local web server for your projects, one place for your AI models and tools, and a fast system monitor."
+      "A local web server: Apache or Nginx, PHP and MariaDB or MySQL, with a .test address for every project. It also has a fast system monitor, and AI tools you can turn on."
     ],
     [
       "when",

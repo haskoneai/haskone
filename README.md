@@ -4,7 +4,7 @@
 
 # haskone
 
-**A fast local server for Windows, with a task manager and AI built in**
+**A fast local server, with a task manager and AI built in**
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">

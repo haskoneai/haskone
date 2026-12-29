@@ -5,10 +5,10 @@
     "Yol haritasına bakın"
   ],
   "headline": [
-    "Projeler, yapay zekâ ve",
-    "bilgisayarınız tek uygulamada"
+    "Her proje için",
+    "hızlı bir yerel sunucu"
   ],
-  "lead": "Projelerinizi yerelde çalıştırın, yapay zekâ modellerinize tek adresten erişin ve her programın ne yaptığını görün. {product}, Windows için ücretsiz ve açık kaynaklı bir uygulamadır.",
+  "lead": "Tek tıkla Apache veya Nginx, PHP ve MariaDB veya MySQL. Her projenin kendi .test adresi olur ve bir şey başlamazsa {product} nedenini söyler. Ücretsiz ve açık kaynak.",
   "primary": {
     "released": "Windows için indir",
     "soon": "Belgeleri okuyun"
@@ -37,11 +37,6 @@
       "alt": "Zekâ sayfası: bilgisayarda çalışan yapay zekâ programları ve son bir dakikadaki işlemci, grafik ve bellek kullanımları"
     },
     {
-      "id": "models",
-      "label": "Modeller",
-      "alt": "Modeller sekmesi: sağlayıcıya göre yapay zekâ modelleri, her biri için bir anahtar ve sıradakinin nasıl seçildiği"
-    },
-    {
       "id": "processes",
       "label": "İşlemler",
       "alt": "İşlemler sayfası: her uygulama ve işlemin işlemci, bellek, disk ve ağ kullanımı"
@@ -49,8 +44,8 @@
   ],
   "liveLoading": "Demo uygulaması yükleniyor…",
   "statement": {
-    "title": "Yapay zekâ, sizin kurallarınızla",
-    "body": "Ücretsiz kotaları, kendi anahtarlarınızı veya bu bilgisayarda çalışan modelleri tek bir yerel adresten kullanın. Hangi modelin yanıt verdiğini ve kaç token kullandığını görün, hepsini tek düğmeyle duraklatın.",
+    "title": "Hemen çalışan siteler",
+    "body": "Bir projeyi www klasörüne koyun, kendi adresinde açılsın. Bir bağlantı noktası kullanımdaysa ya da bir dosya kilitliyse {product} onu tutan programı söyler ve bir çözüm önerir. Laragon'dan mı geliyorsunuz? Siteleriniz, bağlantı noktalarınız ve arka plan işleriniz de gelir.",
     "link": "Nasıl çalışır?"
   },
   "features": {
@@ -62,8 +57,8 @@
         "Bir projeyi www klasörüne koyun; kendi .test adresinde açılır, yerel sertifikaya güvendiğinizde HTTPS de kullanılır. PHP ve Node projeleri yan yana çalışır."
       ],
       "ai": [
-        "Her model, tek adres",
-        "Claude Code ve diğer kodlama araçları tek tıkla bağlanır. Bir sağlayıcı meşgulse veya sınırını aştıysa sıradaki yanıt verir."
+        "Bilgisayarınızda yapay zekâyla sohbet",
+        "Projeleriniz hakkında {aiName}'a bu bilgisayarda ya da çevrim içi çalışan bir modelle sorun. Birden çok sağlayıcıyı tek adresten kullanmak Labs'te."
       ],
       "monitor": [
         "Bilgisayarınızın ne yaptığını görün",
@@ -93,7 +88,7 @@
         "items": [
           "hask: yerel ve çevrimiçi modellerle sohbet",
           "llama.cpp ile yerel modeller",
-          "Ücretsiz ve ücretli modeller tek listede",
+          "Birçok sağlayıcı için yönlendirme ve anahtarlar, Labs'te",
           "Kodlama ajanlarınızın tokenları ve oturumları",
           "{product} yapay zekâsını duraklatan tek düğme"
         ]
@@ -171,7 +166,7 @@
     [
       "what",
       "{product} nedir?",
-      "Üç şeyi birleştiren bir Windows uygulaması: projeleriniz için yerel bir web sunucusu, yapay zekâ modelleriniz ve araçlarınız için tek bir yer ve hızlı bir sistem izleyicisi."
+      "Yerel bir web sunucusu: Apache veya Nginx, PHP ve MariaDB veya MySQL, her proje için bir .test adresiyle. Ayrıca hızlı bir sistem izleyicisi ve açabileceğiniz yapay zekâ araçları içerir."
     ],
     [
       "when",

@@ -52,12 +52,12 @@ const data: ProductData[] = [
     name: brand.productName,
     icon: "monitor",
     tagline: {
-      en: "Your PC, your local server and your AI tools, in one fast app.",
-      zh: "电脑、本地服务器与 AI 工具，集于一个快速的应用。",
+      en: "A fast local server, with a task manager and AI built in.",
+      zh: "快速的本地服务器，内置任务管理器与 AI。",
     },
     summary: {
-      en: "A free Windows app that joins a local web server, one place for AI models and tools, and a fast task manager with performance history.",
-      zh: "免费的 Windows 应用，集本地网站服务器、AI 模型与工具的统一入口，以及带性能历史的快速任务管理器于一体。",
+      en: "A free Windows app that runs Apache or Nginx, PHP and MariaDB or MySQL for your projects, with a fast task manager and its performance history built in.",
+      zh: "免费的 Windows 应用，为你的项目运行 Apache 或 Nginx、PHP 与 MariaDB 或 MySQL，并内置带性能历史的快速任务管理器。",
     },
     points: [
       {
@@ -65,16 +65,16 @@ const data: ProductData[] = [
         zh: "本地网站服务器：Apache 或 Nginx、PHP 与 MariaDB 或 MySQL，带本地域名与 HTTPS。",
       },
       {
-        en: "One address for AI models: free and paid models, your own keys, and models that run on your PC.",
-        zh: "AI 模型的统一地址：免费与付费模型、自己的密钥，以及在电脑上运行的模型。",
+        en: "In Labs: one address for AI models, with free and paid models, your own keys and models that run on your PC.",
+        zh: "实验功能：AI 模型的统一地址，包括免费与付费模型、自己的密钥，以及在电脑上运行的模型。",
       },
       {
         en: "Processes, performance and its history, services, startup apps and connections.",
         zh: "进程、性能及其历史、服务、启动项与网络连接。",
       },
       {
-        en: "The other devices on your local network.",
-        zh: "本地网络上的其他设备。",
+        en: "In Labs: the other devices on your local network.",
+        zh: "实验功能：本地网络上的其他设备。",
       },
     ],
     license: agpl,

@@ -4,7 +4,7 @@
 
 # haskone
 
-**快速的 Windows 本地服务器，内置任务管理器与 AI**
+**快速的本地服务器，内置任务管理器与 AI**
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">
