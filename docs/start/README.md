@@ -4,7 +4,7 @@ haskone is a free, open-source Windows app that runs your projects locally, reac
 
 ## Goals
 
-haskone joins three parts that developers otherwise run as separate programs: a local web server (**Localhost**), one place for AI models and tools (**Intelligence**), and a PC monitor. The parts help each other: when a server cannot start because its port is taken, haskone names the program that holds it.
+haskone joins three parts that developers otherwise run as separate programs: a local web server (**Localhost**), local AI and your AI tools (**Intelligence**), and a system monitor. The parts help each other: when a server cannot start because its port is taken, haskone names the program that holds it.
 
 haskone is designed to be fast, modern, and information-rich: most page switches and sorts take a fraction of the time Windows Task Manager requires (see [Responsiveness](comparison.md#responsiveness)). It covers everyday Task Manager features and adds usage history, hardware sensors, disk health, network connections, and file lock detection, making it suitable for both daily monitoring and troubleshooting freezes, overheating, and resource leaks.
 

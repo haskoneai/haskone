@@ -23,7 +23,7 @@ export default function LiveApp() {
     <div className="ld-live-scroll" data-markdown="skip">
       <div className="ld-live">
         <div className="ld-live-desk">
-          <Replica initialPage="processes" lang="en" dictionary={english} />
+          <Replica initialPage="localhost" lang="en" dictionary={english} />
         </div>
       </div>
     </div>

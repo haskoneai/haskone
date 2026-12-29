@@ -84,7 +84,7 @@
         ]
       },
       {
-        "title": "Intelligenz",
+        "title": "Lokale KI",
         "items": [
           "hask, ein Chat mit lokalen und Online-Modellen",
           "Lokale Modelle über llama.cpp",
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "title": "PC-Überwachung",
+        "title": "Systemmonitor",
         "items": [
           "Prozesse, Dienste und Autostart-Apps",
           "Live-Kurven für Prozessor, Grafik, Arbeitsspeicher, Datenträger und Netzwerk",

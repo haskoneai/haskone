@@ -156,7 +156,7 @@ const pages: [Page, string, UiIcon][] = [
   ["services", "服务", "services"],
   ["startup", "启动", "power"],
   ["connections", "连接", "globe"],
-  ["devices", "设备", "devices"],
+  // Devices is a Labs page, off in a new installation (page_tabs.rs `LABS_PAGES`).
   ["localhost", "Localhost", "dashboard"],
   ["intelligence", "智能", "sparkle"],
   ["history", "历史", "history"],

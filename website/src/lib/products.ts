@@ -52,12 +52,12 @@ const data: ProductData[] = [
     name: brand.productName,
     icon: "monitor",
     tagline: {
-      en: "A fast local server, with a task manager and AI built in.",
-      zh: "快速的本地服务器，内置任务管理器与 AI。",
+      en: "A fast local server, with a system monitor and local AI built in.",
+      zh: "快速的本地服务器，内置系统监控与本地 AI。",
     },
     summary: {
-      en: "A free Windows app that runs Apache or Nginx, PHP and MariaDB or MySQL for your projects, with a fast task manager and its performance history built in.",
-      zh: "免费的 Windows 应用，为你的项目运行 Apache 或 Nginx、PHP 与 MariaDB 或 MySQL，并内置带性能历史的快速任务管理器。",
+      en: "A free app that runs Apache or Nginx, PHP and MariaDB or MySQL for your projects, with a fast system monitor and local AI built in.",
+      zh: "免费应用，为你的项目运行 Apache 或 Nginx、PHP 与 MariaDB 或 MySQL，并内置快速的系统监控与本地 AI。",
     },
     points: [
       {

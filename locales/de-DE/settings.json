@@ -590,7 +590,7 @@
     }
   },
   "about": {
-    "tagline": "PC, lokaler Server und KI-Werkzeuge in einer schnellen App.",
+    "tagline": "Ein schneller lokaler Server mit eingebautem Systemmonitor und lokaler KI.",
     "admin": "Wird als Administrator ausgeführt.",
     "service": "Wird als Standardbenutzer ausgeführt. Der privilegierte Dienst ist verbunden und führt Aktionen aus, die Administratorrechte erfordern.",
     "standard": "Wird als Standardbenutzer ausgeführt. Informationen und Aktionen für einige Systemprozesse sind begrenzt.",

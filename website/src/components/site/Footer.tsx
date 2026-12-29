@@ -70,8 +70,8 @@ export function Footer({ lang = "zh" }: { lang?: Language }) {
         </SiteLink>
         <p>
           {localize(lang, en
-            ? "Your PC, your local server and your AI tools, in one fast app."
-            : "电脑、本地服务器与 AI 工具，集于一个快速的应用。")}
+            ? "A fast local server, with a system monitor and local AI built in."
+            : "快速的本地服务器，内置系统监控与本地 AI。")}
         </p>
       </div>
       <nav className="footer-links" aria-label={localize(lang, en ? "Site" : "站点")}>

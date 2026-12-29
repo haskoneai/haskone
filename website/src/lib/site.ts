@@ -169,14 +169,14 @@ export const about = withLanguages({
   zh: {
     title: "{product} · 快速的本地网站服务器",
     description:
-      "免费开源的本地服务器：Apache 或 Nginx、PHP 与 MariaDB 或 MySQL，每个项目一个 .test 地址，并内置电脑监控。先支持 Windows，其他系统随后推出。",
-    lead: "{product} 是一个快速的本地 Web 开发环境。网站服务器、PHP 与数据库一键启动，每个项目都有自己的地址，启动失败时直接告诉你原因。内置的任务管理器让进程、性能与历史一目了然。",
+      "免费开源的本地服务器：Apache 或 Nginx、PHP 与 MariaDB 或 MySQL，每个项目一个 .test 地址，并内置系统监控与本地 AI。先支持 Windows，其他系统随后推出。",
+    lead: "{product} 是一个快速的本地 Web 开发环境。网站服务器、PHP 与数据库一键启动，每个项目都有自己的地址，启动失败时直接告诉你原因。内置的系统监控让进程、性能与历史一目了然，本地 AI 则在你自己的电脑上运行模型。",
   },
   en: {
     title: "{product} · Fast local web server",
     description:
-      "Free, open-source local server: Apache or Nginx, PHP and MariaDB or MySQL, a .test address for every project, and a built-in PC monitor. Windows first, more systems to follow.",
-    lead: "{product} is a fast local web development environment. Start the web server, PHP and the database with one click, give every project its own address, and learn why when something will not start. A built-in task manager shows processes, performance and their history.",
+      "Free, open-source local server: Apache or Nginx, PHP and MariaDB or MySQL, a .test address for every project, with a system monitor and local AI built in. Windows first, more systems to follow.",
+    lead: "{product} is a fast local web development environment. Start the web server, PHP and the database with one click, give every project its own address, and learn why when something will not start. A built-in system monitor shows processes, performance and their history, and local AI runs models on your own computer.",
   },
 });
 export const jsonLd = (data: unknown) =>

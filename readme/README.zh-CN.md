@@ -4,7 +4,7 @@
 
 # haskone
 
-**快速的本地服务器，内置任务管理器与 AI**
+**快速的本地服务器，内置系统监控与本地 AI**
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">
@@ -20,7 +20,7 @@
 <!-- sponsors:start · node scripts/sponsors.mjs -->
 <!-- sponsors:end -->
 
-[本地服务器](#-本地服务器) · [任务管理器](#-任务管理器) · [智能](#-智能) · [下载](#-下载) · [文档](#-文档) · [构建](#-从源码构建)
+[本地服务器](#-本地服务器) · [系统监控](#-系统监控) · [本地 AI](#-本地-ai) · [下载](#-下载) · [文档](#-文档) · [构建](#-从源码构建)
 
 </div>
 
@@ -33,9 +33,9 @@
 
 haskone 是免费开源的 Windows 本地服务器，理念与 Laragon 相近：在一个文件夹中运行 Apache 或 Nginx、PHP 与 MariaDB 或 MySQL，每个项目都有自己的 `.test` 或 `.localhost` 地址，并经 HTTPS 访问。服务器自动下载并校验，每个项目可使用各自的 PHP 版本，一键即可在编辑器中打开项目。
 
-它还内置了快速的任务管理器（进程、性能历史、服务、文件占用与网络连接）和 AI 工具的统一入口，无需另装应用即可了解项目与电脑的运行情况。
+它还内置了快速的系统监控（进程、性能历史、服务、文件占用与网络连接）和本地 AI：与在你自己电脑上运行的模型对话，并集中管理 AI 工具。无需另装应用即可了解项目与电脑的运行情况。
 
-产品、指南与动态见 [hask.one](https://hask.one)。haskone 核心的任务管理器来自一个开源项目，详见[致谢](#-致谢)。
+产品、指南与动态见 [hask.one](https://hask.one)。haskone 核心的系统监控来自一个开源项目，详见[致谢](#-致谢)。
 
 ## 🧰 本地服务器
 
@@ -59,7 +59,7 @@ haskone-dev --root D:\dev stop
 
 安装、端口与问题排查见[开发环境说明](../docs-zh/guide/dev-stack.md)。
 
-## ✨ 任务管理器
+## ✨ 系统监控
 
 <table>
 <tr>
@@ -94,7 +94,7 @@ haskone-dev --root D:\dev stop
 </tr>
 </table>
 
-<sub>以上为任务管理器的示意动画。</sub>
+<sub>以上为系统监控的示意动画。</sub>
 
 ## ⚡ 与系统任务管理器对比
 
@@ -108,7 +108,7 @@ haskone-dev --root D:\dev stop
 
 以上为上游项目在空闲电脑上测得的中位数，从单击鼠标（冷启动从启动程序起）计至窗口显示完整的目标画面。完整对比与测试条件见[与系统任务管理器对比](../docs-zh/start/comparison.md)。
 
-## 🧠 智能
+## 🧠 本地 AI
 
 **智能**页集中显示和控制本机的 AI（[说明](../docs-zh/guide/ai.md)）：
 
@@ -188,7 +188,7 @@ cargo build -p haskone-cli --release   # 开发环境命令：target\release\has
 已发布的变化见[更新日志](../changelog/zh-CN.md)，后续计划见[路线图](../docs-zh/roadmap.md)。当前工作包括以下几项。
 
 - [ ] **首个正式版本**：签名更新、安装程序与官网
-- [ ] **Linux 与 macOS**：先支持开发环境，再支持任务管理器
+- [ ] **Linux 与 macOS**：先支持开发环境，再支持系统监控
 
 <a id="code-signing-policy"></a>
 
@@ -227,5 +227,5 @@ haskone 是自由软件，以 [GNU Affero 通用公共许可证](../LICENSE)第 
 
 <div align="center">
 <br>
-<sub>haskone · Windows 任务管理器与开发环境 · © 2026 haskone 贡献者 · 基于 Argus，© 2026 Argus 贡献者</sub>
+<sub>haskone · 本地服务器、系统监控与本地 AI · © 2026 haskone 贡献者 · 基于 Argus，© 2026 Argus 贡献者</sub>
 </div>

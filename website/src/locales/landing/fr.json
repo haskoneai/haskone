@@ -84,7 +84,7 @@
         ]
       },
       {
-        "title": "Intelligence",
+        "title": "IA locale",
         "items": [
           "hask, une discussion avec des modèles locaux et en ligne",
           "Modèles locaux avec llama.cpp",
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "title": "Surveillance du PC",
+        "title": "Moniteur système",
         "items": [
           "Processus, services et applications au démarrage",
           "Courbes en direct : processeur, GPU, mémoire, disque et réseau",

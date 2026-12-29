@@ -597,7 +597,7 @@
     }
   },
   "about": {
-    "tagline": "El PC, el servidor local y las herramientas de IA, en una sola aplicación rápida.",
+    "tagline": "Un servidor local rápido, con monitor del sistema e IA local integrados.",
     "admin": "Ejecutándose como administrador.",
     "service": "Ejecutándose como usuario estándar. El servicio privilegiado está conectado y realiza acciones que necesitan derechos de administrador.",
     "standard": "Ejecutándose como usuario estándar. La información y las acciones para algunos procesos del sistema son limitadas.",

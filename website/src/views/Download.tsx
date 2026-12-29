@@ -23,7 +23,7 @@ export const downloadMetadata = (lang: Language) =>
 const copy = {
   zh: {
     h1: "下载 {product}",
-    lead: "免费开源的 Windows 任务管理器，提供安装版与免安装版。",
+    lead: "免费开源的本地服务器，内置系统监控与本地 AI，提供安装版与免安装版。",
     released: "发布",
     system: "Windows 10 / 11 · x64 · ARM64",
     recommended: "推荐",
@@ -46,7 +46,7 @@ const copy = {
   },
   en: {
     h1: "Download {product}",
-    lead: "A free, open-source task manager for Windows, available as an installer or portable executable.",
+    lead: "A free, open-source local server with a system monitor and local AI, available as an installer or portable executable.",
     released: "Released",
     system: "Windows 10 / 11 · x64 · ARM64",
     recommended: "Recommended",

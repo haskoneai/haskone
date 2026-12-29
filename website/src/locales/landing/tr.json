@@ -84,7 +84,7 @@
         ]
       },
       {
-        "title": "Zekâ",
+        "title": "Yerel yapay zekâ",
         "items": [
           "hask: yerel ve çevrimiçi modellerle sohbet",
           "llama.cpp ile yerel modeller",
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "title": "Bilgisayar izleme",
+        "title": "Sistem izleyicisi",
         "items": [
           "İşlemler, hizmetler ve başlangıç uygulamaları",
           "Canlı işlemci, grafik, bellek, disk ve ağ grafikleri",

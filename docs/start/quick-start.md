@@ -45,7 +45,7 @@ The window is divided into four areas from top to bottom:
 | Page area | Content of the active page; the page bar holds page-specific controls and the **More actions** menu |
 | Status bar | Version number, system counters, refresh controls, and permission indicator |
 
-haskone opens on the [Welcome](../guide/README.md#welcome) page. A new installation shows Welcome, Performance, Devices, Localhost, Intelligence and Timeline; switch on Processes, Services, Startup and Connections under **Settings → PC monitoring** (see [PC monitoring](../guide/settings/monitoring.md)). Press Ctrl+1 through Ctrl+9, or Ctrl+0 for the tenth, to jump directly to a tab, counting the ones shown, or press Ctrl+Tab and Ctrl+Shift+Tab to cycle forward and backward. See [Window layout](../guide/README.md#window-layout) for details on each area.
+haskone opens on the [Welcome](../guide/README.md#welcome) page. A new installation shows Welcome, Performance, Localhost, Intelligence and Timeline; switch on Processes, Services, Startup and Connections under **Settings → PC monitoring** (see [PC monitoring](../guide/settings/monitoring.md)). Press Ctrl+1 through Ctrl+9, or Ctrl+0 for the tenth, to jump directly to a tab, counting the ones shown, or press Ctrl+Tab and Ctrl+Shift+Tab to cycle forward and backward. See [Window layout](../guide/README.md#window-layout) for details on each area.
 
 ## 4. Inspect and end processes
 

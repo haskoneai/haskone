@@ -84,7 +84,7 @@
         ]
       },
       {
-        "title": "Intelligence",
+        "title": "Local AI",
         "items": [
           "hask, a chat with local and online models",
           "Local models through llama.cpp",
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "title": "PC monitor",
+        "title": "System monitor",
         "items": [
           "Processes, services and startup apps",
           "Live processor, graphics, memory, disk and network charts",

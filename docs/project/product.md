@@ -4,10 +4,10 @@ What haskone is, who it is for, and the words used to describe it. The website, 
 
 ## In one sentence
 
-haskone is a free, open-source Windows app that runs your projects locally, reaches your AI models through one address, and shows what every program on your PC is doing.
+haskone is a free, open-source local server for your projects, with a system monitor that shows what every program is doing and local AI that runs models on your own computer. Windows comes first; Linux and macOS are planned ([multi-os.md](multi-os.md)).
 
-- **Headline:** Code, AI and your PC in one app
-- **Tagline:** Your PC, your local server and your AI tools, in one fast app.
+- **Headline:** A fast local server for every project
+- **Tagline:** A fast local server, with a system monitor and local AI built in.
 
 ## Who it is for
 
@@ -25,8 +25,8 @@ The first two readers come first when texts or features compete for room.
 | Part | Promise | What backs it |
 | --- | --- | --- |
 | **Localhost** | Every build gets its own address | Apache or Nginx, PHP per build, MariaDB or MySQL, phpMyAdmin, Node builds, workers, local domains, HTTPS, issues with their cause, the import from Laragon |
-| **Intelligence** | Any model, one address | hask (the chat), free and paid models, keys, local models through llama.cpp, tokens and agent sessions, PC insights, Pause all AI |
-| **PC monitor** | See what your PC is doing | Processes, Performance, Services, Startup, Connections, Timeline, tray and monitors, rules, sensors |
+| **Local AI** (the Intelligence page) | AI on your own computer | hask (the chat), local models through llama.cpp, tokens and agent sessions, PC insights, Pause all AI; in Labs: free and paid online models, keys and haskone AI |
+| **System monitor** | See what your computer is doing | Processes, Performance, Services, Startup, Connections, Timeline, tray and monitors, rules, sensors |
 
 **haskone Studio** and the editor list belong to Localhost: they open a build, they are not a fourth part.
 
@@ -38,6 +38,8 @@ What joins the parts is the reason for one app: an issue on Localhost names the 
 | --- | --- | --- |
 | Localhost | The page and the local server | "Dev stack" in texts for users |
 | Intelligence | The page for everything about AI | "AI page" |
+| Local AI | The AI part as a whole, in product texts (tagline, README, website) | "AI" alone, "AI router" |
+| System monitor | The monitoring part as a whole, in product texts | "Task manager", which is Argus's word and Windows-only, and "PC monitor". "Task Manager" names only the Windows feature that replaces it |
 | build | A folder the local server runs, with its own address (called project until 2026-12-25) | "Site" or "project" as the name of the tab or a row; "your projects" is fine in a sentence about someone's work. The other languages keep their everyday word for project, because a literal translation of build means compiled output |
 | hask | The chat in the app | A support bot |
 | Timeline | The page of recorded readings; the records themselves are still "history" | "History page" |

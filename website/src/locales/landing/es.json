@@ -84,7 +84,7 @@
         ]
       },
       {
-        "title": "Inteligencia",
+        "title": "IA local",
         "items": [
           "hask, un chat con modelos locales y en línea",
           "Modelos locales mediante llama.cpp",
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "title": "Monitor del PC",
+        "title": "Monitor del sistema",
         "items": [
           "Procesos, servicios y aplicaciones de inicio",
           "Gráficos en vivo de procesador, GPU, memoria, disco y red",

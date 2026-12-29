@@ -4,7 +4,7 @@
 
 # haskone
 
-**A fast local server, with a task manager and AI built in**
+**A fast local server, with a system monitor and local AI built in**
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">
@@ -20,7 +20,7 @@
 <!-- sponsors:start · node scripts/sponsors.mjs -->
 <!-- sponsors:end -->
 
-[Local server](#-local-server) · [Task manager](#-task-manager) · [Intelligence](#-intelligence) · [Download](#-download) · [Documentation](#-documentation) · [Build](#-build-from-source)
+[Local server](#-local-server) · [System monitor](#-system-monitor) · [Local AI](#-local-ai) · [Download](#-download) · [Documentation](#-documentation) · [Build](#-build-from-source)
 
 </div>
 
@@ -33,9 +33,9 @@
 
 haskone is a free, open-source local server for Windows, in the spirit of Laragon: Apache or Nginx, PHP and MariaDB or MySQL from one folder, with a site for every project at its own `.test` or `.localhost` address over HTTPS. Servers download and check themselves, every project can run its own PHP version, and one click opens a project in your editor.
 
-Built in, there is a fast task manager (processes, performance history, services, file locks and connections) and a place for your AI tools, so you can see what your projects and your PC are doing without another app.
+Built in, there is a fast system monitor (processes, performance history, services, file locks and connections) and local AI: chat with models that run on your own computer, and keep your AI tools in one place. You can see what your projects and your computer are doing without another app.
 
-Products, guides and news are on [hask.one](https://hask.one). The task manager at haskone's core comes from an open-source project; see [Acknowledgements](#-acknowledgements).
+Products, guides and news are on [hask.one](https://hask.one). The system monitor at haskone's core comes from an open-source project; see [Acknowledgements](#-acknowledgements).
 
 ## 🧰 Local server
 
@@ -59,7 +59,7 @@ Without `--root`, the stack folder is `HASKONE_DEV_ROOT`, else a `dev` folder in
 
 See the [dev stack guide](docs/guide/dev-stack.md) for setup, ports and troubleshooting.
 
-## ✨ Task manager
+## ✨ System monitor
 
 <table>
 <tr>
@@ -94,7 +94,7 @@ See the [dev stack guide](docs/guide/dev-stack.md) for setup, ports and troubles
 </tr>
 </table>
 
-<sub>The demos above are illustrative animations of the task manager.</sub>
+<sub>The demos above are illustrative animations of the system monitor.</sub>
 
 ## ⚡ Comparison with Windows Task Manager
 
@@ -108,7 +108,7 @@ See the [dev stack guide](docs/guide/dev-stack.md) for setup, ports and troubles
 
 Times are medians measured by the upstream project on an idle PC, from the mouse click (for a cold start, from launching the program) until the window shows the complete target view. For the full comparison and test conditions, see [Comparison with Windows Task Manager](docs/start/comparison.md).
 
-## 🧠 Intelligence
+## 🧠 Local AI
 
 The **Intelligence** page shows and controls the AI on this PC in one place ([guide](docs/guide/ai.md)):
 
@@ -188,7 +188,7 @@ Issues and pull requests are welcome; please read the [contributing guide](.gith
 See the [changelog](changelog/en-US.md) for released changes and the [roadmap](docs/roadmap.md) for planned work. Current priorities include the following.
 
 - [ ] **First release**: signed updates, an installer and the website
-- [ ] **Linux and macOS**: the dev stack first, then the task manager
+- [ ] **Linux and macOS**: the dev stack first, then the system monitor
 
 <a id="code-signing-policy"></a>
 
@@ -229,5 +229,5 @@ haskone is free software, released under the [GNU Affero General Public License]
 
 <div align="center">
 <br>
-<sub>haskone · Task manager and dev stack for Windows · © 2026 haskone contributors · Based on Argus, © 2026 Argus contributors</sub>
+<sub>haskone · Local server, system monitor and local AI · © 2026 haskone contributors · Based on Argus, © 2026 Argus contributors</sub>
 </div>
