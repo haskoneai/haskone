@@ -896,6 +896,9 @@ mod tests {
         let script = root.join("run.mjs");
         let text = freellmapi::launcher(&home, &root.join("data"), &client, port);
         fs::write(&script, text).unwrap();
+        for (file, text) in freellmapi::launcher_files(&root) {
+            fs::write(file, text).unwrap();
+        }
         let _running = Running(
             Command::new(home.join(freellmapi::EXE))
                 .arg(&script)
@@ -959,8 +962,10 @@ mod tests {
         change(port, &RouterChange::RemoveKey { id }).unwrap();
         assert_eq!(look(port).unwrap().keys.len(), before);
 
-        // Which need no key it learns from the list of models it downloads
-        // some seconds after its start; a new one then turns them on itself.
+        // Which need no key it learns from the list of models it gets some
+        // seconds after its start. It turns none on by itself.
+        std::thread::sleep(Duration::from_secs(14));
+        assert!(!look(port).unwrap().keys.iter().any(|k| k.keyless));
         let keyless = || {
             let keys = look(port).unwrap().keys;
             keys.into_iter().find(|k| k.keyless)
@@ -985,6 +990,8 @@ mod tests {
             keys.iter()
                 .any(|k| k.keyless && k.provider == free.provider)
         );
+        // It counts the keys in use anew every five seconds.
+        std::thread::sleep(Duration::from_secs(6));
         let said = [Said {
             user: true,
             text: "Reply with the word hello.".into(),

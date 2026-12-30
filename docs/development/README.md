@@ -36,6 +36,7 @@ The table below lists commands used in daily development, all run from the repos
 | `start.bat clean` | Clean application outputs while keeping the dependency cache |
 | `start.bat clean all` | Clear the entire Cargo build cache |
 | `node scripts/vendor-patches.mjs init` | Run once after a fresh clone or on a new machine to create the vendored GPUI upstream branch; see [New clones and switching machines](gpui/vendor.md#new-clones-and-switching-machines) |
+| `node scripts/ai-models.mjs` | Bring the model list that haskone AI ships up to date from the public lists of OpenRouter, Kilo, NVIDIA and OVHcloud; `--check` only shows what would change |
 
 ## Running Checks by Changed Files
 

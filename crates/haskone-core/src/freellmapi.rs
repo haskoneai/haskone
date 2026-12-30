@@ -180,6 +180,36 @@ pub fn key_prefix() -> String {
     format!("sk-{}-", haskone_brand::stem!())
 }
 
+/// The model list and what gives it to the server (`models.mjs`), written
+/// beside the launcher under these names.
+const MODELS_SCRIPT: &str = "models.mjs";
+const MODELS_LIST: &str = "models.json";
+
+/// The files the launcher in `folder` reads: haskone's own model list, in
+/// place of the one the server would fetch from its maker's service.
+pub fn launcher_files(folder: &Path) -> [(PathBuf, &'static str); 2] {
+    [
+        (
+            folder.join(MODELS_SCRIPT),
+            include_str!("freellmapi/models.mjs"),
+        ),
+        (
+            folder.join(MODELS_LIST),
+            include_str!("freellmapi/models.json"),
+        ),
+    ]
+}
+
+/// How the router names itself to a service that asks (AI Horde).
+fn agent() -> String {
+    let site = haskone_brand::HOMEPAGE.unwrap_or_default();
+    format!(
+        "{}:1:{}",
+        haskone_brand::PRODUCT_NAME,
+        site.trim_start_matches("https://")
+    )
+}
+
 /// The launcher: imports the bundled server from the install's app archive
 /// and starts it, serving the dashboard in `client` (the branded copy, or
 /// the install's own when it could not be made). Electron reads `.asar`
@@ -204,7 +234,7 @@ pub fn launcher(home: &Path, data: &Path, client: &Path, port: u16) -> String {
         "// Written by the dev stack on every start: runs the AI router's bundled server\n\
          // without its tray app. Changes here are overwritten.\n\
          import {{ pathToFileURL }} from \"node:url\";\n\
-         import {{ existsSync, mkdirSync }} from \"node:fs\";\n\
+         import {{ existsSync, mkdirSync, readFileSync }} from \"node:fs\";\n\
          import {{ dirname }} from \"node:path\";\n\
          import {{ ServerResponse }} from \"node:http\";\n\
          const setHeader = ServerResponse.prototype.setHeader;\n\
@@ -212,10 +242,18 @@ pub fn launcher(home: &Path, data: &Path, client: &Path, port: u16) -> String {
          \x20 const rule = String(name).toLowerCase() === \"content-security-policy\" && typeof value === \"string\";\n\
          \x20 return setHeader.call(this, name, rule ? value.replace(\"connect-src 'self'\", \"connect-src 'self' http://127.0.0.1:{share}\") : value);\n\
          }};\n\
+         const {{ install }} = await import(new URL(\"./{MODELS_SCRIPT}\", import.meta.url).href);\n\
+         let opened = null;\n\
+         install({{\n\
+         \x20 list: JSON.parse(readFileSync(new URL(\"./{MODELS_LIST}\", import.meta.url), \"utf8\")),\n\
+         \x20 agent: {agent},\n\
+         \x20 platforms: () => opened().prepare(\"SELECT DISTINCT platform FROM api_keys WHERE enabled = 1\").all().map((row) => row.platform),\n\
+         }});\n\
          const database = {database};\n\
          const first = !existsSync(database);\n\
          mkdirSync(dirname(database), {{ recursive: true }});\n\
          const {{ startServer, getDb }} = await import(pathToFileURL({server}).href);\n\
+         opened = getDb;\n\
          const {{ port }} = await startServer({{ dbPath: database, clientDist: {client}, host: \"127.0.0.1\", preferredPort: {port} }});\n\
          if (port !== {port}) {{\n\
          \x20 console.error(`[haskone] port {port} was taken; the AI router chose ${{port}}. Stopping.`);\n\
@@ -230,11 +268,19 @@ pub fn launcher(home: &Path, data: &Path, client: &Path, port: u16) -> String {
          }} catch {{\n\
          \x20 console.warn(\"[haskone] The key for apps keeps the server's own prefix.\");\n\
          }}\n\
+         // A new install would turn on every provider that needs no key by itself,\n\
+         // volunteers' computers included. That is the user's choice, under Keys.\n\
+         try {{\n\
+         \x20 getDb().exec(\"UPDATE settings SET value = 'done' WHERE key = 'keyless_defaults' AND value = 'pending'\");\n\
+         }} catch {{\n\
+         \x20 console.warn(\"[haskone] Providers without a key may have been turned on.\");\n\
+         }}\n\
          console.log(`[haskone] The AI router listens on http://127.0.0.1:${{port}}`);\n",
         database = text(&database),
         server = text(&server),
         client = text(client),
         prefix = key_prefix(),
+        agent = serde_json::to_string(&agent()).unwrap_or_default(),
         share = crate::ports::SHARE,
     )
 }
@@ -253,6 +299,10 @@ pub fn program(home: &Path, launcher: &Path, port: u16, logs: &Path) -> Program 
             ("ELECTRON_RUN_AS_NODE", "1"),
             ("FREELLMAPI_UPDATE_CHECK", "off"),
             ("WRAPPED_ENABLED", "off"),
+            (
+                "PREMIUM_SITE_URL",
+                haskone_brand::HOMEPAGE.unwrap_or_default(),
+            ),
         ]
         .map(|(name, value)| (name.to_owned(), value.to_owned()))
         .to_vec(),
@@ -324,6 +374,20 @@ mod tests {
     }
 
     #[test]
+    fn the_model_list_has_what_the_router_checks() {
+        let [(_, script), (_, list)] = super::launcher_files(Path::new("etc"));
+        assert!(script.contains("BLOCKED.test(url.hostname)"));
+        let list: serde_json::Value = serde_json::from_str(list).unwrap();
+        assert!(list["version"].as_str().unwrap() > "2026.06.07");
+        assert_eq!(list["tier"], "monthly");
+        let models = list["models"].as_array().unwrap();
+        assert!(models.len() > 400);
+        assert!(models.iter().all(|m| {
+            m["platform"].is_string() && m["modelId"].is_string() && m["limits"].is_object()
+        }));
+    }
+
+    #[test]
     fn settings_default_to_on_at_the_desktop_port() {
         let settings: Settings = toml::from_str("").unwrap();
         assert!(settings.enabled);
@@ -350,6 +414,13 @@ mod tests {
             "connect-src 'self' http://127.0.0.1:{}\"",
             crate::ports::SHARE
         )));
+        // The model list is haskone's own, handed over before the server loads.
+        let given = text.find("install({").unwrap();
+        assert!(given < text.find("server.mjs").unwrap());
+        for (file, content) in super::launcher_files(Path::new("etc")) {
+            assert!(text.contains(file.file_name().unwrap().to_str().unwrap()));
+            assert!(!content.is_empty());
+        }
         // New keys carry the product's name; `freellmapi-` is 11 long.
         assert!(text.contains(&format!(
             "'{}' || substr(NEW.value, 12)",

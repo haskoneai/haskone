@@ -25,13 +25,49 @@
   // own script, which would lead to the models.
   var HOME_PATH = "/analytics";
   var ROUTING_PATH = "/routing";
-  if (window.location.pathname === "/") {
-    window.history.replaceState(null, "", HOME_PATH + window.location.hash);
+  // The address bar has the names the menu has; the dashboard's own script
+  // knows its pages by others. It reads the address only as it starts, right
+  // after it changed it, and on back and forward: there it finds its own, and
+  // a moment later the bar shows ours.
+  var ADDRESSES = [["/dashboard", HOME_PATH], ["/hask", "/playground"], ["/models/keys", "/keys"], ["/routing/agents", "/agents"]];
+  var pushed = window.history.pushState, replaced = window.history.replaceState;
+  function renamed(path, from, to) {
+    for (var i = 0; i < ADDRESSES.length; i++) {
+      var name = ADDRESSES[i][from];
+      if (path === name || path.indexOf(name + "/") === 0) return ADDRESSES[i][to] + path.slice(name.length);
+    }
+    return path;
   }
-  // The page's name until 2026-12-30.
-  if (window.location.pathname === "/shared") {
-    window.history.replaceState(null, "", ROUTING_PATH);
+  /** The page shown, by the dashboard's own path. */
+  function shownPath() { return renamed(window.location.pathname, 0, 1); }
+  function readdress(path) {
+    if (path === window.location.pathname) return;
+    replaced.call(window.history, window.history.state, "", path + window.location.search + window.location.hash);
   }
+  function showOurs() { readdress(renamed(window.location.pathname, 1, 0)); }
+  ["pushState", "replaceState"].forEach(function (name) {
+    var native = name === "pushState" ? pushed : replaced;
+    window.history[name] = function (state, title, url) {
+      if (url == null) return native.call(window.history, state, title);
+      var to = new URL(String(url), window.location.href);
+      if (to.origin === window.location.origin) url = renamed(to.pathname, 0, 1) + to.search + to.hash;
+      native.call(window.history, state, title, url);
+      setTimeout(showOurs, 0);
+    };
+  });
+  // Before the dashboard's own listener, which is added later.
+  window.addEventListener("popstate", function () {
+    readdress(shownPath());
+    setTimeout(showOurs, 0);
+  }, true);
+  // `/shared` was the Routing page's name until 2026-12-30.
+  readdress(window.location.pathname === "/" ? HOME_PATH : window.location.pathname === "/shared" ? ROUTING_PATH : shownPath());
+  // Once the dashboard has read it.
+  (function started() {
+    var root = document.getElementById("root");
+    if (root && root.childElementCount) setTimeout(showOurs, 0);
+    else setTimeout(started, 50);
+  })();
   function go(path) {
     window.history.pushState(null, "", path);
     window.dispatchEvent(new PopStateEvent("popstate"));
@@ -198,7 +234,7 @@
   // FreeLLMAPI's paid service is not part of the product: its page and the
   // links to it go, and the page itself leads home.
   function premium() {
-    if (/^\/premium\/?$/.test(window.location.pathname)) {
+    if (/^\/premium\/?$/.test(shownPath())) {
       window.history.replaceState(null, "", "/");
       window.dispatchEvent(new PopStateEvent("popstate"));
     }
@@ -273,7 +309,7 @@
       : hour >= 18 && hour < 23 ? "Good evening" : "Hello, night owl";
   }
   function avatar() {
-    if (!/^\/playground\/?$/.test(window.location.pathname)) return;
+    if (!/^\/playground\/?$/.test(shownPath())) return;
     var titles = document.querySelectorAll("div.space-y-2.max-w-sm > p.text-base.font-medium");
     for (var i = 0; i < titles.length; i++) {
       var box = titles[i].parentNode;
@@ -539,7 +575,7 @@
     });
     return link;
   }
-  function at(path) { return window.location.pathname.replace(/\/$/, "").indexOf(path) === 0; }
+  function at(path) { return shownPath().replace(/\/$/, "").indexOf(path) === 0; }
   function menu(header) {
     var hask = header.querySelector('nav a[href="/playground"]');
     if (!hask) return;
@@ -685,7 +721,7 @@
     if (header) menu(header);
     var main = document.querySelector("main");
     var page = document.querySelector(".yk-shared");
-    var here = window.location.pathname === ROUTING_PATH;
+    var here = shownPath() === ROUTING_PATH;
     if (!here) {
       if (page) {
         page.remove();
@@ -789,7 +825,7 @@
   }
   function modelPicks() {
     var bar = document.querySelector(".yk-picks:not(.yk-tabs)");
-    var table = /^\/models\/chat\/?$/.test(window.location.pathname) && document.querySelector("main table");
+    var table = /^\/models\/chat\/?$/.test(shownPath()) && document.querySelector("main table");
     if (!table) {
       if (bar) bar.remove();
       return;
@@ -893,7 +929,7 @@
     var item = nav && (nav.parentElement.tagName === "NAV" ? nav : nav.parentElement);
     if (item && item.style.order !== "-1") item.style.order = "-1";
     var top = document.querySelector(".yk-home");
-    var figures = window.location.pathname === HOME_PATH && document.querySelector(".analytics-viz");
+    var figures = shownPath() === HOME_PATH && document.querySelector(".analytics-viz");
     if (!figures) {
       if (top) top.remove();
       return;

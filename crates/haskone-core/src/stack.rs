@@ -1142,6 +1142,9 @@ impl Stack {
                 Ok(()) => branded,
                 Err(_) => crate::freellmapi::dashboard(&home),
             };
+            for (file, text) in crate::freellmapi::launcher_files(&etc) {
+                write(&file, text).map_err(|p| vec![p])?;
+            }
             write(
                 &launcher,
                 &crate::freellmapi::launcher(&home, &data, &client, port),
