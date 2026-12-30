@@ -341,7 +341,7 @@
     var items = card.querySelectorAll("li");
     items[0].querySelector("code").textContent = router.api;
     items[1].querySelector("small").textContent = "picks a model for each request";
-    items[2].querySelector("small").textContent = "In " + product + ", on the Intelligence page's Keys tab. Or press Connect next to Claude Code, Codex, OpenCode or Aider there, and " + product + " sets it up for you.";
+    items[2].querySelector("small").textContent = "In " + product + ", on the Intelligence page, under Models, Keys. Or press Connect next to Claude Code, Codex, OpenCode or Aider there, and " + product + " sets it up for you.";
     [[items[0], router.api], [items[1], "auto"]].forEach(function (pair) {
       var button = pair[0].querySelector("button");
       var say = function (text) {
