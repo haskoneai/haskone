@@ -32,6 +32,10 @@
   // after it changed it, and on back and forward: there it finds its own, and
   // a moment later the bar shows ours.
   var ADDRESSES = [["/dashboard", HOME_PATH], ["/hask", "/playground"], ["/models/keys", "/keys"], ["/routing/agents", "/agents"]];
+  // The chat opens without its settings beside it, until they are opened.
+  try {
+    if (localStorage.getItem("playground.settingsOpen") === null) localStorage.setItem("playground.settingsOpen", "false");
+  } catch (e) {}
   var pushed = window.history.pushState, replaced = window.history.replaceState;
   function renamed(path, from, to) {
     for (var i = 0; i < ADDRESSES.length; i++) {
@@ -149,7 +153,8 @@
     [/\bOpen Playground\b/g, "Open " + AI],
     [/\s*New engines reach Premium first and Free 30 days later\./g, ""],
     [/https:\/\/api\.freellmapi\.co\b/g, PRODUCT + "'s model list"],
-    [/ Switch models in the selector above\./g, " Choose another model under Settings."],
+    [/\bAuto \(fallback chain\)/g, "Automatic"],
+    [/^No saved conversations yet\.$/, "Your chats appear here. They are saved on this PC."],
     [/^Fastest path: configure Claude Code from the live catalog\.$/, "Let " + PRODUCT + " write a tool's settings, or enter the address and key below yourself."],
     [/^Connect coding tools to one AI gateway with generated, backup-safe configuration\.$/, "The assistants and coding tools on this PC that use your models."],
   ];
@@ -179,7 +184,7 @@
     for (var i = 0; i < labelled.length; i++) {
       for (var j = 0; j < ATTRIBUTES.length; j++) {
         var value = labelled[i].getAttribute(ATTRIBUTES[j]);
-        if (value && /free\s?llm\s?api|free-model/i.test(value)) {
+        if (value && /free\s?llm\s?api|free-model|fallback chain/i.test(value)) {
           labelled[i].setAttribute(ATTRIBUTES[j], reword(value));
         }
       }
@@ -300,25 +305,85 @@
       : hour >= 12 && hour < 18 ? "Good afternoon"
       : hour >= 18 && hour < 23 ? "Good evening" : "Hello, night owl";
   }
+  // The empty chat looks like the app's: the assistant's face, what it can
+  // do, and four ways to start.
+  var STARTS = [
+    ["Explain an error", "Explain this error and how to fix it: ", "pulse"],
+    ["Write some code", "Write a PHP function that ", "code"],
+    ["Speed up a query", "Make this SQL query faster and explain why: ", "data"],
+    ["Improve some text", "Improve this text and keep its meaning: ", "text"],
+  ];
+  function composer() { return document.querySelector('[data-testid="liquid-composer"]'); }
+  function begin(text) {
+    var box = composer() && composer().querySelector("textarea");
+    if (!box) return;
+    // The dashboard reads what is typed from the field's own events.
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(box, text);
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+    box.focus();
+    box.setSelectionRange(text.length, text.length);
+  }
+  function chatPage() { return /^\/playground\/?$/.test(shownPath()); }
   function avatar() {
-    if (!/^\/playground\/?$/.test(shownPath())) return;
+    if (!chatPage()) return;
     var titles = document.querySelectorAll("div.space-y-2.max-w-sm > p.text-base.font-medium");
     for (var i = 0; i < titles.length; i++) {
       var box = titles[i].parentNode;
-      var hello = box.querySelector(".yk-greet");
+      var hello = box.querySelector(".yk-hello");
       if (hello) {
         if (hello.textContent !== greeting()) hello.textContent = greeting();
         continue;
       }
-      var mark = document.createElement("div");
-      mark.className = "yk-hask";
+      box.classList.add("yk-start");
+      var mark = el("div", { class: "yk-hask" });
       mark.innerHTML = face();
-      hello = document.createElement("p");
-      hello.className = "yk-greet";
-      hello.textContent = greeting();
-      box.insertBefore(mark, titles[i]);
-      box.insertBefore(hello, titles[i]);
+      [
+        mark,
+        el("p", { class: "yk-hello", text: greeting() }),
+        el("h1", { text: "What can I help with?" }),
+        el("p", { class: "yk-note", text: NAME + " picks a model for each question, or choose one below." }),
+        el("div", { class: "yk-starts" }, STARTS.map(function (start) {
+          return el("button", { type: "button", on: { click: function () { begin(start[1]); } } }, [
+            glyph(start[2]), el("span", { text: start[0] }),
+          ]);
+        })),
+      ].forEach(function (part) { box.insertBefore(part, titles[i]); });
     }
+  }
+
+  // The model is chosen in the message box, as in the app. The list is the
+  // dashboard's own, from its Settings, shown over our button.
+  function modelButton() { return document.querySelector('main .border-s [data-slot="popover-trigger"]'); }
+  var pickSeen = false;
+  function chatBox() {
+    var root = document.documentElement;
+    if (root.classList.contains("yk-pick-here")) {
+      if (document.querySelector('[data-slot="popover-content"]')) pickSeen = true;
+      else if (pickSeen) { root.classList.remove("yk-pick-here"); pickSeen = false; }
+    }
+    var box = chatPage() && composer();
+    var own = box && modelButton();
+    if (!own) return;
+    var pick = box.querySelector(".yk-model");
+    if (!pick) {
+      var logo = el("span", { class: "yk-logo", "aria-hidden": "true" });
+      logo.innerHTML = LOGO;
+      pick = el("button", { type: "button", class: "yk-model", "aria-label": "Model", "aria-haspopup": "dialog" }, [logo, el("span"), glyph("down")]);
+      pick.addEventListener("click", function () {
+        var trigger = modelButton();
+        if (!trigger) return;
+        var at = pick.getBoundingClientRect();
+        root.style.setProperty("--yk-pick-left", Math.max(8, Math.min(at.left, window.innerWidth - 340)) + "px");
+        root.style.setProperty("--yk-pick-bottom", (window.innerHeight - at.top + 6) + "px");
+        pickSeen = false;
+        root.classList.add("yk-pick-here");
+        trigger.click();
+      });
+      box.append(pick);
+      box.after(el("p", { class: "yk-chat-note", text: "Messages go to the provider that answers. Chats are saved on this PC." }));
+    }
+    var name = own.textContent.trim();
+    if (pick.children[1].textContent !== name) pick.children[1].textContent = name;
   }
 
   // The Routing page: keys for other devices on the network, with their
@@ -622,6 +687,10 @@
     copy: "M6 5.5h6.5a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1zM2.5 10.5V3a1 1 0 0 1 1-1H10",
     settings: "M2.5 4.5h6M12 4.5h1.5M2.5 11.5H4M7.5 11.5h6M10.2 6.2a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM5.8 13.2a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4z",
     book: "M8 4C6.5 2.8 4.5 2.5 2.5 2.5v10c2 0 4 .3 5.5 1.5 1.5-1.2 3.5-1.5 5.5-1.5v-10C11.5 2.5 9.5 2.8 8 4zM8 4v10",
+    pulse: "M2 8h2.5l1.5-4 3 8 1.5-4H14",
+    code: "M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5",
+    data: "M3 4c0-1.1 2.2-2 5-2s5 .9 5 2-2.2 2-5 2-5-.9-5-2zM3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2",
+    text: "M4 2h5.5L13 5.5V13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM5.5 7h5M5.5 9.3h5M5.5 11.6h3",
     more: "M3.5 8h.01M8 8h.01M12.5 8h.01",
     down: "M4.5 6.5L8 10l3.5-3.5",
   };
@@ -1224,12 +1293,13 @@
   function update() {
     queued = false;
     if (!document.body) return;
-    document.documentElement.classList.toggle("yk-chat", /^\/playground\/?$/.test(shownPath()));
+    document.documentElement.classList.toggle("yk-chat", chatPage());
     rename(document.body);
     logo();
     premium();
     setup();
     avatar();
+    chatBox();
     shared();
     home();
     tabs();

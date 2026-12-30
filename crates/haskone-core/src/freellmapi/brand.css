@@ -200,3 +200,66 @@ header.yk-own>div{height:52px;gap:20px}
 @media (max-width:1000px){.yk-search{width:auto;padding:0 8px}.yk-search span:nth-child(2),.yk-search kbd{display:none}}
 @media (max-width:767px){.yk-nav,.yk-status{display:none}.yk-panel .yk-phone{display:block}}
 @media (prefers-reduced-motion:reduce){.yk-panel{animation:none}.yk-more .yk-glyph{transition:none}}
+/* The chat, laid out like the app's: the chats and the settings are cards
+   beside it, and a closed one leaves only its buttons. */
+.yk-chat main>div{gap:12px;padding:12px;position:relative}
+.yk-chat main>div>.bg-card{border:1px solid var(--border);border-radius:10px}
+.yk-chat main>div>.bg-card.w-11{background:none;border-color:transparent}
+.yk-chat main .border-e .border-b{flex-direction:row-reverse;align-items:center;gap:6px;padding:8px;border:0}
+.yk-chat main .border-e .border-b>button{flex:1;width:auto;height:32px;font-size:.8125rem;background:color-mix(in srgb,var(--primary) 12%,transparent);
+  border-color:color-mix(in srgb,var(--primary) 28%,transparent)}
+.yk-chat main .border-e .border-b>button:hover{background:color-mix(in srgb,var(--primary) 20%,transparent)}
+.yk-chat main .border-e .overflow-y-auto{padding:4px 8px 8px}
+.yk-chat main .border-e .overflow-y-auto::before{content:"Chats";display:block;padding:6px 8px 4px;font-size:.75rem;font-weight:600;color:var(--muted-foreground)}
+.yk-chat main .border-s .py-1:has(>span.truncate){padding:8px 8px 4px 14px}
+.yk-chat main .border-s .py-1>span.truncate{font-size:.875rem;font-weight:600;color:var(--foreground)}
+.yk-chat main .border-s .space-y-5{display:flex;flex-direction:column;gap:8px;padding:8px}
+.yk-chat main .border-s .space-y-5>*{margin:0;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--background)}
+.yk-chat main .border-s .space-y-5>:has(#playground-web-search){order:1}
+.yk-chat main .border-s .space-y-5>:nth-child(2){order:2}
+.yk-chat main .border-s .space-y-5>:nth-child(n+4):not(:has(#playground-web-search)){order:3}
+.yk-start{max-width:560px}
+.yk-start>p.text-base,.yk-start>p.text-base+p{display:none}
+.yk-start .yk-hask{width:80px;height:80px;margin-bottom:18px;filter:none}
+.yk-start .yk-hello{margin:0;font-size:.875rem;color:var(--muted-foreground)}
+.yk-start h1{margin:2px 0 0;font-size:1.375rem;font-weight:600;letter-spacing:-.01em}
+.yk-start .yk-note{margin-top:6px}
+.yk-starts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;width:min(500px,100%);margin-inline:auto}
+.yk-starts button{font:inherit;font-size:.875rem;display:flex;align-items:center;gap:11px;padding:11px 14px;border:1px solid var(--border);border-radius:8px;background:var(--card);
+  color:var(--foreground);text-align:left;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.yk-starts button:hover{background:var(--accent);border-color:color-mix(in srgb,var(--primary) 40%,var(--border))}
+.yk-starts .yk-glyph{color:var(--primary)}
+/* The message box: the words above, and below them files, the model, the
+   microphone and Send. The dashboard draws one line in a moving bubble. */
+.yk-chat [data-testid=liquid-composer]{display:grid!important;grid-template-columns:auto auto 1fr auto auto;gap:4px 6px;align-items:center;padding:10px 10px 10px 12px;
+  border:1px solid var(--input);border-radius:12px;background:var(--card);transition:border-color .15s ease}
+.yk-chat [data-testid=liquid-composer]:focus-within{border-color:color-mix(in srgb,var(--primary) 55%,var(--border))}
+.yk-chat [data-testid=liquid-composer]>svg{display:none}
+.yk-chat [data-testid=liquid-composer]>div,.yk-chat [data-testid=liquid-composer]>div>div{display:contents!important}
+.yk-chat [data-testid=liquid-composer] div:has(>textarea){grid-area:1/1/2/-1;display:flex!important}
+.yk-chat [data-testid=liquid-composer] textarea{min-height:44px;padding:4px}
+.yk-chat [data-testid=liquid-composer] [aria-haspopup=menu]{grid-area:2/1;margin:0;border-radius:6px}
+.yk-model{font:inherit;font-size:.875rem;grid-area:2/2;display:inline-flex;align-items:center;gap:8px;height:32px;max-width:260px;padding:0 8px;border:0;border-radius:6px;background:none;color:var(--foreground);cursor:pointer}
+.yk-model:hover{background:var(--accent)}
+.yk-model>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yk-model .yk-glyph{width:14px;height:14px;color:var(--muted-foreground)}
+.yk-model .yk-logo{width:16px;height:16px}
+.yk-chat [data-testid=liquid-composer] .cmd-mic{grid-area:2/4;display:block!important}
+.yk-chat [data-testid=liquid-composer]>div:not(.flex-1)>button{grid-area:2/5;width:auto;height:32px;gap:7px;padding:0 13px;border-radius:6px;opacity:1!important;visibility:visible!important;transform:none!important;
+  filter:none!important;background:var(--primary);color:var(--primary-foreground);font-size:.875rem;font-weight:500}
+.yk-chat [data-testid=liquid-composer]>div:not(.flex-1)>button::after{content:attr(aria-label)}
+.yk-chat [data-testid=liquid-composer]>div:not(.flex-1)>button:disabled{opacity:.4!important}
+.yk-chat-note{margin:8px 0 0;text-align:center;font-size:.75rem;color:var(--muted-foreground)}
+.yk-pick-here :has(>[data-slot=popover-content]){position:fixed!important;transform:none!important;top:auto!important;right:auto!important;left:var(--yk-pick-left)!important;bottom:var(--yk-pick-bottom)!important}
+.yk-starts button:focus-visible,.yk-model:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+@media (max-width:767px){.yk-chat main>div{padding:0;gap:0}
+  .yk-chat main>div>.bg-card{position:absolute;inset-block:6px;z-index:20;box-shadow:0 12px 32px rgb(0 0 0/.3)}
+  .yk-chat main>div>.border-e{left:6px}.yk-chat main>div>.border-s{right:6px}
+  .yk-chat main>div>.bg-card.w-11{bottom:auto;height:88px;box-shadow:none}
+  .yk-chat main .mx-auto.px-6{padding-inline:12px}
+  .yk-start .yk-hask{width:64px;height:64px}
+  .yk-starts{grid-template-columns:1fr}}
+/* The closed settings show what they are instead of two arrows. */
+.yk-chat main .border-s .w-11>button>svg{display:none}
+.yk-chat main .border-s .w-11>button::before{content:"";width:17px;height:17px;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M2.5 4.5h6M12 4.5h1.5M2.5 11.5H4M7.5 11.5h6M10.2 6.2a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM5.8 13.2a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4z'/%3E%3C/svg%3E") center/contain no-repeat}

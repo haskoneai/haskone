@@ -93,7 +93,7 @@ The [dashboard in the browser](#the-dashboard-in-the-browser) remains for what t
 
 - **Dashboard** greets you, says how many cloud, local, free and paid models are ready, has the address and key for your apps, shows whether you share haskone AI, and has the figures of what was asked.
 - **Models** has the same choices as the app, the other kinds of models, and **Keys** as its last tab.
-- **hask** is the chat.
+- **hask** is the chat, laid out as in the app: ways to start, and the model picker in the message box. Your chats are on the left, saved on this PC. The settings, on the right, open with their button.
 - **Routing** is who uses your AI: **Your network** for [sharing](#sharing-on-your-network) and **Agents** for the assistants and coding tools on this PC, hask first.
 
 Point at a part to see its pages. On the right are search (`Ctrl` + `K`), whether you share haskone AI, the light and dark switch, and a menu that copies the address and key for your apps and opens the dashboard's settings.
