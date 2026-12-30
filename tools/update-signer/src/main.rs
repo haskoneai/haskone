@@ -5,6 +5,12 @@
 //!       (ARGUS_SIGNING_PRIVATE_KEY and its password), and <file>.pqsig, the
 //!       ML-DSA-65 signature, when ARGUS_PQ_SIGNING_KEY is set. The file's name
 //!       says what it is (argus_update_signature::Artifact::of_file_name).
+//!   argus-update-signer keygen <secret key file>
+//!       Makes the minisign update key, locked with the password in
+//!       ARGUS_SIGNING_PRIVATE_KEY_PASSWORD: writes the secret key to a new file,
+//!       in the form the ARGUS_SIGNING_PRIVATE_KEY secret takes (Base64 of
+//!       minisign's key file), and prints the public key for resources/app.json
+//!       (`updater.pubkey`).
 //!   argus-update-signer pq-keygen <secret key file>
 //!       Makes an ML-DSA-65 key: writes the secret key to a new file and prints
 //!       the public key for resources/app.json (`updater.pqPubkeys`).
@@ -68,6 +74,36 @@ fn sign_release(version: &str, files: &[String]) -> Result<()> {
     Ok(())
 }
 
+/// The secret and public key of a new minisign key pair, each as Base64 of
+/// minisign's text file: what the signer reads and what the app verifies with.
+fn minisign_pair(password: String) -> Result<(String, String)> {
+    let keys = minisign::KeyPair::generate_encrypted_keypair(
+        minisign::KeyAlgorithm::Ed25519,
+        Some(password),
+    )?;
+    let secret = keys.sk.to_box(None)?.to_string();
+    let public = keys.pk.to_box()?.to_string();
+    Ok((STANDARD.encode(secret), STANDARD.encode(public)))
+}
+
+fn keygen(file: &str) -> Result<()> {
+    let password = std::env::var("ARGUS_SIGNING_PRIVATE_KEY_PASSWORD").unwrap_or_default();
+    if password.trim().is_empty() {
+        anyhow::bail!("set ARGUS_SIGNING_PRIVATE_KEY_PASSWORD to the password that locks the key");
+    }
+    let (secret, public) = minisign_pair(password)?;
+    fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(file)
+        .and_then(|mut out| std::io::Write::write_all(&mut out, secret.as_bytes()))
+        .with_context(|| format!("writing {file}"))?;
+    println!("secret key written to {file}; keep it offline, never in the repository");
+    println!("public key (resources/app.json, updater.pubkey):");
+    println!("{public}");
+    Ok(())
+}
+
 fn pq_keygen(file: &str) -> Result<()> {
     let mut seed = [0u8; 32];
     getrandom::fill(&mut seed).map_err(|e| anyhow::anyhow!("system random numbers: {e}"))?;
@@ -93,6 +129,7 @@ fn print_public(key: &SecretKey) {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.as_slice() {
+        [command, file] if command == "keygen" => keygen(file),
         [command, file] if command == "pq-keygen" => pq_keygen(file),
         [command, file] if command == "pq-public" => {
             let text = fs::read_to_string(file).with_context(|| format!("reading {file}"))?;
@@ -101,7 +138,7 @@ fn main() -> Result<()> {
         }
         [version, files @ ..] if !files.is_empty() => sign_release(version, files),
         _ => anyhow::bail!(
-            "usage: argus-update-signer VERSION FILE... | pq-keygen SECRET_FILE | pq-public SECRET_FILE"
+            "usage: argus-update-signer VERSION FILE... | keygen SECRET_FILE | pq-keygen SECRET_FILE | pq-public SECRET_FILE"
         ),
     }
 }
@@ -124,6 +161,32 @@ mod tests {
         key.verify(payload, &signature, false).unwrap();
         assert!(signature.trusted_comment().contains("version:1.2.3-beta.1"));
         assert!(key.verify(b"changed", &signature, false).is_err());
+    }
+
+    #[test]
+    fn a_new_key_pair_signs_what_the_app_and_the_release_check_accept() {
+        let (secret, public) = minisign_pair("temporary".into()).unwrap();
+        // As sign_release reads the secret key from its environment.
+        let text = String::from_utf8(STANDARD.decode(&secret).unwrap()).unwrap();
+        let key = minisign::SecretKeyBox::from_string(&text)
+            .unwrap()
+            .into_secret_key(Some("temporary".into()))
+            .unwrap();
+        let payload = b"native installer test payload";
+        let encoded = signed(payload, &key, "1.2.3").unwrap();
+        // As the app reads resources/app.json's updater.pubkey.
+        let public = String::from_utf8(STANDARD.decode(&public).unwrap()).unwrap();
+        let signature = String::from_utf8(STANDARD.decode(encoded).unwrap()).unwrap();
+        let public = minisign_verify::PublicKey::decode(&public).unwrap();
+        let signature = minisign_verify::Signature::decode(&signature).unwrap();
+        public.verify(payload, &signature, false).unwrap();
+        // The wrong password does not open it.
+        assert!(
+            minisign::SecretKeyBox::from_string(&text)
+                .unwrap()
+                .into_secret_key(Some("wrong".into()))
+                .is_err()
+        );
     }
 
     #[test]
