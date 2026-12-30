@@ -339,12 +339,12 @@ haskone AI 同时提供 Anthropic API，因此 Claude Code 也可使用。连接
 
 在[智能页](ai.md)的**本地 AI** 标签中单击**安装**，或运行 `haskone-dev install llamacpp`，官方的 Windows Vulkan 版本随即下载到环境文件夹的 `bin` 中，约 30 MB。它通过 Vulkan 驱动使用显卡（NVIDIA、AMD 或 Intel），没有可用的显卡时使用处理器。
 
-开发环境以路由模式运行 `llama-server`，仅监听 127.0.0.1，默认端口为 31416。它列出全部模型，收到请求时载入相应模型，并停止最久未用的模型以腾出位置。模型为普通的 GGUF 文件，保存在环境文件夹的 `data\models` 中，不占用用户文件夹：
+开发环境以路由模式运行 `llama-server`，仅监听 127.0.0.1，默认端口为 31417。它列出全部模型，收到请求时载入相应模型，并停止最久未用的模型以腾出位置。模型为普通的 GGUF 文件，保存在环境文件夹的 `data\models` 中，不占用用户文件夹：
 
 ```toml
 [llamacpp]
 enabled = true   # false：保留安装但不运行
-port = 31416
+port = 31417
 models_max = 1   # 同时载入的模型数量
 models_dir = ''  # 自有 GGUF 文件所在的文件夹，一并列出
 ```

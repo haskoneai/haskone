@@ -236,12 +236,12 @@ The row then says **Uses haskone AI**, and **Disconnect** puts back the values t
 
 [llama.cpp](https://github.com/ggml-org/llama.cpp) is the stack's engine for local models. It is optional: haskone AI's cloud models work without it, and if you prefer Ollama or LM Studio you can install them yourself (see [One address for every model](#one-address-for-every-model)). **Install** on the [Intelligence page](ai.md)'s **Local AI** tab (or `haskone-dev install llamacpp`) downloads the official Vulkan build for Windows into the stack's `bin` folder, about 30 MB. It uses the graphics card through its Vulkan driver (NVIDIA, AMD or Intel) and falls back to the processor without one.
 
-The stack then runs `llama-server` on 127.0.0.1 only, on port 31416 by default, in its router mode: it lists every model it has, loads one when a request names it, and stops the least recently used one to load another. The models are plain GGUF files in the stack folder's `data\models`, not in your user folder:
+The stack then runs `llama-server` on 127.0.0.1 only, on port 31417 by default, in its router mode: it lists every model it has, loads one when a request names it, and stops the least recently used one to load another. The models are plain GGUF files in the stack folder's `data\models`, not in your user folder:
 
 ```toml
 [llamacpp]
 enabled = true   # false: keep it installed but do not run it
-port = 31416
+port = 31417
 models_max = 1   # how many models are loaded at once
 models_dir = ''  # a folder with GGUF files of your own, listed too
 ```

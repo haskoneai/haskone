@@ -279,7 +279,7 @@ port = 31415
 # catalog): runs with the stack while installed, on 127.0.0.1 only, with its
 # GGUF models in data/models. models_max: how many are loaded at once.
 enabled = true
-port = 31416
+port = 31417
 models_max = 1
 # A folder of GGUF files you already have, listed besides the downloaded
 # ones. Empty: none.
@@ -703,7 +703,7 @@ impl Stack {
     pub fn llamacpp_port(&self) -> Option<u16> {
         let settings = &self.config.llamacpp;
         (settings.enabled && crate::llamacpp::home(&self.path("bin")).is_some())
-            .then_some(settings.port)
+            .then_some(settings.port())
     }
 
     /// The folder of GGUF files the user already has, which llama.cpp serves

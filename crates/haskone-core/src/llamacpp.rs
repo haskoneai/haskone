@@ -25,8 +25,9 @@ pub const ID: &str = "llamacpp";
 /// The program's name among the stack's servers.
 pub const PROGRAM: &str = "llamacpp";
 
-/// Next to haskone AI's 31415; llama-server's own 8080 is the web server's.
-pub const DEFAULT_PORT: u16 = 31416;
+/// Next to haskone AI's 31415 and the sharing gateway's 31416
+/// (`ports::SHARE`); llama-server's own 8080 is the web server's.
+pub const DEFAULT_PORT: u16 = 31417;
 
 /// The program in an install folder.
 pub const EXE: &str = "llama-server.exe";
@@ -50,6 +51,19 @@ pub struct Settings {
     /// A folder of GGUF files the user already has, served besides the
     /// downloaded ones; empty: none.
     pub models_dir: String,
+}
+
+impl Settings {
+    /// The port to run on. 31416 was the default until 2026-12-29 and is
+    /// written in older `haskone.toml` files, but it is the sharing gateway's
+    /// port, so the two could not run together: it reads as the new default.
+    pub fn port(&self) -> u16 {
+        if self.port == crate::ports::SHARE {
+            DEFAULT_PORT
+        } else {
+            self.port
+        }
+    }
 }
 
 impl Default for Settings {
@@ -455,6 +469,24 @@ mod tests {
         );
         assert_eq!(p.ready_port, Some(31416));
         assert!(s.enabled);
+    }
+
+    #[test]
+    fn it_keeps_off_the_ports_of_the_router_and_the_sharing_gateway() {
+        assert_eq!(Settings::default().port(), super::DEFAULT_PORT);
+        assert_ne!(super::DEFAULT_PORT, crate::share::DEFAULT_PORT);
+        assert_ne!(super::DEFAULT_PORT, crate::freellmapi::DEFAULT_PORT);
+        // An older haskone.toml names 31416, the gateway's port.
+        let old = Settings {
+            port: crate::share::DEFAULT_PORT,
+            ..Settings::default()
+        };
+        assert_eq!(old.port(), super::DEFAULT_PORT);
+        let own = Settings {
+            port: 40000,
+            ..Settings::default()
+        };
+        assert_eq!(own.port(), 40000);
     }
 
     #[test]
