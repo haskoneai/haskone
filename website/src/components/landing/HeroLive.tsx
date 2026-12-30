@@ -249,7 +249,7 @@ function Intelligence({ demo, page, go, moving, pause }: PageProps) {
         <SubTabs
           page={page}
           go={go}
-          items={[["Overview", "intelligence"], [brand.aiName], ["Models", "models"], ["Keys"], ["Usage"], ["Local AI"], ["Activity"], ["Tools"], ["PC insights"]]}
+          items={[["Overview", "intelligence"], [brand.aiName], ["Models", "models"], ["Usage"], ["Activity"], ["Agents"], ["PC insights"]]}
         />
         <button type="button" className={"lv-btn" + (demo.paused ? " is-main" : "")} onClick={pause}>
           {demo.paused ? "Resume AI" : "Pause all AI"}

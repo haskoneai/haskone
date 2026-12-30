@@ -1,9 +1,9 @@
 //! The Intelligence page (`Page::Ai`): everything AI on this computer in
 //! one place, in the frame it shares with Localhost (`desk`). Overview (the
-//! figures and the AI programs that run), Activity (`ai_activity`), Local
-//! AI (the models on this computer, `ai_local`) and Tools (the router and
-//! the AI tools installed, `ai_tools`) are tables. So are the AI router's
-//! own tabs, Models, Keys and Usage; hask, the chat, asks a model through
+//! figures and the AI programs that run), Activity (`ai_activity`) and
+//! Tools (the router and the AI tools installed, `ai_tools`) are tables.
+//! So are Models (the router's, `ai_models`, and those on this computer,
+//! `ai_local`) and the router's own tabs, Keys and Usage; hask, the chat, asks a model through
 //! it (`ai_router`). PC insights, what connected apps may read of this
 //! computer (`ai_access`), is cards. One button pauses all
 //! of it.
@@ -18,25 +18,29 @@ use crate::frontend::widgets::{ButtonExt, Tone};
 use haskone_core::ai_programs;
 
 /// The page's tabs, each with its icon.
-const TABS: [(&str, &str); 9] = [
+const TABS: [(&str, &str); 7] = [
     ("overview", "GaugeIcon"),
     ("chat", "ChatIcon"),
-    ("router", "LayersIcon"),
-    ("keys", "KeyIcon"),
+    ("models", "LayersIcon"),
     ("usage", "UsageIcon"),
-    ("models", "ChipIcon"),
     ("activity", "PulseIcon"),
-    ("tools", "CodeIcon"),
+    ("tools", "RobotIcon"),
     ("access", "ComputerIcon"),
 ];
 
 /// The tabs that show the AI router.
-const ROUTER_TABS: [&str; 4] = ["chat", "router", "keys", "usage"];
+const ROUTER_TABS: [&str; 4] = ["chat", "models", "keys", "usage"];
 
 /// The router's own tabs, shown with Labs on (`page_tabs::LABS`). hask,
 /// the chat, stays: the Overview starts the router it talks through. A link
 /// to one of them still opens it, and its tab stays while it is open.
-const LABS_TABS: [&str; 3] = ["router", "keys", "usage"];
+const LABS_TABS: [&str; 1] = ["usage"];
+
+/// The tab in the strip that `tab` belongs to: the keys, which reach the
+/// models, are a choice in the Models tab (`ai_model_pick`).
+pub(super) fn strip_tab(tab: &str) -> &str {
+    if tab == "keys" { "models" } else { tab }
+}
 
 impl Desktop {
     /// The page asks for the stack (its AI servers and tools), the activity
@@ -139,7 +143,7 @@ impl Desktop {
         // The tab's own buttons, then the one that pauses all of it.
         let mut actions = match (&view, current) {
             (Some(view), "overview" | "tools") => self.ai_router_actions(view, cx),
-            (Some(view), "models") => self.ai_local_actions(view, cx),
+            (Some(view), "models") if self.ai_shows_local() => self.ai_local_actions(view, cx),
             (_, "keys") => self.ai_keys_actions(cx),
             (_, "chat") => self.ai_chat_actions(cx),
             _ => Vec::new(),
@@ -147,11 +151,10 @@ impl Desktop {
         actions.extend(self.ai_actions(view.as_ref(), cx));
         let body = match current {
             "activity" => self.ai_activity_table(window, cx),
-            "models" => self.ai_local_table(window, cx),
             "tools" => self.ai_tools_table(window, cx),
             "access" => self.ai_access_page(window, cx),
             "chat" => self.ai_chat_page(window, cx),
-            "router" => self.ai_models_table(window, cx),
+            "models" => self.ai_models_table(window, cx),
             "keys" => self.ai_keys_table(window, cx),
             "usage" => self.ai_usage_table(window, cx),
             _ => {
@@ -214,7 +217,7 @@ impl Desktop {
             .any(|p| matches!(p.command, PendingCommand::Unit("dev_ai_pause")));
         let mut controls = Vec::new();
         // The pause is the stack's: without one there is only the switch in
-        // the Tools tab.
+        // the Agents tab.
         if view.is_some_and(|v| v.set_up) {
             let tip = tr!("stack.ai.tab.pauseNote", router = router);
             let (text, tone) = if paused {

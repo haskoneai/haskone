@@ -117,10 +117,14 @@ impl LogReader {
 }
 
 /// The program behind a log's or a server's name: `php-2`, `php-8.3-1` and
-/// `php-error` are PHP's, `apache-access` is Apache's.
+/// `php-error` are PHP's, `apache-access` is Apache's. The server of the
+/// local models is part of the AI router (`ai`).
 pub fn program_of(name: &str) -> &str {
     if name == "php" || name.starts_with("php-") {
         return "php";
+    }
+    if name == "llamacpp" {
+        return "ai";
     }
     ["-access", "-error", "-init"]
         .iter()

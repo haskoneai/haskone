@@ -895,6 +895,6 @@
   },
   "labs": {
     "title": "Labs",
-    "desc": "Shows features still in progress: the Routing page, and the Models, Keys and Usage tabs on Intelligence."
+    "desc": "Shows features still in progress: the Routing page, and the Keys and Usage tabs on Intelligence."
   }
 }

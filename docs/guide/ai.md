@@ -1,6 +1,6 @@
 # Intelligence
 
-The Intelligence page shows and controls the AI on this computer in one place: the AI programs that run, what your coding agents did and how many tokens they used, the models and keys you use, and the AI tools installed. It has nine tabs: Overview, hask, Models, Keys, Usage, haskone AI, Activity, Tools and PC insights. The search box in the title bar filters the tab shown. Overview says first whether AI is on, off or paused.
+The Intelligence page shows and controls the AI on this computer in one place: the AI programs that run, what your coding agents did and how many tokens they used, the models and keys you use, and the AI tools installed. It has seven tabs: Overview, hask, Models, Usage, Activity, Agents and PC insights. The search box in the title bar filters the tab shown. Overview says first whether AI is on, off or paused.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/guide/intelligence-en-dark.png">
@@ -27,19 +27,49 @@ hask, the chat on the **Chat** tab, talks to any model through haskone AI. How t
 
 ## Models
 
-The Models, Keys and Usage tabs are still in progress: they show when [Labs](settings/monitoring.md#labs) is on in Settings.
+The models haskone AI can use, in the cloud and on this computer, by kind: chat, images, speech, transcription, embeddings and others. Each has the logo of the company that makes it, or of the provider when haskone does not know the maker. **Ready to use** lists those with a working key, and the switch at the end of a row takes a model out of the rotation. **Needs an API key** lists the rest, with **Add key**. Click a row for its limits, its size and its name for other programs.
 
-The models haskone AI can use, by kind: chat, images, speech, transcription, embeddings and others. **Ready to use** lists those with a working key, and the switch at the end of a row takes a model out of the rotation. **Needs an API key** lists the rest, with **Add key**. Click a row for its limits, its size and its name for other programs.
-
-**All**, **Free** and **Paid** filter the list by what a model costs, with how many of each are ready. Many models are in both: they have a free allowance, and the provider bills what goes beyond it if your account there can pay. The Cost column says **Free, then paid** for those. **Paid** also has the models of an address you added yourself, unless it is on this computer.
+**All**, **Cloud**, **Local**, **Free** and **Paid** choose which models show, by where they run or what they cost, with how many are ready. **Local** opens [the models on this computer](#local-models), and **Keys** [the keys](#keys) that reach the others. Many models are both free and paid: they have a free allowance, and the provider bills what goes beyond it if your account there can pay. The Cost column says **Free, then paid** for those. **Paid** also has the models of an address you added yourself, unless it is on this computer.
 
 haskone knows this from the provider, not from your account: whether you are billed depends on your plan there. Set a spending limit on the provider's website if you add a key that can pay.
 
-Models **On volunteers' computers** run through AI Horde on the computers of people who offer them. Whoever's computer answers can read your message, so keep private text away from them, or turn AI Horde off on the Keys tab.
+Models **On volunteers' computers** run through AI Horde on the computers of people who offer them. Whoever's computer answers can read your message, so keep private text away from them, or turn AI Horde off under Keys.
 
 **Pick models by** sets which model answers when a program asks for the automatic one: balanced, the smartest, the fastest, the most reliable, or your own order (**Put first** in a model's details).
 
-## Keys
+### Local Models
+
+**Local** lists the models haskone AI runs on this computer. [llama.cpp](dev-stack.md#llamacpp-local-models) runs them; without it there is an **Install** button. The tiles show how many models are on this computer and what they take on the disk (those of other apps included), the model in memory, llama.cpp's memory, the graphics card's memory and the requests of the last seven days.
+
+| Group | What it has |
+| --- | --- |
+| On Hugging Face | The results of your search, once you typed in the box and pressed Enter or **Search**: free GGUF models, the most downloaded first, with the size of the usual file (Q4_K_M). A whole name such as `bartowski/Llama-3.2-1B-Instruct-GGUF:Q4_K_M` is downloaded at once |
+| On this PC | Your models, with **Load** and **Unload** to put one in memory or take it out. Click one to copy its name, open its page or remove it. **Chat**, at the top right, opens llama.cpp's own chat page |
+| In other apps | The models that other apps keep on this computer (see below) |
+| Suggested models | Known good models from small to large, for chat, coding, or text and images |
+| Other model runners | Ollama, LM Studio, Jan, GPT4All and KoboldCpp: **Running**, with the address other programs can use when they answer on one, or **Installed**, with **Open** to start the app |
+
+**Runs on** says before you download whether a model fits in your graphics card's memory (fast), needs the processor too (slower), or is too large for this PC.
+
+To use GGUF files you already have, set their folder as `models_dir` (see [llama.cpp](dev-stack.md#llamacpp-local-models)).
+
+### Models of Other Apps
+
+haskone finds these apps where their installers put them, also when they are closed, and lists the models they downloaded:
+
+| App | Where its models are looked for |
+| --- | --- |
+| Ollama | `.ollama\models` in your user folder, or the folder in `OLLAMA_MODELS` |
+| LM Studio | `.lmstudio\models` or `.cache\lm-studio\models`, and the folder chosen in LM Studio's settings |
+| Jan | `Jan\data` in `%APPDATA%` |
+| GPT4All | `nomic.ai\GPT4All` in `%LOCALAPPDATA%` |
+| Hugging Face's shared cache | `.cache\huggingface\hub`, or the folder in `HF_HUB_CACHE` or `HF_HOME`: GGUF files only |
+
+Only names and sizes are read. haskone does not run, move or delete these models; use them in the app that keeps them. An app or a model folder that was moved somewhere else by hand is not found.
+
+### Keys
+
+Keys and the Usage tab are still in progress: they show when [Labs](settings/monitoring.md#labs) is on in Settings.
 
 **Key for your apps** is the one key that programs on this computer use with haskone AI's address. It starts with the product's name, as in `sk-haskone-…`; one made by an earlier version keeps its old form until you make a new one. **New key** replaces it: the tools you connected here get the new one, any other program needs it from you.
 
@@ -55,19 +85,28 @@ The address must start with `https://`, so that the key is not sent unencrypted;
 
 Requests, tokens, how many succeeded, how long answers took and what the free tiers saved you against paid prices, for a day up to all time, with a chart and a table by app, provider and model. Only what goes through haskone AI is counted.
 
-The dashboard in the browser (**Dashboard** on the Overview and Tools tabs) remains for what these tabs do not have yet: answers merged from several models, provider quotas, editing your own endpoints, client profiles, and limits or proxies per key.
+The [dashboard in the browser](#the-dashboard-in-the-browser) remains for what the app does not have yet: answers merged from several models, provider quotas, editing your own endpoints, client profiles, and limits or proxies per key.
+
+## The Dashboard in the Browser
+
+**Dashboard**, on the Overview and Agents tabs, opens haskone AI's own pages in the browser, signed in. They have four parts:
+
+- **Dashboard** greets you, says how many cloud, local, free and paid models are ready, has the address and key for your apps, shows whether you share haskone AI, and has the figures of what was asked.
+- **Models** has the same choices as the app, the other kinds of models, and **Keys** as its last tab.
+- **hask** is the chat.
+- **Routing** is who uses your AI: **Your network** for [sharing](#sharing-on-your-network) and **Agents** for the assistants and coding tools on this PC, hask first.
 
 ## Sharing on Your Network
 
 haskone AI can serve other devices on your network: family members' laptops, staff at a small business, or guests in their rooms. Each person or device gets a **sharing key** of its own. A key can have a limit of requests and tokens a day and an end date, and you can turn it off at any time. Your own key never leaves this PC: haskone checks the sharing key, then asks haskone AI with your key in its place.
 
-Manage sharing on the **Shared** page of the dashboard, next to **hask**:
+Manage sharing on the **Routing** page of the [dashboard](#the-dashboard-in-the-browser):
 
 - **Share on this network** starts sharing. The first time, Windows asks for administrator approval to add a firewall rule that lets devices on **private** networks reach haskone on port 31416. Public networks stay closed. **Stop sharing** closes the port to the network again.
 - **New key** makes a key with a name, an end date (or never) and optional daily limits. The key is shown once. **Copy for a guest** copies a short note with a link that signs the device in, and the address and key for their own apps.
 - **Keys** lists every key with what it used today against its limits, its totals, when and from which addresses it was last used, and when it ends. **Turn off** stops a key without deleting it.
 
-On another device, opening the address from the Shared page shows a guest version of hask: chat with a choice of model, the key's usage today and when it ends, and the address and key for OpenAI-compatible apps. The dashboard itself and the Shared page open only on the PC that shares. Opening the same address on that PC goes to the full dashboard.
+On another device, opening the address from the Routing page shows a guest version of hask. It greets the guest by the time of day and says how many models there are to choose from and what is left of the key's requests and tokens today. Beside the chat are the choice of model, the key's usage and when it ends, and the address and key for OpenAI-compatible apps. The dashboard itself opens only on the PC that shares. Opening the same address on that PC goes to the full dashboard.
 
 Daily counts start again at local midnight. Sharing works while the local server runs, and stays on when the server starts again. The keys and their usage stay in the stack's data folder.
 
@@ -105,39 +144,9 @@ Everything is read on this computer with normal rights, and only while the page 
 
 Limits: a program known under another file name is not recognized. A connection is missed when Windows no longer has the service's address in its cache, or when the program does its own lookups or uses a proxy or VPN; services that share an address can be mistaken for each other.
 
-## haskone AI
+## Agents
 
-This tab is for the models haskone AI runs on this computer. [llama.cpp](dev-stack.md#llamacpp-local-models) runs them; without it the tab has an **Install** button. The tiles show how many models are on this computer and what they take on the disk (those of other apps included), the model in memory, llama.cpp's memory, the graphics card's memory and the requests of the last seven days.
-
-| Group | What it has |
-| --- | --- |
-| On Hugging Face | The results of your search, once you typed in the box and pressed Enter or **Search**: free GGUF models, the most downloaded first, with the size of the usual file (Q4_K_M). A whole name such as `bartowski/Llama-3.2-1B-Instruct-GGUF:Q4_K_M` is downloaded at once |
-| On this PC | Your models, with **Load** and **Unload** to put one in memory or take it out. Click one to copy its name, open its page or remove it. **Chat**, at the top right, opens llama.cpp's own chat page |
-| In other apps | The models that other apps keep on this computer (see below) |
-| Suggested models | Known good models from small to large, for chat, coding, or text and images |
-| Other model runners | Ollama, LM Studio, Jan, GPT4All and KoboldCpp: **Running**, with the address other programs can use when they answer on one, or **Installed**, with **Open** to start the app |
-
-**Runs on** says before you download whether a model fits in your graphics card's memory (fast), needs the processor too (slower), or is too large for this PC.
-
-To use GGUF files you already have, set their folder as `models_dir` (see [llama.cpp](dev-stack.md#llamacpp-local-models)).
-
-## Models of Other Apps
-
-haskone finds these apps where their installers put them, also when they are closed, and lists the models they downloaded:
-
-| App | Where its models are looked for |
-| --- | --- |
-| Ollama | `.ollama\models` in your user folder, or the folder in `OLLAMA_MODELS` |
-| LM Studio | `.lmstudio\models` or `.cache\lm-studio\models`, and the folder chosen in LM Studio's settings |
-| Jan | `Jan\data` in `%APPDATA%` |
-| GPT4All | `nomic.ai\GPT4All` in `%LOCALAPPDATA%` |
-| Hugging Face's shared cache | `.cache\huggingface\hub`, or the folder in `HF_HUB_CACHE` or `HF_HOME`: GGUF files only |
-
-Only names and sizes are read. haskone does not run, move or delete these models; use them in the app that keeps them. An app or a model folder that was moved somewhere else by hand is not found.
-
-## Tools
-
-The first row is haskone AI, the router: its state, address and dashboard. Below it are the AI coding tools and assistant apps installed on this computer, including Claude Code and Codex when only a code editor's extension brings them, with **Connect** for those that can use haskone AI. See [haskone AI (the AI router)](dev-stack.md#haskone-ai-the-ai-router).
+The first rows are haskone AI, the router, with its state, address and dashboard, and [hask](../hask/README.md), the assistant that is built in and needs no setup. Below them are the AI coding tools and assistant apps installed on this computer, including Claude Code and Codex when only a code editor's extension brings them, with **Connect** for those that can use haskone AI. See [haskone AI (the AI router)](dev-stack.md#haskone-ai-the-ai-router).
 
 ## PC insights
 

@@ -120,16 +120,6 @@ fn called(view: &DevStackView, server: &str) -> (String, String) {
         .unwrap_or_else(|| (server.to_owned(), String::new()))
 }
 
-/// A server's name and version as the table shows them: llama.cpp as the
-/// engine of haskone AI's local models, which it runs under.
-fn shown_as(view: &DevStackView, server: &str) -> (String, String) {
-    let (name, version) = called(view, server);
-    if server == haskone_core::llamacpp::PROGRAM {
-        return (tr!("stack.localModels", engine = name), version);
-    }
-    (name, version)
-}
-
 fn column(name: String, width: Option<f32>, figures: bool, least: f32) -> DeskColumn {
     DeskColumn {
         name,
@@ -179,7 +169,6 @@ impl Desktop {
         };
         above.extend(problem.map(|text| self.desk_note(text, true)));
         let tiles = self.stack_tiles(view, cx);
-        let (_, tile_rows) = self.desk_tile_grid("stack", tiles.len(), window);
         let tiles = self.desk_tiles("stack", tiles, window);
         above.extend(tiles);
         let groups = vec![DeskGroup {
@@ -202,14 +191,7 @@ impl Desktop {
             column(label("common.resource.cpu"), Some(84.), true, 640.),
             column(label("common.resource.memory"), Some(100.), true, 720.),
         ];
-        // A pane under the table takes the room of the logs.
-        let logs = self.logs_shown() && (pane.is_none() || self.desk_beside("stack", window));
-        let table = self.desk_table("stack", above, columns, groups, pane, window, cx);
-        if !logs {
-            return table;
-        }
-        let panel = self.stack_log_panel(view, cx);
-        Self::logs_beside_table(table, tile_rows, servers.len(), panel)
+        self.desk_table("stack", above, columns, groups, pane, window, cx)
     }
 
     /// The server's state in words, where it answers and since when.
@@ -326,13 +308,12 @@ impl Desktop {
 
     fn stack_server_row(&self, unit: &Unit, view: &DevStackView) -> DeskRow {
         let server = &unit.server;
-        let nested = server.name == haskone_core::llamacpp::PROGRAM;
         let (state, tone) = server_state(&server.state);
         let load = self.stack_server_load(server);
         let mut facts = Vec::new();
         // Why it failed says more than its port.
         facts.extend(server.reason.clone());
-        let (name, version) = shown_as(view, &server.name);
+        let (name, version) = called(view, &server.name);
         facts.extend((!version.is_empty()).then_some(version));
         facts.extend(ports(unit));
         if unit.count > 1 {
@@ -340,7 +321,7 @@ impl Desktop {
         }
         let facts = facts.join(" · ");
         DeskRow {
-            nested,
+            nested: false,
             key: server_key(&server.name),
             icon: self.stack_server_icon(&server.name, view),
             name,
@@ -381,7 +362,7 @@ impl Desktop {
         let server = &unit.server;
         let p = self.nav.palette;
         let load = self.stack_server_load(server);
-        let (name, version) = shown_as(view, &server.name);
+        let (name, version) = called(view, &server.name);
         let mut facts = Vec::new();
         if !version.is_empty() {
             facts.push((label("details.version"), version));

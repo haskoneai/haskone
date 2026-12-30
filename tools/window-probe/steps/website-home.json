@@ -1541,7 +1541,7 @@
   },
   {
    "control": {
-    "clickAnchor": "ai-nav-router"
+    "clickAnchor": "ai-nav-models"
    },
    "wait": 700,
    "settle": false

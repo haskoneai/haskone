@@ -641,14 +641,14 @@
     },
     {
       "control": {
-        "clickAnchor": "ai-nav-router"
+        "clickAnchor": "ai-nav-models"
       },
       "wait": 600,
       "capture": "models-light"
     },
     {
       "control": {
-        "clickAnchor": "ai-cost-2"
+        "clickAnchor": "ai-cost-4"
       },
       "wait": 600,
       "capture": "models-paid-light"
@@ -668,7 +668,7 @@
     },
     {
       "control": {
-        "clickAnchor": "ai-nav-keys"
+        "clickAnchor": "ai-cost-5"
       },
       "wait": 600,
       "capture": "keys-light"
@@ -723,14 +723,14 @@
     },
     {
       "control": {
-        "clickAnchor": "ai-nav-router"
+        "clickAnchor": "ai-nav-models"
       },
       "wait": 600,
       "capture": "models-dark"
     },
     {
       "control": {
-        "clickAnchor": "ai-nav-keys"
+        "clickAnchor": "ai-cost-5"
       },
       "wait": 600,
       "capture": "keys-dark"
@@ -761,7 +761,13 @@
     },
     {
       "control": {
-        "clickAnchor": "ai-nav-keys"
+        "clickAnchor": "ai-nav-models"
+      },
+      "wait": 600
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-cost-5"
       },
       "wait": 600,
       "capture": "keys-off-dark"

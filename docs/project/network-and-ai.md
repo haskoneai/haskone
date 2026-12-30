@@ -4,7 +4,7 @@ Status: plan, updated 2026-12-25. This page extends the [AI plan](ai-plan.md) an
 
 **Built:** haskone AI, one address on this PC for local, free and paid models, with llama.cpp as the local engine ([dev-stack.md](dev-stack.md)). It answers on `127.0.0.1` only.
 
-**Built 2026-12-26:** the Devices page (step 2) and AI sharing (part of step 4): the gateway `haskone_core::share` on port 31416 with sharing keys that have daily request and token limits and an end date, the Shared page in the dashboard, and a guest page for other devices. The owner agreed to the firewall rule (private networks, `haskone-dev` only, its port), which is added through the UAC prompt when sharing is first turned on. HTTPS, mDNS and sharing the dev sites are still open.
+**Built 2026-12-26:** the Devices page (step 2) and AI sharing (part of step 4): the gateway `haskone_core::share` on port 31416 with sharing keys that have daily request and token limits and an end date, the Routing page in the dashboard, and a guest page for other devices. The owner agreed to the firewall rule (private networks, `haskone-dev` only, its port), which is added through the UAC prompt when sharing is first turned on. HTTPS, mDNS and sharing the dev sites are still open.
 
 **Next:** HTTPS for the PC's name, a `.local` name, and the same check for shared dev sites.
 
@@ -91,7 +91,7 @@ One address on the network for every model: haskone AI, behind a check of the de
 | OpenAI-compatible address for every model, fallback between providers, usage counters | Built, on this PC only |
 | Local models through llama.cpp | Built |
 | Paid providers of one's own | Built: **Add your own…** on the Keys tab (OpenAI, Anthropic, DeepSeek, xAI or any OpenAI-compatible address); editing them is still in the dashboard |
-| Pairing, and a key per device | Built: a sharing key per person or device, made on the Shared page; a link with the key signs a device in |
+| Pairing, and a key per device | Built: a sharing key per person or device, made on the Routing page (Shared until 2026-12-30); a link with the key signs a device in |
 | Limits per device or person | Built: requests and tokens a day, an end date, turning a key off |
 | An address other devices can reach | Built: the gateway on the private network address, after the firewall rule |
 

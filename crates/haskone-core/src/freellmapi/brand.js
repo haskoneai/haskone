@@ -2,7 +2,10 @@
 // into its copy of the dashboard on every start (changes are overwritten).
 // It shows the product's name and logo where the dashboard shows its own,
 // and adds a light/dark switch to the header that uses the dashboard's own
-// theme setting (`theme` in localStorage: system, light or dark).
+// theme setting (`theme` in localStorage: system, light or dark). Its
+// Analytics page becomes the Dashboard, the page it opens on; the Routing
+// page (sharing on the network) and the choice of cloud, local, free and
+// paid models are the product's own.
 (function () {
   "use strict";
   var NAME = __NAME__;
@@ -10,6 +13,39 @@
   var AI = __AI__;
   var LOGO = __LOGO__;
   var SHARE_PORT = __SHARE_PORT__;
+  // What the providers' models cost, as the app says (ai_router::Cost).
+  var FREE_THEN_PAID = __FREE_THEN_PAID__;
+  var PAID_ONLY = __PAID_ONLY__;
+  // Logos by name, and which model family or service has which.
+  var LOGOS = __LOGOS__;
+  var FAMILIES = __FAMILIES__;
+  var SERVICES = __SERVICES__;
+
+  // The dashboard is the page it opens on. This runs before the dashboard's
+  // own script, which would lead to the models.
+  var HOME_PATH = "/analytics";
+  var ROUTING_PATH = "/routing";
+  if (window.location.pathname === "/") {
+    window.history.replaceState(null, "", HOME_PATH + window.location.hash);
+  }
+  // The page's name until 2026-12-30.
+  if (window.location.pathname === "/shared") {
+    window.history.replaceState(null, "", ROUTING_PATH);
+  }
+  function go(path) {
+    window.history.pushState(null, "", path);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  }
+  // The logo leads there too; left alone, its link goes to the models.
+  document.addEventListener("click", function (event) {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    var link = event.target.closest && event.target.closest('header a[href="/"]');
+    if (!link) return;
+    event.preventDefault();
+    event.stopPropagation();
+    go(HOME_PATH);
+  }, true);
+
   // A new key gets the product's name in front once it is stored (the
   // launcher's trigger), so the answer to making one is read back.
   var fetched = window.fetch;
@@ -71,11 +107,17 @@
   var PHRASES = [
     [/\bone free-model gateway\b/g, "one AI gateway"],
     [/\bfree-model gateway\b/g, "AI gateway"],
+    [/\b[Tt]he Playground\b/g, AI],
+    [/\bOpen Playground\b/g, "Open " + AI],
+    [/^Fastest path: configure Claude Code from the live catalog\.$/, "Let " + PRODUCT + " write a tool's settings, or enter the address and key below yourself."],
+    [/^Connect coding tools to one AI gateway with generated, backup-safe configuration\.$/, "The assistants and coding tools on this PC that use your models."],
   ];
-  function reword(text) {
+  function reword(text, title) {
     // The chat page is the product's assistant: its name in the menu and
-    // as the page's title.
+    // as the page's title. The figures' own title names them, below the
+    // Dashboard's top.
     if (/^\s*Playground\s*$/.test(text)) return text.replace("Playground", AI);
+    if (/^\s*Analytics\s*$/.test(text)) return text.replace("Analytics", title ? "Activity" : "Dashboard");
     var out = text.replace(WORD, function (_, before) { return before + NAME; });
     for (var i = 0; i < PHRASES.length; i++) out = out.replace(PHRASES[i][0], PHRASES[i][1]);
     return out;
@@ -89,7 +131,7 @@
     while ((node = walker.nextNode())) {
       var parent = node.parentNode;
       if (!parent || SKIP.test(parent.nodeName) || (parent.closest && parent.closest("code, pre"))) continue;
-      var text = reword(node.nodeValue);
+      var text = reword(node.nodeValue, parent.nodeName === "H1");
       if (text !== node.nodeValue) node.nodeValue = text;
     }
     var labelled = root.querySelectorAll("[title], [aria-label], [placeholder], [alt]");
@@ -170,11 +212,10 @@
     }
   }
 
-  // Its setup commands run FreeLLMAPI's own package: the product sets tools
-  // up itself (Connect on the Intelligence page's Keys tab), so the
-  // commands give way to a note that says so.
-  var SETUP = "In " + PRODUCT + ", open the Intelligence page's Keys tab and press Connect next to "
-    + "Claude Code, Codex, OpenCode or Aider: it writes their settings for this address and key.";
+  // Its setup commands run FreeLLMAPI's own package: the product sets up
+  // these tools itself (Connect on the Intelligence page's Agents tab), so
+  // their cards say so. The other tools keep the address and key to enter.
+  var CONNECTS = ["Claude Code", "Codex CLI", "OpenCode", "Aider"];
   function setup() {
     var blocks = document.querySelectorAll("pre, code");
     for (var i = 0; i < blocks.length; i++) {
@@ -184,9 +225,16 @@
       if (box.dataset.ykSetup) continue;
       box.dataset.ykSetup = "1";
       box.style.display = "none";
+      var card = box.closest('[data-slot="card"]');
+      var tools = card ? CONNECTS.filter(function (name) { return card.textContent.indexOf(name) >= 0; }) : CONNECTS;
+      if (card && !tools.length) {
+        if (box.parentElement !== card && box.parentElement.dataset.slot !== "card-content") box.parentElement.style.display = "none";
+        continue;
+      }
       var note = document.createElement("p");
       note.className = "yk-setup";
-      note.textContent = SETUP;
+      note.textContent = "In " + PRODUCT + ", open Intelligence, then Agents, and press Connect next to "
+        + (card ? tools[0] : "a tool") + ".";
       box.parentNode.insertBefore(note, box);
     }
   }
@@ -245,12 +293,11 @@
     }
   }
 
-  // The Shared page: keys for other devices on the network, with their
+  // The Routing page: keys for other devices on the network, with their
   // limits, ends and usage, and the switch that shares haskone AI there.
   // It talks to the sharing gateway on this PC (haskone_core::share),
   // which answers only this PC and the dashboard's own pages.
   var SHARE_API = "http://127.0.0.1:" + SHARE_PORT + "/haskone/share";
-  var SHARED_PATH = "/shared";
   var sharedState = null;
   var sharedError = "";
   var madeKey = null;
@@ -290,14 +337,14 @@
         return data;
       });
     }, function () {
-      throw new Error("Sharing is not running. Stop and start the local server in " + PRODUCT + " to turn it on.");
+      throw new Error("The sharing service does not answer. Stop and start the local server in " + PRODUCT + ", then try again.");
     });
   }
 
   function loadShared() {
     return shareCall("GET", "").then(function (data) {
       sharedState = data; sharedError = "";
-    }, function (e) { sharedError = e.message; }).then(drawShared);
+    }, function (e) { sharedError = e.message; }).then(function () { drawShared(); drawHome(); });
   }
 
   function meterRow(label, used, most) {
@@ -472,45 +519,173 @@
     var page = document.querySelector(".yk-shared");
     if (!page) return;
     var children = [
-      el("p", { class: "yk-greet", text: greeting() }),
-      el("h1", { text: "Shared" }),
-      el("p", { class: "yk-note lead", text: "Let people on your network use " + AI
-        + ", each with a key of their own, daily limits and an end date. Your own key never leaves this PC." }),
+      tabStrip(ROUTING_TABS),
+      hero("Routing", "Let people and devices on your network use " + AI
+        + ", each with a key of their own, daily limits and an end date. Your own key never leaves this PC."),
     ];
     if (sharedError) children.push(el("p", { class: "yk-error", role: "alert", text: sharedError }));
     if (sharedState) children.push(sharingCard(), newKeyCard(), keysCard());
     page.replaceChildren.apply(page, children);
   }
 
-  function sharedLink(header) {
-    var hask = header.querySelector('a[href="/playground"]');
+  // The menu: Dashboard, Models, the assistant and Routing. Keys, which reach
+  // the models, are a tab of Models; Agents, which use them, one of Routing.
+  function pageLink(path, text, className) {
+    var link = el("a", { href: path, text: text, class: className || "" });
+    link.addEventListener("click", function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      go(path);
+    });
+    return link;
+  }
+  function at(path) { return window.location.pathname.replace(/\/$/, "").indexOf(path) === 0; }
+  function menu(header) {
+    var hask = header.querySelector('nav a[href="/playground"]');
     if (!hask) return;
     var link = header.querySelector("a.yk-shared-link");
-    var here = window.location.pathname === SHARED_PATH;
     if (!link) {
-      link = el("a", { href: SHARED_PATH, text: "Shared" });
-      link.classList.add("yk-shared-link");
-      link.addEventListener("click", function (event) {
-        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-        event.preventDefault();
-        window.history.pushState(null, "", SHARED_PATH);
-        window.dispatchEvent(new PopStateEvent("popstate"));
-        schedule();
-      });
-      var after = hask.parentElement && hask.parentElement.classList.contains("gap-0.5") ? hask.parentElement : hask;
-      after.after(link);
+      link = pageLink(ROUTING_PATH, "Routing");
+      hask.after(link);
     }
-    link.className = "yk-shared-link relative text-sm px-1 py-4 transition-colors "
+    var here = at(ROUTING_PATH) || at("/agents");
+    var look = "yk-shared-link relative text-sm px-1 py-4 transition-colors "
       + (here ? "text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-foreground"
         : "text-muted-foreground hover:text-foreground");
+    if (link.className !== look) link.className = look;
+    ["/keys", "/agents"].forEach(function (path) {
+      var own = header.querySelector('nav a[href="' + path + '"]');
+      if (own && own.style.display !== "none") own.style.display = "none";
+    });
+    var models = header.querySelector('nav a[href="/models"]');
+    if (models) models.classList.toggle("yk-here", at("/keys"));
+  }
+
+  var ROUTING_TABS = [[ROUTING_PATH, "Your network"], ["/agents", "Agents"]];
+  var MODEL_TABS = [["/models/chat", "Chat models"], ["/models/image", "Image"], ["/models/video", "Video"],
+    ["/models/audio", "Audio"], ["/models/embeddings", "Embeddings"], ["/models/decision", "Decision"],
+    ["/models/search", "Search"], ["/models/fusion", "Fusion"], ["/keys", "Keys"]];
+  function tabStrip(tabs) {
+    return el("nav", { class: "yk-picks yk-tabs", "aria-label": "Pages" }, tabs.map(function (tab) {
+      var link = pageLink(tab[0], tab[1]);
+      if (at(tab[0])) link.setAttribute("aria-current", "page");
+      return link;
+    }));
+  }
+  function tabs() {
+    var main = document.querySelector("main");
+    var strip = document.querySelector("main > .yk-tabs");
+    var wanted = at("/keys") ? MODEL_TABS : at("/agents") ? ROUTING_TABS : null;
+    var id = wanted ? wanted[0][0] : "";
+    if (strip && strip.dataset.of !== id) { strip.remove(); strip = null; }
+    if (main && wanted && !strip) {
+      strip = tabStrip(wanted);
+      strip.dataset.of = id;
+      main.prepend(strip);
+    }
+    // The dashboard's own row of model kinds, and its menu, get Keys too.
+    var last = document.querySelectorAll('main a[href="/models/fusion"]:not(.yk-tabs a), [role="menu"] a[href="/models/fusion"]');
+    for (var i = 0; i < last.length; i++) {
+      var row = last[i].parentElement;
+      if (row.querySelector(".yk-keys")) continue;
+      row.append(pageLink("/keys", "Keys", "yk-keys " + (last[i].hasAttribute("aria-current")
+        ? row.firstElementChild.className : last[i].className)));
+    }
+  }
+
+  // The assistant is one of the agents: the first, and ready as it is.
+  function agents() {
+    if (!at("/agents")) return;
+    var card = document.querySelector('main [data-slot="card"]');
+    var grid = card && card.parentElement;
+    if (!grid || grid.querySelector(".yk-agent")) return;
+    var mark = el("div", { class: "yk-hask" });
+    mark.innerHTML = face();
+    grid.prepend(el("section", { class: "yk-card yk-agent" }, [
+      el("div", { class: "yk-card-head" }, [mark, el("span", { class: "yk-pill on", text: "Built in" })]),
+      el("h2", { text: AI }),
+      el("p", { class: "yk-note", text: PRODUCT + "'s own assistant. It uses the models and keys you have here, so there is nothing to set up." }),
+      el("div", { class: "yk-actions" }, [
+        goButton("Open " + AI, "/playground"),
+        goButton("Share it", ROUTING_PATH, true),
+      ]),
+    ]));
+  }
+
+  // The logos of models and services (haskone_core::ai_logos), each in its
+  // brand's colour, made lighter or darker where the card would hide it.
+  function light(rgb) {
+    var c = rgb.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function legible(color, onDark) {
+    var card = light(onDark ? [43, 43, 43] : [251, 251, 251]);
+    var rgb = [color >> 16, (color >> 8) & 255, color & 255];
+    for (var i = 0; i < 40; i++) {
+      var own = light(rgb);
+      if ((Math.max(own, card) + 0.05) / (Math.min(own, card) + 0.05) >= 3) break;
+      rgb = rgb.map(function (v) { return onDark ? v + (255 - v) * 0.08 : v * 0.92; });
+    }
+    return "rgb(" + rgb.map(Math.round).join(",") + ")";
+  }
+  // As model_names::family tells them.
+  function familyLogo(name) {
+    var words = String(name || "").toLowerCase().split("/").pop().split(/[-_ :]+/);
+    for (var i = 0; i < words.length; i++) {
+      if (/^distill/.test(words[i + 1] || "")) continue;
+      for (var j = 0; j < FAMILIES.length; j++) {
+        var start = FAMILIES[j][0];
+        if (words[i].indexOf(start) !== 0) continue;
+        var rest = words[i].slice(start.length);
+        if (!rest || /^[\d.]/.test(rest) || start.length > 4) return FAMILIES[j][1];
+      }
+    }
+    return null;
+  }
+  function serviceLogo(name) {
+    name = String(name || "").toLowerCase();
+    if (/openai(?!-compatible)/.test(name)) return "openai";
+    for (var i = 0; i < SERVICES.length; i++) if (name.indexOf(SERVICES[i][0]) >= 0) return SERVICES[i][1];
+    return null;
+  }
+  // A tile with `logo` before `place`, drawn again only when it changes.
+  function tile(place, logo) {
+    var old = place.previousElementSibling;
+    if (!old || !old.classList.contains("yk-mark")) {
+      old = el("span", { class: "yk-mark", "aria-hidden": "true" });
+      place.before(old);
+    }
+    var id = logo && LOGOS[logo] ? logo : "none";
+    if (old.dataset.logo === id) return;
+    old.dataset.logo = id;
+    var found = LOGOS[id];
+    old.innerHTML = found ? found[0]
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>';
+    old.style.setProperty("--yk-light", found ? legible(found[1], false) : "currentColor");
+    old.style.setProperty("--yk-dark", found ? legible(found[1], true) : "currentColor");
+  }
+  function marks() {
+    if (at("/models")) {
+      var links = document.querySelectorAll('main tbody a[href^="/models/"]');
+      for (var i = 0; i < links.length; i++) {
+        var id = links[i].getAttribute("href").split("/").pop();
+        try { id = decodeURIComponent(id); } catch (e) {}
+        var name = links[i].querySelector(".font-medium");
+        name = name ? name.textContent : links[i].textContent;
+        tile(links[i], familyLogo(id) || familyLogo(name) || serviceLogo(served[name]));
+      }
+    } else if (at("/keys")) {
+      var titles = document.querySelectorAll("main button > h3");
+      for (var j = 0; j < titles.length; j++) tile(titles[j], serviceLogo(titles[j].textContent));
+    }
   }
 
   function shared() {
     var header = document.querySelector("header");
-    if (header) sharedLink(header);
+    if (header) menu(header);
     var main = document.querySelector("main");
     var page = document.querySelector(".yk-shared");
-    var here = window.location.pathname === SHARED_PATH;
+    var here = window.location.pathname === ROUTING_PATH;
     if (!here) {
       if (page) {
         page.remove();
@@ -534,7 +709,202 @@
       sharedTimer = setInterval(function () {
         if (!document.hidden && !madeKey && !document.activeElement.closest(".yk-form")) loadShared();
       }, 5000);
-      document.title = "Shared · " + NAME;
+      document.title = "Routing · " + NAME;
+    }
+  }
+
+  // The top of a page of the product's own: the assistant's face, the
+  // greeting for the hour, the title and what the page is for.
+  function hero(title, about, more) {
+    var mark = el("div", { class: "yk-hask" });
+    mark.innerHTML = face();
+    return el("header", { class: "yk-hero" }, [
+      mark,
+      el("div", { class: "yk-hero-text" }, [
+        el("p", { class: "yk-greet", text: greeting() }),
+        el("h1", { text: title }),
+        el("p", { class: "yk-note lead", text: about }),
+        more || null,
+      ]),
+    ]);
+  }
+
+  // The dashboard's own API, signed in like its pages.
+  function api(path) {
+    var token = null;
+    try { token = localStorage.getItem("freellmapi_dashboard_token"); } catch (e) {}
+    if (!token) return Promise.reject(new Error("Not signed in."));
+    return fetched.call(window, path, { headers: { Authorization: "Bearer " + token } }).then(function (answer) {
+      if (!answer.ok) throw new Error("The request failed (" + answer.status + ").");
+      return answer.json();
+    });
+  }
+
+  // Cloud, local, free and paid models. A model several providers serve is
+  // one row, in every choice one of them is in.
+  var PICKS = [["all", "All"], ["cloud", "Cloud"], ["local", "Local"], ["free", "Free"], ["paid", "Paid"]];
+  var PICK_KEY = "haskone-model-pick";
+  var chat = null;
+  // The first service of each model, for one whose family has no logo.
+  var served = {};
+  function traits(row) {
+    var own = row.platform === "custom";
+    var local = own && /127\.0\.0\.1|localhost|\[::1\]/.test(row.endpointScope || "");
+    var paid = own ? !local : PAID_ONLY.indexOf(row.platform) >= 0
+      || (FREE_THEN_PAID.indexOf(row.platform) >= 0 && !/:free$/.test(row.modelId || ""));
+    var free = own ? local : PAID_ONLY.indexOf(row.platform) < 0;
+    return { all: true, cloud: !local, local: local, free: free, paid: paid };
+  }
+  function readChat(rows) {
+    if (!Array.isArray(rows)) return;
+    chat = {};
+    rows.forEach(function (row) {
+      if (!row.keyCount || row.retiredUpstream) return;
+      var name = row.groupLabel || row.displayName || row.modelId;
+      var known = chat[name] || (chat[name] = {});
+      if (!served[name]) served[name] = row.platform;
+      var is = traits(row);
+      for (var key in is) if (is[key]) known[key] = true;
+    });
+  }
+  function counted(pick) {
+    var n = 0;
+    for (var name in chat || {}) if (chat[name][pick]) n++;
+    return n;
+  }
+  var chatAsked = 0;
+  function askChat() {
+    if (Date.now() - chatAsked < 15000) return;
+    chatAsked = Date.now();
+    api("/api/fallback").then(function (rows) { readChat(rows); drawHome(); schedule(); }, function () { chatAsked = Date.now() - 12000; });
+  }
+  function picked() {
+    var stored = null;
+    try { stored = sessionStorage.getItem(PICK_KEY); } catch (e) {}
+    return PICKS.some(function (p) { return p[0] === stored; }) ? stored : "all";
+  }
+  function setPick(pick) {
+    try { sessionStorage.setItem(PICK_KEY, pick); } catch (e) {}
+    schedule();
+  }
+  function modelPicks() {
+    var bar = document.querySelector(".yk-picks:not(.yk-tabs)");
+    var table = /^\/models\/chat\/?$/.test(window.location.pathname) && document.querySelector("main table");
+    if (!table) {
+      if (bar) bar.remove();
+      return;
+    }
+    askChat();
+    var frame = table.parentElement;
+    if (!bar) {
+      bar = el("div", { class: "yk-picks", role: "group", "aria-label": "Which models" }, PICKS.map(function (p) {
+        return el("button", { type: "button", "data-pick": p[0], on: { click: function () { setPick(p[0]); } } }, [
+          el("span", { text: p[1] }), el("b", { text: "" }),
+        ]);
+      }));
+    }
+    if (bar.nextElementSibling !== frame) frame.before(bar);
+    var pick = picked();
+    for (var i = 0; i < bar.children.length; i++) {
+      var button = bar.children[i], id = button.dataset.pick;
+      button.setAttribute("aria-pressed", String(id === pick));
+      var number = chat ? count(counted(id)) : "";
+      if (button.lastChild.textContent !== number) button.lastChild.textContent = number;
+    }
+    var rows = table.querySelectorAll("tbody > tr");
+    var shown = 0;
+    for (var j = 0; j < rows.length; j++) {
+      var name = rows[j].querySelector('a[href^="/models/chat/"] .font-medium');
+      var is = name && chat && chat[name.textContent];
+      var hide = pick !== "all" && !!chat && !(is && is[pick]);
+      if (rows[j].hidden !== hide) rows[j].hidden = hide;
+      if (!hide) shown++;
+    }
+    // "Enable all" and "Disable all" reach every model the dashboard lists,
+    // also those hidden here, so they go while a choice hides some.
+    document.documentElement.classList.toggle("yk-picked", pick !== "all");
+    var none = frame.parentElement.querySelector(".yk-none");
+    var text = pick === "local"
+      ? "No local model is ready. Get one in " + PRODUCT + ": Intelligence, Models, Local."
+      : "No model here matches this choice.";
+    if (shown || pick === "all" || !chat) { if (none) none.remove(); }
+    else if (!none) frame.after(el("p", { class: "yk-note yk-none", text: text }));
+    else if (none.textContent !== text) none.textContent = text;
+  }
+
+  // The dashboard's top: hello, where to go, and how the models, the
+  // address for apps and the sharing stand. Its figures follow below.
+  var appKey = null;
+  function goButton(label, path, quiet) {
+    return el("button", { type: "button", class: "yk-btn" + (quiet ? " quiet" : ""), text: label, on: { click: function () { go(path); } } });
+  }
+  function homeCard(title, children) {
+    return el("section", { class: "yk-card" }, [el("h2", { text: title })].concat(children));
+  }
+  function drawHome() {
+    var home = document.querySelector(".yk-home");
+    if (!home) return;
+    var ready = chat ? counted("all") : 0;
+    var about = !chat ? "Your AI, cloud and local, behind one address."
+      : ready ? count(ready) + (ready === 1 ? " model is" : " models are") + " ready, behind one address."
+      : "No model is ready yet. Add a key, or get a local model in " + PRODUCT + ".";
+    var address = window.location.origin + "/v1";
+    var on = sharedState && sharedState.on;
+    var keys = sharedState ? (sharedState.keys || []).filter(function (k) {
+      return !k.revoked && !(k.expires && k.expires * 1000 <= Date.now());
+    }) : [];
+    var today = keys.reduce(function (sum, k) { return sum + (k.usage.requestsToday || 0); }, 0);
+    home.replaceChildren(
+      hero(NAME, about, el("div", { class: "yk-actions" }, [
+        goButton(AI, "/playground"),
+        goButton("Add a key", "/keys", true),
+        goButton("Share on your network", ROUTING_PATH, true),
+      ])),
+      el("div", { class: "yk-home-cards" }, [
+        homeCard("Models", [
+          el("div", { class: "yk-chips" }, PICKS.slice(1).map(function (p) {
+            return el("button", { type: "button", on: { click: function () { setPick(p[0]); go("/models/chat"); } } }, [
+              el("b", { text: chat ? count(counted(p[0])) : "–" }), el("span", { text: p[1] }),
+            ]);
+          })),
+        ]),
+        homeCard("For your apps", [
+          el("code", { text: address }),
+          el("div", { class: "yk-actions" }, [
+            copyButton("Copy address", address),
+            appKey ? copyButton("Copy key", appKey) : null,
+          ]),
+        ]),
+        homeCard("Routing", [
+          el("div", { class: "yk-state" }, [
+            el("span", { class: "yk-pill " + (on ? "on" : "off"), text: !sharedState ? "Not available" : on ? "Shared" : "Not shared" }),
+            sharedState ? el("span", { class: "yk-note", text: count(keys.length) + (keys.length === 1 ? " key" : " keys")
+              + " · " + count(today) + (today === 1 ? " request today" : " requests today") }) : null,
+          ]),
+          on && sharedState.address ? el("code", { text: sharedState.address }) : null,
+          el("div", { class: "yk-actions" }, [goButton("Manage", ROUTING_PATH, true)]),
+        ]),
+      ])
+    );
+  }
+  function home() {
+    var nav = document.querySelector('header nav a[href="' + HOME_PATH + '"]');
+    // First in the menu, like the app's Welcome.
+    var item = nav && (nav.parentElement.tagName === "NAV" ? nav : nav.parentElement);
+    if (item && item.style.order !== "-1") item.style.order = "-1";
+    var top = document.querySelector(".yk-home");
+    var figures = window.location.pathname === HOME_PATH && document.querySelector(".analytics-viz");
+    if (!figures) {
+      if (top) top.remove();
+      return;
+    }
+    if (!top) {
+      top = el("div", { class: "yk-home" });
+      figures.before(top);
+      drawHome();
+      askChat();
+      loadShared();
+      if (!appKey) api("/api/settings/api-key").then(function (told) { appKey = told.apiKey || null; drawHome(); }, function () {});
     }
   }
   window.addEventListener("popstate", function () { schedule(); });
@@ -549,6 +919,11 @@
     setup();
     avatar();
     shared();
+    home();
+    tabs();
+    agents();
+    modelPicks();
+    marks();
     // A header drawn later replaces the corner switch.
     var corner = document.querySelector(".yk-theme.yk-corner");
     if (corner && lastShown(document.querySelector("header"))) corner.remove();

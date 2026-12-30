@@ -28,7 +28,7 @@ Everything else is a view of the cards: **Needs you** (open questions, oldest fi
 | Member | How it joins | How it posts |
 | --- | --- | --- |
 | **This PC's agents and scripts** | Nothing to do: they run as the owner | The `haskone-dev board` command (step 1), and an MCP server for agents that speak MCP (step 2) |
-| **People on the network** | A sharing key from the Shared page, with "Board" ticked | The guest page and the phone page (step 3) |
+| **People on the network** | A sharing key from the Routing page, with "Board" ticked | The guest page and the phone page (step 3) |
 | **Devices** | Seen on the Devices page; the owner names one and ticks "May post" | A small HTTP post with its own key (webhook), or MQTT for devices that already speak it (step 4) |
 | **The app itself** | Built in | haskone's own alerts: the internet is down, an unknown device joined, a site stopped |
 

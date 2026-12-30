@@ -88,7 +88,8 @@
   // php-1, php-2 → php; php-8.3-1 → php-8.3: one card per PHP pool.
   function unitOf(name) {
     var m = /^(php(?:-[\d.]+)?)-\d+$/.exec(name);
-    return m ? m[1] : name;
+    // The local models' server is part of the AI router.
+    return m ? m[1] : name === "llamacpp" ? "ai" : name;
   }
 
   var RANK = { failed: 5, restarting: 4, starting: 3, stopping: 2, running: 1, stopped: 0 };
@@ -148,16 +149,19 @@
     var parts = /^app-/.test(u.name) ? ["Node app"] : [];
     if (version(u.name)) parts.push(version(u.name));
     var ports = u.servers.map(function (s) { return s.port; }).filter(Boolean).sort(function (a, b) { return a - b; });
-    if (u.servers.length > 1) {
+    // The local models' server is a part of the router, not a pool of it.
+    var main = u.servers.filter(function (s) { return s.name === u.name; })[0];
+    if (u.servers.length > 1 && !main) {
       parts.push(u.servers.length + " processes");
       if (ports.length) parts.push("Ports " + ports[0] + "–" + ports[ports.length - 1]);
     } else {
-      var s = u.servers[0];
+      var s = main || u.servers[0];
       if (s.port) parts.push("Port " + s.port);
       if (s.pid) parts.push("PID " + s.pid);
     }
     if (u.state === "running" && u.since) parts.push("Up " + upTime(now - u.since));
-    if (u.state === "failed" && u.servers[0].reason) parts.push(u.servers[0].reason);
+    var why = u.servers.filter(function (s) { return s.state === "failed" && s.reason; })[0];
+    if (u.state === "failed" && why) parts.push(why.reason);
     return parts.join(" · ");
   }
 

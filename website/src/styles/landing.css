@@ -71,6 +71,12 @@
 .ld-pill-more {
   color: var(--ink-3);
 }
+.ld-greet {
+  margin: 0 0 12px;
+  font-size: 1.0625rem;
+  color: var(--ink-3);
+}
+
 .ld-hero h1 {
   font-size: clamp(2.375rem, 6.2vw, 4rem);
   line-height: 1.06;

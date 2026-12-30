@@ -15,8 +15,8 @@ use gpui_kit::component::input::TextareaState;
 pub(in crate::frontend) struct RouterView {
     /// The kind of models listed.
     pub kind: ModelKind,
-    /// Which of them, by what they cost.
-    pub cost: super::ai_models::CostPick,
+    /// Which of them, by where they run or what they cost.
+    pub pick: super::ai_models::ModelPick,
     /// The span of the usage, one of `ai_usage::RANGES`.
     pub range: &'static str,
     /// The model the chat asks; empty: the router picks.
@@ -37,7 +37,7 @@ impl Default for RouterView {
     fn default() -> Self {
         Self {
             kind: ModelKind::Chat,
-            cost: super::ai_models::CostPick::default(),
+            pick: super::ai_models::ModelPick::default(),
             range: "7d",
             model: String::new(),
             picker: super::ai_chat_models::ChatPicker::default(),

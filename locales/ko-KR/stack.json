@@ -14,7 +14,6 @@
     "failed": "실패"
   },
   "servers": "서버",
-  "localModels": "로컬 모델 ({engine})",
   "port": "포트 {port}",
   "restarts": "다시 시작 횟수: {count}",
   "sites": "프로젝트",
@@ -132,6 +131,8 @@
     "proxied": "포트 {port}(으)로 전달"
   },
   "ai": {
+    "haskSummary": "기본 제공 도우미: 설정 없이 내 모델을 사용합니다",
+    "haskReady": "준비됨",
     "routerSummary": "모든 AI를 OpenAI 호환 주소 하나로: 무료 사용량, 유료 API 키, 로컬 모델을 자동 대체와 함께.",
     "notInstalled": "설치 안 됨",
     "off": "꺼짐",
@@ -226,8 +227,8 @@
     "tab": {
       "overview": "개요",
       "activity": "활동",
-      "models": "{product} AI",
-      "tools": "도구",
+      "models": "모델",
+      "tools": "에이전트",
       "access": "PC 정보",
       "pause": "모든 AI 일시 중지",
       "resume": "AI 다시 시작",
@@ -265,11 +266,9 @@
       "statusPaused": "{product} AI 일시 중지됨",
       "allPrograms": "모든 AI",
       "chat": "{aiName}",
-      "router": "모델",
       "keys": "키"
     },
     "tools": {
-      "router": "AI 게이트웨이",
       "installed": "설치된 AI 도구"
     },
     "routed": {
@@ -292,6 +291,8 @@
       "cost": {
         "name": "요금",
         "all": "전체",
+        "cloud": "클라우드",
+        "local": "로컬",
         "free": "무료",
         "paid": "유료",
         "both": "무료 후 유료",

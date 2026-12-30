@@ -14,7 +14,6 @@
     "failed": "失敗"
   },
   "servers": "サーバー",
-  "localModels": "ローカルモデル（{engine}）",
   "port": "ポート {port}",
   "restarts": "再起動回数: {count}",
   "sites": "プロジェクト",
@@ -132,6 +131,8 @@
     "proxied": "ポート {port} に転送"
   },
   "ai": {
+    "haskSummary": "内蔵アシスタント：設定なしで手持ちのモデルを使います",
+    "haskReady": "準備完了",
     "routerSummary": "すべての AI を OpenAI 互換の 1 つのアドレスで：無料枠、有料 API キー、ローカル モデルを自動フォールバック付きで。",
     "notInstalled": "未インストール",
     "off": "オフ",
@@ -226,8 +227,8 @@
     "tab": {
       "overview": "概要",
       "activity": "アクティビティ",
-      "models": "{product} AI",
-      "tools": "ツール",
+      "models": "モデル",
+      "tools": "エージェント",
       "access": "PC 情報",
       "pause": "すべての AI を一時停止",
       "resume": "AI を再開",
@@ -265,11 +266,9 @@
       "statusPaused": "{product} AI は一時停止中です",
       "allPrograms": "すべての AI",
       "chat": "{aiName}",
-      "router": "モデル",
       "keys": "キー"
     },
     "tools": {
-      "router": "AI ゲートウェイ",
       "installed": "インストール済みの AI ツール"
     },
     "routed": {
@@ -292,6 +291,8 @@
       "cost": {
         "name": "料金",
         "all": "すべて",
+        "cloud": "クラウド",
+        "local": "ローカル",
         "free": "無料",
         "paid": "有料",
         "both": "無料枠の後は有料",

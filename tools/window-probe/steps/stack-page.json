@@ -563,32 +563,6 @@
     },
     {
       "control": {
-        "clickAnchor": "stack-log-row-2"
-      },
-      "wait": 300,
-      "capture": "logs-open-light"
-    },
-    {
-      "control": {
-        "clickAnchor": "stack-log-wrong"
-      },
-      "wait": 300,
-      "capture": "logs-wrong-light"
-    },
-    {
-      "control": {
-        "clickAnchor": "stack-log-wrong"
-      },
-      "wait": 200
-    },
-    {
-      "control": {
-        "clickAnchor": "stack-log-row-2"
-      },
-      "wait": 200
-    },
-    {
-      "control": {
         "clickAnchor": "stack-row-server:php",
         "pointerOutside": true
       },
@@ -754,6 +728,32 @@
       "audit": true,
       "capture": "problems-light",
       "wait": 700
+    },
+    {
+      "control": {
+        "clickAnchor": "stack-log-row-2"
+      },
+      "wait": 300,
+      "capture": "logs-open-light"
+    },
+    {
+      "control": {
+        "clickAnchor": "stack-log-wrong"
+      },
+      "wait": 300,
+      "capture": "logs-wrong-light"
+    },
+    {
+      "control": {
+        "clickAnchor": "stack-log-wrong"
+      },
+      "wait": 200
+    },
+    {
+      "control": {
+        "clickAnchor": "stack-log-row-2"
+      },
+      "wait": 200
     },
     {
       "control": {

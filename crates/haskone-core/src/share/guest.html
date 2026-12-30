@@ -7,11 +7,11 @@
 <title>__AI__ · __PRODUCT__</title>
 <style>
 /* The guest page of haskone AI sharing: what another device on the network
-   sees. The product's colours, with the brand's accent filled in; no outside files. */
-:root{--bg:#f6f7fb;--card:#fff;--fg:#141824;--muted:#5d6577;--line:#e2e5ee;--accent:__ACCENT_LIGHT__;--on:__ON_ACCENT_LIGHT__;--bubble:#eef1f8;--bad:#c4314b}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#171b23;--fg:#e9ecf3;--muted:#9aa3b5;--line:#272d39;--accent:__ACCENT_DARK__;--on:__ON_ACCENT_DARK__;--bubble:#1f2430;--bad:#ff6b81}}
+   sees. The app's colours, with the brand's accent filled in; no outside files. */
+:root{--bg:#f3f3f3;--card:#fbfbfb;--fg:#1b1c22;--muted:#5b5f6d;--line:#dedee1;--accent:__ACCENT_LIGHT__;--on:__ON_ACCENT_LIGHT__;--bubble:#ececee;--bad:#c4314b}
+@media (prefers-color-scheme:dark){:root{--bg:#202020;--card:#282828;--fg:#f1f2f6;--muted:#a9adbb;--line:#3a3a3b;--accent:__ACCENT_DARK__;--on:__ON_ACCENT_DARK__;--bubble:#333334;--bad:#ff6b81}}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--card)}
 header b{font-size:16px}
 header .who{margin-left:auto;color:var(--muted);font-size:13px}
@@ -19,21 +19,31 @@ header .who{margin-left:auto;color:var(--muted);font-size:13px}
 .face.big{width:76px;height:76px;margin:0 auto 10px;display:block}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:20px;max-width:1180px;width:100%;margin:0 auto}
 @media (max-width:860px){main{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
 .chat{display:flex;flex-direction:column;min-height:60vh}
 .log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px}
 .msg{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .me{align-self:flex-end;background:var(--accent);color:var(--on)}
 .ai{align-self:flex-start;background:var(--bubble)}
 .err{align-self:center;color:var(--bad);font-size:13px}
-.empty{margin:auto;text-align:center;color:var(--muted);max-width:320px}
-.empty p:nth-of-type(2){color:var(--fg);font-weight:600;margin-bottom:4px}
+.empty{margin:auto;color:var(--muted);width:100%;max-width:620px;display:flex;flex-direction:column;gap:16px}
+.hello{display:flex;align-items:center;gap:18px}
+.hello .face{width:84px;height:84px}
+.hello p{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.tiles div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column}
+.tiles b{font-size:20px;font-weight:600;color:var(--fg);line-height:1.3;font-variant-numeric:tabular-nums}
+.tiles span{font-size:12.5px}
+.tries{display:flex;flex-wrap:wrap;gap:8px}
+.tries button{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font-size:13.5px;white-space:normal;text-align:left}
+.tries button:hover{background:var(--bubble)}
+@media (max-width:520px){.hello{align-items:flex-start}.hello .face{width:56px;height:56px}}
 .greet{margin:0 0 4px;font-size:22px;font-weight:650;color:var(--fg)}
 form.ask{display:flex;gap:8px;margin-top:12px}
-textarea,input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+textarea,input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 12px;width:100%}
 textarea{resize:none;height:46px}
 textarea:focus,input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
-button{font:inherit;border:0;border-radius:10px;padding:9px 16px;background:var(--accent);color:var(--on);cursor:pointer;white-space:nowrap}
+button{font:inherit;border:0;border-radius:6px;padding:9px 16px;background:var(--accent);color:var(--on);cursor:pointer;white-space:nowrap}
 button.quiet{background:transparent;color:var(--accent);border:1px solid var(--line)}
 button:disabled{opacity:.5;cursor:default}
 h2{font-size:14px;margin:0 0 10px}
@@ -64,7 +74,7 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d6bff"/><stop offset="1" stop-color="#22c3dc"/></linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop id="tileTop" offset="0" stop-color="#6d6bff"/><stop id="tileFoot" offset="1" stop-color="#22c3dc"/></linearGradient>
     <g id="hask">
       <path d="M17 6H59A35 35 0 0 1 94 41V83A11 11 0 0 1 83 94H17A11 11 0 0 1 6 83V17A11 11 0 0 1 17 6Z" fill="url(#tile)"/>
       <g class="look"><g class="blink" fill="#fff"><rect x="30" y="37" width="14" height="14" rx="7"/><rect x="56" y="37" width="14" height="14" rx="7"/></g>
@@ -89,10 +99,23 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border
   <section class="card chat">
     <div class="log" id="log" aria-live="polite">
       <div class="empty" id="empty">
-        <svg class="face big" viewBox="0 0 100 100" aria-hidden="true"><use href="#hask"/></svg>
-        <p class="greet" data-greet></p>
-        <p>Ask __AI__ anything.</p>
-        <p>Your messages go to the PC that shares this, and from there to the model it picks.</p>
+        <div class="hello">
+          <svg class="face" viewBox="0 0 100 100" aria-hidden="true"><use href="#hask"/></svg>
+          <div>
+            <p class="greet" data-greet></p>
+            <p>I'm __AI__. Ask me anything. Your messages go to the PC that shares this, and from there to the model it picks.</p>
+          </div>
+        </div>
+        <div class="tiles">
+          <div><b id="tileModels">–</b><span>Models to choose from</span></div>
+          <div><b id="tileRequests">–</b><span id="tileRequestsNote">Requests today</span></div>
+          <div><b id="tileTokens">–</b><span id="tileTokensNote">Tokens today</span></div>
+        </div>
+        <div class="tries" id="tries">
+          <button type="button">Explain a tricky idea in simple words</button>
+          <button type="button">Help me write a polite email</button>
+          <button type="button">Plan a week of easy dinners</button>
+        </div>
       </div>
     </div>
     <form class="ask" id="askForm">
@@ -138,6 +161,12 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border
       : hour >= 12 && hour < 18 ? "Good afternoon"
       : hour >= 18 && hour < 23 ? "Good evening" : "Hello, night owl";
     document.querySelectorAll("[data-greet]").forEach(function (node) { node.textContent = text; });
+    // The face's colours follow the hour too, as in the app.
+    var tile = hour >= 5 && hour < 8 ? ["#8a6bff", "#ff9e7a"]
+      : hour >= 8 && hour < 17 ? ["#6d6bff", "#22c3dc"]
+      : hour >= 17 && hour < 20 ? ["#7a5cff", "#ff7ab0"] : ["#3f3db0", "#1b8fb5"];
+    $("tileTop").setAttribute("stop-color", tile[0]);
+    $("tileFoot").setAttribute("stop-color", tile[1]);
   }
   greet();
   setInterval(greet, 60000);
@@ -167,8 +196,16 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border
     return box;
   }
 
+  // What is left today where the key has a limit, else what was used.
+  function tile(id, used, most, what) {
+    $(id).textContent = number(most ? Math.max(0, most - used) : used);
+    $(id + "Note").textContent = what + (most ? " left today" : " today");
+  }
+
   function showUsage(me) {
     $("who").textContent = me.name;
+    tile("tileRequests", me.usage.requestsToday, me.requestsPerDay, "Requests");
+    tile("tileTokens", me.usage.tokensToday, me.tokensPerDay, "Tokens");
     var usage = $("usage");
     usage.replaceChildren(
       meter("Requests", me.usage.requestsToday, me.requestsPerDay),
@@ -191,12 +228,14 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border
     fetch("/v1/models", { headers: headers() }).then(function (a) { return a.ok ? a.json() : null; }).then(function (body) {
       if (!body || !body.data) return;
       var select = $("model");
+      select.replaceChildren(select.options[0]);
       body.data.forEach(function (m) {
         if (!m.id || m.id === "auto") return;
         var option = document.createElement("option");
         option.value = option.textContent = m.id;
         select.append(option);
       });
+      $("tileModels").textContent = number(select.options.length - 1);
     }).catch(function () {});
   }
 
@@ -294,6 +333,11 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border
     if (!text || busy) return;
     $("prompt").value = "";
     ask(text);
+  });
+  $("tries").addEventListener("click", function (event) {
+    if (event.target.tagName !== "BUTTON") return;
+    $("prompt").value = event.target.textContent;
+    $("prompt").focus();
   });
   $("prompt").addEventListener("keydown", function (event) {
     if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); $("askForm").requestSubmit(); }

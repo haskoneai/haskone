@@ -4,6 +4,13 @@
     "D’abord sur Windows",
     "Voir la feuille de route"
   ],
+  "greetings": [
+    "Bonjour",
+    "Bon après-midi",
+    "Bonsoir",
+    "Bonsoir, oiseau de nuit",
+    "Bonjour"
+  ],
   "headline": [
     "Un serveur local rapide",
     "avec moniteur système et IA locale"

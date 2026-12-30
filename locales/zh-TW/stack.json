@@ -14,7 +14,6 @@
     "failed": "失敗"
   },
   "servers": "伺服器",
-  "localModels": "本機模型（{engine}）",
   "port": "連接埠 {port}",
   "restarts": "重新啟動次數：{count}",
   "sites": "專案",
@@ -132,6 +131,8 @@
     "proxied": "轉送到連接埠 {port}"
   },
   "ai": {
+    "haskSummary": "內建助理：直接使用你的模型，無需設定",
+    "haskReady": "就緒",
     "routerSummary": "一個相容 OpenAI 的位址統管你的所有 AI：免費額度、付費 API 金鑰和本機模型，自動切換備援。",
     "notInstalled": "未安裝",
     "off": "已關閉",
@@ -226,8 +227,8 @@
     "tab": {
       "overview": "概觀",
       "activity": "活動",
-      "models": "{product} AI",
-      "tools": "工具",
+      "models": "模型",
+      "tools": "智慧體",
       "access": "電腦資訊",
       "pause": "暫停所有 AI",
       "resume": "恢復 AI",
@@ -265,11 +266,9 @@
       "statusPaused": "{product} AI 已暫停",
       "allPrograms": "全部 AI",
       "chat": "{aiName}",
-      "router": "模型",
       "keys": "金鑰"
     },
     "tools": {
-      "router": "AI 閘道",
       "installed": "已安裝的 AI 工具"
     },
     "routed": {
@@ -292,6 +291,8 @@
       "cost": {
         "name": "費用",
         "all": "全部",
+        "cloud": "雲端",
+        "local": "本機",
         "free": "免費",
         "paid": "付費",
         "both": "先免費，後付費",

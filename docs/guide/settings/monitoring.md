@@ -28,7 +28,7 @@ An installation in use from before these switches keeps every tab. Localhost, In
 **Labs**, the last switch in this section, shows features still in progress. It is off by default. Turned on, it shows:
 
 - the [Routing](../devices.md) page;
-- the **Models**, **Keys** and **Usage** tabs of the AI router on the [Intelligence](../ai.md) page. hask, the chat, stays without Labs: the Overview tab starts the router it talks through.
+- the **Usage** tab on the [Intelligence](../ai.md) page, and **Keys** in its Models tab. hask, the chat, stays without Labs: the Overview tab starts the router it talks through.
 
 As with the other switches, a link to a hidden page or tab still opens it, and what those features keep (devices seen, keys, usage) is kept while they are hidden.
 

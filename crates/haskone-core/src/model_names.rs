@@ -20,7 +20,7 @@ pub struct Friendly {
 }
 
 /// Model families by the start of a word in the name: maker and logo.
-const FAMILIES: &[(&str, &str, Option<&str>)] = &[
+pub const FAMILIES: &[(&str, &str, Option<&str>)] = &[
     ("llama", "Meta", Some("meta")),
     ("codellama", "Meta", Some("meta")),
     ("qwen", "Qwen", Some("qwen")),
@@ -39,14 +39,35 @@ const FAMILIES: &[(&str, &str, Option<&str>)] = &[
     ("o1", "OpenAI", Some("openai")),
     ("o3", "OpenAI", Some("openai")),
     ("o4", "OpenAI", Some("openai")),
-    ("phi", "Microsoft", None),
-    ("granite", "IBM", None),
+    ("whisper", "OpenAI", Some("openai")),
+    ("phi", "Microsoft", Some("microsoft")),
+    ("granite", "IBM", Some("ibm")),
     ("smollm", "Hugging Face", Some("huggingface")),
     ("sonar", "Perplexity", Some("perplexity")),
-    ("grok", "xAI", None),
-    ("command", "Cohere", None),
-    ("glm", "Z.ai", None),
-    ("kimi", "Moonshot AI", None),
+    ("grok", "xAI", Some("xai")),
+    ("command", "Cohere", Some("cohere")),
+    ("aya", "Cohere", Some("cohere")),
+    ("glm", "Z.ai", Some("zai")),
+    ("kimi", "Moonshot AI", Some("kimi")),
+    ("nemotron", "NVIDIA", Some("nvidia")),
+    ("hunyuan", "Tencent", Some("tencent")),
+    ("minimax", "MiniMax", Some("minimax")),
+    ("doubao", "ByteDance", Some("bytedance")),
+    ("dola", "ByteDance", Some("bytedance")),
+    ("seed", "ByteDance", Some("bytedance")),
+    ("mimo", "Xiaomi", Some("xiaomi")),
+    ("step", "StepFun", Some("stepfun")),
+    ("laguna", "Poolside", None),
+    ("lfm", "Liquid AI", Some("liquid")),
+    ("sensenova", "SenseTime", Some("sensenova")),
+    ("hermes", "Nous Research", Some("nousresearch")),
+    ("longcat", "Meituan", Some("longcat")),
+    ("ling", "Ant Group", Some("ling")),
+    ("agnes", "Agnes AI", Some("agnes")),
+    ("voxtral", "Mistral AI", Some("mistralai")),
+    ("imagen", "Google", Some("google")),
+    ("flux", "Black Forest Labs", Some("flux")),
+    ("muse", "Meta", Some("meta")),
 ];
 
 /// The family a word starts, when it is a known one: `qwen2.5` is Qwen's,
@@ -58,7 +79,7 @@ fn family(word: &str) -> Option<(&'static str, Option<&'static str>)> {
         // Short names must end there or go on with a version.
         let fits = rest.is_empty()
             || rest.starts_with(|c: char| c.is_ascii_digit() || c == '.')
-            || start.len() > 3;
+            || start.len() > 4;
         fits.then_some((*maker, *logo))
     })
 }
@@ -72,6 +93,11 @@ const SPELLED: &[(&str, &str)] = &[
     ("codellama", "Code Llama"),
     ("qwq", "QwQ"),
     ("smollm", "SmolLM"),
+    ("lfm", "LFM"),
+    ("minimax", "MiniMax"),
+    ("mimo", "MiMo"),
+    ("longcat", "LongCat"),
+    ("sensenova", "SenseNova"),
 ];
 
 /// A word of a known family's id as its maker writes it: `sonnet` is
@@ -128,6 +154,13 @@ fn is_quant(word: &str) -> bool {
     word.strip_prefix('Q')
         .is_some_and(|rest| rest.starts_with(|c: char| c.is_ascii_digit()))
         || matches!(word, "F16" | "BF16" | "F32" | "MXFP4")
+}
+
+/// The logo of the family `model` is from: none when it is not a known one,
+/// wherever it is offered.
+pub fn family_logo(model: &str) -> Option<&'static str> {
+    let known = friendly(model);
+    known.maker.and(known.logo)
 }
 
 /// Takes `name` apart: a Hugging Face `user/repo[:quant]`, Ollama's
@@ -203,7 +236,7 @@ pub fn friendly(name: &str) -> Friendly {
 
 #[cfg(test)]
 mod tests {
-    use super::friendly;
+    use super::{family_logo, friendly};
 
     #[test]
     fn hugging_face_names_read_as_the_model() {
@@ -240,10 +273,10 @@ mod tests {
     }
 
     #[test]
-    fn families_without_a_logo_show_where_the_file_came_from() {
+    fn unknown_models_show_where_the_file_came_from() {
         let g = friendly("ggml-org/phi-4-GGUF");
         assert_eq!(g.maker, Some("Microsoft"));
-        assert_eq!(g.logo, Some("huggingface"));
+        assert_eq!(g.logo, Some("microsoft"));
         assert_eq!(g.quant, None);
         let unknown = friendly("someone/tiny-model-GGUF:Q8_0");
         assert_eq!(unknown.maker, None);
@@ -279,11 +312,19 @@ mod tests {
         assert_eq!((local.maker, local.logo), (None, None));
         assert_eq!(local.title, "local");
         // Nor has one that learned from a known family's answers.
-        assert_eq!(friendly("lfm-3-coder-claude-distill").maker, None);
+        assert_eq!(friendly("orbit-3-coder-claude-distill").maker, None);
         assert_eq!(
             friendly("deepseek-r1-distill-qwen-32b").logo,
             Some("deepseek")
         );
+        // A service's name before the slash is not the model's maker.
+        assert_eq!(family_logo("kilo-auto/free"), None);
+        assert_eq!(
+            family_logo("nvidia/nemotron-3.5-lightning:free"),
+            Some("nvidia")
+        );
+        assert_eq!(family_logo("stealth/glyph-cluster"), None);
+        assert_eq!(friendly("lingual-1").maker, None);
         // Words that only start like a short family name do not count.
         assert_eq!(friendly("photon-1").maker, None);
         assert_eq!(friendly("openai/gpt-oss-20b").maker, Some("OpenAI"));

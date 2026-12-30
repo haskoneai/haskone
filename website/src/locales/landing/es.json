@@ -4,6 +4,13 @@
     "Primero en Windows",
     "Ver la hoja de ruta"
   ],
+  "greetings": [
+    "Buenos días",
+    "Buenas tardes",
+    "Buenas noches",
+    "Hola, noctámbulo",
+    "Hola"
+  ],
   "headline": [
     "Un servidor local rápido",
     "con monitor del sistema e IA local"

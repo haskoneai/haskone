@@ -4,6 +4,13 @@
     "Zuerst für Windows",
     "Zur Roadmap"
   ],
+  "greetings": [
+    "Guten Morgen",
+    "Guten Tag",
+    "Guten Abend",
+    "Hallo, Nachteule",
+    "Hallo"
+  ],
   "headline": [
     "Ein schneller lokaler Server",
     "mit Systemmonitor und lokaler KI"

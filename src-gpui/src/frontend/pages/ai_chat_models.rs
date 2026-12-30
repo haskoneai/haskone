@@ -3,7 +3,7 @@
 //! cost, and the models that several providers serve as one entry each (the
 //! router tries every provider).
 
-use super::ai_models::CostPick;
+use super::ai_models::ModelPick;
 use super::*;
 use crate::dev_page::{ModelKind, RouterModel};
 use crate::frontend::layout::anchor_probe;
@@ -22,7 +22,7 @@ const MOST: usize = 60;
 #[derive(Default)]
 pub(in crate::frontend) struct ChatPicker {
     pub open: bool,
-    cost: CostPick,
+    pick: ModelPick,
     /// The entry the arrow keys are at; 0 is Automatic.
     at: usize,
     /// Entries drawn beyond the first [`MOST`], as asked for.
@@ -39,6 +39,9 @@ pub(super) struct Offer {
     pub providers: Vec<String>,
     pub free: bool,
     pub paid: bool,
+    /// Some provider runs it in the cloud, or this computer does.
+    pub cloud: bool,
+    pub local: bool,
     /// Only volunteers' computers run it.
     pub volunteers: bool,
 }
@@ -54,6 +57,8 @@ pub(super) fn offers(models: &[RouterModel]) -> Vec<Offer> {
         if let Some(known) = offers.iter_mut().find(|o| o.model == model.model) {
             known.free |= cost.free;
             known.paid |= cost.paid;
+            known.cloud |= !model.local();
+            known.local |= model.local();
             known.volunteers &= model.volunteers();
             if !known.providers.contains(&model.provider) {
                 known.providers.push(model.provider.clone());
@@ -66,6 +71,8 @@ pub(super) fn offers(models: &[RouterModel]) -> Vec<Offer> {
             providers: vec![model.provider.clone()],
             free: cost.free,
             paid: cost.paid,
+            cloud: !model.local(),
+            local: model.local(),
             volunteers: model.volunteers(),
         });
     }
@@ -131,14 +138,16 @@ impl Desktop {
     /// The models the list holds for the search and the choice by cost.
     fn ai_picker_shown(&self, cx: &App) -> Vec<Offer> {
         let tokens = self.ai_picker_query(cx);
-        let cost = self.nav.ai_router.picker.cost;
+        let pick = self.nav.ai_router.picker.pick;
         let models = self.ai_look().map_or(&[][..], |look| &look.models);
         offers(models)
             .into_iter()
-            .filter(|o| match cost {
-                CostPick::All => true,
-                CostPick::Free => o.free,
-                CostPick::Paid => o.paid,
+            .filter(|o| match pick {
+                ModelPick::All => true,
+                ModelPick::Cloud => o.cloud,
+                ModelPick::Local => o.local,
+                ModelPick::Free => o.free,
+                ModelPick::Paid => o.paid,
             })
             .filter(|o| {
                 let mut terms = vec![o.name.clone(), o.model.clone()];
@@ -199,7 +208,7 @@ impl Desktop {
     }
 
     fn ai_model_logo(&self, model: &str) -> AnyElement {
-        self.stack_logo(model_names::friendly(model).logo, "ChipIcon")
+        self.stack_logo(model_names::family_logo(model), "ChipIcon")
     }
 
     /// The button in the message box: the model asked and a chevron.
@@ -321,17 +330,17 @@ impl Desktop {
                 .into_any_element(),
             );
         }
-        let costs = CostPick::ALL
+        let costs = ModelPick::ALL
             .into_iter()
             .map(|pick| (pick, pick.name()))
             .collect();
         let by_cost = self.desk_choice(
             "ai-chat-cost",
             costs,
-            &picker.cost,
-            |this, cost, _, _| {
+            &picker.pick,
+            |this, pick, _, _| {
                 let picker = &mut this.nav.ai_router.picker;
-                (picker.cost, picker.at, picker.more) = (cost, 0, 0);
+                (picker.pick, picker.at, picker.more) = (pick, 0, 0);
                 picker.scroll.scroll_to_item(0);
             },
             cx,
@@ -440,7 +449,8 @@ impl Desktop {
                         .on_click(cx.listener(|this, _, window, cx| {
                             this.nav.ai_router.picker.open = false;
                             this.nav.ai_router.kind = ModelKind::Chat;
-                            this.desk_open("ai", "router", cx);
+                            this.nav.ai_router.pick = ModelPick::All;
+                            this.desk_open("ai", "models", cx);
                             this.poll_page(window, cx);
                             cx.notify();
                         })),

@@ -4,6 +4,13 @@
     "Windows first",
     "See the roadmap"
   ],
+  "greetings": [
+    "Good morning",
+    "Good afternoon",
+    "Good evening",
+    "Hello, night owl",
+    "Hello"
+  ],
   "headline": [
     "A fast local server",
     "with a system monitor and local AI"

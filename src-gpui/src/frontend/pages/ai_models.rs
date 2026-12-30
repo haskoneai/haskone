@@ -1,31 +1,40 @@
 //! The Intelligence page's Models tab: what the AI router can route to, by
 //! kind (chat, images, speech, embeddings, web search …), each to turn on
 //! or off, and for chat how a model is picked. Models whose provider has no
-//! key yet are listed apart, a click from adding one (`ai_keys`).
+//! key yet are listed apart, a click from adding one (`ai_keys`). The
+//! choice over the list narrows it to cloud, free or paid models, or goes
+//! to those on this computer, which `ai_local` lists and manages.
 
 use super::desk::{DeskCell, DeskColumn, DeskGroup, DeskPane, DeskRow};
 use super::*;
 use crate::dev_page::{ModelKind, RouterChange, RouterModel};
+use crate::frontend::logos;
 use crate::frontend::widgets::{ButtonExt, Tone};
 use haskone_core::ai_router::STRATEGIES;
 use haskone_core::model_names;
 
-/// Which models the tab lists by what they cost. A model with a free
-/// allowance that goes on at the provider's prices is in both.
+/// Which models the tab lists, by where they run or what they cost. A
+/// model with a free allowance that goes on at the provider's prices is
+/// both free and paid.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
-pub(in crate::frontend) enum CostPick {
+pub(in crate::frontend) enum ModelPick {
     #[default]
     All,
+    Cloud,
+    Local,
     Free,
     Paid,
 }
 
-impl CostPick {
-    pub(super) const ALL: [CostPick; 3] = [Self::All, Self::Free, Self::Paid];
+impl ModelPick {
+    pub(super) const ALL: [ModelPick; 5] =
+        [Self::All, Self::Cloud, Self::Local, Self::Free, Self::Paid];
 
     fn takes(self, model: &RouterModel) -> bool {
         match self {
             Self::All => true,
+            Self::Cloud => !model.local(),
+            Self::Local => model.local(),
             Self::Free => model.cost().free,
             Self::Paid => model.cost().paid,
         }
@@ -34,6 +43,8 @@ impl CostPick {
     pub(super) fn name(self) -> String {
         label(match self {
             Self::All => "stack.ai.routed.cost.all",
+            Self::Cloud => "stack.ai.routed.cost.cloud",
+            Self::Local => "stack.ai.routed.cost.local",
             Self::Free => "stack.ai.routed.cost.free",
             Self::Paid => "stack.ai.routed.cost.paid",
         })
@@ -76,12 +87,65 @@ fn kinds(models: &[RouterModel]) -> Vec<(ModelKind, usize)> {
 }
 
 impl Desktop {
+    /// Whether the Models tab shows the models on this computer.
+    pub(super) fn ai_shows_local(&self) -> bool {
+        self.nav.ai_router.pick == ModelPick::Local
+    }
+
+    /// The choice between all, cloud, local, free and paid models, and the
+    /// keys that reach them. Each says how many can be used, except the
+    /// local ones, which are not all the router's.
+    pub(super) fn ai_model_pick(&self, cx: &mut Context<Self>) -> AnyElement {
+        let kind = self.nav.ai_router.kind;
+        let look = self.ai_look();
+        let of_kind: Vec<&RouterModel> = look
+            .iter()
+            .flat_map(|look| &look.models)
+            .filter(|m| m.kind == kind)
+            .collect();
+        let keys = self.desk("ai").tab == "keys";
+        let known = self.ai_look().is_some();
+        let mut choices: Vec<(Option<ModelPick>, String)> = ModelPick::ALL
+            .into_iter()
+            .map(|pick| {
+                let name = pick.name();
+                if !known || pick == ModelPick::Local {
+                    return (Some(pick), name);
+                }
+                let ready = of_kind.iter().filter(|m| usable(m) && pick.takes(m));
+                (
+                    Some(pick),
+                    format!("{name} {}", theme::count(ready.count() as f64)),
+                )
+            })
+            .collect();
+        if self.labs_on() || keys {
+            choices.push((None, label("stack.ai.tab.keys")));
+        }
+        let chosen = (!keys).then_some(self.nav.ai_router.pick);
+        self.desk_choice(
+            "ai-cost",
+            choices,
+            &chosen,
+            |this, pick, window, cx| {
+                let Some(pick) = pick else {
+                    this.desk_open("ai", "keys", cx);
+                    return this.poll_ai_router(window, cx);
+                };
+                this.nav.ai_router.pick = pick;
+                this.desk_open("ai", "models", cx);
+                this.desk_restart("ai");
+            },
+            cx,
+        )
+    }
+
     pub(super) fn ai_models_table(
         &mut self,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
-        let (kind, cost) = (self.nav.ai_router.kind, self.nav.ai_router.cost);
+        let (kind, cost) = (self.nav.ai_router.kind, self.nav.ai_router.pick);
         let missing = self.ai_router_missing();
         let look = self.ai_look();
         let of_kind: Vec<&RouterModel> = look
@@ -91,6 +155,10 @@ impl Desktop {
             .collect();
         let models: Vec<&RouterModel> = of_kind.iter().copied().filter(|m| cost.takes(m)).collect();
         let changing = self.ai_router_changing();
+        let by_cost = self.ai_model_pick(cx);
+        if cost == ModelPick::Local {
+            return self.ai_local_table(by_cost, window, cx);
+        }
         let mut above = Vec::new();
         if let Some(look) = look {
             let kinds = kinds(&look.models)
@@ -110,24 +178,6 @@ impl Desktop {
                 },
                 cx,
             );
-            let costs = CostPick::ALL
-                .into_iter()
-                .map(|pick| {
-                    let ready = of_kind.iter().filter(|m| usable(m) && pick.takes(m));
-                    let count = theme::count(ready.count() as f64);
-                    (pick, format!("{} {count}", pick.name()))
-                })
-                .collect();
-            let by_cost = self.desk_choice(
-                "ai-cost",
-                costs,
-                &cost,
-                |this, cost, _, _| {
-                    this.nav.ai_router.cost = cost;
-                    this.desk_restart("ai");
-                },
-                cx,
-            );
             let pick = (kind == ModelKind::Chat).then(|| self.ai_strategy(&look.strategy, cx));
             above.push(
                 div()
@@ -136,11 +186,14 @@ impl Desktop {
                     .items_center()
                     .gap_x(px(20.))
                     .gap_y(px(8.))
-                    .child(choice)
                     .child(by_cost)
+                    .child(choice)
                     .children(pick)
                     .into_any_element(),
             );
+        } else {
+            // The local models can be reached while the router is off.
+            above.push(by_cost);
         }
         let mut row = |model: &RouterModel, cx: &mut Context<Self>| {
             self.ai_routed_row(model, changing, window, cx)
@@ -165,7 +218,7 @@ impl Desktop {
             title: label("stack.ai.routed.ready"),
             rows: ready,
             controls: Vec::new(),
-            empty: if look.is_some() && cost != CostPick::All {
+            empty: if look.is_some() && cost != ModelPick::All {
                 label("stack.ai.routed.cost.none")
             } else if look.is_some() {
                 label("stack.ai.routed.noneReady")
@@ -245,7 +298,10 @@ impl Desktop {
     }
 
     fn ai_routed_icon(&self, model: &RouterModel) -> AnyElement {
-        let logo = model_names::friendly(&model.model).logo;
+        // A model of no known family shows who offers it.
+        let logo = model_names::family_logo(&model.model)
+            .or_else(|| model_names::family_logo(&model.name))
+            .or_else(|| logos::for_ai(&self.ai_provider_name(&model.provider)));
         let other = match model.kind {
             ModelKind::Search => "SearchIcon",
             _ => "ChipIcon",
@@ -419,7 +475,7 @@ impl Desktop {
 
 #[cfg(test)]
 mod tests {
-    use super::{kinds, usable};
+    use super::{ModelPick, kinds, usable};
     use crate::dev_page::{ModelKind, RouterModel};
 
     #[test]
@@ -438,5 +494,21 @@ mod tests {
         assert!(usable(&models[1]) && !usable(&models[2]));
         let found = kinds(&models);
         assert_eq!(found, [(ModelKind::Chat, 1), (ModelKind::Search, 0)]);
+    }
+
+    #[test]
+    fn a_model_on_this_computer_is_local_and_free_and_no_other_is_local() {
+        let model = |provider: &str, address: &str| RouterModel {
+            provider: provider.into(),
+            address: address.into(),
+            ..RouterModel::default()
+        };
+        let picks = |m: RouterModel| ModelPick::ALL.map(|pick| pick.takes(&m));
+        // All, cloud, local, free, paid.
+        let here = model("custom", "http://127.0.0.1:31417/v1");
+        assert_eq!(picks(here), [true, false, true, true, false]);
+        let own = model("custom", "https://ai.contoso.example/v1");
+        assert_eq!(picks(own), [true, true, false, false, true]);
+        assert_eq!(picks(model("groq", "")), [true, true, false, true, true]);
     }
 }

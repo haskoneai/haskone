@@ -1,4 +1,4 @@
-//! The Intelligence page's Local AI tab: the models on this computer, which
+//! The Models tab's Local choice: the models on this computer, which
 //! llama.cpp runs, each to load into memory, free, chat with or remove; the
 //! ones suggested for this computer and those found on Hugging Face, each
 //! with where it would run here and a Download button; and the other apps
@@ -187,6 +187,7 @@ impl Desktop {
 
     pub(super) fn ai_local_table(
         &mut self,
+        pick: AnyElement,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
@@ -209,7 +210,7 @@ impl Desktop {
             .unwrap_or_default();
         let pull = view.as_ref().and_then(|v| v.ai_pull.clone());
 
-        let mut above = vec![self.ai_local_status(engine, view.as_ref())];
+        let mut above = vec![pick, self.ai_local_status(engine, view.as_ref())];
         above.extend(self.desk_tiles("ai", self.ai_local_tiles(&models, &runners), window));
         if let Some((name, error)) = pull
             .as_ref()

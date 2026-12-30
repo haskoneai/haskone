@@ -1,4 +1,4 @@
-//! The Local AI tab's work: the stack's llama.cpp as a gateway with its
+//! The work of the Models tab's local models: the stack's llama.cpp as a gateway with its
 //! models, and at the user's request a download from Hugging Face by name,
 //! its cancellation, removing a model, loading one into memory or freeing it
 //! (`haskone_core::llamacpp`), and searching Hugging Face

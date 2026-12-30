@@ -1,6 +1,28 @@
-/* The product's colours over FreeLLMAPI's dashboard, written by haskone on
-   every start: the app's accent for the main buttons and focus rings (as on
-   the landing page), the brand's logo, and the light/dark switch. */
+/* The product's look over FreeLLMAPI's dashboard, written by haskone on every
+   start: the app's surfaces, lines, corners and type (resources/theme.json),
+   its accent for main buttons, focus rings and what is chosen, the brand's
+   logo, the light/dark switch, and the product's own pages. */
+:root{--background:#f3f3f3;--foreground:#1b1c22;--card:#fbfbfb;--card-foreground:#1b1c22;--popover:#fafafc;--popover-foreground:#1b1c22;
+  --secondary:#e9e9eb;--secondary-foreground:#1b1c22;--muted:#ececee;--muted-foreground:#5b5f6d;--accent:#e8e8ea;--accent-foreground:#1b1c22;
+  --border:rgb(0 0 0/.09);--input:rgb(0 0 0/.14);--destructive:#c42b1c;--radius:.375rem}
+.dark{--background:#202020;--foreground:#f1f2f6;--card:#282828;--card-foreground:#f1f2f6;--popover:#2b2c33;--popover-foreground:#f1f2f6;
+  --secondary:#303030;--secondary-foreground:#f1f2f6;--muted:#303030;--muted-foreground:#a9adbb;--accent:#343434;--accent-foreground:#f1f2f6;
+  --border:rgb(255 255 255/.08);--input:rgb(255 255 255/.13);--destructive:#ff6a5c}
+:root{--chart-1:var(--primary);--chart-2:#22a5b8;--chart-3:#1baf7a;--chart-4:#d08a1d;--chart-5:#c0569a}
+/* The app's type instead of the dashboard's own. */
+html,body,button,input,select,textarea{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif}
+/* The app's width and corners: 8px for cards and frames, 6px for controls. */
+header>.max-w-6xl,main.max-w-6xl{max-width:1440px}
+main .rounded-3xl,main .rounded-2xl{border-radius:8px}
+main .rounded-xl,main .rounded-lg{border-radius:6px}
+/* Figures are labelled in sentence case. */
+main .uppercase{text-transform:none;letter-spacing:0}
+/* What is chosen in a row of choices: a raised tile with the accent's line
+   under it, as the app's tabs have. */
+main button.bg-foreground.text-background,main a.bg-foreground.text-background{background:var(--secondary);color:var(--foreground);
+  border-color:var(--border);box-shadow:inset 0 -2px 0 var(--primary)}
+header nav a.text-foreground::after,header nav a.after\:bg-foreground::after{background:var(--primary);height:3px;border-radius:2px;
+  inset-inline:calc(50% - 9px)}
 :root{--primary:#0067c0;--primary-foreground:#fff;--ring:#0067c0;--sidebar-primary:#0067c0;--sidebar-primary-foreground:#fff}
 .dark{--primary:#4cc2ff;--primary-foreground:#0b1b26;--ring:#4cc2ff;--sidebar-primary:#4cc2ff;--sidebar-primary-foreground:#0b1b26}
 .yk-logo{display:inline-flex;width:18px;height:18px;flex:none}
@@ -27,20 +49,46 @@
 @keyframes yk-look{0%,30%{transform:none}36%,52%{transform:translate(3px,-2px)}58%,74%{transform:none}80%,92%{transform:translate(-3px,1px)}100%{transform:none}}
 @keyframes yk-blink{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.yk-hask .yk-breath,.yk-hask .yk-look,.yk-hask .yk-eyes{animation:none}}
+[hidden]{display:none!important}
 .yk-greet{margin:0;font-size:1.5rem;font-weight:600;letter-spacing:-.01em;color:var(--foreground)}
-/* The Shared page (brand.js `shared`) */
+/* The pages of the product's own: Routing (brand.js `shared`) and the top of
+   the Dashboard (`home`) */
+.yk-hero{display:flex;align-items:center;gap:20px;padding:4px 0 8px}
+.yk-hero .yk-hask{width:84px;height:84px;margin:0;flex:none}
+.yk-hero-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.yk-hero h1{margin:0;font-size:1.75rem;font-weight:650;letter-spacing:-.02em}
+.yk-hero .yk-greet{font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--muted-foreground)}
+.yk-hero .yk-actions{margin-top:8px}
+@media (max-width:560px){.yk-hero{align-items:flex-start}.yk-hero .yk-hask{width:56px;height:56px}}
+.yk-home{display:flex;flex-direction:column;gap:16px;margin-bottom:28px}
+.yk-home-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.yk-home-cards .yk-actions{margin-top:auto}
+.yk-state{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.yk-state .yk-note{margin:0}
+.yk-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.yk-chips button{font:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:.55rem .7rem;border:1px solid var(--border);
+  border-radius:6px;background:transparent;color:var(--foreground);cursor:pointer;transition:background .15s ease}
+.yk-chips button:hover{background:var(--accent)}
+.yk-chips b{font-size:1.25rem;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.yk-chips span{font-size:.75rem;color:var(--muted-foreground)}
+.yk-picks{display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;padding:4px;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+.yk-picks button{font:inherit;font-size:.8125rem;display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;border:0;border-radius:6px;background:transparent;
+  color:var(--muted-foreground);cursor:pointer;transition:background .15s ease,color .15s ease}
+.yk-picks button:hover{color:var(--foreground);background:var(--accent)}
+.yk-picks button[aria-pressed=true]{background:var(--secondary);color:var(--foreground);font-weight:600;box-shadow:inset 0 -2px 0 var(--primary)}
+.yk-picks b{font-weight:400;font-size:.75rem;color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+.yk-chips button:focus-visible,.yk-picks button:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+.yk-picked main [role=group]:has(>:nth-child(2):last-child):not(.yk-picks){display:none}
 .yk-shared{display:flex;flex-direction:column;gap:16px}
-.yk-shared h1{margin:0;font-size:1.75rem;font-weight:650;letter-spacing:-.02em}
-.yk-shared .yk-greet{font-size:.875rem;font-weight:500;color:var(--muted-foreground)}
-.yk-shared h2{margin:0;font-size:1rem;font-weight:600}
+.yk-card h2{margin:0;font-size:1rem;font-weight:600}
 .yk-note{margin:.25rem 0 0;font-size:.875rem;color:var(--muted-foreground);line-height:1.5}
 .yk-note.lead{margin:0 0 4px;max-width:46rem}
 .yk-error{margin:0;padding:.6rem .9rem;border-radius:.5rem;border:1px solid color-mix(in srgb,var(--destructive) 45%,transparent);background:color-mix(in srgb,var(--destructive) 10%,transparent);font-size:.875rem}
-.yk-card{border:1px solid var(--border);border-radius:1rem;background:var(--card);padding:1.25rem;display:flex;flex-direction:column;gap:.75rem}
+.yk-card{border:1px solid var(--border);border-radius:8px;background:var(--card);padding:1.25rem;display:flex;flex-direction:column;gap:.75rem}
 .yk-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .yk-address{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem}
 .yk-address div{display:flex;flex-direction:column;gap:.25rem}
-.yk-shared code{font-family:var(--font-mono,ui-monospace,Consolas,monospace);font-size:.8125rem;background:var(--muted);border-radius:.375rem;padding:.3rem .55rem;word-break:break-all;width:fit-content;max-width:100%}
+.yk-card code{font-family:var(--font-mono,ui-monospace,Consolas,monospace);font-size:.8125rem;background:var(--muted);border-radius:.375rem;padding:.3rem .55rem;word-break:break-all;width:fit-content;max-width:100%}
 .yk-label{font-size:.75rem;font-weight:500;color:var(--muted-foreground)}
 .yk-btn{font:inherit;font-size:.875rem;font-weight:500;border:1px solid transparent;border-radius:.5rem;padding:.45rem .9rem;background:var(--primary);color:var(--primary-foreground);cursor:pointer;white-space:nowrap;transition:opacity .15s ease,background .15s ease}
 .yk-btn:hover{opacity:.9}
@@ -57,7 +105,9 @@
 .yk-form input:focus,.yk-form select:focus{outline:2px solid var(--ring);outline-offset:-1px}
 .yk-made{border:1px dashed color-mix(in srgb,var(--primary) 55%,var(--border));border-radius:.75rem;padding:.9rem;display:flex;flex-direction:column;gap:.6rem;background:color-mix(in srgb,var(--primary) 6%,transparent)}
 .yk-made p{margin:0;font-size:.875rem}
-.yk-actions,.yk-row-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.yk-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.yk-row-actions{white-space:nowrap;text-align:right}
+.yk-row-actions .yk-btn+.yk-btn{margin-left:.5rem}
 .yk-table-wrap{overflow-x:auto}
 .yk-table{width:100%;border-collapse:collapse;font-size:.875rem}
 .yk-table th{text-align:left;font-size:.75rem;font-weight:500;color:var(--muted-foreground);padding:.4rem .6rem;border-bottom:1px solid var(--border);white-space:nowrap}
@@ -76,3 +126,18 @@
 .dark .yk-pill.on{color:#5ee08f}
 .yk-pill.off,.yk-pill.ended{color:var(--muted-foreground)}
 @media (prefers-reduced-motion:reduce){.yk-meter i{transition:none}}
+
+.yk-tabs{margin-bottom:20px}
+.yk-shared>.yk-tabs{margin-bottom:0}
+.yk-tabs a{font-size:.8125rem;padding:.35rem .8rem;border-radius:6px;color:var(--muted-foreground);transition:background .15s ease,color .15s ease}
+.yk-tabs a:hover{color:var(--foreground);background:var(--accent)}
+.yk-tabs a[aria-current]{background:var(--secondary);color:var(--foreground);font-weight:600;box-shadow:inset 0 -2px 0 var(--primary)}
+header nav a.yk-here{color:var(--foreground)}
+header nav a.yk-here::after{content:"";position:absolute;bottom:-1px;height:3px;border-radius:2px;background:var(--primary);inset-inline:calc(50% - 9px)}
+.yk-mark{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--yk-light)}
+.dark .yk-mark{color:var(--yk-dark)}
+.yk-mark[data-logo=none]{color:var(--muted-foreground)}
+.yk-mark svg{width:17px;height:17px}
+.yk-mark svg:not([fill=none]){fill:currentColor}
+.yk-agent .yk-hask{width:44px;height:44px;margin:0}
+.yk-agent .yk-actions{margin-top:auto}

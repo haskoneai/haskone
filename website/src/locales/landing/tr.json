@@ -4,6 +4,13 @@
     "Önce Windows",
     "Yol haritasına bakın"
   ],
+  "greetings": [
+    "Günaydın",
+    "İyi günler",
+    "İyi akşamlar",
+    "İyi geceler",
+    "Merhaba"
+  ],
   "headline": [
     "Sistem izleyicisi ve yerel yapay zekâyla",
     "hızlı bir yerel sunucu"

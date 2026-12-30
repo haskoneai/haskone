@@ -15,6 +15,7 @@ use serde_json::{Value, json};
 
 use crate::ai::{Answer, request};
 use crate::ai_connect::with_session;
+use crate::ai_costs;
 
 pub mod endpoint;
 
@@ -103,42 +104,30 @@ pub struct Cost {
     pub paid: bool,
 }
 
-/// Providers that give a free allowance and bill the same key past it.
-const FREE_THEN_PAID: &[&str] = &[
-    "cerebras",
-    "cloudflare",
-    "cohere",
-    "google",
-    "groq",
-    "huggingface",
-    "meganova",
-    "mistral",
-    "nutrient",
-    "ollama",
-    "openrouter",
-    "requesty",
-    "siliconflow",
-    "zhipu",
-];
-/// Providers that only answer from prepaid credit.
-const PAID_ONLY: &[&str] = &["ainative", "opencode", "reka"];
 /// The provider whose models run on volunteers' computers.
 const VOLUNTEERS: &str = "aihorde";
 
 impl RouterModel {
-    pub fn cost(&self) -> Cost {
-        let (free, paid) = if self.provider == "custom" {
-            // An endpoint of the user's own: this computer's costs nothing.
-            let here = ["127.0.0.1", "localhost", "[::1]"]
+    /// Whether it runs on this computer: an endpoint of the user's own at a
+    /// loopback address (llama.cpp, Ollama, LM Studio).
+    pub fn local(&self) -> bool {
+        self.provider == CUSTOM
+            && ["127.0.0.1", "localhost", "[::1]"]
                 .iter()
-                .any(|host| self.address.contains(host));
+                .any(|host| self.address.contains(host))
+    }
+
+    pub fn cost(&self) -> Cost {
+        let (free, paid) = if self.provider == CUSTOM {
+            // An endpoint of the user's own: this computer's costs nothing.
+            let here = self.local();
             (here, !here)
-        } else if PAID_ONLY.contains(&self.provider.as_str()) {
+        } else if ai_costs::PAID_ONLY.contains(&self.provider.as_str()) {
             (false, true)
         } else {
             // `:free` models are never billed, whatever the account pays for.
-            let billed =
-                FREE_THEN_PAID.contains(&self.provider.as_str()) && !self.model.ends_with(":free");
+            let billed = ai_costs::FREE_THEN_PAID.contains(&self.provider.as_str())
+                && !self.model.ends_with(":free");
             (true, billed)
         };
         Cost { free, paid }
@@ -807,8 +796,8 @@ mod tests {
             (false, true)
         );
         let known = |id: &&str| provider_page(id).is_some();
-        assert!(super::FREE_THEN_PAID.iter().all(&known));
-        assert!(super::PAID_ONLY.iter().all(&known) && known(&super::VOLUNTEERS));
+        assert!(super::ai_costs::FREE_THEN_PAID.iter().all(&known));
+        assert!(super::ai_costs::PAID_ONLY.iter().all(&known) && known(&super::VOLUNTEERS));
     }
 
     #[test]

@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import "@/styles/landing-route.css";
 import { Avatar } from "@/components/landing/Avatar";
+import { Greeting } from "@/components/landing/Greeting";
 import { HeroTabs, type HeroShot } from "@/components/landing/HeroTabs";
 import { AiStage, MonitorStage, SitesStage, StudioStage } from "@/components/landing/stages";
 import { DownloadButton } from "@/components/site/DownloadButton";
@@ -165,6 +166,7 @@ export function Landing({ lang }: { lang: Language }) {
               <Icon name="arrow" size={14} />
             </a>
           )}
+          <Greeting words={t.greetings} />
           <h1 id="hero-title">
             {t.headline[0]}{" "}
             <span className="ld-headline-face">

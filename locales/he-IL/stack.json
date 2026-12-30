@@ -14,7 +14,6 @@
     "failed": "נכשל"
   },
   "servers": "שרתים",
-  "localModels": "מודלים מקומיים ({engine})",
   "port": "פורט {port}",
   "restarts": "הפעלות מחדש: {count}",
   "sites": "פרויקטים",
@@ -136,6 +135,8 @@
     "proxied": "מועבר ליציאה {port}"
   },
   "ai": {
+    "haskSummary": "עוזר מובנה: משתמש במודלים שלך ללא הגדרה",
+    "haskReady": "מוכן",
     "routerSummary": "כתובת אחת תואמת OpenAI לכל הבינה המלאכותית שלך: מכסות חינמיות, מפתחות API בתשלום ומודלים מקומיים, עם מעבר אוטומטי לגיבוי.",
     "notInstalled": "לא מותקן",
     "off": "כבוי",
@@ -234,8 +235,8 @@
     "tab": {
       "overview": "סקירה",
       "activity": "פעילות",
-      "models": "{product} AI",
-      "tools": "כלים",
+      "models": "מודלים",
+      "tools": "סוכנים",
       "access": "נתוני המחשב",
       "pause": "השהיית כל ה-AI",
       "resume": "חידוש ה-AI",
@@ -273,11 +274,9 @@
       "statusPaused": "{product} AI מושהה",
       "allPrograms": "כל ה-AI",
       "chat": "{aiName}",
-      "router": "מודלים",
       "keys": "מפתחות"
     },
     "tools": {
-      "router": "שער AI",
       "installed": "כלי AI מותקנים"
     },
     "routed": {
@@ -300,6 +299,8 @@
       "cost": {
         "name": "עלות",
         "all": "הכול",
+        "cloud": "ענן",
+        "local": "מקומיים",
         "free": "חינם",
         "paid": "בתשלום",
         "both": "חינם ואז בתשלום",

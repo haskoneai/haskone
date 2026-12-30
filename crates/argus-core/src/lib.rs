@@ -36,7 +36,6 @@ pub mod leaks;
 pub mod meta;
 pub mod monitors;
 pub mod neighbours;
-pub mod ping;
 pub mod net_process;
 #[cfg(windows)]
 mod nt;
@@ -47,6 +46,7 @@ mod package;
 mod paths;
 #[cfg(windows)]
 mod pdh;
+pub mod ping;
 pub mod power;
 #[cfg(windows)]
 pub mod privilege;

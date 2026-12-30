@@ -282,7 +282,7 @@ impl Desktop {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let p = self.nav.palette;
-        let current = self.desk(page).tab;
+        let current = super::ai::strip_tab(self.desk(page).tab);
         let has_tabs = !tabs.is_empty();
         let track = div()
             .flex()

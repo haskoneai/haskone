@@ -903,6 +903,6 @@
   },
   "labs": {
     "title": "Labs",
-    "desc": "Affiche les fonctions encore en cours de développement : la page Routage, et les onglets Modèles, Clés et Utilisation d'Intelligence."
+    "desc": "Affiche les fonctions encore en cours de développement : la page Routage, et les onglets Clés et Utilisation d'Intelligence."
   }
 }

@@ -119,6 +119,7 @@ product_icons! {
     // The filled one is the same outline, filled as it is loaded (`icon_path`).
     "StarIcon" | "StarFilledIcon" => Star,
     "ChatIcon" => MessageSquare,
+    "RobotIcon" => Bot,
     "ChannelIcon" => Send,
     "KeyIcon" => KeyRound,
     "UsageIcon" => ChartColumn,

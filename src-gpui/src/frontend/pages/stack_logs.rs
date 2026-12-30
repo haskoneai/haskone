@@ -1,7 +1,7 @@
-//! The log panel under the Localhost page's servers: what every server
+//! The log panel under the Localhost page's issues: what every server
 //! wrote, newest first (`argus_app::automation::log_look`), with a choice
-//! of server and of only what went wrong. The server selected in the table
-//! is the one shown.
+//! of server and of only what went wrong. Opened from the Overview with a
+//! server selected, it shows that one's.
 
 use super::*;
 use crate::app_command::{AppCommand, RequestMeta};
@@ -10,14 +10,12 @@ use crate::frontend::layout::anchor_probe;
 use crate::frontend::widgets::Tone;
 use argus_app::automation::log_look::{LogEntry, program_of};
 
-/// The least height the panel is worth; a lower window gives the servers
-/// the room, and the Logs button still shows the panel in their place.
-const LEAST: f32 = 150.;
+/// The least height the issues and the panel each keep.
+const LEAST: f32 = 220.;
+const LEAST_CARDS: f32 = 84.;
 
 #[derive(Default)]
 pub(in crate::frontend) struct StackLogs {
-    /// Closed with the Logs button.
-    hidden: bool,
     /// The program chosen; empty for all.
     program: String,
     wrong: bool,
@@ -27,21 +25,8 @@ pub(in crate::frontend) struct StackLogs {
 }
 
 impl Desktop {
-    /// The program whose log shows: the selected server's, else the choice.
-    fn logs_program(&self) -> String {
-        self.desk("stack")
-            .selected
-            .as_deref()
-            .and_then(|row| row.strip_prefix("server:"))
-            .map_or_else(
-                || self.nav.stack_logs.program.clone(),
-                |server| program_of(server).to_owned(),
-            )
-    }
-
     pub(super) fn logs_shown(&self) -> bool {
-        self.desk("stack").tab == "overview"
-            && !self.nav.stack_logs.hidden
+        self.desk("stack").tab == "problems"
             && self.held.dev_stack.get().is_some_and(|view| view.set_up)
     }
 
@@ -50,7 +35,7 @@ impl Desktop {
             return;
         }
         let command = AppCommand::DevStackLogs {
-            program: self.logs_program(),
+            program: self.nav.stack_logs.program.clone(),
             wrong: self.nav.stack_logs.wrong,
         };
         self.request(
@@ -62,11 +47,19 @@ impl Desktop {
         );
     }
 
-    /// The Logs button: shows the panel, from any tab, or closes it.
-    pub(super) fn logs_toggle(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let shown = self.logs_shown();
-        self.desk_open("stack", "overview", cx);
-        self.nav.stack_logs.hidden = shown;
+    /// The Logs button: the Issues tab, where the logs are, with the log of
+    /// the server selected in the Overview.
+    pub(super) fn logs_open(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let server = self
+            .desk("stack")
+            .selected
+            .as_deref()
+            .and_then(|row| row.strip_prefix("server:"))
+            .map(|server| program_of(server).to_owned());
+        self.desk_open("stack", "problems", cx);
+        if let Some(program) = server {
+            self.logs_choose(program, window, cx);
+        }
         self.poll_logs(window, cx);
         cx.notify();
     }
@@ -80,18 +73,19 @@ impl Desktop {
         self.poll_logs(window, cx);
     }
 
-    /// Splits the page: the status, the tiles in `tile_rows` rows and the
-    /// table keep the height of its `rows` while they can, and the panel takes the rest, never less than
-    /// enough to read; on a short page the table gives way first.
-    pub(super) fn logs_beside_table(
-        table: AnyElement,
-        tile_rows: usize,
-        rows: usize,
+    /// Splits the page: the cards of `issues` issues take about their height
+    /// while they can, and the panel the rest, never less than enough to
+    /// read; with many issues they scroll.
+    pub(super) fn logs_under_issues(
+        cards: AnyElement,
+        issues: usize,
         panel: AnyElement,
     ) -> AnyElement {
-        // The status line, the tiles, and the table's header, heading and
-        // margins.
-        let tall = 56. + tile_rows as f32 * 96. + 92. + rows as f32 * 37.;
+        let tall = if issues == 0 {
+            LEAST_CARDS
+        } else {
+            LEAST_CARDS + issues as f32 * 96.
+        };
         div()
             .size_full()
             .min_h_0()
@@ -100,9 +94,9 @@ impl Desktop {
             .child(
                 div()
                     .h(px(tall))
-                    .min_h(px(LEAST))
+                    .min_h(px(LEAST_CARDS))
                     .flex_shrink(1.)
-                    .child(table),
+                    .child(cards),
             )
             .child(
                 div()
@@ -122,7 +116,7 @@ impl Desktop {
     ) -> AnyElement {
         let p = self.nav.palette;
         let look = self.held.dev_logs.get();
-        let program = self.logs_program();
+        let program = self.nav.stack_logs.program.clone();
         let wrong = self.nav.stack_logs.wrong;
         let query = self.process.query.trim().to_lowercase();
         let named = |program: &str| {

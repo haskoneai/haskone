@@ -14,7 +14,6 @@
     "failed": "Failed"
   },
   "servers": "Servers",
-  "localModels": "Local models ({engine})",
   "port": "Port {port}",
   "restarts": "Restarts: {count}",
   "sites": "Builds",
@@ -135,6 +134,8 @@
     "proxied": "Forwarded to port {port}"
   },
   "ai": {
+    "haskSummary": "Built-in assistant: uses your models, nothing to set up",
+    "haskReady": "Ready",
     "routerSummary": "One OpenAI-compatible address for all your AI: free tiers, paid API keys and local models, with automatic fallback.",
     "notInstalled": "Not installed",
     "off": "Off",
@@ -232,8 +233,8 @@
     "tab": {
       "overview": "Overview",
       "activity": "Activity",
-      "models": "{product} AI",
-      "tools": "Tools",
+      "models": "Models",
+      "tools": "Agents",
       "access": "PC insights",
       "pause": "Pause all AI",
       "resume": "Resume AI",
@@ -271,11 +272,9 @@
       "statusPaused": "{product} AI is paused",
       "allPrograms": "All AI",
       "chat": "{aiName}",
-      "router": "Models",
       "keys": "Keys"
     },
     "tools": {
-      "router": "AI gateway",
       "installed": "Installed AI tools"
     },
     "routed": {
@@ -298,6 +297,8 @@
       "cost": {
         "name": "Cost",
         "all": "All",
+        "cloud": "Cloud",
+        "local": "Local",
         "free": "Free",
         "paid": "Paid",
         "both": "Free, then paid",

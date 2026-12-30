@@ -14,7 +14,6 @@
     "failed": "Başarısız"
   },
   "servers": "Sunucular",
-  "localModels": "Yerel modeller ({engine})",
   "port": "Bağlantı noktası {port}",
   "restarts": "Yeniden başlatma: {count}",
   "sites": "Projeler",
@@ -135,6 +134,8 @@
     "proxied": "{port} bağlantı noktasına yönlendirilir"
   },
   "ai": {
+    "haskSummary": "Yerleşik asistan: modellerinizi kurulum gerektirmeden kullanır",
+    "haskReady": "Hazır",
     "routerSummary": "Tüm yapay zekânız için OpenAI uyumlu tek adres: ücretsiz kotalar, ücretli API anahtarları ve yerel modeller, otomatik yedeğe geçişle.",
     "notInstalled": "Yüklü değil",
     "off": "Kapalı",
@@ -232,8 +233,8 @@
     "tab": {
       "overview": "Genel bakış",
       "activity": "Etkinlik",
-      "models": "{product} AI",
-      "tools": "Araçlar",
+      "models": "Modeller",
+      "tools": "Ajanlar",
       "access": "Bilgisayar bilgileri",
       "pause": "Tüm yapay zekâyı duraklat",
       "resume": "Yapay zekâyı sürdür",
@@ -271,11 +272,9 @@
       "statusPaused": "{product} AI duraklatıldı",
       "allPrograms": "Tüm yapay zekâ",
       "chat": "{aiName}",
-      "router": "Modeller",
       "keys": "Anahtarlar"
     },
     "tools": {
-      "router": "Yapay zekâ ağ geçidi",
       "installed": "Yüklü yapay zekâ araçları"
     },
     "routed": {
@@ -298,6 +297,8 @@
       "cost": {
         "name": "Ücret",
         "all": "Tümü",
+        "cloud": "Bulut",
+        "local": "Yerel",
         "free": "Ücretsiz",
         "paid": "Ücretli",
         "both": "Önce ücretsiz, sonra ücretli",

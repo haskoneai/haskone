@@ -4,7 +4,7 @@
   "steps": [
     {"note": "Window motion on, whatever the system's: off, it would fold the Task Manager fade away too (window-motion.json)."},
     {"control": {"page": "ai", "windowMotion": "on", "pointerOutside": true}, "wait": 500},
-    {"control": {"clickAnchor": "ai-nav-tools", "pointerOutside": true, "data": {
+    {"control": {"clickAnchor": "ai-nav-access", "pointerOutside": true, "data": {
       "settings": {"aiAccess": false},
       "aiAccess": {"listening": false, "failure": null, "program": "C:\\Program Files\\Argus\\argus.exe", "args": ["--mcp"], "last": null}
     }}, "wait": 500, "inspect": "layout", "label": "ai-off",

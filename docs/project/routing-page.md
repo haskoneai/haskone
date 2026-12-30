@@ -1,6 +1,6 @@
 # Routing page plan
 
-The Routing page (formerly Devices) becomes the place where haskone AI meets the local network. You can see who can use your AI, share it, hand out keys and look after the devices that use it. Today sharing lives only on the **Shared** page of the web dashboard ([Sharing on your network](../guide/ai.md#sharing-on-your-network)), and the page lists only the devices on the network. This plan moves sharing into the app. The background is in [network-and-ai.md](network-and-ai.md) (steps 2, 4 and 6 of its order of work).
+The Routing page (formerly Devices) becomes the place where haskone AI meets the local network. You can see who can use your AI, share it, hand out keys and look after the devices that use it. Today sharing lives only on the **Routing** page of the web dashboard (**Shared** until 2026-12-30) ([Sharing on your network](../guide/ai.md#sharing-on-your-network)), and the page lists only the devices on the network. This plan moves sharing into the app. The background is in [network-and-ai.md](network-and-ai.md) (steps 2, 4 and 6 of its order of work).
 
 The page stays behind **Labs** until the tabs below work.
 

@@ -14,7 +14,6 @@
     "failed": "Fehlgeschlagen"
   },
   "servers": "Server",
-  "localModels": "Lokale Modelle ({engine})",
   "port": "Port {port}",
   "restarts": "Neustarts: {count}",
   "sites": "Projekte",
@@ -135,6 +134,8 @@
     "proxied": "Weitergeleitet an Port {port}"
   },
   "ai": {
+    "haskSummary": "Eingebauter Assistent: nutzt Ihre Modelle ohne Einrichtung",
+    "haskReady": "Bereit",
     "routerSummary": "Eine OpenAI-kompatible Adresse für deine gesamte KI: kostenlose Kontingente, bezahlte API-Schlüssel und lokale Modelle, mit automatischem Ausweichen.",
     "notInstalled": "Nicht installiert",
     "off": "Aus",
@@ -232,8 +233,8 @@
     "tab": {
       "overview": "Übersicht",
       "activity": "Aktivität",
-      "models": "{product} AI",
-      "tools": "Werkzeuge",
+      "models": "Modelle",
+      "tools": "Agenten",
       "access": "PC-Einblicke",
       "pause": "Gesamte KI pausieren",
       "resume": "KI fortsetzen",
@@ -271,11 +272,9 @@
       "statusPaused": "{product} AI ist pausiert",
       "allPrograms": "Gesamte KI",
       "chat": "{aiName}",
-      "router": "Modelle",
       "keys": "Schlüssel"
     },
     "tools": {
-      "router": "KI-Gateway",
       "installed": "Installierte KI-Werkzeuge"
     },
     "routed": {
@@ -298,6 +297,8 @@
       "cost": {
         "name": "Kosten",
         "all": "Alle",
+        "cloud": "Cloud",
+        "local": "Lokal",
         "free": "Kostenlos",
         "paid": "Kostenpflichtig",
         "both": "Erst kostenlos, dann kostenpflichtig",

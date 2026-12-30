@@ -116,7 +116,8 @@ fn copy_dir(from: &Path, to: &Path) -> std::io::Result<()> {
 }
 
 /// The dashboard's page with the product's name as its title and the
-/// branding loaded after its own styles.
+/// branding loaded after its own styles. The script runs before the
+/// dashboard's own (a module, so deferred): it picks the page to open on.
 fn brand_index(html: &str) -> String {
     let name: String = display_name()
         .chars()
@@ -138,7 +139,7 @@ fn brand_index(html: &str) -> String {
         _ => html.to_owned(),
     };
     let tags = "<link rel=\"stylesheet\" href=\"/haskone-brand.css\">\n    \
-                <script defer src=\"/haskone-brand.js\"></script>\n  ";
+                <script src=\"/haskone-brand.js\"></script>\n  ";
     if let Some(head) = out.find("</head>") {
         out.insert_str(head, tags);
     }
@@ -147,12 +148,30 @@ fn brand_index(html: &str) -> String {
 
 fn brand_script() -> String {
     let json = |text: &str| serde_json::to_string(text).unwrap_or_else(|_| "\"\"".into());
+    let list = |ids: &[&str]| serde_json::to_string(ids).unwrap_or_else(|_| "[]".into());
+    let logos: serde_json::Map<String, serde_json::Value> = crate::ai_logos::LOGOS
+        .iter()
+        .map(|(name, svg, color)| ((*name).to_owned(), serde_json::json!([svg, color])))
+        .collect();
+    let families: Vec<_> = crate::model_names::FAMILIES
+        .iter()
+        .map(|(start, _, logo)| (start, logo))
+        .collect();
+    let data = |json: serde_json::Result<String>| json.unwrap_or_else(|_| "[]".into());
     BRAND_SCRIPT
+        .replace("__LOGOS__", &data(serde_json::to_string(&logos)))
+        .replace("__FAMILIES__", &data(serde_json::to_string(&families)))
+        .replace(
+            "__SERVICES__",
+            &data(serde_json::to_string(crate::ai_logos::SERVICES)),
+        )
         .replace("__NAME__", &json(&display_name()))
         .replace("__PRODUCT__", &json(haskone_brand::PRODUCT_NAME))
         .replace("__AI__", &json(haskone_brand::AI_NAME))
         .replace("__LOGO__", &json(haskone_brand::LOGO_SVG))
         .replace("__SHARE_PORT__", &crate::ports::SHARE.to_string())
+        .replace("__FREE_THEN_PAID__", &list(crate::ai_costs::FREE_THEN_PAID))
+        .replace("__PAID_ONLY__", &list(crate::ai_costs::PAID_ONLY))
 }
 
 /// What the key for apps starts with: `sk-`, which the router's log hides
@@ -171,6 +190,10 @@ pub fn key_prefix() -> String {
 /// new key; one made before stays as it is, since tools are set up with it.
 /// Without it (a later version may keep the key elsewhere) the server runs
 /// with the key it made.
+///
+/// The server's pages may only call the server itself. The dashboard's
+/// Routing page also asks the sharing gateway, so its address on this
+/// computer is added to that rule, and nothing else.
 pub fn launcher(home: &Path, data: &Path, client: &Path, port: u16) -> String {
     let resources = home.join("resources");
     let server = resources.join("app.asar").join("build").join("server.mjs");
@@ -183,6 +206,12 @@ pub fn launcher(home: &Path, data: &Path, client: &Path, port: u16) -> String {
          import {{ pathToFileURL }} from \"node:url\";\n\
          import {{ existsSync, mkdirSync }} from \"node:fs\";\n\
          import {{ dirname }} from \"node:path\";\n\
+         import {{ ServerResponse }} from \"node:http\";\n\
+         const setHeader = ServerResponse.prototype.setHeader;\n\
+         ServerResponse.prototype.setHeader = function (name, value) {{\n\
+         \x20 const rule = String(name).toLowerCase() === \"content-security-policy\" && typeof value === \"string\";\n\
+         \x20 return setHeader.call(this, name, rule ? value.replace(\"connect-src 'self'\", \"connect-src 'self' http://127.0.0.1:{share}\") : value);\n\
+         }};\n\
          const database = {database};\n\
          const first = !existsSync(database);\n\
          mkdirSync(dirname(database), {{ recursive: true }});\n\
@@ -206,6 +235,7 @@ pub fn launcher(home: &Path, data: &Path, client: &Path, port: u16) -> String {
         server = text(&server),
         client = text(client),
         prefix = key_prefix(),
+        share = crate::ports::SHARE,
     )
 }
 
@@ -217,7 +247,15 @@ pub fn program(home: &Path, launcher: &Path, port: u16, logs: &Path) -> Program 
         exe: home.join(EXE),
         args: vec![launcher.to_string_lossy().into_owned()],
         // The tray app and its updater never load: the catalog updates it.
-        env: vec![("ELECTRON_RUN_AS_NODE".to_owned(), "1".to_owned())],
+        // Nor does the server look for updates or send the year's figures to
+        // its maker's service for a video (its "Wrapped").
+        env: [
+            ("ELECTRON_RUN_AS_NODE", "1"),
+            ("FREELLMAPI_UPDATE_CHECK", "off"),
+            ("WRAPPED_ENABLED", "off"),
+        ]
+        .map(|(name, value)| (name.to_owned(), value.to_owned()))
+        .to_vec(),
         cwd: Some(home.to_path_buf()),
         log: logs.join(format!("{PROGRAM}.log")),
         ready_port: Some(port),
@@ -244,9 +282,20 @@ mod tests {
         // The branding loads after the dashboard's own styles.
         let own = page.find("/assets/index.css").unwrap();
         assert!(own < page.find("/haskone-brand.css").unwrap());
-        assert!(page.contains("<script defer src=\"/haskone-brand.js\"></script>"));
+        assert!(page.contains("<script src=\"/haskone-brand.js\"></script>"));
         let script = brand_script();
-        assert!(!script.contains("__NAME__") && !script.contains("__LOGO__"));
+        for left in [
+            "__NAME__",
+            "__LOGO__",
+            "__SHARE_PORT__",
+            "__FREE_THEN_PAID__",
+            "__PAID_ONLY__",
+            "__LOGOS__",
+            "__FAMILIES__",
+            "__SERVICES__",
+        ] {
+            assert!(!script.contains(left), "{left}");
+        }
         assert!(script.contains(&serde_json::to_string(&display_name()).unwrap()));
     }
 
@@ -296,6 +345,11 @@ mod tests {
         assert!(text.contains(r#""D:\\Stack\\data\\freellmapi\\freeapi.db""#));
         assert!(text.contains("host: \"127.0.0.1\", preferredPort: 31500"));
         assert!(text.contains("if (port !== 31500)"));
+        // The dashboard may ask the sharing gateway, and only it.
+        assert!(text.contains(&format!(
+            "connect-src 'self' http://127.0.0.1:{}\"",
+            crate::ports::SHARE
+        )));
         // New keys carry the product's name; `freellmapi-` is 11 long.
         assert!(text.contains(&format!(
             "'{}' || substr(NEW.value, 12)",

@@ -2,7 +2,8 @@
 //! supervisor runs a pool of `php-cgi` processes named `php-1`, `php-2`…
 //! (`php-8.3-1`… for a pool a site asked for), which say the same thing
 //! six times over. A pool's card shows how many processes it has, their
-//! ports, one state for all of them, and their figures added up.
+//! ports, one state for all of them, and their figures added up. The server
+//! of the local models is part of the AI router and has no card of its own.
 
 use crate::commands::DevServer;
 
@@ -65,7 +66,7 @@ pub(in crate::frontend) fn units(servers: &[DevServer]) -> Vec<Unit> {
             _ => order.push((key.to_owned(), vec![server])),
         }
     }
-    order
+    let units = order
         .into_iter()
         .map(|(key, members)| {
             if members.len() == 1 && pool_of(&members[0].name).is_none() {
@@ -97,7 +98,35 @@ pub(in crate::frontend) fn units(servers: &[DevServer]) -> Vec<Unit> {
                 last_port: last.filter(|&last| Some(last) != first),
             }
         })
-        .collect()
+        .collect();
+    with_local_models(units)
+}
+
+/// The router's card with the local models' server in it: its processes are
+/// added, and a failure of it shows there. Without a router it stays.
+fn with_local_models(mut units: Vec<Unit>) -> Vec<Unit> {
+    use haskone_core::{freellmapi, llamacpp};
+    let at = |units: &[Unit], name| units.iter().position(|u| u.server.name == name);
+    if at(&units, freellmapi::PROGRAM).is_none() {
+        return units;
+    }
+    let Some(local) = at(&units, llamacpp::PROGRAM) else {
+        return units;
+    };
+    let local = units.remove(local);
+    if let Some(at) = at(&units, freellmapi::PROGRAM) {
+        let router = &mut units[at];
+        router.pids.extend(local.pids);
+        router.server.restarts += local.server.restarts;
+        if router.server.state == "running" && local.server.state != "stopped" {
+            let state = pool_state(&[&router.server, &local.server]).to_owned();
+            if state != router.server.state {
+                router.server.state = state;
+                router.server.reason = local.server.reason;
+            }
+        }
+    }
+    units
 }
 
 #[cfg(test)]
@@ -123,6 +152,28 @@ mod tests {
         assert_eq!(pool_of("apache"), None);
         assert_eq!(pool_of("worker-2"), None);
         assert_eq!(pool_of("php-"), None);
+    }
+
+    #[test]
+    fn the_local_models_are_part_of_the_router() {
+        let router = server("ai", "running", Some(1), Some(31415));
+        let list = [
+            server("llamacpp", "running", Some(2), Some(31417)),
+            router.clone(),
+        ];
+        let both = units(&list);
+        assert_eq!(both.len(), 1);
+        assert_eq!(both[0].pids, [1, 2]);
+        assert_eq!(both[0].server, router);
+        let mut failed = server("llamacpp", "failed", None, Some(31417));
+        failed.reason = Some("exited".into());
+        let shown = units(&[router.clone(), failed.clone()]);
+        assert_eq!(shown[0].server.state, "failed");
+        assert_eq!(shown[0].server.reason.as_deref(), Some("exited"));
+        // Not in use, it changes nothing; alone, it has its own card.
+        let idle = units(&[router, server("llamacpp", "stopped", None, None)]);
+        assert_eq!(idle[0].server.state, "running");
+        assert_eq!(units(&[failed])[0].server.name, "llamacpp");
     }
 
     #[test]

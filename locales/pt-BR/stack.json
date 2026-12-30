@@ -14,7 +14,6 @@
     "failed": "Falhou"
   },
   "servers": "Servidores",
-  "localModels": "Modelos locais ({engine})",
   "port": "Porta {port}",
   "restarts": "Reinícios: {count}",
   "sites": "Projetos",
@@ -136,6 +135,8 @@
     "proxied": "Encaminhado para a porta {port}"
   },
   "ai": {
+    "haskSummary": "Assistente integrado: usa seus modelos sem configuração",
+    "haskReady": "Pronto",
     "routerSummary": "Um único endereço compatível com OpenAI para toda a sua IA: planos gratuitos, chaves de API pagas e modelos locais, com alternância automática.",
     "notInstalled": "Não instalado",
     "off": "Desativado",
@@ -234,8 +235,8 @@
     "tab": {
       "overview": "Visão geral",
       "activity": "Atividade",
-      "models": "{product} AI",
-      "tools": "Ferramentas",
+      "models": "Modelos",
+      "tools": "Agentes",
       "access": "Informações do PC",
       "pause": "Pausar toda a IA",
       "resume": "Retomar IA",
@@ -273,11 +274,9 @@
       "statusPaused": "{product} AI está em pausa",
       "allPrograms": "Toda a IA",
       "chat": "{aiName}",
-      "router": "Modelos",
       "keys": "Chaves"
     },
     "tools": {
-      "router": "Gateway de IA",
       "installed": "Ferramentas de IA instaladas"
     },
     "routed": {
@@ -300,6 +299,8 @@
       "cost": {
         "name": "Custo",
         "all": "Todos",
+        "cloud": "Nuvem",
+        "local": "Locais",
         "free": "Gratuito",
         "paid": "Pago",
         "both": "Gratuito, depois pago",

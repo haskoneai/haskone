@@ -517,7 +517,14 @@
     },
     {
       "control": {
-        "clickAnchor": "ai-nav-models",
+        "clickAnchor": "ai-nav-models"
+      },
+      "wait": 500,
+      "settle": false
+    },
+    {
+      "control": {
+        "clickAnchor": "ai-cost-2",
         "pointerOutside": true
       },
       "wait": 700,

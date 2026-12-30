@@ -354,7 +354,7 @@ fn start(root: &Path) -> Result<(), String> {
                     let up = |program: &str| ready_names.iter().any(|n| n == program);
                     let router_up = up(haskone_core::freellmapi::PROGRAM);
                     // The sharing gateway, once the router answers: on
-                    // 127.0.0.1 for the dashboard's Shared page, and on the
+                    // 127.0.0.1 for the dashboard's Routing page, and on the
                     // network while the owner has sharing on.
                     if router_up
                         && share.is_none()

@@ -12,7 +12,7 @@ Each answer names the model that gave it. **Copy** and **Ask again** are under t
 
 The button at the bottom left of the message box names the model asked. **Automatic** lets haskone AI pick one for each question. The list has every model that is ready, each with its providers and what it costs. Search it by model or provider, or show only free or paid models. The arrow keys and Enter work too. **Manage models** opens the Models tab.
 
-Models come from haskone AI: see [Models](../guide/ai.md#models) and [Keys](../guide/ai.md#keys) for adding providers and keys, and [Local AI](../guide/ai.md#local-ai) for models that run on this computer without the internet.
+Models come from haskone AI: see [Models](../guide/ai.md#models) and [Keys](../guide/ai.md#keys) for adding providers and keys, and [Local models](../guide/ai.md#local-models) for models that run on this computer without the internet.
 
 ## Pausing
 

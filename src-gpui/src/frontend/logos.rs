@@ -9,51 +9,42 @@ use gpui_kit::component::Icon;
 use gpui_kit::*;
 
 use super::theme::Palette;
+use haskone_core::ai_logos::Logo;
+
+/// Every logo: the ones here and those of the AI models and services, which
+/// the web dashboard shows too.
+fn all() -> impl Iterator<Item = &'static Logo> {
+    OWN.iter().chain(haskone_core::ai_logos::LOGOS)
+}
 
 /// Each logo's name (its file in `resources/logos/`), its file and its
 /// brand colour.
 macro_rules! logos {
     ($($name:literal => $color:literal,)*) => {
-        const LOGOS: &[(&str, &[u8], u32)] = &[
-            $(($name, include_bytes!(concat!("../../../resources/logos/", $name, ".svg")), $color),)*
+        const OWN: &[Logo] = &[
+            $(($name, include_str!(concat!("../../../resources/logos/", $name, ".svg")), $color),)*
         ];
     };
 }
 logos! {
-    "anthropic" => 0x191919,
     "apache" => 0x7C297D,
     "astro" => 0xBC52EE,
-    "claude" => 0xD97757,
     "codeigniter" => 0xEF4223,
     "composer" => 0x885630,
-    "cursor" => 0x000000,
-    "deepseek" => 0x5786FE,
     "drupal" => 0x0678BE,
-    "githubcopilot" => 0x000000,
-    "google" => 0x4285F4,
-    "googlegemini" => 0x8E75B2,
     "html5" => 0xE34F26,
-    "huggingface" => 0xFFD21E,
     "laravel" => 0xFF2D20,
-    "lmstudio" => 0x000000,
     "mariadb" => 0x003545,
-    "meta" => 0x0467DF,
-    "mistralai" => 0xFA520F,
     "mysql" => 0x4479A1,
     "nextdotjs" => 0x000000,
     "nginx" => 0x009639,
     "nodedotjs" => 0x5FA04E,
     "notepadplusplus" => 0x90E59A,
     "nuxt" => 0x00DC82,
-    "ollama" => 0x000000,
-    "openai" => 0x412991,
-    "openrouter" => 0x94A3B8,
-    "perplexity" => 0x1FB8CD,
     "php" => 0x777BB4,
     "phpmyadmin" => 0x6C78AF,
     "phpstorm" => 0x000000,
     "python" => 0x3776AB,
-    "qwen" => 0x6950EF,
     "sublimetext" => 0xFF9800,
     "symfony" => 0x000000,
     "vite" => 0x9135FF,
@@ -71,21 +62,20 @@ fn path(name: &str) -> String {
 /// The file the asset source serves at `path` (`logos/<name>.svg`).
 pub fn svg(path: &str) -> Option<&'static [u8]> {
     let name = path.strip_prefix("logos/")?.strip_suffix(".svg")?;
-    LOGOS
-        .iter()
+    all()
         .find(|(n, _, _)| *n == name)
-        .map(|(_, svg, _)| *svg)
+        .map(|(_, svg, _)| svg.as_bytes())
 }
 
 /// The asset paths of every logo, for the asset source's listing.
 pub fn paths() -> impl Iterator<Item = String> {
-    LOGOS.iter().map(|(name, _, _)| path(name))
+    all().map(|(name, _, _)| path(name))
 }
 
 /// Logo `name` at the cards' 20 px in its brand colour, or none for a name
 /// without a logo.
 pub fn logo(name: &str, p: &Palette) -> Option<Icon> {
-    let (_, _, color) = LOGOS.iter().find(|(n, _, _)| *n == name)?;
+    let (_, _, color) = all().find(|(n, _, _)| *n == name)?;
     let color = legible(rgb(*color).into(), p.dark);
     Some(
         Icon::empty()
@@ -209,52 +199,26 @@ pub fn picture(name: &str) -> Option<std::sync::Arc<Image>> {
 /// (an MCP client's `clientInfo.name`, a provider's name): none for one
 /// without a logo here.
 pub fn for_ai(name: &str) -> Option<&'static str> {
-    let name = name.to_ascii_lowercase();
-    let known = [
-        ("claude", "claude"),
-        ("anthropic", "anthropic"),
-        ("cursor", "cursor"),
-        ("copilot", "githubcopilot"),
-        ("gemini", "googlegemini"),
-        ("google", "google"),
-        ("openai", "openai"),
-        ("chatgpt", "openai"),
-        ("codex", "openai"),
-        ("ollama", "ollama"),
-        ("lm studio", "lmstudio"),
-        ("lmstudio", "lmstudio"),
-        ("mistral", "mistralai"),
-        ("openrouter", "openrouter"),
-        ("hugging", "huggingface"),
-        ("deepseek", "deepseek"),
-        ("perplexity", "perplexity"),
-        ("qwen", "qwen"),
-        ("llama", "meta"),
-    ];
-    known
-        .into_iter()
-        .find(|(word, _)| name.contains(word))
-        .map(|(_, logo)| logo)
+    haskone_core::ai_logos::of_service(name)
 }
 
 #[cfg(test)]
 mod tests {
     use super::{
-        LEAST, LOGOS, PICTURES, contrast, for_ai, for_editor, for_server, for_service, legible,
+        LEAST, PICTURES, all, contrast, for_ai, for_editor, for_server, for_service, legible,
         picture_for_editor, svg,
     };
     use gpui_kit::{Hsla, rgb};
 
     #[test]
     fn every_logo_is_a_plain_svg_served_at_its_path() {
-        for (name, file, _) in LOGOS {
-            let text = std::str::from_utf8(file).unwrap();
+        for (name, text, _) in all() {
             assert!(text.starts_with("<svg"), "{name}");
             assert!(
                 !text.contains("<script") && !text.contains("href"),
                 "{name}"
             );
-            assert_eq!(svg(&format!("logos/{name}.svg")), Some(*file));
+            assert_eq!(svg(&format!("logos/{name}.svg")), Some(text.as_bytes()));
         }
         assert_eq!(svg("logos/none.svg"), None);
     }
@@ -276,10 +240,7 @@ mod tests {
             "phpmyadmin",
             "composer",
         ] {
-            assert!(
-                LOGOS.iter().any(|(name, _, _)| *name == for_service(id)),
-                "{id}"
-            );
+            assert!(all().any(|(name, _, _)| *name == for_service(id)), "{id}");
         }
         assert_eq!(for_server("worker-queue", ""), None);
         assert_eq!(for_ai("claude-code"), Some("claude"));
@@ -295,7 +256,7 @@ mod tests {
             "notepadplusplus",
         ] {
             let logo = for_editor(editor).unwrap();
-            assert!(LOGOS.iter().any(|(n, _, _)| *n == logo), "{editor}");
+            assert!(all().any(|(n, _, _)| *n == logo), "{editor}");
         }
         assert_eq!(for_editor("vscode"), None);
         assert_eq!(picture_for_editor("antigravity"), Some("antigravity"));
@@ -303,7 +264,7 @@ mod tests {
         for (name, bytes) in PICTURES {
             assert!(bytes.starts_with(b"\x89PNG\r\n\x1a\n"), "{name}");
         }
-        for (_, logo) in LOGOS.iter().map(|(n, _, _)| ((), *n)) {
+        for (logo, _, _) in all() {
             assert!(svg(&format!("logos/{logo}.svg")).is_some());
         }
     }
@@ -312,7 +273,7 @@ mod tests {
     fn every_logo_stands_out_on_both_themes_and_keeps_its_hue() {
         for dark in [false, true] {
             let card: Hsla = rgb(if dark { 0x2b2b2b } else { 0xfbfbfb }).into();
-            for (name, _, color) in LOGOS {
+            for (name, _, color) in all() {
                 let brand: Hsla = rgb(*color).into();
                 let shown = legible(brand, dark);
                 assert!(contrast(shown, card) >= LEAST, "{name} on dark: {dark}");

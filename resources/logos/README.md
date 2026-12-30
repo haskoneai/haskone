@@ -38,4 +38,6 @@ Code editors (the Localhost page's Open in… menu): `phpstorm.svg` (PhpStorm, J
 
 `openai.svg` (OpenAI; trademark, <https://openai.com/brand>) comes from Simple Icons 15.0.0: later releases no longer have it, because the company asked for its removal. A provider without a logo here shows the interface's own icon.
 
-To add a logo: take the file from the same Simple Icons release, add it to the `logos!` table in `logos.rs` with its colour, and add a row here.
+To add a logo: take the file from the same Simple Icons release, add it to the `logos!` table in `logos.rs` (AI models and services: `ai_logos.rs`) with its colour, and add a row here.
+
+AI model families and providers, from [LobeHub's icons](https://github.com/lobehub/lobe-icons) (`@lobehub/icons-static-svg` 1.107.0, MIT for the collection; the marks remain their owners' trademarks), each file without its title and page styles: `agnes.svg`, `bytedance.svg`, `cerebras.svg`, `cloudflare.svg`, `cohere.svg`, `fireworks.svg`, `flux.svg`, `github.svg`, `groq.svg`, `ibm.svg`, `kilocode.svg`, `kimi.svg`, `ling.svg`, `liquid.svg`, `longcat.svg`, `microsoft.svg`, `minimax.svg`, `modelscope.svg`, `nebius.svg`, `nousresearch.svg`, `nvidia.svg`, `pollinations.svg`, `sambanova.svg`, `sensenova.svg`, `siliconcloud.svg`, `stepfun.svg`, `tencent.svg` (Hunyuan), `together.svg`, `xai.svg` (Grok), `xiaomi.svg` (MiMo), `zai.svg`. `ovh.svg` (OVH; trademark) is from Simple Icons 16.41.0. The table of all AI logos is `crates/haskone-core/src/ai_logos.rs`; the app and the web dashboard both use it.

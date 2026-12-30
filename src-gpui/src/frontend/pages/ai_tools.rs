@@ -1,6 +1,6 @@
-//! The Intelligence page's Tools tab: the product's own AI router (the
+//! The Intelligence page's Agents tab: the product's own AI router (the
 //! catalog's AI router, run as the stack's `ai` server) with its state,
-//! address and dashboard, then the AI tools installed on this computer
+//! address and dashboard, and hask, its assistant, then the AI tools installed on this computer
 //! (Claude Code, Codex, the Claude and ChatGPT apps, …), each to connect to
 //! the router where that is possible. The host finds them in the background
 //! (`commands::dev_ai`); nothing here sends a prompt or a key.
@@ -15,6 +15,7 @@ use crate::frontend::widgets::{ButtonExt, ToastKind, Tone};
 use haskone_core::freellmapi;
 
 const ROUTER_KEY: &str = "router";
+const HASK_KEY: &str = "hask";
 
 /// How the router stands.
 struct Router<'a> {
@@ -107,8 +108,11 @@ impl Desktop {
         let mut groups = Vec::new();
         if let Some((router, view)) = router.as_ref().zip(view.as_ref()) {
             groups.push(DeskGroup {
-                title: label("stack.ai.tools.router"),
-                rows: vec![self.ai_router_row(&name, router, view, cx)],
+                title: haskone_brand::PRODUCT_NAME.into(),
+                rows: vec![
+                    self.ai_router_row(&name, router, view, cx),
+                    self.ai_hask_row(router, cx),
+                ],
                 controls: Vec::new(),
                 empty: String::new(),
             });
@@ -195,6 +199,42 @@ impl Desktop {
                     .map_or_else(DeskCell::none, DeskCell::text),
                 DeskCell::state(router.state.clone(), router.tone),
                 button.map_or_else(DeskCell::none, DeskCell::buttons),
+            ],
+            button: None,
+        }
+    }
+
+    /// hask, the assistant built in: it needs no setup, and opens in its tab.
+    fn ai_hask_row(&self, router: &Router, cx: &mut Context<Self>) -> DeskRow {
+        let what = label("stack.ai.haskSummary");
+        let open = self
+            .btn_small(
+                "ai-hask-open",
+                label("stack.open"),
+                Some("ChatIcon"),
+                Tone::Plain,
+            )
+            .on_click(cx.listener(|this, _, window, cx| {
+                this.desk_open("ai", "chat", cx);
+                this.poll_ai_router(window, cx);
+                cx.notify();
+            }))
+            .into_any_element();
+        DeskRow {
+            nested: false,
+            key: HASK_KEY.into(),
+            icon: self.glyph("ChatIcon"),
+            name: haskone_brand::AI_NAME.to_owned(),
+            terms: vec![what.clone()],
+            cells: vec![
+                DeskCell::text(what),
+                DeskCell::none(),
+                if router.gateway.is_some() {
+                    DeskCell::state(label("stack.ai.haskReady"), "ok")
+                } else {
+                    DeskCell::state(router.state.clone(), router.tone)
+                },
+                DeskCell::buttons(open),
             ],
             button: None,
         }

@@ -213,9 +213,6 @@ fn names_json(l: &Landing) -> String {
     }
     let router = crate::catalog::ai_router_name();
     add(crate::freellmapi::PROGRAM, &router, "");
-    if let Some(known) = crate::ai_programs::server(crate::llamacpp::PROGRAM) {
-        add(crate::llamacpp::PROGRAM, known.name, "");
-    }
     serde_json::Value::Object(map)
         .to_string()
         .replace("</", "<\\/")

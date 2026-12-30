@@ -134,7 +134,14 @@ impl Desktop {
         let body = match current {
             "problems" => {
                 let cards = self.stack_problems(&view, findings.as_deref(), cx);
-                self.stack_cards(current, cards, window, cx)
+                let cards = self.stack_cards(current, cards, window, cx);
+                if self.logs_shown() {
+                    let issues = findings.as_ref().map_or(0, |f| f.len());
+                    let panel = self.stack_log_panel(&view, cx);
+                    Self::logs_under_issues(cards, issues, panel)
+                } else {
+                    cards
+                }
             }
             "versions" => {
                 let cards = self.stack_versions(&view, cx);
@@ -291,7 +298,7 @@ impl Desktop {
                 Some("NotesIcon"),
                 Tone::Plain,
             )
-            .on_click(cx.listener(|this, _, window, cx| this.logs_toggle(window, cx)))
+            .on_click(cx.listener(|this, _, window, cx| this.logs_open(window, cx)))
             .into_any_element(),
         ];
         // Start or Stop, whichever the server's state calls for.

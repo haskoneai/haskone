@@ -91,7 +91,12 @@ impl Desktop {
         let missing = self.ai_router_missing();
         let changing = self.ai_router_changing();
         let selected = self.desk("ai").selected.clone().unwrap_or_default();
-        let (mut above, mut groups, mut pane) = (Vec::new(), Vec::new(), None);
+        let pick = self.ai_model_pick(cx);
+        let (mut above, mut groups, mut pane) = (
+            vec![div().flex().child(pick).into_any_element()],
+            Vec::new(),
+            None,
+        );
         match self.ai_look() {
             None => groups.push(DeskGroup {
                 title: label("stack.ai.keys.yours"),
@@ -486,7 +491,7 @@ impl Desktop {
         let mut facts = Vec::new();
         if provider.models > 0 {
             let count = theme::count(provider.models.into());
-            facts.push((label("stack.ai.tab.router"), count));
+            facts.push((label("stack.ai.tab.models"), count));
         }
         if !provider.note.is_empty() {
             facts.push((label("stack.ai.keys.terms"), provider.note.clone()));
