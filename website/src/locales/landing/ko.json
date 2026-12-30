@@ -6,7 +6,7 @@
   ],
   "headline": [
     "빠른 로컬 서버",
-    "모든 프로젝트를 위해"
+    "시스템 모니터와 로컬 AI 내장"
   ],
   "lead": "Apache 또는 Nginx, PHP, MariaDB 또는 MySQL을 클릭 한 번으로. 프로젝트마다 고유한 .test 주소가 생기고, 무언가 시작되지 않으면 {product}가 이유를 알려 줍니다. 무료 오픈 소스입니다.",
   "primary": {

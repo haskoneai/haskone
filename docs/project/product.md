@@ -6,7 +6,7 @@ What haskone is, who it is for, and the words used to describe it. The website, 
 
 haskone is a free, open-source local server for your projects, with a system monitor that shows what every program is doing and local AI that runs models on your own computer. Windows comes first; Linux and macOS are planned ([multi-os.md](multi-os.md)).
 
-- **Headline:** A fast local server for every project
+- **Headline:** A fast local server / with a system monitor and local AI (the tagline over two lines)
 - **Tagline:** A fast local server, with a system monitor and local AI built in.
 
 ## Who it is for

@@ -6,7 +6,7 @@
   ],
   "headline": [
     "快速的本地服务器",
-    "为每个项目而生"
+    "内置系统监控与本地 AI"
   ],
   "lead": "Apache 或 Nginx、PHP 与 MariaDB 或 MySQL，一键启动。每个项目都有自己的 .test 地址，启动失败时 {product} 会告诉你原因。免费开源。",
   "primary": {

@@ -6,7 +6,7 @@
   ],
   "headline": [
     "Un serveur local rapide",
-    "pour chaque projet"
+    "avec moniteur système et IA locale"
   ],
   "lead": "Apache ou Nginx, PHP et MariaDB ou MySQL en un clic. Chaque projet a sa propre adresse .test et, si quelque chose ne démarre pas, {product} vous dit pourquoi. Gratuit et open source.",
   "primary": {

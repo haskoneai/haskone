@@ -6,7 +6,7 @@
   ],
   "headline": [
     "快速的本機伺服器",
-    "為每個專案而生"
+    "內建系統監控與本機 AI"
   ],
   "lead": "Apache 或 Nginx、PHP 與 MariaDB 或 MySQL，一鍵啟動。每個專案都有自己的 .test 位址，啟動失敗時 {product} 會告訴你原因。免費開源。",
   "primary": {
