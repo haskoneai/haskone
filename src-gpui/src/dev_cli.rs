@@ -120,18 +120,22 @@ pub(crate) fn launch(root: &Path, args: &[&str]) -> Result<(), String> {
 /// one cargo builds (`target/debug/served/`): the stack keeps its program
 /// open while it runs, and the copy leaves cargo free to replace the
 /// original meanwhile. The copy keeps the file name, by which the run state
-/// knows the supervisor. A copy that cannot be made falls back to the
-/// original.
+/// knows the supervisor. The web part and the AI part run at the same time,
+/// so a copy that is in use leaves the next folder to the other part; the
+/// original runs only when no copy can be made.
 fn served_cli(cli: PathBuf) -> PathBuf {
     if !cfg!(debug_assertions) || cli != dev_build_cli() {
         return cli;
     }
-    let copy = cli.with_file_name("served").join(CLI);
-    let made = copy
-        .parent()
-        .map_or(Ok(()), std::fs::create_dir_all)
-        .and_then(|()| std::fs::copy(&cli, &copy));
-    if made.is_ok() { copy } else { cli }
+    ["served", "served-2", "served-3"]
+        .into_iter()
+        .map(|folder| cli.with_file_name(folder))
+        .find_map(|folder| {
+            std::fs::create_dir_all(&folder).ok()?;
+            let copy = folder.join(CLI);
+            std::fs::copy(&cli, &copy).ok().map(|_| copy)
+        })
+        .unwrap_or(cli)
 }
 
 fn launch_with(cli: PathBuf, root: &Path, args: &[&str]) -> Result<(), String> {
