@@ -372,6 +372,7 @@ impl Keeper {
         self.began();
         let mut sampled = Instant::now();
         let mut ready = self.program.ready_port.is_none();
+        let mut noted = false;
         if ready {
             self.set(State::Running, Some(child.id()));
             self.send(Event::Ready {
@@ -401,14 +402,14 @@ impl Keeper {
                     name: self.program.name.clone(),
                 });
             }
-            if !ready && started.elapsed() > self.policy.ready_timeout {
+            if !ready && !noted && started.elapsed() > self.policy.ready_timeout {
                 self.note(&format!(
                     "not accepting connections after {} seconds; still waiting",
                     self.policy.ready_timeout.as_secs()
                 ));
                 // Report once, then keep waiting: slow first starts (a large
-                // database recovering) are not failures.
-                ready = true;
+                // database recovering, a PC asleep meanwhile) are not failures.
+                noted = true;
             }
             std::thread::sleep(POLL);
         }
@@ -647,6 +648,46 @@ mod tests {
         assert_eq!(log.matches("boom").count(), 3);
         assert!(log.contains("gave up"));
         drop(supervisor);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    /// A server that answers only after the ready timeout still counts as
+    /// running once it does.
+    #[test]
+    fn a_slow_server_becomes_ready_after_the_timeout() {
+        let dir = scratch("slow");
+        let free = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = free.local_addr().unwrap().port();
+        drop(free);
+        let long = if cfg!(windows) {
+            "ping -n 30 127.0.0.1 >nul"
+        } else {
+            "sleep 30"
+        };
+        let mut slow = program(&dir, long);
+        slow.ready_port = Some(port);
+        let (tx, rx) = mpsc::channel();
+        let supervisor = Supervisor::start(
+            vec![slow],
+            Policy {
+                ready_timeout: Duration::from_millis(50),
+                ..quick()
+            },
+            Arc::from(haskone_platform::current()),
+            tx,
+        );
+        assert!(matches!(rx.recv().unwrap(), Event::Started { .. }));
+        let log = dir.join("test.log");
+        let asked = Instant::now();
+        while !fs::read_to_string(&log).is_ok_and(|t| t.contains("still waiting")) {
+            assert!(asked.elapsed() < Duration::from_secs(20));
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        let _server = std::net::TcpListener::bind(("127.0.0.1", port)).unwrap();
+        let event = rx.recv_timeout(Duration::from_secs(20)).unwrap();
+        assert!(matches!(event, Event::Ready { .. }));
+        assert_eq!(supervisor.statuses()[0].state, State::Running);
+        supervisor.stop();
         let _ = fs::remove_dir_all(dir);
     }
 
