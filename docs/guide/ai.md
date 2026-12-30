@@ -1,6 +1,6 @@
 # Intelligence
 
-The Intelligence page shows and controls the AI on this computer in one place: the AI programs that run, what your coding agents did and how many tokens they used, the models and keys you use, and the AI tools installed. It has nine tabs: Overview, hask, Models, Keys, Usage, Local AI, Activity, Tools and PC insights. The search box in the title bar filters the tab shown. Overview says first whether AI is on, off or paused.
+The Intelligence page shows and controls the AI on this computer in one place: the AI programs that run, what your coding agents did and how many tokens they used, the models and keys you use, and the AI tools installed. It has nine tabs: Overview, hask, Models, Keys, Usage, haskone AI, Activity, Tools and PC insights. The search box in the title bar filters the tab shown. Overview says first whether AI is on, off or paused.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/guide/intelligence-en-dark.png">
@@ -9,7 +9,7 @@ The Intelligence page shows and controls the AI on this computer in one place: t
 
 ## Overview
 
-Overview is laid out like the [Performance](performance.md) page. On the left is a list: **All AI** first, then each AI program that runs, with its CPU, memory and a small live chart. On the right are the moving CPU, GPU and memory charts of the one selected, and its figures. For all programs together these include the tokens your coding agents used and the requests haskone AI served in the last seven days; for one program its processes, how long it has run, its tokens when it is a coding agent haskone can read, the AI services it is connected to, and **Show in Processes**. Click a row, or use ↑ and ↓; Esc goes back to all programs.
+Overview is laid out like the [Resources](performance.md) page. On the left is a list: **All AI** first, then each AI program that runs, with its CPU, memory and a small live chart. On the right are the moving CPU, GPU and memory charts of the one selected, and its figures. For all programs together these include the tokens your coding agents used and the requests haskone AI served in the last seven days; for one program its processes, how long it has run, its tokens when it is a coding agent haskone can read, the AI services it is connected to, and **Show in Processes**. Click a row, or use ↑ and ↓; Esc goes back to all programs.
 
 The list knows coding agents (Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI, Qwen Code, OpenCode, Aider, Goose), assistant apps (Claude, ChatGPT, Copilot, Perplexity), editors (Cursor, Windsurf, Antigravity) and model runners (haskone AI, which counts the local servers the stack runs behind it, such as llama.cpp, then Ollama, LM Studio, KoboldCpp, Jan). The figures include everything the program started, such as a build that an agent runs. The charts start when the page opens, and have a gap for the time it was closed; for earlier readings use [Timeline](history.md).
 
@@ -105,9 +105,9 @@ Everything is read on this computer with normal rights, and only while the page 
 
 Limits: a program known under another file name is not recognized. A connection is missed when Windows no longer has the service's address in its cache, or when the program does its own lookups or uses a proxy or VPN; services that share an address can be mistaken for each other.
 
-## Local AI
+## haskone AI
 
-This tab is for models that run on this computer. [llama.cpp](dev-stack.md#llamacpp-local-models) runs them; without it the tab has an **Install** button. The tiles show how many models are on this computer and what they take on the disk (those of other apps included), the model in memory, llama.cpp's memory, the graphics card's memory and the requests of the last seven days.
+This tab is for the models haskone AI runs on this computer. [llama.cpp](dev-stack.md#llamacpp-local-models) runs them; without it the tab has an **Install** button. The tiles show how many models are on this computer and what they take on the disk (those of other apps included), the model in memory, llama.cpp's memory, the graphics card's memory and the requests of the last seven days.
 
 | Group | What it has |
 | --- | --- |

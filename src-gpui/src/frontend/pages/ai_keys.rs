@@ -345,6 +345,7 @@ impl Desktop {
         let (state, tone) = standing(key);
         let id = key.id;
         DeskRow {
+            nested: false,
             key: row_key(key),
             icon: self.ai_key_icon(key),
             terms: vec![key.provider.clone(), key.label.clone(), key.address.clone()],
@@ -395,6 +396,7 @@ impl Desktop {
             String::new()
         };
         DeskRow {
+            nested: false,
             key: provider_key(&provider.id),
             icon: self.ai_provider_icon(provider),
             name: provider.name.clone(),

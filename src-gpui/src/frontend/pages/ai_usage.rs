@@ -345,6 +345,7 @@ impl Desktop {
                 };
                 let count = |value: u64| DeskCell::counted(short_count(value), value as f64);
                 DeskRow {
+                    nested: false,
                     key: format!("{what}:{at}:{}", share.name),
                     icon,
                     name,

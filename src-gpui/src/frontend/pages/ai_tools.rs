@@ -182,6 +182,7 @@ impl Desktop {
             None => None,
         };
         DeskRow {
+            nested: false,
             key: ROUTER_KEY.into(),
             icon: self.brand_mark(),
             name: name.to_owned(),
@@ -233,6 +234,7 @@ impl Desktop {
     ) -> DeskRow {
         let what = tool_text(tool);
         DeskRow {
+            nested: false,
             key: tool_key(tool),
             icon: self.ai_tool_icon(tool),
             name: tool.name.clone(),

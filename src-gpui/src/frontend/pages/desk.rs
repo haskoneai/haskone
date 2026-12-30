@@ -149,6 +149,8 @@ pub(super) struct DeskRow {
     pub terms: Vec<String>,
     /// A button at the end of the row.
     pub button: Option<AnyElement>,
+    /// Drawn indented, as part of the row above it.
+    pub nested: bool,
 }
 
 pub(super) struct DeskGroup {
@@ -764,6 +766,7 @@ impl Desktop {
         let key = row.key;
         let name = Self::desk_place(&columns[0], true)
             .gap(px(10.))
+            .when(row.nested, |place| place.pl(px(30.)))
             .child(
                 div()
                     .w(px(20.))

@@ -310,7 +310,7 @@ port = 31415
 
 ### 在智能页中管理
 
-[智能页](ai.md)的**工具**标签第一行是 haskone AI，显示其状态（运行中、已停止、已关闭或未安装）、模型数量与 API 地址，运行时提供**复制 API 地址**与**控制台**。在服务器运行期间安装时，须停止并重新启动服务器，因为新的服务器仅在启动时加入。**本地 AI** 标签显示[本地模型](ai.md#本地-ai)与其他模型运行程序。
+[智能页](ai.md)的**工具**标签第一行是 haskone AI，显示其状态（运行中、已停止、已关闭或未安装）、模型数量与 API 地址，运行时提供**复制 API 地址**与**控制台**。在服务器运行期间安装时，须停止并重新启动服务器，因为新的服务器仅在启动时加入。**haskone AI** 标签显示[本地模型](ai.md#本地-ai)与其他模型运行程序。
 
 应用仅在 Localhost 页或智能页打开时查找这些程序，最多每 10 秒一次，范围限于 127.0.0.1 与安装程序所用的文件夹。
 
@@ -337,7 +337,7 @@ haskone AI 同时提供 Anthropic API，因此 Claude Code 也可使用。连接
 
 [llama.cpp](https://github.com/ggml-org/llama.cpp) 是开发环境运行本地模型的引擎。此项可选：haskone AI 的云端模型无需它即可使用，也可自行安装 Ollama 或 LM Studio，见[统一的模型地址](#统一的模型地址)。
 
-在[智能页](ai.md)的**本地 AI** 标签中单击**安装**，或运行 `haskone-dev install llamacpp`，官方的 Windows Vulkan 版本随即下载到环境文件夹的 `bin` 中，约 30 MB。它通过 Vulkan 驱动使用显卡（NVIDIA、AMD 或 Intel），没有可用的显卡时使用处理器。
+在[智能页](ai.md)的**haskone AI** 标签中单击**安装**，或运行 `haskone-dev install llamacpp`，官方的 Windows Vulkan 版本随即下载到环境文件夹的 `bin` 中，约 30 MB。它通过 Vulkan 驱动使用显卡（NVIDIA、AMD 或 Intel），没有可用的显卡时使用处理器。
 
 开发环境以路由模式运行 `llama-server`，仅监听 127.0.0.1，默认端口为 31417。它列出全部模型，收到请求时载入相应模型，并停止最久未用的模型以腾出位置。模型为普通的 GGUF 文件，保存在环境文件夹的 `data\models` 中，不占用用户文件夹：
 
@@ -349,7 +349,7 @@ models_max = 1   # 同时载入的模型数量
 models_dir = ''  # 自有 GGUF 文件所在的文件夹，一并列出
 ```
 
-运行期间，[**本地 AI**](ai.md#本地-ai) 标签以易读的名称（“Llama 3.2 1B Instruct”）与开发公司的图标列出模型，没有相应图标时使用 Hugging Face 的图标。在此可载入、卸载、搜索、下载与移除模型。名称中未注明量化时，仓库提供 Q4_K_M 则使用该版本。每次只进行一项下载，**取消**可停止下载。llama.cpp 自带的聊天页面位于 `http://127.0.0.1:31416`。
+运行期间，[**haskone AI**](ai.md#haskone-ai) 标签以易读的名称（“Llama 3.2 1B Instruct”）与开发公司的图标列出模型，没有相应图标时使用 Hugging Face 的图标。在此可载入、卸载、搜索、下载与移除模型。名称中未注明量化时，仓库提供 Q4_K_M 则使用该版本。每次只进行一项下载，**取消**可停止下载。llama.cpp 自带的聊天页面位于 `http://127.0.0.1:31416`。
 
 `models_dir` 指定已有 GGUF 文件的文件夹，每个模型占一个文件或文件夹。这些模型列为自有文件，haskone 不会移除。
 
@@ -359,11 +359,11 @@ models_dir = ''  # 自有 GGUF 文件所在的文件夹，一并列出
 
 ## 统一的模型地址
 
-同时安装 haskone AI 与 llama.cpp 时，两个服务器就绪后，开发环境把 llama.cpp 登记到 haskone AI。连接到 haskone AI（`http://127.0.0.1:31415/v1`）的应用与编程工具可按名称请求本地模型，也可请求云端模型。
+同时安装 haskone AI 与 llama.cpp 时，两个服务器就绪后，开发环境把 llama.cpp 登记到 haskone AI。连接到 haskone AI（`http://127.0.0.1:31415/v1`）的应用与编程工具可按名称请求本地模型，也可请求云端模型。Localhost 页把 llama.cpp 列为**本地模型（llama.cpp）**，缩进显示在 haskone AI 下方；智能页的概览把两者显示为一个程序。
 
 Ollama 与 LM Studio 使用各自的地址，运行时显示在智能页中。
 
-haskone 不再运行 Portable AI Studio（2026-12-25 移除）。仍含 `[ai_studio]` 的设置文件可照常使用。`models_dir` 为空时，该文件夹中的对话模型继续列在**本地 AI** 中。需要图像或语音功能时，可自行启动 Portable AI Studio。
+haskone 不再运行 Portable AI Studio（2026-12-25 移除）。仍含 `[ai_studio]` 的设置文件可照常使用。`models_dir` 为空时，该文件夹中的对话模型继续列在 **haskone AI** 中。需要图像或语音功能时，可自行启动 Portable AI Studio。
 
 `haskone-dev ai-link` 手动执行相同的操作，两者须在运行。重复执行不会产生变化；如需撤销，在 haskone AI 控制台中移除该提供商。
 

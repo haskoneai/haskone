@@ -217,7 +217,7 @@ port = 31415
 
 A settings file from an earlier version has this section under its old name, which is still read. Each free tier's own terms apply to how you use it, and the router's makers describe it as meant for personal experimentation.
 
-The [Intelligence page](ai.md) shows the same in the app. On its **Tools** tab the first row is haskone AI: its state (Running, Stopped, Off, or not installed with an **Install** button), its model count and API address, and **Copy API address** and **Dashboard** while it runs. Installed while the server runs, it says to stop and start the server, as a running server picks up new servers only when it starts. Its **Local AI** tab has the [local models](ai.md#local-ai) and the other model runners on this computer. The app looks for them only while the Localhost or Intelligence page is open, at most every 10 seconds, on 127.0.0.1 and in the folders their installers use.
+The [Intelligence page](ai.md) shows the same in the app. On its **Tools** tab the first row is haskone AI: its state (Running, Stopped, Off, or not installed with an **Install** button), its model count and API address, and **Copy API address** and **Dashboard** while it runs. Installed while the server runs, it says to stop and start the server, as a running server picks up new servers only when it starts. Its **haskone AI** tab has the [local models](ai.md#haskone-ai) and the other model runners on this computer. The app looks for them only while the Localhost or Intelligence page is open, at most every 10 seconds, on 127.0.0.1 and in the folders their installers use.
 
 Below haskone AI, the **Tools** tab lists the AI tools installed on this computer, a row each: Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI, Qwen Code, OpenCode and Aider, found by their command on `PATH` or in the folders npm and their installers use, and the Claude and ChatGPT desktop apps. Click a row for its details: they say who makes the tool, its version when its npm package or installer names one, and whether it can use haskone AI: Codex, Qwen Code, OpenCode and Aider take an OpenAI-compatible address in their own settings, so their details have **Copy API address** while haskone AI runs; the others use their own account. **Settings folder** opens the tool's settings folder (such as `.codex` in your user folder). The app never runs a tool.
 
@@ -234,7 +234,7 @@ The row then says **Uses haskone AI**, and **Disconnect** puts back the values t
 
 ## llama.cpp (local models)
 
-[llama.cpp](https://github.com/ggml-org/llama.cpp) is the stack's engine for local models. It is optional: haskone AI's cloud models work without it, and if you prefer Ollama or LM Studio you can install them yourself (see [One address for every model](#one-address-for-every-model)). **Install** on the [Intelligence page](ai.md)'s **Local AI** tab (or `haskone-dev install llamacpp`) downloads the official Vulkan build for Windows into the stack's `bin` folder, about 30 MB. It uses the graphics card through its Vulkan driver (NVIDIA, AMD or Intel) and falls back to the processor without one.
+[llama.cpp](https://github.com/ggml-org/llama.cpp) is the stack's engine for local models. It is optional: haskone AI's cloud models work without it, and if you prefer Ollama or LM Studio you can install them yourself (see [One address for every model](#one-address-for-every-model)). **Install** on the [Intelligence page](ai.md)'s **haskone AI** tab (or `haskone-dev install llamacpp`) downloads the official Vulkan build for Windows into the stack's `bin` folder, about 30 MB. It uses the graphics card through its Vulkan driver (NVIDIA, AMD or Intel) and falls back to the processor without one.
 
 The stack then runs `llama-server` on 127.0.0.1 only, on port 31417 by default, in its router mode: it lists every model it has, loads one when a request names it, and stops the least recently used one to load another. The models are plain GGUF files in the stack folder's `data\models`, not in your user folder:
 
@@ -246,7 +246,7 @@ models_max = 1   # how many models are loaded at once
 models_dir = ''  # a folder with GGUF files of your own, listed too
 ```
 
-While it runs, the [**Local AI** tab](ai.md#local-ai) lists the models by a readable name ("Llama 3.2 1B Instruct") with the logo of the company that makes them, or the Hugging Face logo when haskone has none for it, and loads, unloads, searches for, downloads and removes them. Without a quantization in the name llama.cpp picks Q4_K_M when the repository has it. One download runs at a time, and **Cancel** stops it. haskone AI keeps listing a removed model until you remove it in its dashboard, and requests for it then fall back to other models. llama.cpp's own chat page is at `http://127.0.0.1:31416`.
+While it runs, the [**haskone AI** tab](ai.md#haskone-ai) lists the models by a readable name ("Llama 3.2 1B Instruct") with the logo of the company that makes them, or the Hugging Face logo when haskone has none for it, and loads, unloads, searches for, downloads and removes them. Without a quantization in the name llama.cpp picks Q4_K_M when the repository has it. One download runs at a time, and **Cancel** stops it. haskone AI keeps listing a removed model until you remove it in its dashboard, and requests for it then fall back to other models. llama.cpp's own chat page is at `http://127.0.0.1:31416`.
 
 `models_dir` names a folder with GGUF files you already have, one file or folder per model. They are listed as your own files, and haskone never removes them.
 
@@ -254,11 +254,11 @@ Each model is registered in haskone AI under its own name as soon as it is downl
 
 ## One address for every model
 
-When haskone AI and llama.cpp are both installed, the stack puts llama.cpp behind haskone AI as soon as both servers are ready. Apps and coding tools connected to haskone AI (`http://127.0.0.1:31415/v1`) can then ask for your local models by name, as well as for the cloud models. Run `haskone-dev ai-link` to do the same by hand (both must be running). Doing it again changes nothing; remove the provider in haskone AI's dashboard to undo it.
+When haskone AI and llama.cpp are both installed, the stack puts llama.cpp behind haskone AI as soon as both servers are ready. Apps and coding tools connected to haskone AI (`http://127.0.0.1:31415/v1`) can then ask for your local models by name, as well as for the cloud models. Run `haskone-dev ai-link` to do the same by hand (both must be running). Doing it again changes nothing; remove the provider in haskone AI's dashboard to undo it. On the Localhost page llama.cpp is listed as **Local models (llama.cpp)**, indented under haskone AI, and the Intelligence Overview shows the two as one program.
 
 Ollama and LM Studio keep their own addresses. The Intelligence page shows them while they run.
 
-haskone no longer runs Portable AI Studio (removed on 2026-12-25). A settings file that still has an `[ai_studio]` section works as before, and the chat models in that folder stay listed under **Local AI** while `models_dir` is empty. You can still start Portable AI Studio yourself, for example for images and voices.
+haskone no longer runs Portable AI Studio (removed on 2026-12-25). A settings file that still has an `[ai_studio]` section works as before, and the chat models in that folder stay listed under **haskone AI** while `models_dir` is empty. You can still start Portable AI Studio yourself, for example for images and voices.
 
 ## Node Apps
 

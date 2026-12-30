@@ -387,6 +387,7 @@ impl Desktop {
             device.model.clone(),
         ]);
         DeskRow {
+            nested: false,
             key: device.mac.clone(),
             icon: self.glyph(kind.icon()),
             name,

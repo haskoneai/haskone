@@ -39,6 +39,10 @@ fn joined(talks: &[DevAiTalk], program: impl Fn(u32) -> String) -> Vec<(String, 
 
 pub(super) fn described(known: ai_programs::Known) -> String {
     let maker = known.maker;
+    // The stack's own router, which runs its local models too (ai_programs::running).
+    if known.id == haskone_core::freellmapi::ID {
+        return tr!("stack.ai.tab.routerKind", maker = maker);
+    }
     match known.kind {
         Kind::Agent => tr!("stack.ai.toolCli", maker = maker),
         Kind::App => tr!("stack.ai.toolApp", maker = maker),
@@ -220,6 +224,7 @@ impl Desktop {
         let rows = joined(activity.map_or(&[], |a| &a.talks), name)
             .into_iter()
             .map(|(program, talk)| DeskRow {
+                nested: false,
                 key: format!("talk:{program}:{}", talk.service),
                 icon: self.ai_program_icon(owners.get(&talk.pid).copied(), talk.pid, cx),
                 name: program,
@@ -269,6 +274,7 @@ impl Desktop {
                 let tokens = session.tokens;
                 let facts = facts.join(" · ");
                 DeskRow {
+                    nested: false,
                     key: session_key(session),
                     icon: self.stack_logo(logo, "CodeIcon"),
                     name: session.project.clone(),

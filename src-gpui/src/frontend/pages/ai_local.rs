@@ -699,6 +699,7 @@ impl Desktop {
         if let Some(pull) = running {
             let friendly = model_names::friendly(&pull.name);
             rows.push(DeskRow {
+                nested: false,
                 key: format!("pull:{}", pull.name),
                 icon: self.stack_logo(friendly.logo, "ChipIcon"),
                 name: friendly.title,
@@ -734,6 +735,7 @@ impl Desktop {
                 DevModelChange::Load
             };
             rows.push(DeskRow {
+                nested: false,
                 key: model_key(model),
                 icon: self.stack_logo(friendly.logo, "ChipIcon"),
                 name: friendly.title.clone(),
@@ -782,6 +784,7 @@ impl Desktop {
                     .iter()
                     .any(|m| model_library::same(&m.name, &offer.name));
                 DeskRow {
+                    nested: false,
                     key: offer.key.clone(),
                     icon: self.stack_logo(friendly.logo, "ChipIcon"),
                     name: friendly.title,
@@ -964,6 +967,7 @@ impl Desktop {
     fn ai_runner_row(&self, gateway: &DevGateway) -> DeskRow {
         let facts = runner_facts(gateway);
         DeskRow {
+            nested: false,
             key: runner_key(&gateway.id),
             icon: self.stack_logo(logos::for_ai(&gateway.name), "ChipIcon"),
             name: gateway.name.clone(),
@@ -1011,6 +1015,7 @@ impl Desktop {
     fn ai_closed_row(&self, runner: &DevAiRunner, cx: &mut Context<Self>) -> DeskRow {
         let (state, tone) = self.ai_runner_state(runner);
         DeskRow {
+            nested: false,
             key: runner_key(&runner.id),
             icon: self.stack_logo(logos::for_ai(&runner.name), "ChipIcon"),
             name: runner.name.clone(),
@@ -1062,6 +1067,7 @@ impl Desktop {
             friendly.quant,
         ];
         DeskRow {
+            nested: false,
             key: kept_key(runner, model),
             icon: self.stack_logo(friendly.logo, "ChipIcon"),
             name: friendly.title,

@@ -120,6 +120,16 @@ fn called(view: &DevStackView, server: &str) -> (String, String) {
         .unwrap_or_else(|| (server.to_owned(), String::new()))
 }
 
+/// A server's name and version as the table shows them: llama.cpp as the
+/// engine of haskone AI's local models, which it runs under.
+fn shown_as(view: &DevStackView, server: &str) -> (String, String) {
+    let (name, version) = called(view, server);
+    if server == haskone_core::llamacpp::PROGRAM {
+        return (tr!("stack.localModels", engine = name), version);
+    }
+    (name, version)
+}
+
 fn column(name: String, width: Option<f32>, figures: bool, least: f32) -> DeskColumn {
     DeskColumn {
         name,
@@ -316,12 +326,13 @@ impl Desktop {
 
     fn stack_server_row(&self, unit: &Unit, view: &DevStackView) -> DeskRow {
         let server = &unit.server;
+        let nested = server.name == haskone_core::llamacpp::PROGRAM;
         let (state, tone) = server_state(&server.state);
         let load = self.stack_server_load(server);
         let mut facts = Vec::new();
         // Why it failed says more than its port.
         facts.extend(server.reason.clone());
-        let (name, version) = called(view, &server.name);
+        let (name, version) = shown_as(view, &server.name);
         facts.extend((!version.is_empty()).then_some(version));
         facts.extend(ports(unit));
         if unit.count > 1 {
@@ -329,6 +340,7 @@ impl Desktop {
         }
         let facts = facts.join(" · ");
         DeskRow {
+            nested,
             key: server_key(&server.name),
             icon: self.stack_server_icon(&server.name, view),
             name,
@@ -369,7 +381,7 @@ impl Desktop {
         let server = &unit.server;
         let p = self.nav.palette;
         let load = self.stack_server_load(server);
-        let (name, version) = called(view, &server.name);
+        let (name, version) = shown_as(view, &server.name);
         let mut facts = Vec::new();
         if !version.is_empty() {
             facts.push((label("details.version"), version));
@@ -495,6 +507,7 @@ impl Desktop {
             }))
             .into_any_element();
         DeskRow {
+            nested: false,
             key: site_key(&site.name),
             icon: self.stack_logo(Some(site.framework.as_str()), "CodeIcon"),
             name: site.name.clone(),

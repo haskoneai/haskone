@@ -291,6 +291,7 @@ impl Desktop {
             ))
         };
         DeskRow {
+            nested: false,
             key: model_key(model),
             icon: self.ai_routed_icon(model),
             name: model.name.clone(),
