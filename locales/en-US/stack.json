@@ -142,8 +142,6 @@
     "haskReady": "Ready",
     "notInstalled": "Not installed",
     "off": "Off",
-    "withServer": "Starts with the local server.",
-    "restartToRun": "Installed after the server started: stop and start the server to run it.",
     "local": {
       "ready": "{product} AI is ready",
       "stopped": "{product} AI is stopped",
@@ -274,7 +272,6 @@
       "statusOff": "{product} AI is off",
       "statusPaused": "{product} AI is paused",
       "allPrograms": "All AI",
-      "chat": "{aiName}",
       "keys": "Keys"
     },
     "tools": {
@@ -451,6 +448,14 @@
           "text": "Improve this text and keep its meaning: "
         }
       }
+    },
+    "withRouter": "Starts with {router}.",
+    "restartRouter": "Installed while {router} was running: stop and start {router} to run it.",
+    "stopFirst": "Stop {router} first.",
+    "startFailed": "{router} could not start. The Issues tab in Localhost says why.",
+    "autostart": {
+      "title": "Start {router} with {product}",
+      "desc": "When {product} opens, it starts {router} and the local models unless they are already running. The local server is not needed."
     }
   },
   "localDomain": {

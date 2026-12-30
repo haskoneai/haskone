@@ -248,6 +248,7 @@ impl Desktop {
             Page::Performance => self.performance_view(window, cx),
             Page::Stack => self.stack_view(window, cx),
             Page::Ai => self.ai_view(window, cx),
+            Page::Chat => self.chat_view(window, cx),
             Page::History => self.history_view(window, cx),
             Page::Components => self.components_view(window, cx),
             Page::Settings => self.settings_view(window, cx),

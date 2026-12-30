@@ -161,6 +161,7 @@ fn summary(held: &Held, snapshot: Option<&argus_core::Snapshot>, view: &ViewStat
     );
     if let Some(stack) = held.dev_stack.get().filter(|stack| stack.set_up) {
         row("stack.ai.tab.pause", switch(stack.ai_paused));
+        row("shell.page.ai", switch(stack.ai_running));
     }
     row("stack.ai.tab.access", switch(settings.ai_access));
     if info.kernel_sensors_supported {

@@ -11,6 +11,7 @@ use super::*;
 use crate::app_command::{AppCommand, RequestMeta};
 use crate::frontend::widgets::Tone;
 use crate::weather::{WeatherState, WeatherView};
+use haskone_core::part::Part;
 
 /// The box the place is typed in (`overlay.forms`).
 pub(in crate::frontend) const PLACE_BOX: &str = "weatherPlace";
@@ -261,9 +262,11 @@ impl Desktop {
             });
         }
         if let Some(view) = self.held.dev_stack.get()
-            && !view.servers.is_empty()
+            && view.servers_of(Part::Web).next().is_some()
         {
-            let running = view.servers.iter().any(|server| server.state == "running");
+            let running = view
+                .servers_of(Part::Web)
+                .any(|server| server.state == "running");
             parts.push(label(if running {
                 "shell.welcome.stack.running"
             } else {
@@ -314,8 +317,9 @@ impl Desktop {
             None,
         );
         let servers = self.held.dev_stack.get().map(|view| {
-            let running = view.servers.iter().filter(|s| s.state == "running").count();
-            (running, view.servers.len())
+            let servers = || view.servers_of(Part::Web);
+            let running = servers().filter(|s| s.state == "running").count();
+            (running, servers().count())
         });
         let localhost = self.dash_tile(
             label("shell.page.stack"),

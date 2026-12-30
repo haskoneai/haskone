@@ -14,6 +14,7 @@ use crate::commands::{
     DevAction, DevInstall, DevService, DevSite, DevStackView, DevVersion, DevVersionAction,
 };
 use crate::frontend::widgets::{ButtonExt, Tone};
+use haskone_core::part::Part;
 
 /// How long the card says an install is starting before the command line
 /// has written its first progress: past it, a launch that never came to
@@ -44,7 +45,11 @@ impl Desktop {
             .map(|service| {
                 let mut terms = vec![service.name.clone(), service.id.clone()];
                 terms.extend(service.versions.iter().map(|v| v.name.clone()));
-                (self.stack_service(service, view.running, cx), terms)
+                let running = match Part::of_service(&service.id) {
+                    Part::Web => view.running,
+                    Part::Ai => view.ai_running,
+                };
+                (self.stack_service(service, running, cx), terms)
             })
             .collect()
     }

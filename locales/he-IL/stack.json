@@ -143,8 +143,6 @@
     "haskReady": "מוכן",
     "notInstalled": "לא מותקן",
     "off": "כבוי",
-    "withServer": "מופעל יחד עם השרת המקומי.",
-    "restartToRun": "הותקן אחרי שהשרת הופעל: יש לעצור ולהפעיל את השרת כדי להריץ אותו.",
     "local": {
       "ready": "{product} AI מוכן",
       "stopped": "{product} AI מושבת",
@@ -276,7 +274,6 @@
       "statusOff": "{product} AI כבוי",
       "statusPaused": "{product} AI מושהה",
       "allPrograms": "כל ה-AI",
-      "chat": "{aiName}",
       "keys": "מפתחות"
     },
     "tools": {
@@ -453,6 +450,14 @@
           "text": "שפר את הטקסט הזה בלי לשנות את משמעותו: "
         }
       }
+    },
+    "withRouter": "מופעל יחד עם {router}.",
+    "restartRouter": "הותקן בזמן ש־{router} פעל: יש לעצור ולהפעיל את {router} כדי להריץ אותו.",
+    "stopFirst": "יש לעצור תחילה את {router}.",
+    "startFailed": "לא ניתן היה להפעיל את {router}. לשונית הבעיות ב־Localhost מציינת את הסיבה.",
+    "autostart": {
+      "title": "הפעלת {router} עם {product}",
+      "desc": "כש־{product} נפתח, הוא מפעיל את {router} ואת המודלים המקומיים אם הם עדיין לא פועלים. אין צורך בשרת המקומי."
     }
   },
   "localDomain": {

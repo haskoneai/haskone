@@ -139,8 +139,6 @@
     "haskReady": "準備完了",
     "notInstalled": "未インストール",
     "off": "オフ",
-    "withServer": "ローカル サーバーと一緒に起動します。",
-    "restartToRun": "サーバーの起動後にインストールされました。実行するにはサーバーを停止して再び開始してください。",
     "local": {
       "ready": "{product} AI の準備ができました",
       "stopped": "{product} AI は停止しています",
@@ -268,7 +266,6 @@
       "statusOff": "{product} AI はオフです",
       "statusPaused": "{product} AI は一時停止中です",
       "allPrograms": "すべての AI",
-      "chat": "{aiName}",
       "keys": "キー"
     },
     "tools": {
@@ -445,6 +442,14 @@
           "text": "意味を変えずにこの文章を整えて："
         }
       }
+    },
+    "withRouter": "{router} と一緒に起動します。",
+    "restartRouter": "{router} の実行中にインストールされました。実行するには {router} を停止して再び開始してください。",
+    "stopFirst": "先に {router} を停止してください。",
+    "startFailed": "{router} を開始できませんでした。理由は Localhost の問題タブで確認できます。",
+    "autostart": {
+      "title": "{product} と一緒に {router} を開始",
+      "desc": "{product} を開いたとき、{router} とローカルモデルがまだ実行中でなければ開始します。ローカル サーバーは必要ありません。"
     }
   },
   "localDomain": {

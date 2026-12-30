@@ -60,9 +60,9 @@
     { "inspect": "layout", "label": "processes-ready", "expect": { "page": "processes", "keyboardFocus": "page" } },
     { "control": { "keys": ["ctrl-f"] }, "wait": 300 },
     { "inspect": "layout", "label": "processes-ctrl-f", "expect": { "page": "processes", "keyboardFocus": "titleSearch" } },
-    { "control": { "keys": ["ctrl-3"] }, "wait": 300 },
+    { "control": { "keys": ["ctrl-7"] }, "wait": 300 },
     { "inspect": "layout", "label": "processes-to-performance", "expect": { "page": "performance", "keyboardFocus": "page" } },
-    { "control": { "keys": ["ctrl-2"] }, "wait": 300 },
+    { "control": { "keys": ["ctrl-6"] }, "wait": 300 },
     { "inspect": "layout", "label": "performance-to-processes", "expect": { "page": "processes", "keyboardFocus": "page" } }
   ]
 }

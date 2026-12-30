@@ -18,18 +18,20 @@ pub enum Page {
     /// Where a start opens by default: a greeting, the weather and how the
     /// PC, the local server and AI are doing.
     Welcome,
+    /// The local dev stack: its servers, sites and what keeps it from starting.
+    Stack,
+    /// AI on this computer: programs, models and tools.
+    Ai,
+    /// The other devices on the local network, as this PC knows them.
+    Devices,
+    /// The chat with a model through the AI router, under its own name.
+    Chat,
     #[default]
     Processes,
     Performance,
     Services,
     Startup,
     Network,
-    /// The other devices on the local network, as this PC knows them.
-    Devices,
-    /// The local dev stack: its servers, sites and what keeps it from starting.
-    Stack,
-    /// AI on this computer: programs, models and tools.
-    Ai,
     History,
     Components,
     Settings,
@@ -39,16 +41,17 @@ pub enum Page {
 impl Page {
     /// Every page, in the navigation's order. Which of them it shows, and
     /// the Ctrl+digit each has, is in `page_tabs`.
-    pub const ALL: [Page; 13] = [
+    pub const ALL: [Page; 14] = [
         Page::Welcome,
+        Page::Stack,
+        Page::Ai,
+        Page::Devices,
+        Page::Chat,
         Page::Processes,
         Page::Performance,
         Page::Services,
         Page::Startup,
         Page::Network,
-        Page::Devices,
-        Page::Stack,
-        Page::Ai,
         Page::History,
         Page::Components,
         Page::Settings,
@@ -68,6 +71,7 @@ impl Page {
             Page::Devices => "devices",
             Page::Stack => "stack",
             Page::Ai => "ai",
+            Page::Chat => "chat",
             Page::History => "history",
             Page::Components => "components",
             Page::Settings => "settings",
@@ -126,7 +130,7 @@ impl Page {
                     SearchTarget::Processes
                 }
             }
-            Page::Welcome | Page::Performance | Page::About => SearchTarget::Processes,
+            Page::Welcome | Page::Chat | Page::Performance | Page::About => SearchTarget::Processes,
         }
     }
 
@@ -175,7 +179,7 @@ mod tests {
             SearchTarget::HistoryTable
         );
         assert_eq!(Page::History.search_target(false), SearchTarget::Processes);
-        for page in [Page::Welcome, Page::Performance, Page::About] {
+        for page in [Page::Welcome, Page::Chat, Page::Performance, Page::About] {
             assert!(!page.has_title_search(), "{page}");
             assert_eq!(page.search_target(true), SearchTarget::Processes, "{page}");
             assert_eq!(page.search_target(false), SearchTarget::Processes, "{page}");

@@ -2,6 +2,8 @@
 //! does it, and what that returns becomes its `AppReply`. The commands and
 //! replies themselves are in `app_command`, which names nothing here.
 
+use haskone_core::part::Part;
+
 use crate::app_command::{
     AppCommand, AppReply, BatchItemResult, BatchItemValue, BatchOperation, BatchReply,
     HostActionError,
@@ -431,10 +433,16 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
         AppCommand::DevStack { diagnose } => commands::dev_stack(host, diagnose)
             .map(AppReply::DevStack)
             .map_err(HostActionError::Message),
-        AppCommand::DevStackStart => commands::dev_stack_start(host)
+        AppCommand::DevStackStart => commands::dev_stack_start(host, Part::Web)
             .map(|()| AppReply::Unit)
             .map_err(HostActionError::Message),
-        AppCommand::DevStackStop => commands::dev_stack_stop(host)
+        AppCommand::DevStackStop => commands::dev_stack_stop(host, Part::Web)
+            .map(|()| AppReply::Unit)
+            .map_err(HostActionError::Message),
+        AppCommand::DevAiStart => commands::dev_stack_start(host, Part::Ai)
+            .map(|()| AppReply::Unit)
+            .map_err(HostActionError::Message),
+        AppCommand::DevAiStop => commands::dev_stack_stop(host, Part::Ai)
             .map(|()| AppReply::Unit)
             .map_err(HostActionError::Message),
         AppCommand::DevStackFix { number, text } => commands::dev_stack_fix(host, number, &text)

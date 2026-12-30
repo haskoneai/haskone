@@ -13,6 +13,7 @@
     "startup": "Автозапуск",
     "network": "З’єднання",
     "devices": "Маршрутизація",
+    "chat": "{aiName}",
     "stack": "Localhost",
     "ai": "Інтелект",
     "history": "Хронологія",

@@ -16,6 +16,7 @@
             "setUp": true,
             "cliFound": true,
             "running": true,
+            "aiRunning": true,
             "servers": [
               {
                 "name": "ai",
@@ -620,7 +621,7 @@
     },
     {
       "control": {
-        "clickAnchor": "ai-nav-chat"
+        "page": "chat"
       },
       "wait": 600,
       "capture": "chat-light"
@@ -638,6 +639,12 @@
       },
       "wait": 600,
       "capture": "chat-picked-light"
+    },
+    {
+      "control": {
+        "page": "ai"
+      },
+      "wait": 500
     },
     {
       "control": {
@@ -702,8 +709,8 @@
     },
     {
       "control": {
-        "clickAnchor": "ai-nav-chat",
-        "theme": "dark"
+        "theme": "dark",
+        "page": "chat"
       },
       "wait": 600,
       "capture": "chat-dark"
@@ -720,6 +727,12 @@
         "clickAnchor": "ai-chat-model"
       },
       "wait": 400
+    },
+    {
+      "control": {
+        "page": "ai"
+      },
+      "wait": 500
     },
     {
       "control": {
@@ -774,7 +787,7 @@
     },
     {
       "control": {
-        "clickAnchor": "ai-nav-chat"
+        "page": "chat"
       },
       "wait": 600,
       "capture": "chat-empty-dark"

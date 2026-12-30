@@ -45,7 +45,7 @@
 | 页面 | 当前页面的内容；页面栏放当前页面的控件与**更多操作**菜单 |
 | 状态栏 | 版本号、系统计数、刷新控件与权限标记 |
 
-haskone 打开时显示[欢迎](../guide/README.md#欢迎)页。新安装显示欢迎、资源、Localhost、智能与时间线；进程、服务、启动与连接在**设置 → 系统监控**中开启，见[系统监控](../guide/settings/monitoring.md)。
+haskone 打开时显示[欢迎](../guide/README.md#欢迎)页。新安装显示欢迎、Localhost、智能、hask、资源与时间线；进程、服务、启动与连接在**设置 → 系统监控**中开启，见[系统监控](../guide/settings/monitoring.md)。
 
 按 Ctrl+1 至 Ctrl+9 切换到对应的标签页，第十个为 Ctrl+0，按显示的标签页计数。按 Ctrl+Tab 或 Ctrl+Shift+Tab 切换到下一个或上一个页面。各区域的说明见[窗口布局](../guide/README.md#窗口布局)。
 

@@ -45,7 +45,7 @@ pub trait PreferenceStore: Send + Sync + 'static {
 /// values that must change as well: a choice that lost its meaning, or a
 /// value an earlier version saved but never restored. Only append: a step's
 /// place is its number.
-const MIGRATIONS: [Migration; 3] = [
+const MIGRATIONS: [Migration; 4] = [
     // Releases up to 0.5.0 saved the history range a click picked but always
     // opened the page at an hour. The page restores what is saved now, which
     // would open it at whatever was clicked last back then.
@@ -62,6 +62,14 @@ const MIGRATIONS: [Migration; 3] = [
             changes.push(("overviewTipsDismissed".into(), Some(Value::Bool(true))));
         }
         changes
+    },
+    // Up to 0.9.2 the AI servers ran with the local server, and so started
+    // with the app when that did. They start on their own now.
+    |values| {
+        let on = values.get("stackAutostart") == Some(&Value::Bool(true));
+        on.then(|| ("aiAutostart".into(), Some(Value::Bool(true))))
+            .into_iter()
+            .collect()
     },
 ];
 
@@ -552,6 +560,22 @@ mod tests {
             assert!(!saved.contains_key("overviewTipsExpanded"));
             assert_eq!(saved.contains_key("overviewTipsDismissed"), dismissed);
             assert_eq!(saved[MIGRATED], MIGRATIONS.len());
+        }
+    }
+
+    /// The AI servers ran with the local server once: who had that start
+    /// with the app keeps both.
+    #[test]
+    fn the_ai_servers_keep_starting_with_the_app() {
+        for on in [true, false] {
+            let store = MemoryStore::with(BTreeMap::from([
+                (MIGRATED.into(), Value::from(3)),
+                ("stackAutostart".into(), Value::from(on)),
+            ]));
+            let mut prefs = Prefs::with_store(store.clone());
+            prefs.migrate();
+            assert_eq!(prefs.get("aiAutostart", false), on);
+            assert_eq!(prefs.get("stackAutostart", false), on);
         }
     }
 

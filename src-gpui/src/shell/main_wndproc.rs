@@ -2,6 +2,7 @@ use std::sync::atomic::Ordering;
 use std::time::Instant;
 
 use argus_core::tr;
+use haskone_core::part::Part;
 use windows::{
     Win32::{
         Foundation::*,
@@ -120,12 +121,25 @@ fn tray_menu(app: &Host, hwnd: HWND) {
             let text = wide(&tr!("tray.update", version = version));
             let _ = AppendMenuW(menu, MF_STRING, 2, PCWSTR(text.as_ptr()));
         }
-        // The local server: a submenu to open its page, start or stop it,
-        // when `haskone-dev.exe` is beside the app. Its state is read now
-        // (a few file checks), as the menu opens.
-        if let Some(view) = crate::dev_cli::run_summary(app)
-            && let Ok(sub) = CreatePopupMenu()
-        {
+        // The local server and the AI servers: a submenu each to open its
+        // page, start or stop it, when `haskone-dev.exe` is beside the app.
+        // Their state is read now (a few file checks), as the menu opens.
+        let mut parted = false;
+        for (part, page, name, first) in [
+            (Part::Web, tr!("shell.page.stack"), tr!("stack.title"), 10),
+            (
+                Part::Ai,
+                tr!("shell.page.ai"),
+                haskone_core::catalog::ai_router_name(),
+                13,
+            ),
+        ] {
+            let Some(view) = crate::dev_cli::run_summary(app, part) else {
+                continue;
+            };
+            let Ok(sub) = CreatePopupMenu() else {
+                continue;
+            };
             let resting = !view.starting && !view.stopping;
             let flags = |enabled: bool| {
                 if enabled {
@@ -134,21 +148,21 @@ fn tray_menu(app: &Host, hwnd: HWND) {
                     MF_STRING | MF_GRAYED
                 }
             };
-            let open = wide(&tr!("tray.openPage", page = tr!("shell.page.stack")));
+            let open = wide(&tr!("tray.openPage", page = page));
             let start = wide(&tr!("stack.start"));
             let stop = wide(&tr!("stack.stop"));
-            let _ = AppendMenuW(sub, MF_STRING, 10, PCWSTR(open.as_ptr()));
+            let _ = AppendMenuW(sub, MF_STRING, first, PCWSTR(open.as_ptr()));
             let _ = AppendMenuW(sub, MF_SEPARATOR, 0, PCWSTR::null());
             let _ = AppendMenuW(
                 sub,
                 flags(resting && !view.running),
-                11,
+                first + 1,
                 PCWSTR(start.as_ptr()),
             );
             let _ = AppendMenuW(
                 sub,
                 flags(resting && view.running),
-                12,
+                first + 2,
                 PCWSTR(stop.as_ptr()),
             );
             let state = if view.stopping {
@@ -162,10 +176,12 @@ fn tray_menu(app: &Host, hwnd: HWND) {
             };
             let title = wide(&format!(
                 "{} ({})",
-                tr!("stack.title"),
+                name,
                 argus_core::i18n::text(&format!("stack.state.{state}"))
             ));
-            let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
+            if !std::mem::replace(&mut parted, true) {
+                let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
+            }
             let _ = AppendMenuW(menu, MF_POPUP, sub.0 as usize, PCWSTR(title.as_ptr()));
         }
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
@@ -197,11 +213,21 @@ fn tray_menu(app: &Host, hwnd: HWND) {
                 show_main(app);
                 app.emit(HostEvent::ShowLocalhost);
             }
-            11 if crate::dev_cli::dev_stack_start(app).is_err() => {
-                log::warn!("tray: the local server did not start");
+            13 => {
+                show_main(app);
+                app.emit(HostEvent::ShowAi);
             }
-            12 if crate::dev_cli::dev_stack_stop(app).is_err() => {
-                log::warn!("tray: the local server did not stop");
+            11 | 14 => {
+                let part = if selected == 11 { Part::Web } else { Part::Ai };
+                if crate::dev_cli::dev_stack_start(app, part).is_err() {
+                    log::warn!("tray: the servers did not start ({part:?})");
+                }
+            }
+            12 | 15 => {
+                let part = if selected == 12 { Part::Web } else { Part::Ai };
+                if crate::dev_cli::dev_stack_stop(app, part).is_err() {
+                    log::warn!("tray: the servers did not stop ({part:?})");
+                }
             }
             _ => {}
         }

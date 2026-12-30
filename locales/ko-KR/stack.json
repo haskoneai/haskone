@@ -139,8 +139,6 @@
     "haskReady": "준비됨",
     "notInstalled": "설치 안 됨",
     "off": "꺼짐",
-    "withServer": "로컬 서버와 함께 시작됩니다.",
-    "restartToRun": "서버가 시작된 후 설치되었습니다. 실행하려면 서버를 중지한 후 다시 시작하세요.",
     "local": {
       "ready": "{product} AI 준비 완료",
       "stopped": "{product} AI 중지됨",
@@ -268,7 +266,6 @@
       "statusOff": "{product} AI 꺼짐",
       "statusPaused": "{product} AI 일시 중지됨",
       "allPrograms": "모든 AI",
-      "chat": "{aiName}",
       "keys": "키"
     },
     "tools": {
@@ -445,6 +442,14 @@
           "text": "뜻은 그대로 두고 이 글을 다듬어 줘: "
         }
       }
+    },
+    "withRouter": "{router}와 함께 시작됩니다.",
+    "restartRouter": "{router} 실행 중에 설치되었습니다. 실행하려면 {router}를 중지한 후 다시 시작하세요.",
+    "stopFirst": "먼저 {router}를 중지하세요.",
+    "startFailed": "{router}를 시작할 수 없습니다. Localhost의 문제 탭에서 이유를 확인하세요.",
+    "autostart": {
+      "title": "{product}와 함께 {router} 시작",
+      "desc": "{product}을(를) 열 때 {router}와 로컬 모델이 실행 중이 아니면 시작합니다. 로컬 서버는 필요하지 않습니다."
     }
   },
   "localDomain": {

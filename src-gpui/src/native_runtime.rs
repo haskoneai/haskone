@@ -123,6 +123,8 @@ pub enum HostEvent {
     ShowUpdate,
     /// The tray menu's local server entry: the Localhost page.
     ShowLocalhost,
+    /// The tray menu's AI entry: the Intelligence page.
+    ShowAi,
     /// The main window was closed while that exits Argus and takes these
     /// monitors with it (`Settings::closing_takes`): the interface asks
     /// first.
@@ -182,6 +184,7 @@ impl HostEvent {
             Self::HotkeyChanged => "argus-hotkey-changed",
             Self::ShowUpdate => "argus-show-update",
             Self::ShowLocalhost => "argus-show-localhost",
+            Self::ShowAi => "argus-show-ai",
             Self::CloseQuits(_) => "argus-close-quits",
             Self::TrayPanel(_) => "argus-tray-panel",
             Self::TrayCard { .. } => "argus-tray-card",

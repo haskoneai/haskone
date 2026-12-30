@@ -299,6 +299,7 @@ pub(in crate::frontend) struct NavigationChromeState {
     pub stack_desk: super::pages::Desk,
     pub ai_desk: super::pages::Desk,
     pub devices_desk: super::pages::Desk,
+    pub chat_desk: super::pages::Desk,
     /// What the AI router's tabs show.
     pub ai_router: super::pages::RouterView,
     /// The AI programs' live figures and curves (`pages::ai_load`).
@@ -335,7 +336,7 @@ pub(in crate::frontend) struct NavigationChromeState {
     /// A server install the page asked for and since when, until the
     /// command line's progress for it shows (`pages::stack_versions`).
     pub stack_installing: Option<(String, std::time::Instant)>,
-    /// Where starting the server with the app stands
+    /// Where starting the servers with the app stands
     /// (`pages::stack_settings`).
     pub stack_autostart: super::pages::StackAutostart,
     /// The servers' live figures and curves (`pages::stack_dash`).

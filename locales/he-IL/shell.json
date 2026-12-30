@@ -13,6 +13,7 @@
     "startup": "אתחול",
     "network": "חיבורים",
     "devices": "ניתוב",
+    "chat": "{aiName}",
     "stack": "Localhost",
     "ai": "בינה",
     "history": "ציר זמן",

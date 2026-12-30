@@ -2,10 +2,11 @@
 //! supervisor runs a pool of `php-cgi` processes named `php-1`, `php-2`…
 //! (`php-8.3-1`… for a pool a site asked for), which say the same thing
 //! six times over. A pool's card shows how many processes it has, their
-//! ports, one state for all of them, and their figures added up. The server
-//! of the local models is part of the AI router and has no card of its own.
+//! ports, one state for all of them, and their figures added up. The AI
+//! servers run apart and belong to the Intelligence page.
 
 use crate::commands::DevServer;
+use haskone_core::part::Part;
 
 /// One card of the server list: a server, or a pool of numbered workers.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -59,14 +60,14 @@ fn running_pid(server: &DevServer) -> Option<u32> {
 /// pool takes the place of its first worker.
 pub(in crate::frontend) fn units(servers: &[DevServer]) -> Vec<Unit> {
     let mut order: Vec<(String, Vec<&DevServer>)> = Vec::new();
-    for server in servers {
+    for server in servers.iter().filter(|s| s.part() == Part::Web) {
         let key = pool_of(&server.name).unwrap_or(&server.name);
         match order.iter_mut().find(|(k, _)| k == key) {
             Some((_, members)) if pool_of(&server.name).is_some() => members.push(server),
             _ => order.push((key.to_owned(), vec![server])),
         }
     }
-    let units = order
+    order
         .into_iter()
         .map(|(key, members)| {
             if members.len() == 1 && pool_of(&members[0].name).is_none() {
@@ -98,35 +99,7 @@ pub(in crate::frontend) fn units(servers: &[DevServer]) -> Vec<Unit> {
                 last_port: last.filter(|&last| Some(last) != first),
             }
         })
-        .collect();
-    with_local_models(units)
-}
-
-/// The router's card with the local models' server in it: its processes are
-/// added, and a failure of it shows there. Without a router it stays.
-fn with_local_models(mut units: Vec<Unit>) -> Vec<Unit> {
-    use haskone_core::{freellmapi, llamacpp};
-    let at = |units: &[Unit], name| units.iter().position(|u| u.server.name == name);
-    if at(&units, freellmapi::PROGRAM).is_none() {
-        return units;
-    }
-    let Some(local) = at(&units, llamacpp::PROGRAM) else {
-        return units;
-    };
-    let local = units.remove(local);
-    if let Some(at) = at(&units, freellmapi::PROGRAM) {
-        let router = &mut units[at];
-        router.pids.extend(local.pids);
-        router.server.restarts += local.server.restarts;
-        if router.server.state == "running" && local.server.state != "stopped" {
-            let state = pool_state(&[&router.server, &local.server]).to_owned();
-            if state != router.server.state {
-                router.server.state = state;
-                router.server.reason = local.server.reason;
-            }
-        }
-    }
-    units
+        .collect()
 }
 
 #[cfg(test)]
@@ -155,25 +128,15 @@ mod tests {
     }
 
     #[test]
-    fn the_local_models_are_part_of_the_router() {
-        let router = server("ai", "running", Some(1), Some(31415));
+    fn the_ai_servers_are_not_among_them() {
         let list = [
-            server("llamacpp", "running", Some(2), Some(31417)),
-            router.clone(),
+            server("ai", "running", Some(1), Some(31415)),
+            server("apache", "running", Some(2), Some(80)),
+            server("llamacpp", "running", Some(3), Some(31417)),
         ];
-        let both = units(&list);
-        assert_eq!(both.len(), 1);
-        assert_eq!(both[0].pids, [1, 2]);
-        assert_eq!(both[0].server, router);
-        let mut failed = server("llamacpp", "failed", None, Some(31417));
-        failed.reason = Some("exited".into());
-        let shown = units(&[router.clone(), failed.clone()]);
-        assert_eq!(shown[0].server.state, "failed");
-        assert_eq!(shown[0].server.reason.as_deref(), Some("exited"));
-        // Not in use, it changes nothing; alone, it has its own card.
-        let idle = units(&[router, server("llamacpp", "stopped", None, None)]);
-        assert_eq!(idle[0].server.state, "running");
-        assert_eq!(units(&[failed])[0].server.name, "llamacpp");
+        let units = units(&list);
+        assert_eq!(units.len(), 1);
+        assert_eq!(units[0].server.name, "apache");
     }
 
     #[test]

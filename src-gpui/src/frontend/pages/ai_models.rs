@@ -425,9 +425,7 @@ impl Desktop {
                 )
                 .on_click(cx.listener(move |this, _, window, cx| {
                     this.nav.ai_router.model = name.clone();
-                    this.desk_open("ai", "chat", cx);
-                    this.poll_page(window, cx);
-                    cx.notify();
+                    this.chat_open(window, cx);
                 }))
                 .into_any_element(),
             );

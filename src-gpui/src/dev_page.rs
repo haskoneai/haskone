@@ -3,6 +3,7 @@
 //! from `commands` (which carries the requests out) so `app_command` and
 //! `commands` need not use each other's types.
 
+use haskone_core::part::Part;
 use serde::{Deserialize, Serialize};
 
 /// What the dev stack page shows.
@@ -20,6 +21,13 @@ pub struct DevStackView {
     pub starting: bool,
     /// Whether a stop was asked for and the supervisor still runs.
     pub stopping: bool,
+    /// The same for the AI servers, which start and stop by themselves.
+    pub ai_running: bool,
+    pub ai_starting: bool,
+    pub ai_stopping: bool,
+    /// Their last start ended before they ran.
+    pub ai_failed: bool,
+    /// The servers of both; `DevServer::part` tells them apart.
     pub servers: Vec<DevServer>,
     /// Today's requests and the sizes (`commands::dev_figures`); none until
     /// the first look, which runs in the background.
@@ -68,7 +76,23 @@ pub struct DevStackView {
     pub https_trusted: Option<bool>,
 }
 
+impl DevServer {
+    pub fn part(&self) -> Part {
+        Part::of(&self.name)
+    }
+}
+
 impl DevStackView {
+    /// The servers of one part.
+    pub fn servers_of(&self, part: Part) -> impl Iterator<Item = &DevServer> {
+        self.servers.iter().filter(move |s| s.part() == part)
+    }
+
+    /// Whether there are AI servers to start: installed and on.
+    pub fn has_ai(&self) -> bool {
+        self.cli_found && self.servers_of(Part::Ai).next().is_some()
+    }
+
     /// What the server or worker pool `name` runs, as its maker writes it,
     /// and its version (empty when not known): `php-1` is PHP 8.4.29. None
     /// for one with no name of its own, such as a project's worker.

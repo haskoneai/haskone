@@ -129,7 +129,9 @@ impl Desktop {
                 }
                 self.stack_diagnose(window, cx);
             }
-            PendingCommand::Unit("dev_stack_start" | "dev_stack_stop") => {
+            PendingCommand::Unit(
+                "dev_stack_start" | "dev_stack_stop" | "dev_ai_start" | "dev_ai_stop",
+            ) => {
                 self.poll_page(window, cx);
             }
             PendingCommand::Unit(

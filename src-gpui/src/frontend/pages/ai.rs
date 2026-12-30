@@ -3,10 +3,10 @@
 //! figures and the AI programs that run), Activity (`ai_activity`) and
 //! Tools (the router and the AI tools installed, `ai_tools`) are tables.
 //! So are Models (the router's, `ai_models`, and those on this computer,
-//! `ai_local`) and the router's own tabs, Keys and Usage; hask, the chat, asks a model through
-//! it (`ai_router`). System insights, what connected apps may read of this
-//! computer (`ai_access`), is cards. One button pauses all
-//! of it.
+//! `ai_local`) and the router's own tabs, Keys and Usage; the chat, which
+//! asks a model through it, is a page of its own (`ai_chat`). System insights, what connected apps may read of this
+//! computer (`ai_access`), is cards. The AI servers start and stop here,
+//! apart from the web server, and one button pauses all of it.
 
 use super::ai_load::Sampled;
 use super::desk::DeskTab;
@@ -18,9 +18,8 @@ use crate::frontend::widgets::{ButtonExt, Tone};
 use haskone_core::ai_programs;
 
 /// The page's tabs, each with its icon.
-const TABS: [(&str, &str); 7] = [
+const TABS: [(&str, &str); 6] = [
     ("overview", "GaugeIcon"),
-    ("chat", "ChatIcon"),
     ("models", "LayersIcon"),
     ("usage", "UsageIcon"),
     ("activity", "PulseIcon"),
@@ -29,10 +28,9 @@ const TABS: [(&str, &str); 7] = [
 ];
 
 /// The tabs that show the AI router.
-const ROUTER_TABS: [&str; 4] = ["chat", "models", "keys", "usage"];
+const ROUTER_TABS: [&str; 3] = ["models", "keys", "usage"];
 
-/// The router's own tabs, shown with Labs on (`page_tabs::LABS`). hask,
-/// the chat, stays: the Overview starts the router it talks through. A link
+/// The router's own tabs, shown with Labs on (`page_tabs::LABS`). A link
 /// to one of them still opens it, and its tab stays while it is open.
 const LABS_TABS: [&str; 1] = ["usage"];
 
@@ -54,7 +52,7 @@ impl Desktop {
         ] {
             self.request(command, Some(answer), RequestMeta::default(), window, cx);
         }
-        if ROUTER_TABS.contains(&self.desk("ai").tab) {
+        if self.nav.page == Page::Chat || ROUTER_TABS.contains(&self.desk("ai").tab) {
             self.poll_ai_router(window, cx);
         }
     }
@@ -140,20 +138,20 @@ impl Desktop {
                 dot: false,
             })
             .collect();
-        // The tab's own buttons, then the one that pauses all of it.
+        // The tab's own buttons, then Start or Stop, then the one that
+        // pauses all of it.
         let mut actions = match (&view, current) {
             (Some(view), "overview" | "tools") => self.ai_router_actions(view, cx),
             (Some(view), "models") if self.ai_shows_local() => self.ai_local_actions(view, cx),
             (_, "keys") => self.ai_keys_actions(cx),
-            (_, "chat") => self.ai_chat_actions(cx),
             _ => Vec::new(),
         };
+        actions.extend(self.ai_power(view.as_ref(), cx));
         actions.extend(self.ai_actions(view.as_ref(), cx));
         let body = match current {
             "activity" => self.ai_activity_table(window, cx),
             "tools" => self.ai_tools_table(window, cx),
             "access" => self.ai_access_page(window, cx),
-            "chat" => self.ai_chat_page(window, cx),
             "models" => self.ai_models_table(window, cx),
             "keys" => self.ai_keys_table(window, cx),
             "usage" => self.ai_usage_table(window, cx),
@@ -196,11 +194,68 @@ impl Desktop {
             return self.desk_status(label("stack.ai.tab.statusPaused"), "off", note);
         }
         let router = view.and_then(|v| v.ai.iter().flatten().find(|g| g.router));
+        if view.is_some_and(|v| v.ai_stopping) {
+            return self.desk_status(label("stack.state.stopping"), "busy", String::new());
+        }
+        if router.is_none() && view.is_some_and(|v| v.ai_starting || v.ai_running) {
+            return self.desk_status(label("stack.state.starting"), "busy", String::new());
+        }
+        if view.is_some_and(|v| v.ai_failed) {
+            let router = haskone_core::catalog::ai_router_name();
+            let note = tr!("stack.ai.startFailed", router = router);
+            return self.desk_status(label("stack.state.failed"), "warn", note);
+        }
         if router.is_none() && !self.held.settings.ai_access {
             return self.desk_status(label("stack.ai.tab.statusOff"), "off", String::new());
         }
         let note = router.map(|g| g.api.clone()).unwrap_or_default();
         self.desk_status(label("stack.ai.tab.statusOn"), "ok", note)
+    }
+
+    /// Start or Stop for the AI servers, whichever their state calls for;
+    /// neither while they are paused, when Resume is the way back, nor
+    /// without any installed.
+    pub(super) fn ai_power(
+        &self,
+        view: Option<&DevStackView>,
+        cx: &mut Context<Self>,
+    ) -> Option<AnyElement> {
+        let view = view.filter(|v| v.has_ai() && !v.ai_paused)?;
+        let up = view.ai_running || view.ai_starting;
+        let waiting = view.ai_stopping
+            || self.pending.values().any(|p| {
+                matches!(
+                    p.command,
+                    PendingCommand::Unit("dev_ai_start" | "dev_ai_stop")
+                )
+            });
+        let (id, text, glyph, tone) = if up {
+            ("ai-stop", "stack.stop", "StopIcon", Tone::Danger)
+        } else {
+            ("ai-start", "stack.start", "PlayIcon", Tone::Accent)
+        };
+        let button = self
+            .btn(id, label(text), Some(glyph), tone)
+            .inert_dimmed(waiting)
+            .on_click(cx.listener(move |this, _, window, cx| {
+                let command = if up {
+                    AppCommand::DevAiStop
+                } else {
+                    AppCommand::DevAiStart
+                };
+                this.request(command, None, RequestMeta::default(), window, cx);
+                cx.notify();
+            }));
+        Some(
+            div()
+                .relative()
+                .child(button)
+                .child(crate::frontend::layout::anchor_probe(
+                    id,
+                    self.nav.anchors.clone(),
+                ))
+                .into_any_element(),
+        )
     }
 
     /// The button that pauses all AI; its tip says what that stops.

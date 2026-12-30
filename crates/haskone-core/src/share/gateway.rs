@@ -62,6 +62,8 @@ pub struct Config {
 
 struct State {
     config: Config,
+    /// `Config::web`, or what it has become since (`Gateway::set_web`).
+    web: Mutex<Option<Web>>,
     store: Mutex<Store>,
     /// The router's own key, read once and again when it is refused.
     router_key: Mutex<Option<String>>,
@@ -106,6 +108,14 @@ impl Gateway {
             *now = builds;
         }
     }
+
+    /// Tells where the web server of the builds is now: it starts and stops
+    /// without the gateway, and may come back on another port.
+    pub fn set_web(&self, web: Option<Web>) {
+        if let Ok(mut now) = self.state.web.lock() {
+            *now = web;
+        }
+    }
 }
 
 /// Starts the gateway: on 127.0.0.1, and on the network when sharing was
@@ -114,6 +124,7 @@ pub fn start(config: Config) -> io::Result<Gateway> {
     let store = Store::load(&config.data);
     let port = store.port();
     let state = Arc::new(State {
+        web: Mutex::new(config.web.clone()),
         config,
         store: Mutex::new(store),
         router_key: Mutex::new(None),
@@ -195,7 +206,7 @@ fn open_network(state: &Arc<State>) -> Result<IpAddr, String> {
 
 /// Listens for a shared build on `ip`.
 fn open_app(state: &Arc<State>, ip: IpAddr, app: &App) -> io::Result<()> {
-    if state.config.web.is_none() {
+    if web(state).is_none() {
         return Ok(());
     }
     let mut doors = state.doors.lock().map_err(|_| io::Error::other("busy"))?;
@@ -226,6 +237,10 @@ fn close_app(state: &State, name: &str) {
     if let Some(stop) = state.doors.lock().ok().and_then(|mut d| d.remove(name)) {
         stop.store(true, Ordering::Relaxed);
     }
+}
+
+fn web(state: &State) -> Option<Web> {
+    state.web.lock().ok()?.clone()
 }
 
 fn network_now(state: &State) -> Option<IpAddr> {
@@ -423,14 +438,14 @@ fn handle_app(
     if apps::hidden(request.path()) {
         return http::error(&mut stream, 404, &[], "Not found.");
     }
-    let Some(web) = &state.config.web else {
+    let Some(web) = web(state) else {
         return http::error(&mut stream, 404, &[], "Not found.");
     };
     apps::forward(
         &mut stream,
         &request,
         &app.name,
-        web,
+        &web,
         (ip, app.port),
         peer.ip(),
     )
@@ -645,7 +660,7 @@ fn share_app(state: &Arc<State>, name: &str) -> Result<(), String> {
         .builds
         .lock()
         .is_ok_and(|b| b.iter().any(|b| b.name == name));
-    if !known || state.config.web.is_none() {
+    if !known || web(state).is_none() {
         return Err("There is no such build to share.".into());
     }
     let network = network_now(state);
@@ -734,9 +749,10 @@ fn overview(state: &State, today: i64) -> Value {
     let port = store.port();
     // While off, the address it would have, for the page to show.
     let would = address.or_else(|| network_address().map(IpAddr::V4));
+    let served = web(state).is_some();
     let apps: Vec<Value> = builds
         .iter()
-        .filter(|_| state.config.web.is_some())
+        .filter(|_| served)
         .map(|build| {
             let port = store.apps.iter().find(|a| a.name == build.name);
             let at = port.zip(would).map(|(a, ip)| format!("http://{ip}:{}", a.port));

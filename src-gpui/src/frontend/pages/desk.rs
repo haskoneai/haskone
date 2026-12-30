@@ -185,6 +185,7 @@ impl Desktop {
         match page {
             "ai" => &self.nav.ai_desk,
             "devices" => &self.nav.devices_desk,
+            "chat" => &self.nav.chat_desk,
             _ => &self.nav.stack_desk,
         }
     }
@@ -193,6 +194,7 @@ impl Desktop {
         match page {
             "ai" => &mut self.nav.ai_desk,
             "devices" => &mut self.nav.devices_desk,
+            "chat" => &mut self.nav.chat_desk,
             _ => &mut self.nav.stack_desk,
         }
     }

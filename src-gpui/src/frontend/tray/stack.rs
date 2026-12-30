@@ -1,13 +1,14 @@
-//! The local server in the tray's quick panel: a row with its state that
-//! opens the Localhost page, and Start or Stop beside it. While the panel
-//! shows, the desktop asks for the server's state with each sample
+//! The local server and the AI servers in the tray's quick panel: a row each
+//! with its state that opens its page, and Start or Stop beside it. While the panel
+//! shows, the desktop asks for their state with each sample
 //! (`poll_tray_stack`); the Localhost page asks for itself. Without
 //! `haskone-dev.exe` beside the app there is nothing to start, so no row.
 use super::*;
 use crate::app_command::{AppCommand, RequestMeta};
 use crate::commands::DevStackView;
+use haskone_core::part::Part;
 
-/// What the local server is doing, as the page's state pill says it.
+/// What a part of the local stack is doing, as the page's state pill says it.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(in crate::frontend) enum StackState {
     #[default]
@@ -18,12 +19,16 @@ pub(in crate::frontend) enum StackState {
 }
 
 impl StackState {
-    pub(in crate::frontend) fn of(view: &DevStackView) -> Self {
-        if view.stopping {
+    pub(in crate::frontend) fn of(view: &DevStackView, part: Part) -> Self {
+        let (running, starting, stopping) = match part {
+            Part::Web => (view.running, view.starting, view.stopping),
+            Part::Ai => (view.ai_running, view.ai_starting, view.ai_stopping),
+        };
+        if stopping {
             Self::Stopping
-        } else if view.starting {
+        } else if starting {
             Self::Starting
-        } else if view.running {
+        } else if running {
             Self::Running
         } else {
             Self::Stopped
@@ -57,20 +62,28 @@ pub(super) enum StackToggle {
     Stop,
 }
 
-/// The panel's row for the server, when it has one.
-pub(super) fn stack_row(view: Option<&DevStackView>) -> Option<StackState> {
-    view.filter(|view| view.cli_found).map(StackState::of)
+/// The panel's rows: the web server, and the AI servers once installed;
+/// while those are paused, the Intelligence page has the way back.
+pub(super) fn stack_rows(view: Option<&DevStackView>) -> Vec<(Part, StackState)> {
+    let Some(view) = view.filter(|view| view.cli_found) else {
+        return Vec::new();
+    };
+    Part::ALL
+        .into_iter()
+        .filter(|part| *part == Part::Web || view.has_ai() && !view.ai_paused)
+        .map(|part| (part, StackState::of(view, part)))
+        .collect()
 }
 
 impl Desktop {
-    /// While the quick panel shows, and the Localhost page is not the one
-    /// asking, asks for the server's state.
+    /// While the quick panel shows, and no page is asking already, asks for
+    /// the servers' state.
     pub(in crate::frontend) fn poll_tray_stack(
         &mut self,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        if self.nav.page == Page::Stack {
+        if matches!(self.nav.page, Page::Stack | Page::Ai | Page::Chat) {
             return;
         }
         let showing = self
@@ -92,24 +105,48 @@ impl Desktop {
     /// Start or Stop from the panel, as the page's buttons do.
     pub(super) fn tray_stack_toggle(
         &mut self,
+        part: Part,
         toggle: StackToggle,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        self.nav.stack_busy = true;
-        let command = match toggle {
-            StackToggle::Start => AppCommand::DevStackStart,
-            StackToggle::Stop => AppCommand::DevStackStop,
+        let command = match (part, toggle) {
+            (Part::Web, StackToggle::Start) => AppCommand::DevStackStart,
+            (Part::Web, StackToggle::Stop) => AppCommand::DevStackStop,
+            (Part::Ai, StackToggle::Start) => AppCommand::DevAiStart,
+            (Part::Ai, StackToggle::Stop) => AppCommand::DevAiStop,
         };
+        self.nav.stack_busy |= part == Part::Web;
         self.request(command, None, RequestMeta::default(), window, cx);
     }
 }
 
 impl Flyout {
-    /// The server's row: its icon, name and state, a click away from the
-    /// Localhost page, then Start or Stop.
-    pub(super) fn stack_row(&self, state: StackState, p: Palette, cx: &mut Context<Self>) -> Div {
-        let name = label("stack.title");
+    /// A part's row: its icon, name and state, a click away from its page,
+    /// then Start or Stop.
+    pub(super) fn stack_row(
+        &self,
+        part: Part,
+        state: StackState,
+        p: Palette,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let (name, page, glyph, open_id, toggle_id) = match part {
+            Part::Web => (
+                label("stack.title"),
+                "shell.page.stack",
+                "ServerIcon",
+                "tray-localhost",
+                "tray-stack-toggle",
+            ),
+            Part::Ai => (
+                haskone_core::catalog::ai_router_name(),
+                "shell.page.ai",
+                "SparkleIcon",
+                "tray-ai",
+                "tray-ai-toggle",
+            ),
+        };
         let status = label(&format!("stack.state.{}", state.key()));
         let dot = match state {
             // The page's state pill uses the network colour for "ok".
@@ -119,9 +156,9 @@ impl Flyout {
         };
         let open = self
             .pressable(
-                "tray-localhost",
-                tr!("tray.openPage", page = label("shell.page.stack")),
-                Ask::Localhost,
+                open_id,
+                tr!("tray.openPage", page = label(page)),
+                Ask::Servers(part),
                 p.hover,
                 cx,
             )
@@ -132,7 +169,7 @@ impl Flyout {
             .flex()
             .items_center()
             .gap(px(10.))
-            .child(icon("ServerIcon", p.muted).size(px(16.)).flex_shrink_0())
+            .child(icon(glyph, p.muted).size(px(16.)).flex_shrink_0())
             .child(div().flex_1().min_w_0().truncate().child(name))
             .child(
                 div()
@@ -150,9 +187,9 @@ impl Flyout {
                 StackToggle::Stop => "stack.stop",
             });
             self.pressable(
-                "tray-stack-toggle",
+                toggle_id,
                 text.clone(),
-                Ask::Stack(toggle),
+                Ask::Stack(part, toggle),
                 p.hover,
                 cx,
             )
@@ -180,8 +217,10 @@ impl Flyout {
 
 #[cfg(test)]
 mod tests {
-    use super::{StackState, StackToggle, stack_row};
+    use super::{StackState, StackToggle, stack_rows};
     use crate::commands::DevStackView;
+    use crate::dev_page::DevServer;
+    use haskone_core::part::Part;
 
     #[test]
     fn the_panel_offers_start_or_stop_only_when_the_server_is_at_rest() {
@@ -189,15 +228,33 @@ mod tests {
             cli_found: true,
             ..DevStackView::default()
         };
-        assert_eq!(stack_row(Some(&view)), Some(StackState::Stopped));
+        assert_eq!(stack_rows(Some(&view)), [(Part::Web, StackState::Stopped)]);
         assert_eq!(StackState::Stopped.toggle(), Some(StackToggle::Start));
         view.running = true;
-        assert_eq!(StackState::of(&view).toggle(), Some(StackToggle::Stop));
+        assert_eq!(
+            StackState::of(&view, Part::Web).toggle(),
+            Some(StackToggle::Stop)
+        );
         view.stopping = true;
-        assert_eq!(StackState::of(&view), StackState::Stopping);
-        assert_eq!(StackState::of(&view).toggle(), None);
+        assert_eq!(StackState::of(&view, Part::Web), StackState::Stopping);
+        assert_eq!(StackState::of(&view, Part::Web).toggle(), None);
+        // The AI servers have a row of their own, whatever the web's says.
+        view.servers = vec![DevServer {
+            name: "ai".into(),
+            ..DevServer::default()
+        }];
+        view.ai_running = true;
+        assert_eq!(
+            stack_rows(Some(&view)),
+            [
+                (Part::Web, StackState::Stopping),
+                (Part::Ai, StackState::Running)
+            ]
+        );
+        view.ai_paused = true;
+        assert_eq!(stack_rows(Some(&view)).len(), 1);
         view.cli_found = false;
-        assert_eq!(stack_row(Some(&view)), None);
-        assert_eq!(stack_row(None), None);
+        assert!(stack_rows(Some(&view)).is_empty());
+        assert!(stack_rows(None).is_empty());
     }
 }

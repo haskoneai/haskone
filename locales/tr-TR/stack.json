@@ -142,8 +142,6 @@
     "haskReady": "Hazır",
     "notInstalled": "Yüklü değil",
     "off": "Kapalı",
-    "withServer": "Yerel sunucuyla birlikte başlar.",
-    "restartToRun": "Sunucu başladıktan sonra yüklendi: çalıştırmak için sunucuyu durdurup yeniden başlatın.",
     "local": {
       "ready": "{product} AI hazır",
       "stopped": "{product} AI durduruldu",
@@ -274,7 +272,6 @@
       "statusOff": "{product} AI kapalı",
       "statusPaused": "{product} AI duraklatıldı",
       "allPrograms": "Tüm yapay zekâ",
-      "chat": "{aiName}",
       "keys": "Anahtarlar"
     },
     "tools": {
@@ -451,6 +448,14 @@
           "text": "Anlamını koruyarak bu metni iyileştir: "
         }
       }
+    },
+    "withRouter": "{router} ile birlikte başlar.",
+    "restartRouter": "{router} çalışırken yüklendi: çalıştırmak için {router} uygulamasını durdurup yeniden başlatın.",
+    "stopFirst": "Önce {router} uygulamasını durdurun.",
+    "startFailed": "{router} başlatılamadı. Nedeni Localhost içindeki sorunlar sekmesinde yazar.",
+    "autostart": {
+      "title": "{router} uygulamasını {product} ile başlat",
+      "desc": "{product} açıldığında, zaten çalışmıyorlarsa {router} ile yerel modelleri başlatır. Yerel sunucu gerekmez."
     }
   },
   "localDomain": {

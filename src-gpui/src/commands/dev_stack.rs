@@ -7,6 +7,7 @@
 
 use std::path::Path;
 
+use haskone_core::part::Part;
 use haskone_core::run_state;
 use haskone_core::stack::{Stack, has_config};
 
@@ -34,10 +35,15 @@ pub fn dev_stack(host: &Host, diagnose: bool) -> Result<DevStackView, String> {
         cli_found: cli().is_some(),
         ..DevStackView::default()
     };
-    let run = run_state::read(&root, platform.as_ref(), CLI);
-    view.running = run.running();
-    view.starting = run.starting.is_some() && !view.running;
-    view.stopping = view.running && root.join("run").join("stop.request").exists();
+    let read = |part| run_state::read(&root, part, platform.as_ref(), CLI);
+    let (web, ai) = (read(Part::Web), read(Part::Ai));
+    view.running = web.running();
+    view.starting = web.starting.is_some() && !view.running;
+    view.stopping = web.stopping;
+    view.ai_running = ai.running();
+    view.ai_starting = ai.starting.is_some() && !view.ai_running;
+    view.ai_stopping = ai.stopping;
+    view.ai_failed = ai.failed;
     let stack = if view.set_up {
         match Stack::load(&root) {
             Ok(mut stack) => {
@@ -52,35 +58,35 @@ pub fn dev_stack(host: &Host, diagnose: bool) -> Result<DevStackView, String> {
     } else {
         None
     };
-    view.servers = if view.running {
-        run.servers
-            .into_iter()
-            .map(|s| DevServer {
-                name: s.name,
-                state: s.state,
-                reason: s.reason,
-                pid: s.pid,
-                port: s.port,
-                restarts: s.restarts,
-            })
-            .collect()
-    } else {
-        stack
-            .as_ref()
-            .map(|stack| {
-                stack
-                    .programs()
-                    .into_iter()
-                    .map(|(name, port)| DevServer {
-                        name,
-                        state: "stopped".to_owned(),
-                        port,
-                        ..DevServer::default()
-                    })
-                    .collect()
-            })
-            .unwrap_or_default()
+    let listed = |servers: Vec<run_state::ServerState>| {
+        servers.into_iter().map(|s| DevServer {
+            name: s.name,
+            state: s.state,
+            reason: s.reason,
+            pid: s.pid,
+            port: s.port,
+            restarts: s.restarts,
+        })
     };
+    view.servers = listed(web.servers).chain(listed(ai.servers)).collect();
+    // A part at rest lists what its start would run.
+    for part in Part::ALL {
+        if view.servers_of(part).next().is_some() {
+            continue;
+        }
+        let programs = stack.as_ref().map(Stack::programs).unwrap_or_default();
+        view.servers.extend(
+            programs
+                .into_iter()
+                .filter(|(name, _)| Part::of(name) == part)
+                .map(|(name, port)| DevServer {
+                    name,
+                    state: "stopped".to_owned(),
+                    port,
+                    ..DevServer::default()
+                }),
+        );
+    }
     if let Some(stack) = &stack {
         view.sites = sites(stack);
         view.figures = super::dev_figures::look(&root);

@@ -27,6 +27,7 @@ use serde::Deserialize;
 use crate::catalog::compare_versions;
 use crate::certs::{Authority, SiteCert};
 use crate::diagnosis::{self, Action, Finding};
+use crate::part::Part;
 use crate::sites::{self, Site, Skipped};
 use crate::supervisor::{Program, StopCommand};
 use crate::templates::{self, Flavor, Pool};
@@ -838,13 +839,38 @@ impl Stack {
         if self.config.database.enabled {
             ports.push((self.config.database.port, "[database] port"));
         }
-        if let Some(port) = self.freellmapi_port() {
-            ports.push((port, "[ai] port"));
-        }
-        if let Some(port) = self.llamacpp_port() {
-            ports.push((port, "[llamacpp] port"));
-        }
+        ports.extend(self.ai_ports());
         ports
+    }
+
+    /// The AI servers' ports, with the setting that chooses each.
+    fn ai_ports(&self) -> Vec<(u16, &'static str)> {
+        let router = self.freellmapi_port().map(|port| (port, "[ai] port"));
+        let local = self.llamacpp_port().map(|port| (port, "[llamacpp] port"));
+        router.into_iter().chain(local).collect()
+    }
+
+    /// What keeps a part's ports from being used: one set for two servers,
+    /// or held by another program. The other part's are not looked at, as
+    /// it may be running.
+    fn port_problems(&self, platform: &dyn Platform, part: Part) -> Vec<Problem> {
+        let ports = self.ports();
+        let ai = ports.len() - self.ai_ports().len();
+        let own = match part {
+            Part::Web => 0..ai,
+            Part::Ai => ai..ports.len(),
+        };
+        let taken: Vec<u16> = ports.iter().map(|(port, _)| *port).collect();
+        own.filter_map(|at| {
+            let (port, setting) = ports[at];
+            if taken[..at].contains(&port) {
+                return Some(Problem::new(format!(
+                    "Port {port} is set for two servers: change {setting} in {CONFIG_FILE}."
+                )));
+            }
+            port_problem(platform, port, setting, &taken)
+        })
+        .collect()
     }
 
     /// The servers turned on that have no install and that the catalog can
@@ -891,10 +917,23 @@ impl Stack {
         missing
     }
 
-    /// Checks the installs and ports, writes the configuration, creates the
-    /// database's data folder when it is new, and returns the programs to
-    /// supervise in start order. Reports every problem found, not just the first.
-    pub fn prepare(&self, platform: &dyn Platform) -> Result<Vec<Program>, Vec<Problem>> {
+    /// Checks the part's installs and ports, writes its configuration and
+    /// returns the programs to supervise in start order. Reports every
+    /// problem found, not just the first.
+    pub fn prepare(
+        &self,
+        platform: &dyn Platform,
+        part: Part,
+    ) -> Result<Vec<Program>, Vec<Problem>> {
+        match part {
+            Part::Web => self.prepare_web(platform),
+            Part::Ai => self.prepare_ai(platform),
+        }
+    }
+
+    /// The web server, PHP, the database (its data folder is made when it is
+    /// new), workers and apps.
+    fn prepare_web(&self, platform: &dyn Platform) -> Result<Vec<Program>, Vec<Problem>> {
         let mut problems = Vec::new();
         let apache = self
             .config
@@ -948,20 +987,7 @@ impl Stack {
                 )));
             }
         }
-        let mut seen = Vec::new();
-        let taken: Vec<u16> = self.ports().iter().map(|(port, _)| *port).collect();
-        for (port, setting) in self.ports() {
-            if seen.contains(&port) {
-                problems.push(Problem::new(format!(
-                    "Port {port} is set for two servers: change {setting} in {CONFIG_FILE}."
-                )));
-                continue;
-            }
-            seen.push(port);
-            if let Some(problem) = port_problem(platform, port, setting, &taken) {
-                problems.push(problem);
-            }
-        }
+        problems.extend(self.port_problems(platform, Part::Web));
         problems.extend(self.app_problems(platform, &sites));
         if !problems.is_empty() {
             return Err(problems);
@@ -1153,6 +1179,25 @@ impl Stack {
                 ));
             }
         }
+        Ok(programs)
+    }
+
+    /// The AI servers: the router, then llama.cpp.
+    fn prepare_ai(&self, platform: &dyn Platform) -> Result<Vec<Program>, Vec<Problem>> {
+        let problems = self.port_problems(platform, Part::Ai);
+        if !problems.is_empty() {
+            return Err(problems);
+        }
+        let logs = self.logs();
+        for dir in [&logs, &Part::Ai.run_dir(&self.root)] {
+            fs::create_dir_all(dir).map_err(|e| {
+                vec![Problem::new(format!(
+                    "cannot create {}: {e}",
+                    dir.display()
+                ))]
+            })?;
+        }
+        let mut programs = Vec::new();
         if let (Some(port), Some(home)) = (
             self.freellmapi_port(),
             crate::freellmapi::home(&self.path("bin")),
@@ -1518,9 +1563,12 @@ impl Stack {
 
     /// The checks `prepare` makes before it starts anything, without
     /// writing a file: missing servers, busy ports and a data folder another
-    /// program holds. Call it while the stack is stopped: its own servers
+    /// program holds. Call it while the part is stopped: its own servers
     /// hold its ports while it runs.
-    pub fn diagnose(&self, platform: &dyn Platform) -> Vec<Problem> {
+    pub fn diagnose(&self, platform: &dyn Platform, part: Part) -> Vec<Problem> {
+        if part == Part::Ai {
+            return self.port_problems(platform, part);
+        }
         let mut problems = Vec::new();
         let config = &self.config;
         if config.apache.enabled
@@ -1538,13 +1586,7 @@ impl Stack {
                 problems.push(problem);
             }
         }
-        let ports = self.ports();
-        let taken: Vec<u16> = ports.iter().map(|(port, _)| *port).collect();
-        for (port, setting) in &ports {
-            if let Some(problem) = port_problem(platform, *port, setting, &taken) {
-                problems.push(problem);
-            }
-        }
+        problems.extend(self.port_problems(platform, part));
         problems.extend(self.app_problems(platform, &self.sites().0));
         if config.database.enabled {
             match self.install(

@@ -191,9 +191,10 @@ mod tests {
             list(saved(&[])),
             [
                 Page::Welcome,
-                Page::Performance,
                 Page::Stack,
                 Page::Ai,
+                Page::Chat,
+                Page::Performance,
                 Page::History,
                 Page::Components,
                 Page::Settings,
@@ -223,6 +224,7 @@ mod tests {
                 Page::Welcome,
                 Page::Stack,
                 Page::Ai,
+                Page::Chat,
                 Page::Components,
                 Page::Settings,
                 Page::About
@@ -258,14 +260,15 @@ mod tests {
     fn digits_count_the_pages_shown() {
         let all = ShownPages::ALL;
         assert_eq!(all.by_digit(1), Some(Page::Welcome));
-        assert_eq!(all.by_digit(7), Some(Page::Devices));
-        assert_eq!(all.by_digit(9), Some(Page::Ai));
-        assert_eq!(all.by_digit(0), Some(Page::History));
+        assert_eq!(all.by_digit(4), Some(Page::Devices));
+        assert_eq!(all.by_digit(5), Some(Page::Chat));
+        assert_eq!(all.by_digit(0), Some(Page::Network));
+        assert_eq!(all.digit(Page::History), None);
         assert_eq!(all.digit(Page::Components), None);
         assert_eq!(all.by_digit(10), None);
         assert_eq!(all.digit(Page::About), None);
         let few = saved(&[]);
-        assert_eq!(few.by_digit(2), Some(Page::Performance));
+        assert_eq!(few.by_digit(2), Some(Page::Stack));
         assert_eq!(few.by_digit(0), None);
         assert_eq!(few.digit(Page::Processes), None);
         for shown in [all, few] {
@@ -287,9 +290,9 @@ mod tests {
         let few = saved(&[]);
         assert_eq!(few.next(Page::About, false), Page::Welcome);
         assert_eq!(few.next(Page::Welcome, true), Page::About);
-        assert_eq!(few.next(Page::Performance, false), Page::Stack);
+        assert_eq!(few.next(Page::Chat, false), Page::Performance);
         // From a hidden page that something opened, to its neighbours.
-        assert_eq!(few.next(Page::Services, false), Page::Stack);
+        assert_eq!(few.next(Page::Services, false), Page::History);
         assert_eq!(few.next(Page::Services, true), Page::Performance);
         for page in Page::ALL {
             let shown = few.with(page);

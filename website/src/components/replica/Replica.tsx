@@ -151,14 +151,14 @@ function useLater<T>(load: () => Promise<T>, needed: boolean, prefetch = true): 
 }
 
 const pages: [Page, string, UiIcon][] = [
+  // Devices is a Labs page, off in a new installation (page_tabs.rs `LABS_PAGES`).
+  ["localhost", "Localhost", "dashboard"],
+  ["intelligence", "智能", "sparkle"],
   ["processes", "进程", "processes"],
   ["performance", "资源", "pulse"],
   ["services", "服务", "services"],
   ["startup", "启动", "power"],
   ["connections", "连接", "globe"],
-  // Devices is a Labs page, off in a new installation (page_tabs.rs `LABS_PAGES`).
-  ["localhost", "Localhost", "dashboard"],
-  ["intelligence", "智能", "sparkle"],
   ["history", "历史", "history"],
   // The site's demo leaves out Components and About (Argus's own pages).
   ["settings", "设置", "settings"],

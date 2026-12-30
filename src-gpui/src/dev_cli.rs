@@ -10,8 +10,9 @@ use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use haskone_core::location;
+use haskone_core::part::Part;
 use haskone_core::run_state;
-use haskone_core::stack::has_config;
+use haskone_core::stack::{Stack, has_config};
 
 use crate::native_runtime::Host;
 
@@ -160,23 +161,27 @@ fn launch_with(cli: PathBuf, root: &Path, args: &[&str]) -> Result<(), String> {
     command.spawn().map(drop).map_err(|e| e.to_string())
 }
 
-/// Starts the stack in the background, creating its folder on the first
-/// start. Its progress shows in the run state; a start that fails leaves
-/// its reasons in `logs/start.log` and the findings.
-pub fn dev_stack_start(host: &Host) -> Result<(), String> {
+/// Starts a part of the stack in the background, creating the stack's
+/// folder on the first start. Its progress shows in the run state; a start that fails leaves
+/// its reasons in `logs/` (`Part::start_log`) and the findings.
+pub fn dev_stack_start(host: &Host, part: Part) -> Result<(), String> {
     let root = root(host)?;
     if !has_config(&root) {
         run_cli(&root, &["init"])?;
     }
     let cli = served_cli(cli().ok_or_else(missing_cli)?);
-    launch_with(cli, &root, &["start-detached"])
+    let args: Vec<&str> = ["start-detached"]
+        .into_iter()
+        .chain(part.argument())
+        .collect();
+    launch_with(cli, &root, &args)
 }
 
-/// Asks the running stack to stop: the supervisor sees the request and
+/// Asks a running part to stop: the supervisor sees the request and
 /// stops the servers in order, the database with its own shutdown.
-pub fn dev_stack_stop(host: &Host) -> Result<(), String> {
+pub fn dev_stack_stop(host: &Host, part: Part) -> Result<(), String> {
     let root = root(host)?;
-    let run = root.join("run");
+    let run = part.run_dir(&root);
     std::fs::create_dir_all(&run).map_err(|e| e.to_string())?;
     std::fs::write(run.join("stop.request"), b"").map_err(|e| e.to_string())
 }
@@ -191,18 +196,23 @@ pub struct RunSummary {
     pub stopping: bool,
 }
 
-/// The stack's run state, read from its folder (a few file checks); none
-/// without the command line, as there is then nothing to start or stop.
-pub fn run_summary(host: &Host) -> Option<RunSummary> {
+/// A part's run state, read from its folder (a few file checks); none
+/// without the command line or an installed AI server, as there is then
+/// nothing to start or stop.
+pub fn run_summary(host: &Host, part: Part) -> Option<RunSummary> {
     cli()?;
     let root = root(host).ok()?;
+    if part == Part::Ai {
+        let stack = Stack::load(&root).ok()?;
+        stack.freellmapi_port().or(stack.llamacpp_port())?;
+    }
     let platform = haskone_platform::current();
-    let run = run_state::read(&root, platform.as_ref(), CLI);
+    let run = run_state::read(&root, part, platform.as_ref(), CLI);
     let running = run.running();
     Some(RunSummary {
         running,
         starting: run.starting.is_some() && !running,
-        stopping: running && root.join("run").join("stop.request").exists(),
+        stopping: run.stopping,
     })
 }
 

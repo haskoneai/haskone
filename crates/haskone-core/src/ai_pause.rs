@@ -1,7 +1,7 @@
 //! The pause of the stack's AI servers (the router and llama.cpp):
-//! a marker in the stack's `data/` folder. While it is there a
-//! running stack stops them, a start leaves them out, and the web servers
-//! are not touched; removing it starts them again. The marker remembers
+//! a marker in the stack's `data/` folder. While it is there their
+//! supervisor (`part::Part::Ai`) keeps them stopped, and removing it starts
+//! them again; the web server is a part of its own. The marker remembers
 //! whether AI access was on in the app, so that resuming brings back what
 //! the pause turned off.
 
@@ -51,14 +51,9 @@ pub fn end(data: &Path) -> Result<Paused, String> {
     }
 }
 
-/// Whether a stack's program is one the pause stops.
-pub fn covers(program: &str) -> bool {
-    crate::ai_programs::server(program).is_some()
-}
-
 #[cfg(test)]
 mod tests {
-    use super::{Paused, begin, covers, end, read};
+    use super::{Paused, begin, end, read};
     use std::fs;
     use std::path::PathBuf;
 
@@ -76,12 +71,5 @@ mod tests {
         assert_eq!(read(&data), None);
         assert_eq!(end(&data), Ok(Paused { access: false }));
         let _ = fs::remove_dir_all(&data);
-    }
-
-    #[test]
-    fn only_the_ai_servers_are_paused() {
-        assert!(covers(crate::freellmapi::PROGRAM));
-        assert!(covers(crate::llamacpp::PROGRAM));
-        assert!(!covers("apache") && !covers("database"));
     }
 }

@@ -11,11 +11,12 @@ use std::time::{Duration, Instant};
 use haskone_core::catalog::{self, Service};
 use haskone_core::install::{self, Fetch, Installed};
 use haskone_core::laragon::{self, Data};
+use haskone_core::part::Part;
 use haskone_core::stack::{self, Stack};
 use haskone_core::versions::{self, Mark, Progress, in_use, same};
 use haskone_core::xampp;
 
-use crate::{PLATFORM, load, running};
+use crate::{PLATFORM, load, running, running_part};
 
 /// Downloads over HTTPS with the system's TLS and proxy settings.
 struct Http {
@@ -412,8 +413,9 @@ pub fn remove(root: &Path, id: Option<&str>, wanted: Option<&str>) -> Result<(),
             return Err(format!("{wanted} matches {}: name one.", names.join(", ")));
         }
     };
-    if running(root).is_some() {
-        return Err(concat!("Stop the stack first: ", haskone_brand::cli!(), " stop.").into());
+    let part = Part::of_service(&service.id);
+    if running_part(root, part).is_some() {
+        return Err(format!("Stop it first: {}.", crate::typed("stop", part)));
     }
     if in_use(&stack, service.folder()).is_some_and(|run| same(&run, &target.path)) {
         return Err(format!(

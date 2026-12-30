@@ -45,6 +45,7 @@ pub mod location;
 pub mod model_library;
 pub mod model_names;
 pub mod new_project;
+pub mod part;
 mod ports;
 pub mod run_state;
 pub mod settings;

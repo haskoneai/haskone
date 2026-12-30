@@ -23,8 +23,9 @@ The **Kernel sensors** toggle under **Permissions** is off by default and availa
 
 The **Localhost** section has **Start the server with haskone**, and **Open Localhost** leads to the page's Config tab for the ports, the builds folder and the local domain.
 
-The **Intelligence** section has two controls:
+The **Intelligence** section has three controls:
 
+- **Start haskone AI with haskone** starts haskone AI and the local models when the app opens. The local server is not needed.
 - **System insights** lets connected AI apps read how this PC and the local server are doing. It is off by default. **Open Intelligence** leads to its [tab](ai.md#system-insights) for client setup; for what is exposed or excluded, see [System insights](settings/ai-access.md).
 - **Pause all AI** stops haskone AI and its local models and turns off System insights. It shows once the local server is set up.
 

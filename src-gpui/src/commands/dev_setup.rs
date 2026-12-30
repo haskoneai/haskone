@@ -12,6 +12,8 @@ use haskone_core::location;
 use haskone_core::stack::has_config;
 
 use super::dev_stack::{launch, root, run_cli};
+use haskone_core::part::Part;
+
 use crate::dev_page::DevFound;
 use crate::native_runtime::Host;
 
@@ -26,9 +28,9 @@ pub(super) fn found() -> Vec<DevFound> {
         .collect()
 }
 
-fn running(root: &Path) -> bool {
+fn running(root: &Path, part: Part) -> bool {
     let platform = haskone_platform::current();
-    haskone_core::run_state::read(root, platform.as_ref(), super::dev_stack::CLI).running()
+    haskone_core::run_state::read(root, part, platform.as_ref(), super::dev_stack::CLI).running()
 }
 
 /// What the page may ask to set up from: a kind it knows, in a folder that
@@ -48,7 +50,7 @@ fn source(kind: &str, folder: &str) -> Option<Kind> {
 /// told.
 pub fn dev_stack_setup(host: &Host, from: Option<&DevFound>) -> Result<String, String> {
     let root = root(host)?;
-    if running(&root) {
+    if running(&root, Part::Web) {
         return Err(argus_core::tr!("stack.setup.stopFirst"));
     }
     let places = crate::dev_cli::places(host);
@@ -72,8 +74,14 @@ pub fn dev_stack_setup(host: &Host, from: Option<&DevFound>) -> Result<String, S
 /// The folder left behind stays as it is.
 pub fn dev_stack_pick_root(host: &Host) -> Result<String, String> {
     let root = root(host)?;
-    if running(&root) {
+    if running(&root, Part::Web) {
         return Err(argus_core::tr!("stack.setup.stopFirst"));
+    }
+    if running(&root, Part::Ai) {
+        return Err(argus_core::tr!(
+            "stack.ai.stopFirst",
+            router = haskone_core::catalog::ai_router_name()
+        ));
     }
     let Some(folder) = super::pick_path(host, true, None) else {
         return Ok(String::new());

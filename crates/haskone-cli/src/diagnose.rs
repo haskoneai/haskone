@@ -7,9 +7,10 @@ use std::io::{BufRead, Write};
 use std::path::{Path, PathBuf};
 
 use haskone_core::diagnosis::{self, Action, Finding};
+use haskone_core::part::Part;
 use haskone_core::stack::{self, Problem, Stack};
 
-use crate::{PLATFORM, failed, load, running};
+use crate::{PLATFORM, failed, load, running_part};
 
 /// Prints a finding: its summary, evidence and numbered actions, numbered
 /// from `first`. Returns the next free number.
@@ -50,22 +51,24 @@ fn findings(root: &Path, stack: &Stack) -> Vec<Finding> {
         details: Vec::new(),
         actions: Vec::new(),
     };
-    if running(root).is_some() {
-        // Its own servers hold its ports: look at the ones that failed.
-        for (name, code) in failed(root) {
-            found.push(diagnosis::exited(
-                &name,
-                None,
-                code,
-                &stack.error_logs(&name),
-            ));
-        }
-    } else {
-        for problem in stack.diagnose(PLATFORM.as_ref()) {
-            found.push(match problem.finding {
-                Some(finding) => finding,
-                None => plain(problem.message),
-            });
+    for part in Part::ALL {
+        if running_part(root, part).is_some() {
+            // Its own servers hold its ports: look at the ones that failed.
+            for (name, code) in failed(root, part) {
+                found.push(diagnosis::exited(
+                    &name,
+                    None,
+                    code,
+                    &stack.error_logs(&name),
+                ));
+            }
+        } else if part == Part::Web || !crate::ai_with_web(root) {
+            for problem in stack.diagnose(PLATFORM.as_ref(), part) {
+                found.push(match problem.finding {
+                    Some(finding) => finding,
+                    None => plain(problem.message),
+                });
+            }
         }
     }
     let https = stack

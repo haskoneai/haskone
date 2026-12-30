@@ -13,6 +13,7 @@
     "startup": "Başlangıç",
     "network": "Bağlantılar",
     "devices": "Yönlendirme",
+    "chat": "{aiName}",
     "stack": "Localhost",
     "ai": "Zekâ",
     "history": "Zaman çizelgesi",

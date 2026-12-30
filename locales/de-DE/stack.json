@@ -142,8 +142,6 @@
     "haskReady": "Bereit",
     "notInstalled": "Nicht installiert",
     "off": "Aus",
-    "withServer": "Startet mit dem lokalen Server.",
-    "restartToRun": "Nach dem Serverstart installiert: Server beenden und neu starten, um es auszuführen.",
     "local": {
       "ready": "{product} AI ist bereit",
       "stopped": "{product} AI ist gestoppt",
@@ -274,7 +272,6 @@
       "statusOff": "{product} AI ist aus",
       "statusPaused": "{product} AI ist pausiert",
       "allPrograms": "Gesamte KI",
-      "chat": "{aiName}",
       "keys": "Schlüssel"
     },
     "tools": {
@@ -451,6 +448,14 @@
           "text": "Verbessere diesen Text, ohne den Sinn zu ändern: "
         }
       }
+    },
+    "withRouter": "Startet mit {router}.",
+    "restartRouter": "Installiert, während {router} lief: {router} beenden und neu starten, um es auszuführen.",
+    "stopFirst": "Beenden Sie zuerst {router}.",
+    "startFailed": "{router} konnte nicht starten. Der Tab „Probleme“ unter Localhost nennt den Grund.",
+    "autostart": {
+      "title": "{router} mit {product} starten",
+      "desc": "Beim Öffnen startet {product} {router} und die lokalen Modelle, sofern sie nicht schon laufen. Der lokale Server ist dafür nicht nötig."
     }
   },
   "localDomain": {

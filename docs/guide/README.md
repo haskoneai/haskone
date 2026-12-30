@@ -97,20 +97,21 @@ The portable version shows a one-time notice about edition differences and downl
 
 ## Pages
 
-The navigation bar lists the following pages in order. A new installation shows Welcome, Resources, Localhost, Intelligence, Timeline, Components, Settings and About; Processes, Services, Startup and Connections are switched on in [System monitor](settings/monitoring.md). An installation in use from before these switches keeps every tab. The shortcuts count the tabs shown; the table gives them with every tab on:
+The navigation bar lists the following pages in order. A new installation shows Welcome, Localhost, Intelligence, hask, Resources, Timeline, Components, Settings and About; Processes, Services, Startup and Connections are switched on in [System monitor](settings/monitoring.md). An installation in use from before these switches keeps every tab. The shortcuts count the tabs shown; the table gives them with every tab on:
 
 | Page | Shortcut | Contents |
 | --- | --- | --- |
 | Welcome | Ctrl+1 | A greeting for the time of day, a summary of how the computer is doing, what needs attention, quick actions, cards for CPU, memory, up time, the local web stack, its issues and AI programs, the weather for a place you choose, and the builds changed most recently; see [Welcome](#welcome) |
-| Processes | Ctrl+2 | Running processes, the details pane, and process actions; see [Processes](processes.md) |
-| Resources | Ctrl+3 | Live readings, curves, and specifications per device, plus memory, disk, and GPU details; see [Resources](performance.md) |
-| Services | Ctrl+4 | Start and stop services and change startup types; see [Services](services.md#services-page) |
-| Startup | Ctrl+5 | Enable or disable programs that start at sign-in; see [Startup](services.md#startup-page) |
-| Connections | Ctrl+6 | TCP / UDP endpoints and their owning processes; see [Connections](connections.md) |
-| Routing | Ctrl+7 | The other devices on the local network: address, maker, hardware address, whether they are online, and names you give them; see [Devices](devices.md) |
-| Localhost | Ctrl+8 | The local web stack: servers, builds, issues, software and configuration; see [Dev stack](dev-stack.md) |
-| Intelligence | Ctrl+9 | AI programs, agent sessions and tokens, models and tools on this computer, and the switch that pauses all of it; see [Intelligence](ai.md) |
-| Timeline | Ctrl+0 | Recorded system readings and busiest processes over time; see [Timeline](history.md) |
+| Localhost | Ctrl+2 | The local web stack: servers, builds, issues, software and configuration; see [Dev stack](dev-stack.md) |
+| Intelligence | Ctrl+3 | AI programs, agent sessions and tokens, models and tools on this computer, and the switch that pauses all of it; see [Intelligence](ai.md) |
+| Routing | Ctrl+4 | The other devices on the local network: address, maker, hardware address, whether they are online, and names you give them; see [Devices](devices.md) |
+| hask | Ctrl+5 | The chat with any model haskone AI can reach; see [hask](../hask/README.md) |
+| Processes | Ctrl+6 | Running processes, the details pane, and process actions; see [Processes](processes.md) |
+| Resources | Ctrl+7 | Live readings, curves, and specifications per device, plus memory, disk, and GPU details; see [Resources](performance.md) |
+| Services | Ctrl+8 | Start and stop services and change startup types; see [Services](services.md#services-page) |
+| Startup | Ctrl+9 | Enable or disable programs that start at sign-in; see [Startup](services.md#startup-page) |
+| Connections | Ctrl+0 | TCP / UDP endpoints and their owning processes; see [Connections](connections.md) |
+| Timeline | – | Recorded system readings and busiest processes over time; see [Timeline](history.md) |
 | Components | – | Tray icon, hover card, quick panel, tray behavior, [Desktop monitor](resident-mode.md#desktop-monitor), [Taskbar monitor](resident-mode.md#taskbar-monitor), and [Thresholds](resident-mode.md#thresholds); see [Components](resident-mode.md#components-page) |
 | Settings | – | Application configuration; see [Settings](settings.md) |
 | About | – | Version, permissions, changelog, project links, licenses, and logs; see [About](#about) |

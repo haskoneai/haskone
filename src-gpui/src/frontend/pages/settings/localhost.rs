@@ -3,6 +3,7 @@
 use super::super::section_rail::SectionCard;
 use super::*;
 use crate::frontend::layout::anchor_probe;
+use haskone_core::part::Part;
 
 impl Desktop {
     pub(super) fn localhost_cards(
@@ -12,7 +13,7 @@ impl Desktop {
         cx: &mut Context<Self>,
     ) {
         let missing = self.held.dev_stack.get().is_some_and(|v| !v.cli_found);
-        let (autostart, terms) = self.stack_autostart_card(missing, window, cx);
+        let (autostart, terms) = self.stack_autostart_card(Part::Web, missing, window, cx);
         cards.push(SectionCard::new(autostart, terms));
         let open = div()
             .relative()

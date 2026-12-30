@@ -58,7 +58,7 @@ fn engine_of(view: Option<&DevStackView>) -> Engine {
         Engine::Missing
     } else if view.ai_paused {
         Engine::Paused
-    } else if view.ai.is_none() && view.running {
+    } else if view.ai.is_none() && view.ai_running {
         Engine::Looking
     } else {
         Engine::Stopped
@@ -402,7 +402,10 @@ impl Desktop {
             Engine::Stopped => (
                 "stack.ai.local.stopped",
                 "off",
-                label("stack.ai.withServer"),
+                tr!(
+                    "stack.ai.withRouter",
+                    router = haskone_core::catalog::ai_router_name()
+                ),
             ),
         };
         self.desk_status(label(text), tone, note)

@@ -146,8 +146,6 @@
     "haskReady": "جاهز",
     "notInstalled": "غير مثبّت",
     "off": "متوقف",
-    "withServer": "يبدأ مع الخادم المحلي.",
-    "restartToRun": "ثُبّت بعد بدء الخادم: أوقف الخادم ثم ابدأه لتشغيله.",
     "local": {
       "ready": "{product} AI جاهز",
       "stopped": "{product} AI متوقف",
@@ -282,7 +280,6 @@
       "statusOff": "{product} AI متوقف",
       "statusPaused": "{product} AI موقوف مؤقتًا",
       "allPrograms": "كل الذكاء الاصطناعي",
-      "chat": "{aiName}",
       "keys": "المفاتيح"
     },
     "tools": {
@@ -459,6 +456,14 @@
           "text": "حسّن هذا النص مع الحفاظ على معناه: "
         }
       }
+    },
+    "withRouter": "يبدأ مع {router}.",
+    "restartRouter": "ثُبّت أثناء عمل {router}: أوقف {router} ثم ابدأه لتشغيله.",
+    "stopFirst": "أوقف {router} أولًا.",
+    "startFailed": "تعذّر بدء {router}. توضّح علامة تبويب المشكلات في Localhost السبب.",
+    "autostart": {
+      "title": "تشغيل {router} مع {product}",
+      "desc": "عند فتح {product} يشغّل {router} والنماذج المحلية ما لم تكن تعمل بالفعل. لا حاجة إلى الخادم المحلي."
     }
   },
   "localDomain": {

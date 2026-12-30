@@ -143,8 +143,6 @@
     "haskReady": "Listo",
     "notInstalled": "No instalado",
     "off": "Desactivado",
-    "withServer": "Se inicia con el servidor local.",
-    "restartToRun": "Instalado después de iniciar el servidor: detén e inicia el servidor para ejecutarlo.",
     "local": {
       "ready": "{product} AI está listo",
       "stopped": "{product} AI está detenido",
@@ -276,7 +274,6 @@
       "statusOff": "{product} AI está desactivado",
       "statusPaused": "{product} AI está en pausa",
       "allPrograms": "Toda la IA",
-      "chat": "{aiName}",
       "keys": "Claves"
     },
     "tools": {
@@ -453,6 +450,14 @@
           "text": "Mejora este texto sin cambiar su sentido: "
         }
       }
+    },
+    "withRouter": "Se inicia con {router}.",
+    "restartRouter": "Instalado mientras {router} estaba en ejecución: detén e inicia {router} para ejecutarlo.",
+    "stopFirst": "Primero detén {router}.",
+    "startFailed": "{router} no se pudo iniciar. La pestaña de problemas de Localhost indica el motivo.",
+    "autostart": {
+      "title": "Iniciar {router} con {product}",
+      "desc": "Al abrirse, {product} inicia {router} y los modelos locales si no están ya en ejecución. No hace falta el servidor local."
     }
   },
   "localDomain": {

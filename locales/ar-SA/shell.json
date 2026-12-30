@@ -13,6 +13,7 @@
     "startup": "بدء التشغيل",
     "network": "الاتصالات",
     "devices": "التوجيه",
+    "chat": "{aiName}",
     "stack": "Localhost",
     "ai": "الذكاء",
     "history": "الجدول الزمني",

@@ -13,6 +13,7 @@
     "startup": "Inicio",
     "network": "Conexiones",
     "devices": "Enrutamiento",
+    "chat": "{aiName}",
     "stack": "Localhost",
     "ai": "Inteligencia",
     "history": "Cronología",

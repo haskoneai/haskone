@@ -13,6 +13,7 @@
     "startup": "시작 프로그램",
     "network": "연결",
     "devices": "라우팅",
+    "chat": "{aiName}",
     "stack": "Localhost",
     "ai": "인텔리전스",
     "history": "타임라인",

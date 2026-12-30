@@ -1,6 +1,6 @@
 # Intelligence
 
-The Intelligence page shows and controls the AI on this computer in one place: the AI programs that run, what your coding agents did and how many tokens they used, the models and keys you use, and the AI tools installed. It has seven tabs: Overview, hask, Models, Usage, Activity, Agents and System insights. The search box in the title bar filters the tab shown. Overview says first whether AI is on, off or paused.
+The Intelligence page shows and controls the AI on this computer in one place: the AI programs that run, what your coding agents did and how many tokens they used, the models and keys you use, and the AI tools installed. It has six tabs: Overview, Models, Usage, Activity, Agents and System insights. The search box in the title bar filters the tab shown. Overview says first whether AI is on, off or paused. The chat, [hask](../hask/README.md), is a page of its own.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/guide/intelligence-en-dark.png">
@@ -13,17 +13,25 @@ Overview is laid out like the [Resources](performance.md) page. On the left is a
 
 The list knows coding agents (Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI, Qwen Code, OpenCode, Aider, Goose), assistant apps (Claude, ChatGPT, Copilot, Perplexity), editors (Cursor, Windsurf, Antigravity) and model runners (haskone AI, which counts the local servers the stack runs behind it, such as llama.cpp, then Ollama, LM Studio, KoboldCpp, Jan). The figures include everything the program started, such as a build that an agent runs. The charts start when the page opens, and have a gap for the time it was closed; for earlier readings use [Timeline](history.md).
 
+## Starting and Stopping haskone AI
+
+**Start** and **Stop**, at the top right on every tab, start and stop haskone AI with its local models (llama.cpp) and [sharing on your network](#sharing-on-your-network). They run apart from the [local server](dev-stack.md): AI works while the web server is stopped, and stopping the web server leaves AI running. Both keep running when you close haskone. The buttons show once haskone AI or llama.cpp is installed; the tray's quick panel and menu have them too.
+
+To start haskone AI whenever the app opens, turn on **Start haskone AI with haskone** under **Settings → Intelligence**. If the local server started with haskone before the two were separate, this is on already.
+
+When a start fails, for example because another program uses the port, Overview says so and the **Issues** tab on the Localhost page has the reason.
+
 ## Pausing All AI
 
-**Pause all AI**, at the top right on every tab, stops haskone AI and its local models (llama.cpp, when the local server runs it) and turns off [System insights](#system-insights). Your web servers keep running, and so do programs you started yourself, such as Claude Code or Ollama; the page keeps listing them. Tools connected to haskone AI get no answer until you resume.
+**Pause all AI**, at the top right on every tab, stops haskone AI and its local models and turns off [System insights](#system-insights). Your web servers keep running, and so do programs you started yourself, such as Claude Code or Ollama; the page keeps listing them. Tools connected to haskone AI get no answer until you resume.
 
-**Resume AI** turns back on what was on before: System insights stays off if it was off. The pause lasts across restarts of haskone and of the local server. The button shows once the local server is set up on the Localhost page.
+**Resume AI** turns back on what was on before: System insights stays off if it was off. The pause lasts across restarts of haskone and of haskone AI. The button shows once the local server is set up on the Localhost page.
 
-A local server that was started by an older haskone version ignores the pause until you stop and start it once.
+A local server that was started by an older haskone version still runs haskone AI with it. Stop and start it once on the Localhost page, then start haskone AI here.
 
 ## hask
 
-hask, the chat on the **Chat** tab, talks to any model through haskone AI. How to use it, choose a model and what happens to your messages is on its own page: [hask](../hask/README.md).
+hask, the chat, talks to any model through haskone AI and has a page of its own in the navigation. How to use it, choose a model and what happens to your messages is described in [hask](../hask/README.md).
 
 ## Models
 
@@ -113,7 +121,7 @@ The builds you run on the [local server](dev-stack.md) can be shared the same wa
 - Everyone with a key can open every shared app, and pages travel unencrypted in your network. An app sees its visitors as coming from this computer, with their address in `X-Forwarded-For`, so turn off debug pages that trust local visitors.
 - Live connections (WebSocket), such as the instant reload of a development server, do not work through a shared address.
 
-Sharing apps needs haskone AI installed, since its dashboard manages sharing.
+Sharing apps needs haskone AI, since its dashboard manages sharing, and the local server, which serves the apps. While the local server is stopped, a shared app says that it does not answer; it works again when the server runs.
 
 ### Managing Sharing
 
@@ -125,7 +133,7 @@ Manage sharing on the **Routing** page of the [dashboard](#the-dashboard-in-the-
 
 On another device, opening the address from the Routing page shows a guest version of hask. It greets the guest by the time of day and says how many models there are to choose from and what is left of the key's requests and tokens today. The apps you share are at the top. Beside the chat are the choice of model, the key's usage and when it ends, and the address and key for OpenAI-compatible apps. The dashboard itself opens only on the PC that shares. Opening the same address on that PC goes to the full dashboard.
 
-Daily counts start again at local midnight. Sharing works while the local server runs, and stays on when the server starts again. The keys and their usage stay in the stack's data folder.
+Daily counts start again at local midnight. Sharing works while haskone AI runs, with or without the local server, and stays on when haskone AI starts again. The keys and their usage stay in the stack's data folder.
 
 ## Activity
 

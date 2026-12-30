@@ -139,8 +139,6 @@
     "haskReady": "就緒",
     "notInstalled": "未安裝",
     "off": "已關閉",
-    "withServer": "隨本機伺服器啟動。",
-    "restartToRun": "在伺服器啟動後安裝：停止並重新啟動伺服器即可執行。",
     "local": {
       "ready": "{product} AI 已就緒",
       "stopped": "{product} AI 已停止",
@@ -268,7 +266,6 @@
       "statusOff": "{product} AI 已關閉",
       "statusPaused": "{product} AI 已暫停",
       "allPrograms": "全部 AI",
-      "chat": "{aiName}",
       "keys": "金鑰"
     },
     "tools": {
@@ -445,6 +442,14 @@
           "text": "潤飾這段文字，保持原意："
         }
       }
+    },
+    "withRouter": "隨 {router} 啟動。",
+    "restartRouter": "在 {router} 執行期間安裝：停止並重新啟動 {router} 即可執行。",
+    "stopFirst": "請先停止 {router}。",
+    "startFailed": "{router} 無法啟動。Localhost 的問題分頁說明了原因。",
+    "autostart": {
+      "title": "隨 {product} 啟動 {router}",
+      "desc": "{product} 開啟時，若 {router} 與本機模型尚未執行，就啟動它們。不需要本機伺服器。"
     }
   },
   "localDomain": {

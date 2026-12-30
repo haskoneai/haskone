@@ -137,6 +137,7 @@ impl SortColumn {
             Page::Performance
             | Page::Stack
             | Page::Ai
+            | Page::Chat
             | Page::Components
             | Page::Settings
             | Page::Welcome
@@ -208,6 +209,7 @@ impl Sort {
             Page::Performance
             | Page::Stack
             | Page::Ai
+            | Page::Chat
             | Page::Components
             | Page::Settings
             | Page::Welcome
@@ -248,6 +250,7 @@ impl Sort {
             | Page::Settings
             | Page::Stack
             | Page::Ai
+            | Page::Chat
             | Page::Welcome
             | Page::Devices
             | Page::About => return None,
@@ -335,6 +338,7 @@ impl Sorts {
             Page::Performance
             | Page::Stack
             | Page::Ai
+            | Page::Chat
             | Page::History
             | Page::Components
             | Page::Settings

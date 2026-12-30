@@ -515,6 +515,7 @@ impl Desktop {
                 HostEvent::HotkeyChanged => self.hotkey_changed(window, cx),
                 HostEvent::ShowUpdate => self.open_dialog("update", json!({}), window, cx),
                 HostEvent::ShowLocalhost => self.act(FrontendAction::Page(Page::Stack), window, cx),
+                HostEvent::ShowAi => self.act(FrontendAction::Page(Page::Ai), window, cx),
                 HostEvent::CloseQuits(monitors) => self.close_quits(monitors, window, cx),
                 HostEvent::TrayPanel(anchor) => {
                     self.tray_flyout(super::tray::Kind::Panel, anchor, window, cx)
@@ -724,6 +725,7 @@ impl Desktop {
                 | Page::Components
                 | Page::Stack
                 | Page::Ai
+                | Page::Chat
                 | Page::About
                 | Page::History
         ) || (self.nav.page == Page::Settings
@@ -1029,7 +1031,7 @@ impl Desktop {
             ),
             Page::Settings => self.poll_settings(window, cx),
             Page::Stack => self.poll_stack(window, cx),
-            Page::Ai => self.poll_ai(window, cx),
+            Page::Ai | Page::Chat => self.poll_ai(window, cx),
             Page::About => self.poll_about(window, cx),
             Page::Welcome => self.poll_welcome(window, cx),
             Page::Devices => self.poll_devices(window, cx),

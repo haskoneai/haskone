@@ -18,6 +18,7 @@ use std::time::{Duration, Instant};
 
 use haskone_core::editors::STUDIO_NAME;
 use haskone_core::gui;
+use haskone_core::part::Part;
 use haskone_core::sites::Site;
 use haskone_core::stack::Stack;
 
@@ -107,18 +108,18 @@ pub fn open(root: &Path, name: Option<&str>) -> Result<(), String> {
     Ok(())
 }
 
-fn pid_file(root: &Path) -> std::path::PathBuf {
-    root.join("run").join("start.pid")
+fn pid_file(root: &Path, part: Part) -> std::path::PathBuf {
+    part.run_dir(root).join("start.pid")
 }
 
-/// The hidden helper: starts `start` detached, writes its PID to
-/// run/start.pid and exits. Not printed: a detached program inherits the
+/// The hidden helper: starts the part's `start` detached, writes its PID to
+/// start.pid in its run folder and exits. Not printed: a detached program inherits the
 /// helper's standard handles, and one holding a pipe or Gui's terminal
 /// would keep it open for as long as the stack runs.
-pub fn start_detached(root: &Path) -> Result<(), String> {
+pub fn start_detached(root: &Path, part: Part) -> Result<(), String> {
     let logs = root.join("logs");
     fs::create_dir_all(&logs).map_err(|e| format!("cannot create {}: {e}", logs.display()))?;
-    let path = logs.join("start.log");
+    let path = logs.join(part.start_log());
     let log = File::create(&path).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
     let err = log
         .try_clone()
@@ -128,14 +129,15 @@ pub fn start_detached(root: &Path) -> Result<(), String> {
         .arg("--root")
         .arg(root)
         .arg("start")
+        .args(part.argument())
         .stdin(Stdio::null())
         .stdout(log)
         .stderr(err);
     let child = PLATFORM
         .spawn_detached(command)
         .map_err(|e| format!("cannot start the stack: {e}"))?;
-    let pid = pid_file(root);
-    fs::create_dir_all(root.join("run"))
+    let pid = pid_file(root, part);
+    fs::create_dir_all(part.run_dir(root))
         .and_then(|()| fs::write(&pid, child.id().to_string()))
         .map_err(|e| format!("cannot write {}: {e}", pid.display()))
 }
@@ -156,7 +158,7 @@ fn start_in_background(root: &Path) -> Result<u32, String> {
         "Starting the stack in {} in the background (its output: logs/start.log).",
         root.display()
     );
-    let _ = fs::remove_file(pid_file(root));
+    let _ = fs::remove_file(pid_file(root, Part::Web));
     // The last run's status would read as ready.
     let _ = fs::remove_file(root.join("run").join("status.json"));
     let status = Command::new(this_exe()?)
@@ -168,7 +170,7 @@ fn start_in_background(root: &Path) -> Result<u32, String> {
         .stderr(Stdio::null())
         .status()
         .map_err(|e| format!("cannot start the stack: {e}"))?;
-    fs::read_to_string(pid_file(root))
+    fs::read_to_string(pid_file(root, Part::Web))
         .ok()
         .filter(|_| status.success())
         .and_then(|text| text.trim().parse().ok())

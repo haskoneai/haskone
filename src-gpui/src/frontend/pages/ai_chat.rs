@@ -1,8 +1,8 @@
-//! hask, the chat on the Intelligence page: a conversation with a model
+//! hask, the chat, on a page of its own (`Page::Chat`): a conversation with a model
 //! through the AI router, the one it picks or one the user chose
 //! (`ai_chat_models`). The host keeps the conversation in memory only and
 //! writes the answer into it as it arrives (`commands::dev_ai_chat`), so the
-//! tab polls faster meanwhile.
+//! page polls faster meanwhile.
 
 use super::*;
 use crate::app_command::{AppCommand, RequestMeta};
@@ -106,7 +106,7 @@ impl Desktop {
             cx.background_executor().timer(WRITING).await;
             let _ = this.update_in(cx, |this, window, cx| {
                 this.nav.ai_router.chat_polls = false;
-                if this.nav.page == Page::Ai && this.desk("ai").tab == "chat" {
+                if this.nav.page == Page::Chat {
                     this.poll_ai_router(window, cx);
                     // The next look follows even when nothing new came.
                     cx.notify();
@@ -116,8 +116,25 @@ impl Desktop {
         .detach();
     }
 
-    /// Over the tab: a new conversation.
-    pub(super) fn ai_chat_actions(&self, cx: &mut Context<Self>) -> Vec<AnyElement> {
+    /// The page: its buttons over the conversation.
+    pub(in crate::frontend) fn chat_view(
+        &mut self,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let body = self.ai_chat_page(window, cx);
+        let actions = self.ai_chat_actions(cx);
+        self.desk_frame("chat", Vec::new(), actions, body, cx)
+    }
+
+    /// Opens the page, from wherever a link to it is.
+    pub(super) fn chat_open(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.act(FrontendAction::Page(Page::Chat), window, cx);
+        cx.notify();
+    }
+
+    /// Over the conversation: a new one.
+    fn ai_chat_actions(&self, cx: &mut Context<Self>) -> Vec<AnyElement> {
         let told = self.held.ai_router.get();
         if told.is_none_or(|r| r.chat.said.is_empty()) {
             return Vec::new();
@@ -139,11 +156,7 @@ impl Desktop {
         ]
     }
 
-    pub(super) fn ai_chat_page(
-        &mut self,
-        window: &mut Window,
-        cx: &mut Context<Self>,
-    ) -> AnyElement {
+    fn ai_chat_page(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         let input = self.ai_chat_box(window, cx);
         self.ai_chat_follow(window, cx);
         let face = self.ai_chat_face(cx);
@@ -330,7 +343,6 @@ impl Desktop {
             .into_any_element()
     }
 
-    /// An empty chat: what to ask, and a few ways to begin.
     /// hask's face; still in tests.
     fn ai_chat_face(&mut self, cx: &mut Context<Self>) -> Entity<Face> {
         let told = self.held.ai_router.get();
@@ -349,6 +361,8 @@ impl Desktop {
         face
     }
 
+    /// An empty chat: what to ask, and a few ways to begin; or Start, while
+    /// nothing runs that could answer.
     fn ai_chat_start(&self, ready: bool, face: Entity<Face>, cx: &mut Context<Self>) -> AnyElement {
         let p = self.nav.palette;
         // Who picks the model is worth saying only while nobody has.
@@ -360,6 +374,10 @@ impl Desktop {
                 router = haskone_core::catalog::ai_router_name()
             )),
         };
+        let view = self.held.dev_stack.get();
+        let power = (!ready && view.is_some_and(|v| !v.ai_running && !v.ai_starting))
+            .then(|| self.ai_power(view, cx))
+            .flatten();
         let starts = STARTS.into_iter().map(|(key, glyph)| {
             let id = SharedString::from(format!("ai-chat-try-{key}"));
             let begin = label(&format!("stack.ai.talk.try.{key}.text"));
@@ -419,6 +437,7 @@ impl Desktop {
                     .text_color(p.muted)
                     .child(lead)
             }))
+            .children(power.map(|button| div().mt(px(10.)).child(button)))
             .when(ready, |d| {
                 d.child(
                     div()

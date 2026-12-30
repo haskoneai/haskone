@@ -121,6 +121,7 @@ impl Desktop {
                     Page::Ai => &mut self.nav.ai_rail,
                     Page::Devices => &mut self.nav.devices_rail,
                     Page::Welcome
+                    | Page::Chat
                     | Page::Processes
                     | Page::Performance
                     | Page::Services

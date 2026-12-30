@@ -813,6 +813,9 @@ pub enum AppCommand {
     },
     DevStackStart,
     DevStackStop,
+    /// The AI servers, which run apart from the dev stack's others.
+    DevAiStart,
+    DevAiStop,
     /// A diagnosis action the user confirmed, by its number and its text.
     DevStackFix {
         number: usize,
@@ -1392,6 +1395,8 @@ impl AppCommand {
             Self::DevStack { .. } => "dev_stack",
             Self::DevStackStart => "dev_stack_start",
             Self::DevStackStop => "dev_stack_stop",
+            Self::DevAiStart => "dev_ai_start",
+            Self::DevAiStop => "dev_ai_stop",
             Self::DevStackFix { .. } => "dev_stack_fix",
             Self::DevStackOpen { .. } => "dev_stack_open",
             Self::DevStackHosts => "dev_stack_hosts",

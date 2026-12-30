@@ -451,8 +451,7 @@ impl Desktop {
                             this.nav.ai_router.kind = ModelKind::Chat;
                             this.nav.ai_router.pick = ModelPick::All;
                             this.desk_open("ai", "models", cx);
-                            this.poll_page(window, cx);
-                            cx.notify();
+                            this.act(FrontendAction::Page(Page::Ai), window, cx);
                         })),
                     ),
             );

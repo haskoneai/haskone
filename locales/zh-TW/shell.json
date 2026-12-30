@@ -13,6 +13,7 @@
     "startup": "啟動",
     "network": "連線",
     "devices": "路由",
+    "chat": "{aiName}",
     "stack": "Localhost",
     "ai": "智慧",
     "history": "時間軸",

@@ -77,6 +77,7 @@ Right-clicking the tray icon (or pressing the Menu key while it has focus) opens
 - Version number at the top; when an update is ready, an **Update** button opens the update dialog.
 - Four live cards for CPU, memory, GPU, and network, each with a 60-sample curve; click any card to jump to that device on the Resources page.
 - The three busiest processes by CPU; click any process to locate it on the Processes page.
+- The local server and, once installed, haskone AI: click one to open its page, or use its **Start** or **Stop** button.
 - Footer actions for **Open haskone**, Pause/Resume updates, **Tray settings** (opens Components), and **Exit haskone**.
 
 <picture>

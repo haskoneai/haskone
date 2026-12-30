@@ -4,7 +4,9 @@
 //!
 //! `start` supervises in the foreground until Ctrl+C or `stop` from another
 //! terminal. The two talk through files in `<root>/run/`: the supervisor's
-//! process id, a stop request and the current status.
+//! process id, a stop request and the current status. The AI servers are a
+//! part of their own (`start ai`, `stop ai`; `haskone_core::part`), with
+//! their files in `run/ai/`.
 
 use haskone_core::CLI;
 use haskone_core::stack::CONFIG_FILE;
@@ -16,6 +18,7 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::sync::{Arc, LazyLock};
 use std::time::{Duration, Instant};
 
+mod ai;
 mod apps;
 mod diagnose;
 mod gui;
@@ -27,6 +30,7 @@ mod tools;
 mod versions;
 
 use haskone_core::location;
+use haskone_core::part::Part;
 use haskone_core::stack::{self, Stack};
 use haskone_core::supervisor::{Event, Policy, Status, Supervisor};
 use haskone_platform::Platform;
@@ -44,7 +48,9 @@ Commands:
                  what is still missing
   start          Start Apache, PHP and the database; stays in the foreground
                  until Ctrl+C or `{cli} stop`
-  stop           Stop a running stack
+  start ai       Start {product} AI (the AI router and the local models) by
+                 itself; the web server need not run
+  stop [ai]      Stop a running stack, or {product} AI
   status         Show each server's state
   diagnose [--json] [--fix <n> [--yes] [--expect <text>]]
                  Find why a server cannot start: busy ports and who holds
@@ -143,13 +149,13 @@ fn main() -> ExitCode {
     let result = match args.first().map(String::as_str) {
         Some("init") => init(&root),
         Some("setup") => versions::setup(&root),
-        Some("start") => start(&root),
-        Some("stop") => stop(&root),
+        Some("start") => part(&args).and_then(|part| start(&root, part)),
+        Some("stop") => part(&args).and_then(|part| stop(&root, part)),
         Some("status") => status(&root),
         Some("diagnose") => diagnose::diagnose(&root, &args[1..]),
         Some("logs") => logs(&root, args.get(1).map(String::as_str)),
         Some("sites") => load(&root).and_then(|s| sites::sites(&s)),
-        Some("ai-link") => load(&root).and_then(|s| ai_link(&s)),
+        Some("ai-link") => load(&root).and_then(|s| ai::link(&s)),
         Some("new") => {
             load(&root).and_then(|s| sites::new_project(&s, args.get(1).map(String::as_str)))
         }
@@ -183,7 +189,7 @@ fn main() -> ExitCode {
         Some("set") => settings::set(&root, &args[1..]),
         Some("open") => open::open(&root, &args[1..]),
         Some("attach") => gui::attach(&root, args.get(1).map(String::as_str)),
-        Some("start-detached") => gui::start_detached(&root),
+        Some("start-detached") => part(&args).and_then(|part| gui::start_detached(&root, part)),
         Some("-h" | "--help" | "help") | None => {
             println!("{}", usage());
             Ok(())
@@ -197,6 +203,17 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+/// The part `start` or `stop` is asked for.
+fn part(args: &[String]) -> Result<Part, String> {
+    let name = args.get(1).map(String::as_str);
+    Part::named(name).ok_or_else(|| {
+        format!(
+            "{:?} is not a part of the stack: name `ai`, or nothing for the web server.",
+            name.unwrap_or_default()
+        )
+    })
 }
 
 /// Reads the stack's settings; the brand names its certificates and hosts block.
@@ -247,13 +264,14 @@ struct Lock {
     pid: u32,
 }
 
-fn run_file(root: &Path, name: &str) -> PathBuf {
-    root.join("run").join(name)
+fn run_file(root: &Path, part: Part, name: &str) -> PathBuf {
+    part.run_dir(root).join(name)
 }
 
-/// The running supervisor's process id, if one runs for this folder.
-pub(crate) fn running(root: &Path) -> Option<u32> {
-    let text = fs::read_to_string(run_file(root, "supervisor.json")).ok()?;
+/// The process id of the part's running supervisor, if one runs for this
+/// folder.
+pub(crate) fn running_part(root: &Path, part: Part) -> Option<u32> {
+    let text = fs::read_to_string(run_file(root, part, "supervisor.json")).ok()?;
     let lock: Lock = serde_json::from_str(&text).ok()?;
     let path = PLATFORM.process_path(lock.pid).ok()??;
     let ours = std::env::current_exe().ok()?;
@@ -261,42 +279,79 @@ pub(crate) fn running(root: &Path) -> Option<u32> {
     (name(&path) == name(&ours)).then_some(lock.pid)
 }
 
-fn start(root: &Path) -> Result<(), String> {
-    if let Some(pid) = running(root) {
+/// The web server's supervisor, if it runs.
+pub(crate) fn running(root: &Path) -> Option<u32> {
+    running_part(root, Part::Web)
+}
+
+/// What messages call a part.
+fn title(part: Part) -> String {
+    match part {
+        Part::Web => "The stack".to_owned(),
+        Part::Ai => haskone_core::catalog::ai_router_name(),
+    }
+}
+
+/// How to type a command for a part, such as `haskone-dev stop ai`.
+fn typed(command: &str, part: Part) -> String {
+    let argument = part.argument().map(|a| format!(" {a}")).unwrap_or_default();
+    format!("{CLI} {command}{argument}")
+}
+
+/// Whether the web server was started by an earlier version, which ran the
+/// AI servers with it.
+fn ai_with_web(root: &Path) -> bool {
+    running(root).is_some()
+        && statuses(root, Part::Web)
+            .iter()
+            .any(|line| Part::of(&line.name) == Part::Ai)
+}
+
+fn start(root: &Path, part: Part) -> Result<(), String> {
+    if let Some(pid) = running_part(root, part) {
         return Err(format!(
-            "The stack in {} is already running (PID {pid}).",
+            "{} in {} is already running (PID {pid}).",
+            title(part),
             root.display()
         ));
     }
+    if part == Part::Ai && ai_with_web(root) {
+        return Err(format!(
+            "{} still runs with the web server, which an earlier version started: run `{CLI} stop` and `{CLI} start` once.",
+            title(part)
+        ));
+    }
+    for left in ["stop.request", "supervisor.json"] {
+        let _ = fs::remove_file(run_file(root, part, left));
+    }
     let stack = load(root)?;
-    let _ = fs::remove_file(run_file(root, "stop.request"));
-    println!("Preparing the stack in {}", root.display());
-    let programs = match stack.prepare(PLATFORM.as_ref()) {
+    println!("Preparing {} in {}", title(part), root.display());
+    let programs = match stack.prepare(PLATFORM.as_ref(), part) {
         Ok(programs) => programs,
         Err(problems) => {
             diagnose::print_problems(&problems);
-            return Err(concat!(
-                "Fix these and run `",
-                haskone_brand::cli!(),
-                " start` again."
-            )
-            .into());
+            return Err(format!(
+                "Fix these and run `{}` again.",
+                typed("start", part)
+            ));
         }
     };
     if programs.is_empty() {
-        return Err(concat!(
-            "Every server is disabled in ",
-            haskone_brand::config_file!(),
-            "."
-        )
-        .into());
+        return Err(match part {
+            Part::Web => format!("Every server is disabled in {CONFIG_FILE}."),
+            Part::Ai => format!(
+                "{} is not installed (run `{CLI} install {}`), or it is off in {CONFIG_FILE}.",
+                title(part),
+                haskone_core::freellmapi::ID
+            ),
+        });
     }
     let lock = serde_json::to_string(&Lock {
         pid: std::process::id(),
     })
     .unwrap_or_default();
-    fs::write(run_file(root, "supervisor.json"), lock)
-        .map_err(|e| format!("cannot write run/supervisor.json: {e}"))?;
+    fs::write(run_file(root, part, "supervisor.json"), lock)
+        .map_err(|e| format!("cannot write the run state: {e}"))?;
 
     let interrupted = Arc::new(AtomicBool::new(false));
     {
@@ -304,84 +359,56 @@ fn start(root: &Path) -> Result<(), String> {
         if let Err(e) =
             PLATFORM.on_interrupt(Box::new(move || interrupted.store(true, Ordering::SeqCst)))
         {
-            println!("Note: {e}; use `{CLI} stop` to stop the stack.");
+            println!("Note: {e}; use `{}` to stop.", typed("stop", part));
         }
     }
     let mut failures = Failures::new(&programs);
     let (tx, rx) = mpsc::channel();
-    // The AI servers have a supervisor of their own, so that a pause
-    // (`haskone_core::ai_pause`) stops them and leaves the web servers be.
-    let (ai_programs, programs): (Vec<_>, Vec<_>) = programs
-        .into_iter()
-        .partition(|p| haskone_core::ai_pause::covers(&p.name));
-    let data = stack.path("data");
-    let paused = || haskone_core::ai_pause::read(&data).is_some();
-    let supervise = |programs: Vec<_>, tx: &mpsc::Sender<Event>| {
-        Supervisor::start(programs, Policy::default(), PLATFORM.clone(), tx.clone())
+    let supervise = || {
+        Supervisor::start(
+            programs.clone(),
+            Policy::default(),
+            PLATFORM.clone(),
+            tx.clone(),
+        )
     };
-    let mut count = programs.len();
-    let supervisor = supervise(programs, &tx);
-    let mut ai = None;
-    if !ai_programs.is_empty() {
-        if paused() {
-            println!("The AI servers are paused.");
-        } else {
-            count += ai_programs.len();
-            ai = Some(supervise(ai_programs.clone(), &tx));
-        }
-    }
+    // A pause (`haskone_core::ai_pause`) stops the AI servers and keeps
+    // their supervisor's process, which starts them again.
+    let data = stack.path("data");
+    let paused = || part == Part::Ai && haskone_core::ai_pause::read(&data).is_some();
+    let mut supervisor = if paused() {
+        println!("{} is paused.", title(part));
+        None
+    } else {
+        Some(supervise())
+    };
     let mut ready = 0usize;
     let mut announced = false;
     let mut all_failed = false;
     let mut last_status = Instant::now();
-    let mut live = live::Live::new(root, &stack.path("etc").join("landing"));
+    let mut live =
+        (part == Part::Web).then(|| live::Live::new(root, &stack.path("etc").join("landing")));
+    let mut ai = (part == Part::Ai).then(|| ai::Servers::new(root, &stack));
     // A project folder added or removed while the stack runs: the landing
     // page is written again, and an open one reloads (`projects` in its
     // status). The web server already serves a new folder by its name.
     let mut projects = stack.project_names();
-    // The router and the local runner (llama.cpp), once both are ready: the
-    // runner is linked behind the router, on a thread of its
-    // own (a few local HTTP requests).
-    let mut ready_names: Vec<String> = Vec::new();
-    let mut engine_link = stack.freellmapi_port().zip(stack.llamacpp_port());
-    let mut share: Option<haskone_core::share::gateway::Gateway> = None;
+    write_status(root, part, supervisor.as_ref());
     loop {
         match rx.recv_timeout(Duration::from_millis(200)) {
             Ok(event) => {
                 if let Event::Ready { name } = &event {
                     ready += 1;
-                    ready_names.push(name.clone());
-                    let up = |program: &str| ready_names.iter().any(|n| n == program);
-                    let router_up = up(haskone_core::freellmapi::PROGRAM);
-                    // The sharing gateway, once the router answers: on
-                    // 127.0.0.1 for the dashboard's Routing page, and on the
-                    // network while the owner has sharing on.
-                    if router_up
-                        && share.is_none()
-                        && let Some(router) = stack.freellmapi_port()
-                    {
-                        share = start_share(&stack, router);
-                    }
-                    if router_up
-                        && up(haskone_core::llamacpp::PROGRAM)
-                        && let Some((router, port)) = engine_link.take()
-                    {
-                        let data = stack.path("data");
-                        std::thread::spawn(move || {
-                            match haskone_core::ai_link::link_engine(&data, router, port) {
-                                Ok(true) => println!("llama.cpp is linked behind the AI router."),
-                                Ok(false) => {}
-                                Err(e) => println!("Note: could not link llama.cpp: {e}"),
-                            }
-                        });
+                    if let Some(ai) = &mut ai {
+                        ai.ready(name);
                     }
                 }
                 print_event(&event);
                 failures.see(&event, &stack);
-                write_status(root, &statuses_of(&supervisor, ai.as_ref()));
-                if !announced && ready >= count {
+                write_status(root, part, supervisor.as_ref());
+                if !announced && ready >= programs.len() {
                     announced = true;
-                    announce(&stack);
+                    announce(&stack, part);
                 }
             }
             Err(RecvTimeoutError::Timeout) => {}
@@ -389,57 +416,64 @@ fn start(root: &Path) -> Result<(), String> {
         }
         if last_status.elapsed() > Duration::from_secs(2) {
             last_status = Instant::now();
-            let statuses = statuses_of(&supervisor, ai.as_ref());
-            write_status(root, &statuses);
-            let now = stack.project_names();
-            if now != projects {
-                projects = now;
-                stack.refresh_landing();
-                if let Some(share) = &share {
-                    share.set_builds(stack.shareable());
+            write_status(root, part, supervisor.as_ref());
+            if let Some(live) = &mut live {
+                let now = stack.project_names();
+                if now != projects {
+                    projects = now;
+                    stack.refresh_landing();
                 }
+                let statuses = supervisor
+                    .as_ref()
+                    .map(Supervisor::statuses)
+                    .unwrap_or_default();
+                live.write(&statuses, &projects);
             }
-            live.write(&statuses, &projects);
+            if let Some(ai) = &mut ai {
+                ai.look();
+            }
         }
-        if interrupted.load(Ordering::SeqCst) || run_file(root, "stop.request").exists() {
+        if interrupted.load(Ordering::SeqCst) || run_file(root, part, "stop.request").exists() {
             break;
         }
-        if !ai_programs.is_empty() && ai.is_some() == paused() {
-            if let Some(ai) = ai.take() {
-                println!("Pausing the AI servers.");
-                ai.stop();
+        if supervisor.is_some() == paused() {
+            if let Some(running) = supervisor.take() {
+                println!("Pausing {}.", title(part));
+                running.stop();
             } else {
-                println!("Resuming the AI servers.");
-                // Linked behind the router again once they are ready.
-                ready_names.retain(|name| !haskone_core::ai_pause::covers(name));
-                engine_link = stack.freellmapi_port().zip(stack.llamacpp_port());
-                ai = Some(supervise(ai_programs.clone(), &tx));
+                println!("Resuming {}.", title(part));
+                if let Some(ai) = &mut ai {
+                    ai.again();
+                }
+                supervisor = Some(supervise());
             }
-            write_status(root, &statuses_of(&supervisor, ai.as_ref()));
+            write_status(root, part, supervisor.as_ref());
         }
-        // With only AI servers in the stack, a pause is not its end.
-        let ai_over = match &ai {
-            Some(ai) => ai.finished(),
-            None => ai_programs.is_empty() || !supervisor.statuses().is_empty(),
-        };
-        if supervisor.finished() && ai_over {
+        // Paused is not over.
+        if supervisor.as_ref().is_some_and(Supervisor::finished) {
             all_failed = true;
             break;
         }
     }
-    println!("Stopping the stack...");
-    if let Some(ai) = ai {
-        ai.stop();
+    println!("Stopping...");
+    // The sharing gateway first: its router is about to go.
+    drop(ai);
+    if let Some(supervisor) = supervisor {
+        supervisor.stop();
     }
-    supervisor.stop();
     for event in rx.try_iter() {
         print_event(&event);
         failures.see(&event, &stack);
     }
-    let _ = fs::remove_file(run_file(root, "stop.request"));
-    let _ = fs::remove_file(run_file(root, "supervisor.json"));
-    let _ = fs::remove_file(run_file(root, "status.json"));
-    live.clear();
+    for file in ["stop.request", "supervisor.json", "status.json"] {
+        let _ = fs::remove_file(run_file(root, part, file));
+    }
+    if !all_failed {
+        let _ = fs::remove_file(run_file(root, part, "start.pid"));
+    }
+    if let Some(live) = live {
+        live.clear();
+    }
     println!("Stopped.");
     if all_failed {
         return Err(format!(
@@ -448,16 +482,6 @@ fn start(root: &Path) -> Result<(), String> {
         ));
     }
     Ok(())
-}
-
-/// The web servers' states, then the AI servers' while they are not paused.
-fn statuses_of(
-    supervisor: &Supervisor,
-    ai: Option<&Supervisor>,
-) -> Vec<haskone_core::supervisor::Status> {
-    let mut statuses = supervisor.statuses();
-    statuses.extend(ai.map(Supervisor::statuses).unwrap_or_default());
-    statuses
 }
 
 /// Turns a server the supervisor gave up on into a finding: its program,
@@ -505,34 +529,14 @@ impl Failures {
     }
 }
 
-/// Starts the sharing gateway (`haskone_core::share::gateway`); none, with
-/// a note, when its port is taken.
-fn start_share(stack: &Stack, router: u16) -> Option<haskone_core::share::gateway::Gateway> {
-    let now = time::OffsetDateTime::now_utc();
-    let offset = time::UtcOffset::local_offset_at(now).map_or(0, time::UtcOffset::whole_seconds);
-    let config = haskone_core::share::gateway::Config {
-        data: stack.path("data"),
-        router,
-        program: std::env::current_exe().unwrap_or_default(),
-        offset: i64::from(offset),
-        web: stack.shared_web(),
-    };
-    match haskone_core::share::gateway::start(config) {
-        Ok(gateway) => {
-            gateway.set_builds(stack.shareable());
-            if gateway.sharing() {
-                println!("haskone AI is shared on the network.");
-            }
-            Some(gateway)
+fn announce(stack: &Stack, part: Part) {
+    if part == Part::Ai {
+        if let Some(port) = stack.freellmapi_port() {
+            println!("Ready: {} answers at http://127.0.0.1:{port}/", title(part));
         }
-        Err(e) => {
-            println!("Note: AI sharing is not available: {e}");
-            None
-        }
+        println!("Press Ctrl+C to stop.");
+        return;
     }
-}
-
-fn announce(stack: &Stack) {
     let config = &stack.config;
     let web = if config.apache.enabled {
         Some(config.apache.port)
@@ -587,9 +591,12 @@ fn print_event(event: &Event) {
     println!("[{time}] {line}");
 }
 
-fn write_status(root: &Path, statuses: &[Status]) {
-    if let Ok(text) = serde_json::to_string_pretty(statuses) {
-        let path = run_file(root, "status.json");
+/// Each server's state, for the app and the other commands; none while the
+/// AI servers are paused.
+fn write_status(root: &Path, part: Part, supervisor: Option<&Supervisor>) {
+    let statuses: Vec<Status> = supervisor.map(Supervisor::statuses).unwrap_or_default();
+    if let Ok(text) = serde_json::to_string_pretty(&statuses) {
+        let path = run_file(root, part, "status.json");
         let temporary = path.with_extension("json.tmp");
         if fs::write(&temporary, text).is_ok() {
             let _ = fs::rename(temporary, path);
@@ -597,17 +604,17 @@ fn write_status(root: &Path, statuses: &[Status]) {
     }
 }
 
-fn stop(root: &Path) -> Result<(), String> {
-    let Some(pid) = running(root) else {
-        println!("The stack in {} is not running.", root.display());
+fn stop(root: &Path, part: Part) -> Result<(), String> {
+    let Some(pid) = running_part(root, part) else {
+        println!("{} in {} is not running.", title(part), root.display());
         return Ok(());
     };
-    fs::write(run_file(root, "stop.request"), "")
+    fs::write(run_file(root, part, "stop.request"), "")
         .map_err(|e| format!("cannot write the stop request: {e}"))?;
-    print!("Stopping the stack (PID {pid})");
+    print!("Stopping (PID {pid})");
     let deadline = Instant::now() + Duration::from_secs(60);
     while Instant::now() < deadline {
-        if running(root).is_none() {
+        if running_part(root, part).is_none() {
             println!("\nStopped.");
             return Ok(());
         }
@@ -615,7 +622,7 @@ fn stop(root: &Path) -> Result<(), String> {
         let _ = std::io::Write::flush(&mut std::io::stdout());
         std::thread::sleep(Duration::from_millis(500));
     }
-    Err("\nThe stack did not stop within a minute.".into())
+    Err(format!("\n{} did not stop within a minute.", title(part)))
 }
 
 #[derive(Deserialize)]
@@ -631,11 +638,18 @@ struct StatusLine {
     last_exit: Option<i32>,
 }
 
+/// The servers of a part as its supervisor last wrote them.
+fn statuses(root: &Path, part: Part) -> Vec<StatusLine> {
+    fs::read_to_string(run_file(root, part, "status.json"))
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default()
+}
+
 /// How far a running stack has come: whether every server is running, and
 /// the names of those that failed. None until the first status is written.
 pub(crate) fn readiness(root: &Path) -> Option<(bool, Vec<String>)> {
-    let text = fs::read_to_string(run_file(root, "status.json")).ok()?;
-    let lines: Vec<StatusLine> = serde_json::from_str(&text).ok()?;
+    let lines = statuses(root, Part::Web);
     if lines.is_empty() {
         return None;
     }
@@ -648,11 +662,9 @@ pub(crate) fn readiness(root: &Path) -> Option<(bool, Vec<String>)> {
     Some((all, failed))
 }
 
-/// The servers of a running stack that failed, with their last exit code.
-pub(crate) fn failed(root: &Path) -> Vec<(String, Option<i32>)> {
-    let text = fs::read_to_string(run_file(root, "status.json")).unwrap_or_default();
-    let lines: Vec<StatusLine> = serde_json::from_str(&text).unwrap_or_default();
-    lines
+/// The servers of a running part that failed, with their last exit code.
+pub(crate) fn failed(root: &Path, part: Part) -> Vec<(String, Option<i32>)> {
+    statuses(root, part)
         .into_iter()
         .filter(|l| l.state == "failed")
         .map(|l| (l.name, l.last_exit))
@@ -660,27 +672,34 @@ pub(crate) fn failed(root: &Path) -> Vec<(String, Option<i32>)> {
 }
 
 fn status(root: &Path) -> Result<(), String> {
-    let Some(pid) = running(root) else {
-        println!("The stack in {} is not running.", root.display());
-        return Ok(());
-    };
-    println!("Running (supervisor PID {pid}) in {}", root.display());
-    let text = fs::read_to_string(run_file(root, "status.json")).unwrap_or_default();
-    let lines: Vec<StatusLine> = serde_json::from_str(&text).unwrap_or_default();
-    for line in lines {
-        let pid = line.pid.map_or(String::new(), |p| format!("PID {p}"));
-        let port = line.port.map_or(String::new(), |p| format!("port {p}"));
-        let restarts = if line.restarts > 0 {
-            format!("{} restarts", line.restarts)
-        } else {
-            String::new()
+    for part in Part::ALL {
+        let Some(pid) = running_part(root, part) else {
+            println!("{} in {} is not running.", title(part), root.display());
+            continue;
         };
         println!(
-            "  {:<22} {:<11} {:<10} {:<10} {restarts}",
-            line.name, line.state, pid, port
+            "{} is running (supervisor PID {pid}) in {}",
+            title(part),
+            root.display()
         );
-        if let Some(reason) = line.reason {
-            println!("                         {reason}");
+        if part == Part::Ai && haskone_core::ai_pause::read(&root.join("data")).is_some() {
+            println!("  paused");
+        }
+        for line in statuses(root, part) {
+            let pid = line.pid.map_or(String::new(), |p| format!("PID {p}"));
+            let port = line.port.map_or(String::new(), |p| format!("port {p}"));
+            let restarts = if line.restarts > 0 {
+                format!("{} restarts", line.restarts)
+            } else {
+                String::new()
+            };
+            println!(
+                "  {:<22} {:<11} {:<10} {:<10} {restarts}",
+                line.name, line.state, pid, port
+            );
+            if let Some(reason) = line.reason {
+                println!("                         {reason}");
+            }
         }
     }
     Ok(())
@@ -712,24 +731,6 @@ fn logs(root: &Path, name: Option<&str>) -> Result<(), String> {
     let lines: Vec<&str> = text.lines().collect();
     for line in &lines[lines.len().saturating_sub(40)..] {
         println!("{line}");
-    }
-    Ok(())
-}
-
-/// `ai-link`: llama.cpp behind the router, both of which must be running.
-fn ai_link(stack: &Stack) -> Result<(), String> {
-    let router = stack
-        .freellmapi_port()
-        .ok_or("The AI router is not installed or is off in the settings file.")?;
-    let name = haskone_core::catalog::ai_router_name();
-    let data = stack.path("data");
-    let port = stack
-        .llamacpp_port()
-        .ok_or("Nothing to link: install llama.cpp from the catalog.")?;
-    if haskone_core::ai_link::link_engine(&data, router, port)? {
-        println!("llama.cpp is linked: {name} serves its models by their names.");
-    } else {
-        println!("llama.cpp has no models yet; download one first.");
     }
     Ok(())
 }

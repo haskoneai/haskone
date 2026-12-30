@@ -1,9 +1,11 @@
-//! Intelligence in the settings: the switch of System insights, whose details
+//! Intelligence in the settings: starting the AI servers with the app, the
+//! switch of System insights, whose details
 //! and client setup are a tab of the Intelligence page, and the pause of all
 //! AI.
 use super::super::section_rail::SectionCard;
 use super::*;
 use crate::frontend::layout::anchor_probe;
+use haskone_core::part::Part;
 
 impl Desktop {
     pub(super) fn ai_cards(
@@ -46,6 +48,9 @@ impl Desktop {
             ),
             [title, brief, label("settings.ai.title"), "MCP".to_owned()],
         ));
+        let missing = self.held.dev_stack.get().is_some_and(|v| !v.has_ai());
+        let (autostart, terms) = self.stack_autostart_card(Part::Ai, missing, window, cx);
+        cards.push(SectionCard::new(autostart, terms));
         // Nothing to pause without a local server.
         let view = self.held.dev_stack.get().cloned();
         let pause = self.ai_actions(view.as_ref(), cx);

@@ -60,14 +60,13 @@ fn router_of(view: &DevStackView) -> Router<'_> {
         }
     };
     let waits = gateway.is_none() && !view.ai_paused && installed && enabled;
-    let note = if waits && !view.running {
-        Some(label("stack.ai.withServer"))
-    } else if waits && server.is_none() {
-        // A running stack without it was started before the install.
-        Some(label("stack.ai.restartToRun"))
-    } else {
-        None
-    };
+    // Running servers without it were started before the install.
+    let note = (waits && view.ai_running && server.is_none()).then(|| {
+        tr!(
+            "stack.ai.restartRouter",
+            router = haskone_core::catalog::ai_router_name()
+        )
+    });
     Router {
         gateway,
         state,
@@ -199,9 +198,7 @@ impl Desktop {
     fn ai_hask_open(&self, tone: Tone, cx: &mut Context<Self>) -> AnyElement {
         self.btn_small("ai-hask-open", label("stack.open"), Some("ChatIcon"), tone)
             .on_click(cx.listener(|this, _, window, cx| {
-                this.desk_open("ai", "chat", cx);
-                this.poll_ai_router(window, cx);
-                cx.notify();
+                this.chat_open(window, cx);
             }))
             .into_any_element()
     }
@@ -494,12 +491,14 @@ mod tests {
             }],
             ..DevStackView::default()
         };
-        // Installed, and the server is stopped: it starts with it.
+        // Installed and stopped: Start is all it needs.
         let router = router_of(&view);
-        assert!(router.installed && router.note.is_some());
+        assert!(router.installed && router.note.is_none());
         assert_eq!(router.tone, "off");
+        // Installed after llama.cpp was started alone.
+        view.ai_running = true;
+        assert!(router_of(&view).note.is_some());
         // It failed: the reason shows, and no hint to restart.
-        view.running = true;
         view.servers = vec![DevServer {
             name: "ai".into(),
             state: "failed".into(),

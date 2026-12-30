@@ -168,8 +168,7 @@ impl Desktop {
                 Tone::Plain,
             )
             .on_click(cx.listener(|this, _, window, cx| {
-                this.desk_open("ai", "chat", cx);
-                this.act(FrontendAction::Page(Page::Ai), window, cx);
+                this.chat_open(window, cx);
             }));
         div()
             .flex()

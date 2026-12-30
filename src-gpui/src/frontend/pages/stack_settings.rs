@@ -11,9 +11,15 @@ use crate::app_command::{AppCommand, RequestMeta};
 use crate::commands::DevStackView;
 use crate::dev_page::DevSettings;
 use crate::frontend::widgets::{ButtonExt, Tone};
+use haskone_core::part::Part;
 
-/// The preference: start the server when the app opens.
-const AUTOSTART: &str = "stackAutostart";
+/// The preference that starts a part when the app opens.
+fn autostart_key(part: Part) -> &'static str {
+    match part {
+        Part::Web => "stackAutostart",
+        Part::Ai => "aiAutostart",
+    }
+}
 
 const HTTP: &[u16] = &[80, 8080, 8000, 8888];
 /// 0: HTTPS off.
@@ -34,26 +40,36 @@ fn port_choices(usual: &[u16], current: u16) -> (Vec<u16>, usize) {
     (choices, at)
 }
 
-/// Where starting the server with the app stands: asked once per launch.
+/// Where starting the servers with the app stands: asked once per launch.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(in crate::frontend) enum StackAutostart {
     /// Nothing asked yet.
     #[default]
     Waiting,
-    /// The server's state was asked for; the answer decides.
+    /// The servers' state was asked for; the answer decides.
     Asked,
     Done,
 }
 
-/// Whether the answer `view` calls for a start: set up, with the command
-/// line, and neither running nor on its way.
-fn wants_start(view: &DevStackView) -> bool {
-    view.cli_found && view.set_up && !view.running && !view.starting && !view.stopping
+/// Whether the answer `view` calls for a start of the part: set up, with
+/// the command line, and neither running nor on its way.
+fn wants_start(view: &DevStackView, part: Part) -> bool {
+    view.cli_found
+        && view.set_up
+        && match part {
+            Part::Web => !view.running && !view.starting && !view.stopping,
+            Part::Ai => view.has_ai() && !view.ai_running && !view.ai_starting && !view.ai_stopping,
+        }
 }
 
 impl Desktop {
-    /// With each sample, once per launch: when the preference is on, asks
-    /// for the server's state, then starts it unless it runs.
+    /// Whether the part starts when the app opens.
+    fn autostarts(&self, part: Part) -> bool {
+        self.prefs.get::<bool>(autostart_key(part), false)
+    }
+
+    /// With each sample, once per launch: when a preference is on, asks
+    /// for the servers' state, then starts the part unless it runs.
     pub(in crate::frontend) fn stack_autostart(
         &mut self,
         window: &mut Window,
@@ -62,7 +78,7 @@ impl Desktop {
         match self.nav.stack_autostart {
             StackAutostart::Done => {}
             StackAutostart::Waiting => {
-                if !self.prefs.get::<bool>(AUTOSTART, false) {
+                if !Part::ALL.into_iter().any(|part| self.autostarts(part)) {
                     self.nav.stack_autostart = StackAutostart::Done;
                     return;
                 }
@@ -79,17 +95,20 @@ impl Desktop {
                 let Some(view) = self.held.dev_stack.get() else {
                     return;
                 };
-                let start = wants_start(view);
+                let due: Vec<Part> = Part::ALL
+                    .into_iter()
+                    .filter(|part| self.autostarts(*part) && wants_start(view, *part))
+                    .collect();
                 self.nav.stack_autostart = StackAutostart::Done;
-                if start {
-                    self.nav.stack_busy = true;
-                    self.request(
-                        AppCommand::DevStackStart,
-                        None,
-                        RequestMeta::default(),
-                        window,
-                        cx,
-                    );
+                for part in due {
+                    let command = match part {
+                        Part::Web => {
+                            self.nav.stack_busy = true;
+                            AppCommand::DevStackStart
+                        }
+                        Part::Ai => AppCommand::DevAiStart,
+                    };
+                    self.request(command, None, RequestMeta::default(), window, cx);
                 }
             }
         }
@@ -109,7 +128,7 @@ impl Desktop {
             cards.push(self.stack_root_card(view, cx));
             cards.push(self.stack_www_card(settings, cx));
         }
-        cards.push(self.stack_autostart_card(!view.cli_found, window, cx));
+        cards.push(self.stack_autostart_card(Part::Web, !view.cli_found, window, cx));
         let windows = self.setting_toggle(
             "stack-windows",
             "settings.startup.autostart.title",
@@ -133,31 +152,46 @@ impl Desktop {
         cards
     }
 
-    /// Starting the server with the app; the Settings page has it too.
+    /// Starting a part with the app; the Settings page has both.
     pub(super) fn stack_autostart_card(
         &self,
+        part: Part,
         missing: bool,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> (AnyElement, Vec<String>) {
-        let title = label("stack.settings.autostart.title");
+        let (id, title, desc) = match part {
+            Part::Web => (
+                "stack-autostart",
+                label("stack.settings.autostart.title"),
+                label("stack.settings.autostart.desc"),
+            ),
+            Part::Ai => {
+                let router = haskone_core::catalog::ai_router_name();
+                (
+                    "ai-autostart",
+                    tr!("stack.ai.autostart.title", router = router.clone()),
+                    tr!("stack.ai.autostart.desc", router = router),
+                )
+            }
+        };
         let switch = self.toggle(
-            "stack-autostart",
+            id,
             title.clone(),
-            self.prefs.get::<bool>(AUTOSTART, false),
+            self.autostarts(part),
             missing,
-            |this, on, _, cx| {
-                this.prefs.set(AUTOSTART, on);
+            move |this, on, _, cx| {
+                this.prefs.set(autostart_key(part), on);
                 cx.notify();
             },
             window,
             cx,
         );
         let card = self.setting(
-            "stack-autostart",
+            id,
             self.glyph("PlayIcon"),
             title.clone(),
-            Some(label("stack.settings.autostart.desc").into_any_element()),
+            Some(desc.into_any_element()),
             None,
             vec![switch],
         );
@@ -301,7 +335,7 @@ impl Desktop {
         view: &DevStackView,
         cx: &mut Context<Self>,
     ) -> (AnyElement, Vec<String>) {
-        let busy = view.running || view.starting;
+        let busy = view.running || view.starting || view.ai_running || view.ai_starting;
         let change = self
             .btn(
                 "stack-root-change",
@@ -381,6 +415,8 @@ impl Desktop {
 mod tests {
     use super::{DATABASE, HTTPS, port_choices, wants_start};
     use crate::commands::DevStackView;
+    use crate::dev_page::DevServer;
+    use haskone_core::part::Part;
 
     #[test]
     fn a_port_set_by_hand_shows_as_one_more_choice() {
@@ -398,11 +434,29 @@ mod tests {
             set_up: true,
             ..DevStackView::default()
         };
-        assert!(wants_start(&view));
+        assert!(wants_start(&view, Part::Web));
         view.running = true;
-        assert!(!wants_start(&view));
+        assert!(!wants_start(&view, Part::Web));
         view.running = false;
         view.set_up = false;
-        assert!(!wants_start(&view));
+        assert!(!wants_start(&view, Part::Web));
+    }
+
+    #[test]
+    fn the_ai_servers_start_whatever_the_web_server_does() {
+        let mut view = DevStackView {
+            cli_found: true,
+            set_up: true,
+            running: true,
+            ..DevStackView::default()
+        };
+        assert!(!wants_start(&view, Part::Ai), "none installed");
+        view.servers = vec![DevServer {
+            name: "ai".into(),
+            ..DevServer::default()
+        }];
+        assert!(wants_start(&view, Part::Ai));
+        view.ai_running = true;
+        assert!(!wants_start(&view, Part::Ai));
     }
 }

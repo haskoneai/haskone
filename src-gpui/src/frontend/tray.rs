@@ -31,6 +31,7 @@ use super::*;
 use crate::settings::TrayMenu;
 use crate::shell::{Anchor, WindowHandle};
 use crate::updater::UpdatePhase;
+use haskone_core::part::Part;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(in crate::frontend) enum Kind {
@@ -205,8 +206,8 @@ pub(in crate::frontend) struct Readings {
     detail: Option<detail::Detail>,
     /// The taskbar monitor being moved (`Kind::Adjust`).
     adjust: Option<crate::shell::TaskbarAdjusted>,
-    /// The local server's state, for its row in the panel (`stack`).
-    stack: Option<stack::StackState>,
+    /// The local servers' states, for their rows in the panel (`stack`).
+    stack: Vec<(Part, stack::StackState)>,
 }
 
 /// What the flyouts can ask of the desktop.
@@ -231,10 +232,10 @@ enum Ask {
     /// The processes of an application, by their key
     /// (`model::AppKeys`), to be ended once confirmed; and its name.
     End(String, String),
-    /// The Localhost page.
-    Localhost,
-    /// Start or stop the local server; the panel stays open to show it.
-    Stack(stack::StackToggle),
+    /// The page of a part of the local stack.
+    Servers(Part),
+    /// Start or stop the part; the panel stays open to show it.
+    Stack(Part, stack::StackToggle),
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -827,8 +828,11 @@ impl Flyout {
         }
         let host = self.host.clone();
         // A program's folder opens in Explorer, leaving the window as it is.
-        let shows = !matches!(ask, Ask::Pause | Ask::Quit | Ask::Locate(_) | Ask::Stack(_));
-        let closes = !matches!(ask, Ask::Pause | Ask::Quit | Ask::Stack(_));
+        let shows = !matches!(
+            ask,
+            Ask::Pause | Ask::Quit | Ask::Locate(_) | Ask::Stack(..)
+        );
+        let closes = !matches!(ask, Ask::Pause | Ask::Quit | Ask::Stack(..));
         if shows {
             crate::shell::show_main(&host);
         }
@@ -861,8 +865,14 @@ impl Flyout {
                         cx,
                     ),
                     Ask::End(key, name) => desktop.end_application(&key, name, window, cx),
-                    Ask::Localhost => desktop.act(FrontendAction::Page(Page::Stack), window, cx),
-                    Ask::Stack(toggle) => desktop.tray_stack_toggle(toggle, window, cx),
+                    Ask::Servers(part) => {
+                        let page = match part {
+                            Part::Web => Page::Stack,
+                            Part::Ai => Page::Ai,
+                        };
+                        desktop.act(FrontendAction::Page(page), window, cx)
+                    }
+                    Ask::Stack(part, toggle) => desktop.tray_stack_toggle(part, toggle, window, cx),
                     Ask::Open | Ask::Update | Ask::Quit | Ask::Taskbar(_) => {}
                 });
             });
@@ -1396,7 +1406,11 @@ impl Flyout {
                     .child(label("common.resource.cpu")),
             )
             .child(div().flex().flex_col().pb(px(8.)).children(rows))
-            .children(r.stack.map(|state| self.stack_row(state, p, cx)))
+            .children(
+                r.stack
+                    .iter()
+                    .map(|(part, state)| self.stack_row(*part, *state, p, cx)),
+            )
             .child(
                 div()
                     .flex()
@@ -1749,7 +1763,7 @@ impl Desktop {
             cut: Vec::new(),
             detail: None,
             adjust: None,
-            stack: stack::stack_row(self.held.dev_stack.get()),
+            stack: stack::stack_rows(self.held.dev_stack.get()),
         }
     }
 
