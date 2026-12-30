@@ -170,8 +170,16 @@ fn brand_script() -> String {
         .replace("__AI__", &json(haskone_brand::AI_NAME))
         .replace("__LOGO__", &json(haskone_brand::LOGO_SVG))
         .replace("__SHARE_PORT__", &crate::ports::SHARE.to_string())
+        .replace("__GUIDE__", &json(&guide()))
         .replace("__FREE_THEN_PAID__", &list(crate::ai_costs::FREE_THEN_PAID))
         .replace("__PAID_ONLY__", &list(crate::ai_costs::PAID_ONLY))
+}
+
+/// The guide to this part of the product on its website, empty without one.
+fn guide() -> String {
+    haskone_brand::HOMEPAGE.map_or_else(String::new, |home| {
+        format!("{}/docs/guide/ai/", home.trim_end_matches('/'))
+    })
 }
 
 /// What the key for apps starts with: `sk-`, which the router's log hides
@@ -338,6 +346,7 @@ mod tests {
             "__NAME__",
             "__LOGO__",
             "__SHARE_PORT__",
+            "__GUIDE__",
             "__FREE_THEN_PAID__",
             "__PAID_ONLY__",
             "__LOGOS__",

@@ -21,10 +21,6 @@ main .uppercase{text-transform:none;letter-spacing:0}
    under it, as the app's tabs have. */
 main button.bg-foreground.text-background,main a.bg-foreground.text-background{background:var(--secondary);color:var(--foreground);
   border-color:var(--border);box-shadow:inset 0 -2px 0 var(--primary)}
-header nav a.text-foreground::after,header nav a.after\:bg-foreground::after{background:var(--primary);height:3px;border-radius:2px;
-  inset-inline:calc(50% - 9px)}
-:root{--primary:#0067c0;--primary-foreground:#fff;--ring:#0067c0;--sidebar-primary:#0067c0;--sidebar-primary-foreground:#fff}
-.dark{--primary:#4cc2ff;--primary-foreground:#0b1b26;--ring:#4cc2ff;--sidebar-primary:#4cc2ff;--sidebar-primary-foreground:#0b1b26}
 .yk-logo{display:inline-flex;width:18px;height:18px;flex:none}
 .yk-logo svg{width:100%;height:100%}
 .yk-theme{display:inline-grid;place-items:center;width:32px;height:32px;margin:0 4px;border-radius:8px;
@@ -132,8 +128,6 @@ header nav a.text-foreground::after,header nav a.after\:bg-foreground::after{bac
 .yk-tabs a{font-size:.8125rem;padding:.35rem .8rem;border-radius:6px;color:var(--muted-foreground);transition:background .15s ease,color .15s ease}
 .yk-tabs a:hover{color:var(--foreground);background:var(--accent)}
 .yk-tabs a[aria-current]{background:var(--secondary);color:var(--foreground);font-weight:600;box-shadow:inset 0 -2px 0 var(--primary)}
-header nav a.yk-here{color:var(--foreground)}
-header nav a.yk-here::after{content:"";position:absolute;bottom:-1px;height:3px;border-radius:2px;background:var(--primary);inset-inline:calc(50% - 9px)}
 .yk-mark{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--yk-light)}
 .dark .yk-mark{color:var(--yk-dark)}
 .yk-mark[data-logo=none]{color:var(--muted-foreground)}
@@ -141,3 +135,68 @@ header nav a.yk-here::after{content:"";position:absolute;bottom:-1px;height:3px;
 .yk-mark svg:not([fill=none]){fill:currentColor}
 .yk-agent .yk-hask{width:44px;height:44px;margin:0}
 .yk-agent .yk-actions{margin-top:auto}
+/* The header: the product's menu in place of the dashboard's, whose own stays
+   hidden (brand.js `menu`). Over the chat it is as wide as the chat. */
+header.yk-own nav:not(.yk-nav),header.yk-own .ms-auto:not(.yk-right){display:none!important}
+.yk-quiet [role=menu]{visibility:hidden}
+header.yk-own{background:color-mix(in srgb,var(--background) 88%,transparent)}
+header.yk-own>div{height:52px;gap:20px}
+.yk-chat header.yk-own>div{max-width:none;padding-inline:16px}
+.yk-chat header.yk-own{background:var(--card)}
+.yk-nav{display:flex;align-items:center;gap:2px;height:100%}
+.yk-item{position:relative;display:flex;align-items:center;height:100%}
+.yk-top{position:relative;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 10px;border-radius:6px;font-size:.875rem;color:var(--muted-foreground);
+  transition:background .15s ease,color .15s ease}
+.yk-item:has(.yk-more) .yk-top{padding-right:26px}
+.yk-top:hover,.yk-item:hover>.yk-top,.yk-top[aria-current]{color:var(--foreground)}
+.yk-item:hover>.yk-top{background:var(--accent)}
+.yk-top[aria-current]{font-weight:600}
+.yk-top[aria-current]::after{content:"";position:absolute;bottom:-10px;left:10px;right:10px;height:3px;border-radius:2px;background:var(--primary)}
+.yk-item:has(.yk-more) .yk-top[aria-current]::after{right:26px}
+.yk-top .yk-hask{width:18px;height:18px;margin:0;filter:none}
+.yk-more{display:inline-grid;place-items:center;width:22px;height:28px;margin-left:-25px;z-index:1;border:0;border-radius:6px;background:none;color:var(--muted-foreground);cursor:pointer}
+.yk-more .yk-glyph{width:14px;height:14px;transition:transform .15s ease}
+.yk-more[aria-expanded=true] .yk-glyph{transform:rotate(180deg)}
+.yk-glyph{display:inline-flex;flex:none;width:16px;height:16px}
+.yk-glyph svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.yk-panel{position:absolute;top:calc(100% - 4px);left:0;z-index:60;width:300px;max-height:calc(100vh - 64px);overflow-y:auto;padding:6px;border:1px solid var(--border);border-radius:8px;
+  background:var(--popover);color:var(--popover-foreground);box-shadow:0 12px 32px rgb(0 0 0/.22);animation:yk-drop .14s ease-out}
+.yk-panel.wide{width:580px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.yk-panel.yk-end{left:auto;right:0;width:280px}
+@keyframes yk-drop{from{opacity:0;transform:translateY(-4px)}}
+.yk-row{font:inherit;display:flex;align-items:center;gap:11px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:none;color:inherit;text-align:left;cursor:pointer}
+.yk-row:hover{background:var(--accent)}
+.yk-row .yk-glyph{color:var(--muted-foreground)}
+.yk-row:hover .yk-glyph,.yk-row[aria-current] .yk-glyph{color:var(--primary)}
+.yk-row[aria-current]{background:color-mix(in srgb,var(--primary) 12%,transparent)}
+.yk-row-text{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.yk-row-text b{font-size:.875rem;font-weight:500}
+.yk-row-text small{font-size:.75rem;color:var(--muted-foreground)}
+.yk-group{padding:4px 0;border-top:1px solid var(--border)}
+.yk-group .yk-row{padding:6px 10px}
+.yk-panel>.yk-group:last-child{padding-bottom:0}
+.yk-about{display:flex;align-items:center;gap:11px;padding:6px 10px 10px}
+.yk-about .yk-hask{width:32px;height:32px;margin:0;filter:none}
+.yk-about b{font-weight:600}
+.yk-right{display:flex;align-items:center;gap:8px;height:100%;margin-left:auto}
+.yk-right .yk-theme{margin:0}
+.yk-search,.yk-status{font:inherit;display:inline-flex;align-items:center;height:32px;border:1px solid var(--border);border-radius:8px;background:var(--card);
+  color:var(--muted-foreground);font-size:.8125rem;cursor:pointer;transition:background .15s ease,color .15s ease}
+.yk-search{gap:8px;width:210px;padding:0 6px 0 10px}
+.yk-search span:nth-child(2){flex:1;text-align:left}
+.yk-search kbd{font:inherit;font-size:.6875rem;padding:1px 6px;border:1px solid var(--border);border-radius:4px;background:var(--background)}
+.yk-search:hover,.yk-status:hover{background:var(--accent);color:var(--foreground)}
+.yk-status{gap:7px;padding:0 11px;white-space:nowrap}
+.yk-status i{width:7px;height:7px;border-radius:50%;background:var(--muted-foreground);opacity:.6}
+.yk-status.on i{background:#1baf7a;opacity:1}
+.yk-icon{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--foreground);cursor:pointer}
+.yk-icon:hover,.yk-icon[aria-expanded=true]{background:var(--accent)}
+.yk-icon svg{stroke-width:2.2}
+.yk-chat header .yk-search,.yk-chat header .yk-status,.yk-chat header .yk-icon,.yk-chat header .yk-theme{background:var(--background)}
+.yk-top:focus-visible,.yk-more:focus-visible,.yk-row:focus-visible,.yk-search:focus-visible,.yk-status:focus-visible,.yk-icon:focus-visible{outline:2px solid var(--ring);outline-offset:-1px}
+.yk-panel .yk-phone{display:none}
+/* The search box offers the dashboard's paid page, which is gone. */
+#cmd-p-premium{display:none}
+@media (max-width:1000px){.yk-search{width:auto;padding:0 8px}.yk-search span:nth-child(2),.yk-search kbd{display:none}}
+@media (max-width:767px){.yk-nav,.yk-status{display:none}.yk-panel .yk-phone{display:block}}
+@media (prefers-reduced-motion:reduce){.yk-panel{animation:none}.yk-more .yk-glyph{transition:none}}

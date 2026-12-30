@@ -96,6 +96,8 @@ The [dashboard in the browser](#the-dashboard-in-the-browser) remains for what t
 - **hask** is the chat.
 - **Routing** is who uses your AI: **Your network** for [sharing](#sharing-on-your-network) and **Agents** for the assistants and coding tools on this PC, hask first.
 
+Point at a part to see its pages. On the right are search (`Ctrl` + `K`), whether you share haskone AI, the light and dark switch, and a menu that copies the address and key for your apps and opens the dashboard's settings.
+
 ## Sharing on Your Network
 
 haskone AI can serve other devices on your network: family members' laptops, staff at a small business, or guests in their rooms. Each person or device gets a **sharing key** of its own. A key can have a limit of requests and tokens a day and an end date, and you can turn it off at any time. Your own key never leaves this PC: haskone checks the sharing key, then asks haskone AI with your key in its place.

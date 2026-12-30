@@ -13,6 +13,8 @@
   var AI = __AI__;
   var LOGO = __LOGO__;
   var SHARE_PORT = __SHARE_PORT__;
+  // The product's own guide to this part, or nothing.
+  var GUIDE = __GUIDE__;
   // What the providers' models cost, as the app says (ai_router::Cost).
   var FREE_THEN_PAID = __FREE_THEN_PAID__;
   var PAID_ONLY = __PAID_ONLY__;
@@ -145,6 +147,9 @@
     [/\bfree-model gateway\b/g, "AI gateway"],
     [/\b[Tt]he Playground\b/g, AI],
     [/\bOpen Playground\b/g, "Open " + AI],
+    [/\s*New engines reach Premium first and Free 30 days later\./g, ""],
+    [/https:\/\/api\.freellmapi\.co\b/g, PRODUCT + "'s model list"],
+    [/ Switch models in the selector above\./g, " Choose another model under Settings."],
     [/^Fastest path: configure Claude Code from the live catalog\.$/, "Let " + PRODUCT + " write a tool's settings, or enter the address and key below yourself."],
     [/^Connect coding tools to one AI gateway with generated, backup-safe configuration\.$/, "The assistants and coding tools on this PC that use your models."],
   ];
@@ -199,40 +204,25 @@
     }
   }
 
-  // The header's last button that shows (its menu; narrow and wide layouts
-  // each have one, and the other is hidden).
-  function lastShown(header) {
-    var buttons = header ? header.querySelectorAll("button:not(.yk-theme)") : [];
-    for (var i = buttons.length - 1; i >= 0; i--) {
-      if (buttons[i].getClientRects().length) return buttons[i];
-    }
-    return null;
-  }
-
-  // The switch sits in the header before its menu button; a page without a
-  // header gets it in the corner.
+  // A page without the header (signing in) has the switch in the corner.
   function switcher() {
-    var existing = document.querySelector(".yk-theme");
-    if (existing && (existing.classList.contains("yk-corner") || existing.getClientRects().length)) return;
-    // Its spot was hidden when the layout changed: placed again.
-    if (existing) existing.remove();
+    var corner = document.querySelector(".yk-theme.yk-corner");
+    if (document.querySelector("header .yk-theme")) {
+      if (corner) corner.remove();
+      return;
+    }
+    if (corner) return;
     var button = document.createElement("button");
     button.type = "button";
-    button.className = "yk-theme";
+    button.className = "yk-theme yk-corner";
     button.innerHTML = ICONS;
     button.addEventListener("click", cycle);
-    var last = lastShown(document.querySelector("header"));
-    if (last && last.parentNode) {
-      last.parentNode.insertBefore(button, last);
-    } else {
-      button.classList.add("yk-corner");
-      document.body.appendChild(button);
-    }
+    document.body.appendChild(button);
     apply(choice());
   }
 
-  // FreeLLMAPI's paid service is not part of the product: its page and the
-  // links to it go, and the page itself leads home.
+  // FreeLLMAPI's paid service is not part of the product, nor are its website
+  // and repository: links to them go, and the service's page leads home.
   function premium() {
     if (/^\/premium\/?$/.test(shownPath())) {
       window.history.replaceState(null, "", "/");
@@ -241,7 +231,7 @@
     var links = document.querySelectorAll("a[href]");
     for (var i = 0; i < links.length; i++) {
       var href = links[i].getAttribute("href") || "";
-      if (/(^|\/)premium\/?$/.test(href) || /freellmapi\.co\b/.test(href)) {
+      if (/(^|\/)premium\/?$/.test(href) || /freellmapi(\.co\b|$|[/.#?])/i.test(href)) {
         var item = links[i].closest("li") || links[i];
         item.style.display = "none";
       }
@@ -284,17 +274,19 @@
     [8, 17, "#6d6bff", "#22c3dc"],
     [17, 20, "#7a5cff", "#ff7ab0"],
   ];
+  var faces = 0;
   function face() {
+    var paint = "yk-hask-" + (++faces);
     var hour = new Date().getHours();
     var top = "#3f3db0", foot = "#1b8fb5";
     for (var i = 0; i < TIMES.length; i++) {
       if (hour >= TIMES[i][0] && hour < TIMES[i][1]) { top = TIMES[i][2]; foot = TIMES[i][3]; }
     }
     return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'
-      + '<defs><linearGradient id="yk-hask" x1="0" y1="0" x2="1" y2="1">'
+      + '<defs><linearGradient id="' + paint + '" x1="0" y1="0" x2="1" y2="1">'
       + '<stop offset="0" stop-color="' + top + '"/><stop offset="1" stop-color="' + foot + '"/>'
       + '</linearGradient></defs><g class="yk-breath">'
-      + '<path d="M17 6H59A35 35 0 0 1 94 41V83A11 11 0 0 1 83 94H17A11 11 0 0 1 6 83V17A11 11 0 0 1 17 6Z" fill="url(#yk-hask)"/>'
+      + '<path d="M17 6H59A35 35 0 0 1 94 41V83A11 11 0 0 1 83 94H17A11 11 0 0 1 6 83V17A11 11 0 0 1 17 6Z" fill="url(#' + paint + ')"/>'
       + '<g class="yk-look"><g class="yk-eyes" fill="#fff">'
       + '<rect x="30" y="37" width="14" height="14" rx="7"/><rect x="56" y="37" width="14" height="14" rx="7"/>'
       + '</g><path d="M43 60Q50 64 57 60" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
@@ -380,7 +372,7 @@
   function loadShared() {
     return shareCall("GET", "").then(function (data) {
       sharedState = data; sharedError = "";
-    }, function (e) { sharedError = e.message; }).then(function () { drawShared(); drawHome(); });
+    }, function (e) { sharedError = e.message; }).then(function () { drawShared(); drawHome(); schedule(); });
   }
 
   function meterRow(label, used, most) {
@@ -597,8 +589,10 @@
     page.replaceChildren.apply(page, children);
   }
 
-  // The menu: Dashboard, Models, the assistant and Routing. Keys, which reach
-  // the models, are a tab of Models; Agents, which use them, one of Routing.
+  // The header's menu and its right side are the product's own; the
+  // dashboard's stay in the page, hidden, to open its search and settings
+  // from. Keys, which reach the models, belong to Models; Agents,
+  // which use them, to Routing.
   function pageLink(path, text, className) {
     var link = el("a", { href: path, text: text, class: className || "" });
     link.addEventListener("click", function (event) {
@@ -609,31 +603,283 @@
     return link;
   }
   function at(path) { return shownPath().replace(/\/$/, "").indexOf(path) === 0; }
-  function menu(header) {
-    var hask = header.querySelector('nav a[href="/playground"]');
-    if (!hask) return;
-    var link = header.querySelector("a.yk-shared-link");
-    if (!link) {
-      link = pageLink(ROUTING_PATH, "Routing");
-      hask.after(link);
-    }
-    var here = at(ROUTING_PATH) || at("/agents");
-    var look = "yk-shared-link relative text-sm px-1 py-4 transition-colors "
-      + (here ? "text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-foreground"
-        : "text-muted-foreground hover:text-foreground");
-    if (link.className !== look) link.className = look;
-    ["/keys", "/agents"].forEach(function (path) {
-      var own = header.querySelector('nav a[href="' + path + '"]');
-      if (own && own.style.display !== "none") own.style.display = "none";
-    });
-    var models = header.querySelector('nav a[href="/models"]');
-    if (models) models.classList.toggle("yk-here", at("/keys"));
+
+  // Drawn on a 16-pixel grid.
+  var GLYPHS = {
+    chart: "M2.5 13.5h11M4.5 11V7.5M8 11V3.5M11.5 11V6",
+    list: "M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01",
+    chat: "M2.5 4.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7l-3 3v-3a1.6 1.6 0 0 1-1.5-2z",
+    image: "M3.5 2.5h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM2.5 11l3-3 3 3 2-2 3 3M10.5 5.5h.01",
+    video: "M2.5 4.5h7.5v7H2.5zM10 7l3.5-2v6L10 9",
+    audio: "M3 6.5v3M5.5 4.5v7M8 2.5v11M10.5 5v6M13 6.5v3",
+    dots: "M4 4h.01M8 6h.01M12 3.5h.01M5 9.5h.01M11 9h.01M8 12.5h.01M13 12.5h.01M3 13h.01",
+    split: "M8 13.5V9M8 9L3.5 4.5M8 9l4.5-4.5M3.5 7.5v-3h3M9.5 4.5h3v3",
+    search: "M7 11.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM10.3 10.3l3.2 3.2",
+    merge: "M3 3.5c0 4 5 2 5 6v4M13 3.5c0 4-5 2-5 6M6 11.5l2 2 2-2",
+    key: "M5.5 13a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6zM7.5 8.3l5.5-5.5M10.8 5l2 2",
+    network: "M8 5.5v2.5M4 10.5V8h8v2.5M6.5 2.5h3v3h-3zM2.5 10.5h3v3h-3zM10.5 10.5h3v3h-3z",
+    bot: "M4 5.5h8a1.5 1.5 0 0 1 1.5 1.5v4.5A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5zM8 5.5v-3M6 9h.01M10 9h.01",
+    copy: "M6 5.5h6.5a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1zM2.5 10.5V3a1 1 0 0 1 1-1H10",
+    settings: "M2.5 4.5h6M12 4.5h1.5M2.5 11.5H4M7.5 11.5h6M10.2 6.2a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM5.8 13.2a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4z",
+    book: "M8 4C6.5 2.8 4.5 2.5 2.5 2.5v10c2 0 4 .3 5.5 1.5 1.5-1.2 3.5-1.5 5.5-1.5v-10C11.5 2.5 9.5 2.8 8 4zM8 4v10",
+    more: "M3.5 8h.01M8 8h.01M12.5 8h.01",
+    down: "M4.5 6.5L8 10l3.5-3.5",
+  };
+  function glyph(name) {
+    var span = el("span", { class: "yk-glyph", "aria-hidden": "true" });
+    span.innerHTML = '<svg viewBox="0 0 16 16"><path d="' + GLYPHS[name] + '"/></svg>';
+    return span;
   }
 
-  var ROUTING_TABS = [[ROUTING_PATH, "Your network"], ["/agents", "Agents"]];
-  var MODEL_TABS = [["/models/chat", "Chat models"], ["/models/image", "Image"], ["/models/video", "Video"],
-    ["/models/audio", "Audio"], ["/models/embeddings", "Embeddings"], ["/models/decision", "Decision"],
-    ["/models/search", "Search"], ["/models/fusion", "Fusion"], ["/keys", "Keys"]];
+  // Path, name, what it is for, picture.
+  var DASHBOARD_PAGES = [
+    [HOME_PATH, "Overview", "How your models, address and sharing stand", "chart"],
+    ["/logs", "Logs", "What the router did, line by line", "list"],
+  ];
+  var MODEL_PAGES = [
+    ["/models/chat", "Chat models", "Cloud and local, in answering order", "chat"],
+    ["/models/image", "Image", "Make pictures from words", "image"],
+    ["/models/video", "Video", "Make short clips", "video"],
+    ["/models/audio", "Audio", "Speech to text, and text to speech", "audio"],
+    ["/models/embeddings", "Embeddings", "Compare and find texts by meaning", "dots"],
+    ["/models/decision", "Decision", "Quick picks between choices", "split"],
+    ["/models/search", "Search", "Web search for your models", "search"],
+    ["/models/fusion", "Fusion", "Several models, one answer", "merge"],
+    ["/keys", "Keys", "Connect the providers you use", "key"],
+  ];
+  var ROUTING_PAGES = [
+    [ROUTING_PATH, "Your network", "Share your AI and apps with other devices", "network"],
+    ["/agents", "Agents", "Assistants and coding tools that use your models", "bot"],
+  ];
+  var MENU = [
+    { path: HOME_PATH, name: "Dashboard", pages: DASHBOARD_PAGES, also: ["/logs"] },
+    { path: "/models", name: "Models", pages: MODEL_PAGES, also: ["/keys"], wide: true },
+    { path: "/playground", name: AI, face: true },
+    { path: ROUTING_PATH, name: "Routing", pages: ROUTING_PAGES, also: ["/agents"] },
+  ];
+
+  var openPanel = null;
+  function closePanel(focus) {
+    var open = openPanel;
+    if (!open) return;
+    openPanel = null;
+    open.panel.hidden = true;
+    open.button.setAttribute("aria-expanded", "false");
+    if (focus) open.button.focus();
+  }
+  /** `button` shows and hides `panel`; both are in `box`, which also opens it when `hover`. */
+  function disclose(box, button, panel, hover, before) {
+    var me = { button: button, panel: panel };
+    var timer = 0, byHover = false;
+    panel.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    function show(hovered) {
+      if (openPanel === me) return;
+      closePanel();
+      if (before) before();
+      byHover = hovered;
+      openPanel = me;
+      panel.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+    }
+    button.addEventListener("click", function () {
+      clearTimeout(timer);
+      // A click on what pointing at it opened keeps it open.
+      if (openPanel === me && !byHover) closePanel();
+      else { show(false); byHover = false; }
+    });
+    if (hover) {
+      box.addEventListener("pointerenter", function (event) {
+        if (event.pointerType !== "mouse") return;
+        clearTimeout(timer);
+        timer = setTimeout(function () { show(true); }, 90);
+      });
+      box.addEventListener("pointerleave", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { if (openPanel === me && byHover) closePanel(); }, 200);
+      });
+    }
+    box.addEventListener("focusout", function (event) {
+      if (openPanel === me && event.relatedTarget && !box.contains(event.relatedTarget)) closePanel();
+    });
+    box.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && openPanel === me) {
+        event.stopPropagation();
+        closePanel(true);
+        return;
+      }
+      var step = event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
+      if (!step || (openPanel !== me && event.target !== button)) return;
+      event.preventDefault();
+      show(false);
+      var rows = [].filter.call(panel.querySelectorAll("a, button"), function (row) { return row.getClientRects().length; });
+      var now = rows.indexOf(document.activeElement);
+      rows[now < 0 ? (step > 0 ? 0 : rows.length - 1) : (now + step + rows.length) % rows.length].focus();
+    });
+  }
+  document.addEventListener("pointerdown", function (event) {
+    if (openPanel && !openPanel.panel.parentNode.contains(event.target)) closePanel();
+  }, true);
+
+  function pageRow(page, short) {
+    var link = pageLink(page[0], "", "yk-row");
+    link.append(glyph(page[3]), el("span", { class: "yk-row-text" }, [
+      el("b", { text: page[1] }), short ? null : el("small", { text: page[2] }),
+    ]));
+    link.addEventListener("click", function () { closePanel(); });
+    return link;
+  }
+  function actionRow(icon, text, run) {
+    return el("button", { type: "button", class: "yk-row", on: { click: run } }, [
+      glyph(icon), el("span", { class: "yk-row-text" }, [el("b", { text: text })]),
+    ]);
+  }
+  function copyRow(text, get) {
+    var row = actionRow("copy", text, function () {
+      var label = row.querySelector("b");
+      function say(what) {
+        label.textContent = what;
+        setTimeout(function () { label.textContent = text; }, 1500);
+      }
+      Promise.resolve(get()).then(function (value) {
+        if (!value) throw new Error();
+        return navigator.clipboard.writeText(value);
+      }).then(function () { say("Copied"); }, function () { say("Could not copy"); });
+    });
+    return row;
+  }
+
+  /** Opens the dashboard's own settings from its hidden menu. Its rows have no
+   *  names to go by, only places: Upgrade, Settings and Updates, a line, then
+   *  the account. That is left out of ours: this PC is signed in by itself,
+   *  and again right after signing out. */
+  function openSettings() {
+    closePanel();
+    var trigger = document.querySelector('header .ms-auto:not(.yk-right) [aria-haspopup="menu"]');
+    if (!trigger) return;
+    var root = document.documentElement;
+    root.classList.add("yk-quiet");
+    trigger.click();
+    var tries = 0;
+    (function find() {
+      var line = document.querySelector('[role="menu"] > [role="separator"]');
+      if (!line) {
+        if (++tries < 40) setTimeout(find, 25);
+        else root.classList.remove("yk-quiet");
+        return;
+      }
+      var rows = [].slice.call(line.parentElement.children);
+      var row = rows[rows.indexOf(line) - 2];
+      if (row) row.click();
+      setTimeout(function () { root.classList.remove("yk-quiet"); }, 300);
+    })();
+  }
+
+  function pagesMenu() {
+    var nav = el("nav", { class: "yk-nav", "aria-label": "Pages" });
+    MENU.forEach(function (item) {
+      var link = pageLink(item.path, "", "yk-top");
+      if (item.face) {
+        var mark = el("span", { class: "yk-hask", "aria-hidden": "true" });
+        mark.innerHTML = face();
+        link.append(mark);
+      }
+      link.append(el("span", { text: item.name }));
+      var box = el("div", { class: "yk-item" }, [link]);
+      box.dataset.path = item.path;
+      if (item.pages) {
+        var more = el("button", { type: "button", class: "yk-more", "aria-label": item.name + " pages" }, [glyph("down")]);
+        var panel = el("div", { class: "yk-panel" + (item.wide ? " wide" : "") }, item.pages.map(function (page) { return pageRow(page); }));
+        box.append(more, panel);
+        disclose(box, more, panel, true);
+        link.addEventListener("click", function () { closePanel(); });
+      }
+      nav.append(box);
+    });
+    return nav;
+  }
+
+  function rightSide() {
+    var search = el("button", { type: "button", class: "yk-search", "aria-label": "Search pages, models and actions" }, [
+      glyph("search"), el("span", { text: "Search" }), el("kbd", { text: /Mac/.test(navigator.platform) ? "⌘ K" : "Ctrl K" }),
+    ]);
+    search.addEventListener("click", function () {
+      closePanel();
+      var own = document.querySelector("header .ms-auto:not(.yk-right) button:not([aria-haspopup])");
+      if (own) own.click();
+    });
+    var sharing = pageLink(ROUTING_PATH, "", "yk-status");
+    sharing.append(el("i"), el("span"));
+    var theme = el("button", { type: "button", class: "yk-theme", on: { click: cycle } });
+    theme.innerHTML = ICONS;
+
+    var more = el("button", { type: "button", class: "yk-icon", "aria-label": "Menu", title: "Menu" }, [glyph("more")]);
+    var mark = el("span", { class: "yk-hask", "aria-hidden": "true" });
+    mark.innerHTML = face();
+    var phone = [DASHBOARD_PAGES[0], MODEL_PAGES[0], ["/playground", AI, "", "chat"], ROUTING_PAGES[0], MODEL_PAGES[8], ROUTING_PAGES[1], DASHBOARD_PAGES[1]];
+    var guide = GUIDE ? el("a", { class: "yk-row", href: GUIDE, target: "_blank", rel: "noopener" }, [
+      glyph("book"), el("span", { class: "yk-row-text" }, [el("b", { text: "Guide" })]),
+    ]) : null;
+    var panel = el("div", { class: "yk-panel yk-end" }, [
+      el("div", { class: "yk-about" }, [mark, el("span", { class: "yk-row-text" }, [
+        el("b", { text: NAME }), el("small", { text: "Runs on this PC, at " + window.location.host }),
+      ])]),
+      el("div", { class: "yk-group yk-phone" }, phone.map(function (page) { return pageRow(page, true); })),
+      el("div", { class: "yk-group" }, [
+        copyRow("Copy the address for apps", function () { return window.location.origin + "/v1"; }),
+        copyRow("Copy the key for apps", function () {
+          return api("/api/settings/api-key").then(function (told) { return told.apiKey; });
+        }),
+      ]),
+      el("div", { class: "yk-group" }, [actionRow("settings", "Settings", openSettings), guide]),
+    ]);
+    var box = el("div", { class: "yk-item" }, [more, panel]);
+    disclose(box, more, panel, false);
+    return el("div", { class: "yk-right" }, [search, sharing, theme, box]);
+  }
+
+  var askedSharing = 0;
+  function menu(header) {
+    var row = header.firstElementChild;
+    if (!row || !header.querySelector('nav a[href="/playground"]')) return;
+    if (!header.classList.contains("yk-own")) header.classList.add("yk-own");
+    if (!row.querySelector(".yk-nav")) {
+      row.append(pagesMenu(), rightSide());
+      apply(choice());
+    }
+    MENU.forEach(function (item) {
+      var box = row.querySelector('.yk-item[data-path="' + item.path + '"]');
+      var here = at(item.path) || (item.also || []).some(at);
+      var top = box.firstElementChild;
+      if (top.hasAttribute("aria-current") !== here) {
+        if (here) top.setAttribute("aria-current", "true"); else top.removeAttribute("aria-current");
+      }
+    });
+    var rows = row.querySelectorAll("a.yk-row[href^='/']");
+    for (var i = 0; i < rows.length; i++) {
+      var shown = at(rows[i].getAttribute("href"));
+      if (rows[i].hasAttribute("aria-current") === shown) continue;
+      if (shown) rows[i].setAttribute("aria-current", "page"); else rows[i].removeAttribute("aria-current");
+    }
+    // Whether anything is shared, asked again every minute at most.
+    if (Date.now() - askedSharing > 60000 && !document.hidden) {
+      askedSharing = Date.now();
+      loadShared();
+    }
+    var status = row.querySelector(".yk-status");
+    var on = !!(sharedState && sharedState.on);
+    var says = on ? "Shared" : "Not shared";
+    if (status.hidden !== !sharedState) status.hidden = !sharedState;
+    if (status.classList.contains("on") !== on) status.classList.toggle("on", on);
+    if (status.lastElementChild.textContent !== says) {
+      status.lastElementChild.textContent = says;
+      status.title = on ? "Other devices on your network can use this with a key. Open Routing" : "Only this PC can use this. Open Routing";
+    }
+  }
+
+  function tabsOf(pages) { return pages.map(function (page) { return [page[0], page[1]]; }); }
+  var ROUTING_TABS = tabsOf(ROUTING_PAGES);
+  var MODEL_TABS = tabsOf(MODEL_PAGES);
   function tabStrip(tabs) {
     return el("nav", { class: "yk-picks yk-tabs", "aria-label": "Pages" }, tabs.map(function (tab) {
       var link = pageLink(tab[0], tab[1]);
@@ -957,10 +1203,6 @@
     );
   }
   function home() {
-    var nav = document.querySelector('header nav a[href="' + HOME_PATH + '"]');
-    // First in the menu, like the app's Welcome.
-    var item = nav && (nav.parentElement.tagName === "NAV" ? nav : nav.parentElement);
-    if (item && item.style.order !== "-1") item.style.order = "-1";
     var top = document.querySelector(".yk-home");
     var figures = shownPath() === HOME_PATH && document.querySelector(".analytics-viz");
     if (!figures) {
@@ -982,6 +1224,7 @@
   function update() {
     queued = false;
     if (!document.body) return;
+    document.documentElement.classList.toggle("yk-chat", /^\/playground\/?$/.test(shownPath()));
     rename(document.body);
     logo();
     premium();
@@ -993,9 +1236,6 @@
     agents();
     modelPicks();
     marks();
-    // A header drawn later replaces the corner switch.
-    var corner = document.querySelector(".yk-theme.yk-corner");
-    if (corner && lastShown(document.querySelector("header"))) corner.remove();
     switcher();
   }
   function schedule() {
