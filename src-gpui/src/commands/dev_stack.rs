@@ -157,6 +157,7 @@ fn sites(stack: &Stack) -> Vec<DevSite> {
         return Vec::new();
     };
     let (sites, _) = stack.sites();
+    let shared = haskone_core::share::Store::load(&stack.path("data")).open_apps();
     sites
         .into_iter()
         .map(|site| {
@@ -182,6 +183,11 @@ fn sites(stack: &Stack) -> Vec<DevSite> {
                 .unwrap_or_default()
                 .to_owned();
             DevSite {
+                shared: shared
+                    .iter()
+                    .find(|(name, _)| *name == site.name)
+                    .map(|(_, address)| address.clone())
+                    .unwrap_or_default(),
                 changed: last_changed(&site.folder),
                 framework,
                 app_port,

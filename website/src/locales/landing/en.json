@@ -12,10 +12,10 @@
     "Hello"
   ],
   "headline": [
-    "A fast local server",
-    "with a system monitor and local AI"
+    "One home for",
+    "your AI, apps and code"
   ],
-  "lead": "Apache or Nginx, PHP and MariaDB or MySQL with one click. Every project gets its own .test address, and when something won't start, {product} tells you why. Free and open source.",
+  "lead": "One address for your cloud and local AI models. One local server for your projects. Share both with everyone on your network, each with a key of their own. Free and open source.",
   "primary": {
     "released": "Download for Windows",
     "soon": "Read the docs"

@@ -18,6 +18,8 @@
   "restarts": "Neustarts: {count}",
   "sites": "Projekte",
   "toolSites": "Werkzeuge",
+  "sharedSites": "Geteilte Apps",
+  "onNetwork": "In Ihrem Netzwerk",
   "noSites": "Noch keine Projekte. Jeder Ordner im Projektordner wird zu einem Projekt.",
   "open": "Öffnen",
   "folder": "Ordner",

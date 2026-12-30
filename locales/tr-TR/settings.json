@@ -590,7 +590,7 @@
     }
   },
   "about": {
-    "tagline": "Sistem izleyicisi ve yerel yapay zekâ yerleşik, hızlı bir yerel sunucu.",
+    "tagline": "Yapay zekânız, uygulamalarınız ve kodunuz için tek yer.",
     "admin": "Yönetici olarak çalışıyor.",
     "service": "Standart kullanıcı olarak çalışıyor. Ayrıcalıklı hizmet bağlı ve yönetici hakları gerektiren eylemleri yürütüyor.",
     "standard": "Standart kullanıcı olarak çalışıyor. Bazı sistem işlemlerine ait bilgiler ve eylemler sınırlı.",

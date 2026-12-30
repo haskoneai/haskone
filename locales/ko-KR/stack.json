@@ -18,6 +18,8 @@
   "restarts": "다시 시작 횟수: {count}",
   "sites": "프로젝트",
   "toolSites": "도구",
+  "sharedSites": "공유 앱",
+  "onNetwork": "네트워크 주소",
   "noSites": "아직 프로젝트가 없습니다. 프로젝트 폴더의 각 폴더가 프로젝트가 됩니다.",
   "open": "열기",
   "folder": "폴더",

@@ -4,3 +4,6 @@
 
 /// The sharing gateway's port when the settings name none (`share::DEFAULT_PORT`).
 pub const SHARE: u16 = 31416;
+
+/// The ports of builds shared on the network, one each (`share::apps`).
+pub const SHARED_APPS: std::ops::RangeInclusive<u16> = 31420..=31439;

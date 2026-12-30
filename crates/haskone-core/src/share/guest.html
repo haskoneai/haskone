@@ -57,6 +57,18 @@ h2{font-size:14px;margin:0 0 10px}
 code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border-radius:6px;padding:2px 6px;word-break:break-all}
 .sign{max-width:420px;margin:12vh auto;text-align:center}
 .sign form{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.apps{grid-column:1/-1}
+main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
+#appError:empty{display:none}
+.apps h2{margin-bottom:12px}
+.appgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.appgrid button{display:flex;align-items:center;gap:12px;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:left;min-width:0}
+.appgrid button:hover{background:var(--bubble)}
+.appgrid i{flex:none;width:36px;height:36px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:var(--on);font-style:normal;font-weight:650;font-size:17px}
+.appgrid span{min-width:0}
+.appgrid b,.appgrid small{display:block;overflow:hidden;text-overflow:ellipsis}
+.appgrid b{font-weight:600}
+.appgrid small{color:var(--muted);font-size:12.5px}
 .hidden{display:none!important}
 .blink{transform-box:fill-box;transform-origin:center;animation:blink 5.3s infinite}
 .look{animation:look 11s ease-in-out infinite}
@@ -87,7 +99,7 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border
   <svg class="face big" viewBox="0 0 100 100" aria-hidden="true"><use href="#hask"/></svg>
   <p class="greet" data-greet></p>
   <h1 style="font-size:22px;margin:0">__AI__ on this network</h1>
-  <p class="note">Shared from a PC running __PRODUCT__. Enter the sharing key its owner gave you.</p>
+  <p class="note">Shared from a computer running __PRODUCT__. Enter the sharing key its owner gave you.</p>
   <form id="signForm">
     <input id="keyInput" autocomplete="off" spellcheck="false" placeholder="sk-…-share-…" aria-label="Sharing key">
     <button>Continue</button>
@@ -96,6 +108,11 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border
 </section>
 
 <main class="hidden" id="app">
+  <section class="card apps hidden" id="apps">
+    <h2>Apps on this network</h2>
+    <div class="appgrid" id="appGrid"></div>
+    <p class="note" id="appError" role="alert"></p>
+  </section>
   <section class="card chat">
     <div class="log" id="log" aria-live="polite">
       <div class="empty" id="empty">
@@ -103,7 +120,7 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border
           <svg class="face" viewBox="0 0 100 100" aria-hidden="true"><use href="#hask"/></svg>
           <div>
             <p class="greet" data-greet></p>
-            <p>I'm __AI__. Ask me anything. Your messages go to the PC that shares this, and from there to the model it picks.</p>
+            <p>I'm __AI__. Ask me anything. Your messages go to the computer that shares this, and from there to the model it picks.</p>
           </div>
         </div>
         <div class="tiles">
@@ -239,6 +256,52 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border
     }).catch(function () {});
   }
 
+  // The apps the owner shares. The gateway gives an address that lets this
+  // browser in once; the key stays here.
+  var KINDS = { laravel: "Laravel", wordpress: "WordPress", symfony: "Symfony", drupal: "Drupal", codeigniter: "CodeIgniter", nodedotjs: "Node.js", nextdotjs: "Next.js", nuxt: "Nuxt", vite: "Vite", astro: "Astro", python: "Python", php: "PHP", html5: "Website" };
+  function openApp(name, page) {
+    $("appError").textContent = "";
+    return fetch("/haskone/open", { method: "POST", headers: headers(), body: JSON.stringify({ app: name }) }).then(function (answer) {
+      return answer.json().then(function (body) {
+        if (!answer.ok) throw new Error(body.error && body.error.message || "The app could not be opened.");
+        page.location.replace(body.address);
+      });
+    }).catch(function (e) {
+      if (page !== window) page.close();
+      $("appError").textContent = e.message;
+    });
+  }
+  function apps() {
+    return fetch("/haskone/apps", { headers: headers() }).then(function (a) { return a.ok ? a.json() : { apps: [] }; }).then(function (body) {
+      $("appGrid").replaceChildren.apply($("appGrid"), body.apps.map(function (app) {
+        var button = document.createElement("button"); button.type = "button";
+        var letter = document.createElement("i"); letter.textContent = app.name.charAt(0).toUpperCase(); letter.setAttribute("aria-hidden", "true");
+        var text = document.createElement("span");
+        var name = document.createElement("b"); name.textContent = app.name;
+        var kind = document.createElement("small"); kind.textContent = KINDS[app.kind] || "App";
+        text.append(name, kind); button.append(letter, text);
+        button.addEventListener("click", function () {
+          var page = window.open("about:blank", "_blank");
+          if (page) page.opener = null;
+          openApp(app.name, page || window);
+        });
+        return button;
+      }));
+      $("apps").classList.toggle("hidden", !body.apps.length);
+    }).catch(function () {});
+  }
+  // An app's own address sends a browser it does not know here
+  // (`#app=…`): signed in, it goes back. Once a while only, in case the
+  // browser keeps no cookies.
+  function returnTo() {
+    if (!wanted) return;
+    var name = wanted, last = 0;
+    wanted = null;
+    try { last = Number(sessionStorage.getItem("haskone-app-back")); sessionStorage.setItem("haskone-app-back", Date.now()); } catch (e) {}
+    if (Date.now() - last > 10000) openApp(name, window);
+    else $("appError").textContent = "The app did not open. Allow cookies for this address, then try again.";
+  }
+
   function enter(value) {
     key = value;
     return refresh().then(function () {
@@ -248,6 +311,7 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border
       $("api").textContent = location.origin + "/v1";
       $("keyShown").textContent = value.slice(0, 14) + "…" + value.slice(-4);
       models();
+      apps().then(returnTo);
       $("prompt").focus();
     });
   }
@@ -347,7 +411,9 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border
   // A key in the address (`#key=…`, from a link or QR code the owner
   // shared) signs in and is then taken out of the address.
   var linked = /[#&]key=([^&]+)/.exec(location.hash);
-  if (linked) window.history.replaceState(null, "", location.pathname);
+  var asked = /[#&]app=([a-z0-9-]+)/.exec(location.hash);
+  var wanted = asked ? asked[1] : null;
+  if (linked || asked) window.history.replaceState(null, "", location.pathname);
   var first = linked ? decodeURIComponent(linked[1]) : stored();
   if (first) enter(first).catch(function (e) { remember(null); signIn(e.message); });
   else signIn();

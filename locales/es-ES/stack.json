@@ -18,6 +18,8 @@
   "restarts": "Reinicios: {count}",
   "sites": "Proyectos",
   "toolSites": "Herramientas",
+  "sharedSites": "Apps compartidas",
+  "onNetwork": "En tu red",
   "noSites": "Aún no hay proyectos. Cada carpeta de la carpeta de proyectos se convierte en un proyecto.",
   "open": "Abrir",
   "folder": "Carpeta",

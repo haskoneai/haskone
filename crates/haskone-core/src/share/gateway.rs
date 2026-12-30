@@ -10,9 +10,13 @@
 //! router with the router's own key in its place, and their requests and
 //! tokens are counted against the key's limits.
 //!
+//! Builds the owner shares (`apps`) have a port of their own each, open
+//! while sharing is on, for devices with a session.
+//!
 //! One request per connection, each on a thread of its own. Addresses and
 //! keys never go into the output.
 
+use std::collections::HashMap;
 use std::io::{self, Read, Write};
 use std::net::{IpAddr, Ipv4Addr, SocketAddr, TcpListener, TcpStream, UdpSocket};
 use std::path::PathBuf;
@@ -22,6 +26,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde_json::{Value, json};
 
+use super::apps::{self, App, Build, Web};
 use super::http::{self, Request};
 use super::{NewKey, Refusal, Store, firewall, hash};
 
@@ -51,6 +56,8 @@ pub struct Config {
     /// The local time's offset from UTC, in seconds: a key's day starts at
     /// local midnight.
     pub offset: i64,
+    /// The web server of the builds; none when the stack has none.
+    pub web: Option<Web>,
 }
 
 struct State {
@@ -60,6 +67,18 @@ struct State {
     router_key: Mutex<Option<String>>,
     /// The network listener while sharing is on: its address and its stop.
     network: Mutex<Option<(IpAddr, Arc<AtomicBool>)>>,
+    /// The builds that can be shared now.
+    builds: Mutex<Vec<Build>>,
+    /// The listeners of shared builds, by name, with their stops.
+    doors: Mutex<HashMap<String, Arc<AtomicBool>>>,
+    passes: apps::Passes,
+}
+
+/// What a listener is for.
+#[derive(Clone)]
+enum Door {
+    Main,
+    App { app: App, ip: IpAddr },
 }
 
 /// A running gateway; it stops when this is dropped.
@@ -71,16 +90,7 @@ pub struct Gateway {
 impl Drop for Gateway {
     fn drop(&mut self) {
         self.stop.store(true, Ordering::Relaxed);
-        if let Some((_, stop)) = self
-            .state
-            .network
-            .lock()
-            .map(|mut n| n.take())
-            .ok()
-            .flatten()
-        {
-            stop.store(true, Ordering::Relaxed);
-        }
+        close_network(&self.state);
     }
 }
 
@@ -88,6 +98,13 @@ impl Gateway {
     /// Whether sharing on the network is on now.
     pub fn sharing(&self) -> bool {
         self.state.network.lock().is_ok_and(|n| n.is_some())
+    }
+
+    /// Tells which builds there are now.
+    pub fn set_builds(&self, builds: Vec<Build>) {
+        if let Ok(mut now) = self.state.builds.lock() {
+            *now = builds;
+        }
     }
 }
 
@@ -101,10 +118,13 @@ pub fn start(config: Config) -> io::Result<Gateway> {
         store: Mutex::new(store),
         router_key: Mutex::new(None),
         network: Mutex::new(None),
+        builds: Mutex::default(),
+        doors: Mutex::default(),
+        passes: apps::Passes::default(),
     });
     let stop = Arc::new(AtomicBool::new(false));
     let local = TcpListener::bind((Ipv4Addr::LOCALHOST, port))?;
-    serve(local, Arc::clone(&state), Arc::clone(&stop));
+    serve(local, Door::Main, Arc::clone(&state), Arc::clone(&stop));
     let on = state.store.lock().is_ok_and(|s| s.on);
     if on && let Err(e) = open_network(&state) {
         println!("Sharing could not start on the network: {e}");
@@ -112,16 +132,19 @@ pub fn start(config: Config) -> io::Result<Gateway> {
     Ok(Gateway { state, stop })
 }
 
-fn serve(listener: TcpListener, state: Arc<State>, stop: Arc<AtomicBool>) {
+fn serve(listener: TcpListener, door: Door, state: Arc<State>, stop: Arc<AtomicBool>) {
     let _ = listener.set_nonblocking(true);
     std::thread::spawn(move || {
         while !stop.load(Ordering::Relaxed) {
             match listener.accept() {
                 Ok((stream, peer)) => {
-                    let state = Arc::clone(&state);
+                    let (state, door) = (Arc::clone(&state), door.clone());
                     std::thread::spawn(move || {
                         let _ = stream.set_nonblocking(false);
-                        let _ = handle(stream, peer, &state);
+                        let _ = match door {
+                            Door::Main => handle(stream, peer, &state),
+                            Door::App { app, ip } => handle_app(stream, peer, &app, ip, &state),
+                        };
                     });
                 }
                 Err(e) if e.kind() == io::ErrorKind::WouldBlock => {
@@ -154,12 +177,68 @@ fn open_network(state: &Arc<State>) -> Result<IpAddr, String> {
     let listener =
         TcpListener::bind((ip, port)).map_err(|e| format!("cannot listen on port {port}: {e}"))?;
     let stop = Arc::new(AtomicBool::new(false));
-    serve(listener, Arc::clone(state), Arc::clone(&stop));
+    serve(listener, Door::Main, Arc::clone(state), Arc::clone(&stop));
     *network = Some((IpAddr::V4(ip), stop));
+    drop(network);
+    let shared = state.store.lock().map_err(|_| "busy")?.apps.clone();
+    for app in shared {
+        // One port taken by another program leaves the others open.
+        if open_app(state, IpAddr::V4(ip), &app).is_err() {
+            println!(
+                "A shared app could not open: its port {} is in use.",
+                app.port
+            );
+        }
+    }
     Ok(IpAddr::V4(ip))
 }
 
+/// Listens for a shared build on `ip`.
+fn open_app(state: &Arc<State>, ip: IpAddr, app: &App) -> io::Result<()> {
+    if state.config.web.is_none() {
+        return Ok(());
+    }
+    let mut doors = state.doors.lock().map_err(|_| io::Error::other("busy"))?;
+    if doors.contains_key(&app.name) {
+        return Ok(());
+    }
+    // A listener closed just now may hold its port a moment longer.
+    let mut tries = 0;
+    let listener = loop {
+        match TcpListener::bind((ip, app.port)) {
+            Ok(listener) => break listener,
+            Err(e) if tries == 5 => return Err(e),
+            Err(_) => tries += 1,
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    };
+    let stop = Arc::new(AtomicBool::new(false));
+    let door = Door::App {
+        app: app.clone(),
+        ip,
+    };
+    serve(listener, door, Arc::clone(state), Arc::clone(&stop));
+    doors.insert(app.name.clone(), stop);
+    Ok(())
+}
+
+fn close_app(state: &State, name: &str) {
+    if let Some(stop) = state.doors.lock().ok().and_then(|mut d| d.remove(name)) {
+        stop.store(true, Ordering::Relaxed);
+    }
+}
+
+fn network_now(state: &State) -> Option<IpAddr> {
+    let network = state.network.lock().ok()?;
+    network.as_ref().map(|(ip, _)| *ip)
+}
+
 fn close_network(state: &State) {
+    if let Ok(mut doors) = state.doors.lock() {
+        for (_, stop) in doors.drain() {
+            stop.store(true, Ordering::Relaxed);
+        }
+    }
     if let Some((_, stop)) = state.network.lock().ok().and_then(|mut n| n.take()) {
         stop.store(true, Ordering::Relaxed);
     }
@@ -216,6 +295,8 @@ fn handle(mut stream: TcpStream, peer: SocketAddr, state: &Arc<State>) -> io::Re
             }),
         ),
         ("GET", "/haskone/me") => me(&mut stream, &request, state),
+        ("GET", "/haskone/apps") => guest_apps(&mut stream, &request, state),
+        ("POST", "/haskone/open") => guest_open(&mut stream, &request, state),
         ("GET", _) if host => {
             let to = format!("http://127.0.0.1:{}/", state.config.router);
             http::answer(&mut stream, 302, "text/plain", &[("Location", &to)], b"")
@@ -235,6 +316,124 @@ fn handle(mut stream: TcpStream, peer: SocketAddr, state: &Arc<State>) -> io::Re
         }
         _ => http::error(&mut stream, 404, &[], "Not found."),
     }
+}
+
+/// The hash of the key a guest page asks with, when it opens builds now.
+fn guest_key(request: &Request, state: &State) -> Option<String> {
+    let hashed = hash(request.bearer()?);
+    let store = state.store.lock().ok()?;
+    store.opens(&hashed, now()).then_some(hashed)
+}
+
+/// The shared builds there are, with their logo names and ports.
+fn shared_apps(state: &State) -> Vec<(App, Option<&'static str>)> {
+    let shared = state
+        .store
+        .lock()
+        .map_or_else(|_| Vec::new(), |s| s.apps.clone());
+    let Ok(builds) = state.builds.lock() else {
+        return Vec::new();
+    };
+    shared
+        .into_iter()
+        .filter_map(|app| {
+            let build = builds.iter().find(|b| b.name == app.name)?;
+            Some((app, build.kind))
+        })
+        .collect()
+}
+
+/// The builds a device can open with its key.
+fn guest_apps(stream: &mut TcpStream, request: &Request, state: &State) -> io::Result<()> {
+    if guest_key(request, state).is_none() {
+        return http::error(stream, 401, &[], "Enter your sharing key.");
+    }
+    let open = state
+        .doors
+        .lock()
+        .map(|d| d.keys().cloned().collect::<Vec<_>>());
+    let open = open.unwrap_or_default();
+    let list: Vec<Value> = shared_apps(state)
+        .into_iter()
+        .filter(|(app, _)| open.contains(&app.name))
+        .map(|(app, kind)| json!({ "name": app.name, "kind": kind }))
+        .collect();
+    http::json(stream, 200, &[], &json!({ "apps": list }))
+}
+
+/// An address that opens a build for the device that asks, once.
+fn guest_open(stream: &mut TcpStream, request: &Request, state: &State) -> io::Result<()> {
+    let Some(key) = guest_key(request, state) else {
+        return http::error(stream, 401, &[], "Enter your sharing key.");
+    };
+    let asked: Value = serde_json::from_slice(&request.body).unwrap_or_default();
+    let name = asked["app"].as_str().unwrap_or("");
+    let app = shared_apps(state).into_iter().find(|(a, _)| a.name == name);
+    let (Some((app, _)), Some(ip)) = (app, network_now(state)) else {
+        return http::error(stream, 404, &[], "This app is not shared.");
+    };
+    let Some(ticket) = state.passes.ticket(&app.name, &key) else {
+        return http::error(stream, 500, &[], "The app could not be opened.");
+    };
+    let address = format!("http://{ip}:{}{}?ticket={ticket}", app.port, apps::OPEN);
+    http::json(stream, 200, &[], &json!({ "address": address }))
+}
+
+/// A request on a shared build's port.
+fn handle_app(
+    mut stream: TcpStream,
+    peer: SocketAddr,
+    app: &App,
+    ip: IpAddr,
+    state: &Arc<State>,
+) -> io::Result<()> {
+    stream.set_read_timeout(Some(Duration::from_secs(30)))?;
+    stream.set_write_timeout(Some(Duration::from_secs(30)))?;
+    let Ok(request) = http::read(&mut stream) else {
+        return http::error(&mut stream, 400, &[], "The request could not be read.");
+    };
+    if request.method == "GET" && request.path() == apps::OPEN {
+        let ticket = request.target.split_once("?ticket=").map_or("", |(_, t)| t);
+        if let Some(session) = state.passes.redeem(&app.name, ticket) {
+            let cookie = apps::session_cookie(app.port, &session);
+            let extra = [
+                ("Location", "/"),
+                ("Set-Cookie", cookie.as_str()),
+                ("Referrer-Policy", "no-referrer"),
+            ];
+            return http::answer(&mut stream, 302, "text/plain", &extra, b"");
+        }
+    }
+    let key = apps::session(&request, app.port).and_then(|s| state.passes.key_of(&app.name, s));
+    let allowed = key.is_some_and(|k| state.store.lock().is_ok_and(|s| s.opens(&k, now())));
+    if !allowed {
+        // The guest page signs the device in and comes back here.
+        if request.method == "GET" {
+            let port = state.store.lock().map_or(super::DEFAULT_PORT, |s| s.port());
+            let to = format!("http://{ip}:{port}/#app={}", app.name);
+            return http::answer(&mut stream, 302, "text/plain", &[("Location", &to)], b"");
+        }
+        return http::error(
+            &mut stream,
+            401,
+            &[],
+            "Open this app from the sharing page.",
+        );
+    }
+    if apps::hidden(request.path()) {
+        return http::error(&mut stream, 404, &[], "Not found.");
+    }
+    let Some(web) = &state.config.web else {
+        return http::error(&mut stream, 404, &[], "Not found.");
+    };
+    apps::forward(
+        &mut stream,
+        &request,
+        &app.name,
+        web,
+        (ip, app.port),
+        peer.ip(),
+    )
 }
 
 /// Any web page may call the OpenAI-style address and ask who it is: a key
@@ -424,27 +623,93 @@ fn admin(
                 Err(e) => fail(stream, 500, &e),
             }
         }
+        ("POST", ["apps", name, action @ ("share" | "unshare")]) => {
+            let done = if *action == "share" {
+                share_app(state, name)
+            } else {
+                unshare_app(state, name)
+            };
+            match done {
+                Ok(()) => http::json(stream, 200, &cors, &overview(state, today)),
+                Err(e) => fail(stream, 409, &e),
+            }
+        }
         _ => fail(stream, 404, "Not found."),
     }
+}
+
+/// Shares a build: gives it a port, and opens it when sharing is on (the
+/// first one needs a wider firewall rule, so the system asks the owner).
+fn share_app(state: &Arc<State>, name: &str) -> Result<(), String> {
+    let known = state
+        .builds
+        .lock()
+        .is_ok_and(|b| b.iter().any(|b| b.name == name));
+    if !known || state.config.web.is_none() {
+        return Err("There is no such build to share.".into());
+    }
+    let network = network_now(state);
+    if network.is_some() {
+        allow(state, true)?;
+    }
+    let app = {
+        let mut store = state.store.lock().map_err(|_| "busy")?;
+        if store.apps.iter().any(|a| a.name == name) {
+            return Ok(());
+        }
+        let free =
+            |port| TcpListener::bind((network.unwrap_or(Ipv4Addr::LOCALHOST.into()), port)).is_ok();
+        let port = apps::next_port(&store.apps, free)
+            .ok_or("No port is free for another app. Stop sharing one first.")?;
+        let app = App {
+            name: name.to_owned(),
+            port,
+        };
+        store.apps.push(app.clone());
+        store.save(&state.config.data)?;
+        app
+    };
+    match network {
+        Some(ip) => open_app(state, ip, &app)
+            .map_err(|e| format!("cannot listen on port {}: {e}", app.port)),
+        None => Ok(()),
+    }
+}
+
+fn unshare_app(state: &State, name: &str) -> Result<(), String> {
+    close_app(state, name);
+    let mut store = state.store.lock().map_err(|_| "busy")?;
+    store.apps.retain(|a| a.name != name);
+    store.save(&state.config.data)
+}
+
+/// Adds the firewall rule, or widens it for shared builds, unless it is
+/// there already.
+fn allow(state: &State, with_apps: bool) -> Result<(), String> {
+    let (port, done) = {
+        let store = state.store.lock().map_err(|_| "busy")?;
+        let done = store.firewall && (store.apps_firewall || !with_apps);
+        (store.port(), done)
+    };
+    if done {
+        return Ok(());
+    }
+    let platform = haskone_platform::current();
+    firewall::add(platform.as_ref(), &state.config.program, port, with_apps)?;
+    let mut store = state.store.lock().map_err(|_| "busy")?;
+    store.firewall = true;
+    store.apps_firewall = with_apps;
+    store.save(&state.config.data)
 }
 
 /// Turns sharing on: the firewall rule first (the system asks the owner),
 /// then the network listener.
 fn turn_on(state: &Arc<State>) -> Result<(), String> {
-    let (has_rule, port) = {
-        let store = state.store.lock().map_err(|_| "busy")?;
-        (store.firewall, store.port())
-    };
+    let with_apps = !state.store.lock().map_err(|_| "busy")?.apps.is_empty();
     if network_address().is_none() {
         return Err("This PC is not on a private network, so there is nothing to share on.".into());
     }
-    if !has_rule {
-        let platform = haskone_platform::current();
-        firewall::add(platform.as_ref(), &state.config.program, port)?;
-        let mut store = state.store.lock().map_err(|_| "busy")?;
-        store.firewall = true;
-        store.save(&state.config.data)?;
-    }
+    allow(state, with_apps)?;
     open_network(state)?;
     let mut store = state.store.lock().map_err(|_| "busy")?;
     store.on = true;
@@ -457,6 +722,10 @@ fn overview(state: &State, today: i64) -> Value {
         .lock()
         .ok()
         .and_then(|n| n.as_ref().map(|(ip, _)| *ip));
+    let builds = state
+        .builds
+        .lock()
+        .map_or_else(|_| Vec::new(), |b| b.clone());
     let mut store = match state.store.lock() {
         Ok(store) => store,
         Err(_) => return Value::Null,
@@ -465,7 +734,18 @@ fn overview(state: &State, today: i64) -> Value {
     let port = store.port();
     // While off, the address it would have, for the page to show.
     let would = address.or_else(|| network_address().map(IpAddr::V4));
+    let apps: Vec<Value> = builds
+        .iter()
+        .filter(|_| state.config.web.is_some())
+        .map(|build| {
+            let port = store.apps.iter().find(|a| a.name == build.name);
+            let at = port.zip(would).map(|(a, ip)| format!("http://{ip}:{}", a.port));
+            json!({ "name": build.name, "kind": build.kind, "shared": port.is_some(), "address": at })
+        })
+        .collect();
     json!({
+        "apps": apps,
+        "appsFirewall": store.apps_firewall,
         "on": address.is_some(),
         "port": port,
         "firewall": store.firewall,
@@ -618,7 +898,7 @@ fn send_upstream(port: u16, request: &Request, key: &str, body: &[u8]) -> io::Re
 }
 
 /// The answer's head, and what came after it in the same reads.
-fn read_head(upstream: &mut TcpStream) -> io::Result<(Vec<u8>, Vec<u8>)> {
+pub(super) fn read_head(upstream: &mut TcpStream) -> io::Result<(Vec<u8>, Vec<u8>)> {
     let mut raw = Vec::new();
     let mut chunk = [0u8; 8192];
     loop {
@@ -669,7 +949,7 @@ fn with_cors(head: &[u8]) -> Vec<u8> {
 
 #[cfg(test)]
 mod end_to_end {
-    use super::{Config, start};
+    use super::{App, Build, Config, Web, start};
     use crate::share::http;
     use crate::share::{NewKey, Store};
     use std::io::{Read, Write};
@@ -757,6 +1037,7 @@ mod end_to_end {
             router,
             program: PathBuf::new(),
             offset: 0,
+            web: None,
         })
         .unwrap();
 
@@ -808,6 +1089,125 @@ mod end_to_end {
         assert!(home.starts_with("HTTP/1.1 302"));
         assert!(home.contains(&format!("Location: http://127.0.0.1:{router}/")));
         assert!(call(port, "GET /haskone/whoami HTTP/1.1", "").contains("\"host\":true"));
+    }
+
+    /// A web server that tells what it was asked.
+    fn fake_web() -> u16 {
+        let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
+        let port = listener.local_addr().unwrap().port();
+        std::thread::spawn(move || {
+            for mut stream in listener.incoming().flatten() {
+                let Ok(request) = http::read(&mut stream) else {
+                    continue;
+                };
+                let body = format!(
+                    "host={} cookie={} <a href=\"http://shop.localhost:{port}/next\">",
+                    request.header("host").unwrap_or(""),
+                    request.header("cookie").unwrap_or("none"),
+                );
+                let extra = [("Set-Cookie", "PHPSESSID=x; HttpOnly")];
+                let _ = http::answer(&mut stream, 200, "text/html", &extra, body.as_bytes());
+            }
+        });
+        port
+    }
+
+    #[test]
+    fn a_shared_build_opens_only_with_a_key_and_never_sees_it() {
+        let data =
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/tmp/share-apps-test");
+        let _ = std::fs::remove_dir_all(&data);
+        let (port, door, web) = (free_port(), free_port(), fake_web());
+        let mut store = Store {
+            port: Some(port),
+            apps: vec![App {
+                name: "shop".into(),
+                port: door,
+            }],
+            ..Store::default()
+        };
+        let (key, entry) = store.make(&NewKey::default(), &[9; 32], 0);
+        store.save(&data).unwrap();
+        let gateway = start(Config {
+            data: data.clone(),
+            router: free_port(),
+            program: PathBuf::new(),
+            offset: 0,
+            web: Some(Web {
+                http: web,
+                https: None,
+                domain: "test".into(),
+            }),
+        })
+        .unwrap();
+        gateway.set_builds(vec![Build {
+            name: "shop".into(),
+            kind: Some("laravel"),
+        }]);
+        // As when sharing is on, with the loopback for the network.
+        let ip = std::net::IpAddr::V4(Ipv4Addr::LOCALHOST);
+        *gateway.state.network.lock().unwrap() = Some((ip, Default::default()));
+        super::open_app(&gateway.state, ip, &store.apps[0]).unwrap();
+
+        // Without a session, a browser is sent to the guest page.
+        let stranger = call(door, "GET /cart HTTP/1.1", "");
+        assert!(stranger.starts_with("HTTP/1.1 302"), "{stranger}");
+        assert!(stranger.contains(&format!("Location: http://127.0.0.1:{port}/#app=shop")));
+        assert!(call(door, "POST /cart HTTP/1.1", "x").starts_with("HTTP/1.1 401"));
+        assert!(call(port, "GET /haskone/apps HTTP/1.1", "").starts_with("HTTP/1.1 401"));
+
+        let bearer = format!("Authorization: Bearer {key}");
+        let listed = call(port, &format!("GET /haskone/apps HTTP/1.1\r\n{bearer}"), "");
+        assert!(
+            listed.contains(r#""name":"shop""#) && listed.contains(r#""kind":"laravel""#),
+            "{listed}"
+        );
+        let open = format!("POST /haskone/open HTTP/1.1\r\n{bearer}");
+        assert!(call(port, &open, r#"{"app":"phpmyadmin"}"#).starts_with("HTTP/1.1 404"));
+        let answer = call(port, &open, r#"{"app":"shop"}"#);
+        let path = answer
+            .split(&format!(":{door}"))
+            .nth(1)
+            .and_then(|rest| rest.split('"').next())
+            .unwrap();
+        assert!(!path.contains(&key));
+        let entered = call(door, &format!("GET {path} HTTP/1.1"), "");
+        assert!(entered.starts_with("HTTP/1.1 302") && entered.contains("Location: /\r\n"));
+        let session = entered
+            .split("Set-Cookie: ")
+            .nth(1)
+            .and_then(|rest| rest.split(';').next())
+            .unwrap();
+        // The ticket is used up.
+        assert!(!call(door, &format!("GET {path} HTTP/1.1"), "").contains("Set-Cookie"));
+
+        let visit = format!("GET / HTTP/1.1\r\nCookie: {session}; theme=dark");
+        let page = call(door, &visit, "");
+        assert!(
+            page.contains(&format!("host=shop.localhost:{web} cookie=theme=dark ")),
+            "{page}"
+        );
+        assert!(page.contains(&format!("href=\"http://127.0.0.1:{door}/next\"")));
+        assert!(page.contains(&format!("Set-Cookie: app{door}.PHPSESSID=x; HttpOnly")));
+        let secret = format!("GET /.env HTTP/1.1\r\nCookie: {session}");
+        assert!(call(door, &secret, "").starts_with("HTTP/1.1 404"));
+
+        // Turning the key off closes the build to its session at once.
+        let off = format!("POST /haskone/share/keys/{}/revoke HTTP/1.1", entry.id);
+        assert!(call(port, &off, "").starts_with("HTTP/1.1 200"));
+        assert!(call(door, &visit, "").starts_with("HTTP/1.1 302"));
+        assert!(call(port, &open, r#"{"app":"shop"}"#).starts_with("HTTP/1.1 401"));
+
+        // The owner's page lists it, and can stop sharing it.
+        let list = call(port, "GET /haskone/share HTTP/1.1", "");
+        assert!(list.contains("\"shared\":true"), "{list}");
+        let none = call(port, "POST /haskone/share/apps/nope/share HTTP/1.1", "");
+        assert!(none.starts_with("HTTP/1.1 409"));
+        let stop = call(port, "POST /haskone/share/apps/shop/unshare HTTP/1.1", "");
+        assert!(stop.contains("\"shared\":false"), "{stop}");
+        std::thread::sleep(std::time::Duration::from_millis(300));
+        assert!(TcpStream::connect((Ipv4Addr::LOCALHOST, door)).is_err());
+        assert!(Store::load(&data).apps.is_empty());
     }
 
     /// The firewall rule's settings, read back through PowerShell as JSON.
@@ -881,6 +1281,7 @@ mod end_to_end {
             router,
             program: program.clone(),
             offset: 0,
+            web: None,
         })
         .unwrap();
 

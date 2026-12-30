@@ -18,6 +18,8 @@
   "restarts": "再起動回数: {count}",
   "sites": "プロジェクト",
   "toolSites": "ツール",
+  "sharedSites": "共有アプリ",
+  "onNetwork": "ネットワーク上",
   "noSites": "プロジェクトはまだありません。プロジェクト フォルダー内の各フォルダーがプロジェクトになります。",
   "open": "開く",
   "folder": "フォルダー",

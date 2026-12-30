@@ -12,10 +12,10 @@
     "Bonjour"
   ],
   "headline": [
-    "Un serveur local rapide",
-    "avec moniteur système et IA locale"
+    "Un seul endroit pour",
+    "votre IA, vos apps et votre code"
   ],
-  "lead": "Apache ou Nginx, PHP et MariaDB ou MySQL en un clic. Chaque projet a sa propre adresse .test et, si quelque chose ne démarre pas, {product} vous dit pourquoi. Gratuit et open source.",
+  "lead": "Une adresse pour vos modèles d’IA, dans le cloud et en local. Un serveur local pour vos projets. Partagez les deux sur votre réseau, chacun avec sa propre clé. Gratuit et open source.",
   "primary": {
     "released": "Télécharger pour Windows",
     "soon": "Lire la documentation"

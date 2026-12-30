@@ -18,6 +18,8 @@
   "restarts": "重启次数：{count}",
   "sites": "项目",
   "toolSites": "工具",
+  "sharedSites": "已共享的应用",
+  "onNetwork": "网络地址",
   "noSites": "还没有项目。项目文件夹中的每个文件夹都会成为一个项目。",
   "open": "打开",
   "folder": "文件夹",

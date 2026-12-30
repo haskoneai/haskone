@@ -18,6 +18,8 @@
   "restarts": "Reinícios: {count}",
   "sites": "Projetos",
   "toolSites": "Ferramentas",
+  "sharedSites": "Apps compartilhados",
+  "onNetwork": "Na sua rede",
   "noSites": "Ainda não há projetos. Cada pasta na pasta de projetos vira um projeto.",
   "open": "Abrir",
   "folder": "Pasta",

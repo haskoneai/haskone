@@ -9,6 +9,7 @@
 //! store is a JSON file in the stack's data folder (`data/share/`), and
 //! what it holds never goes into the logs.
 
+pub mod apps;
 pub mod firewall;
 pub mod gateway;
 pub mod http;
@@ -43,7 +44,11 @@ pub struct Store {
     pub port: Option<u16>,
     /// Whether the firewall rule was added (by this app, after the owner's yes).
     pub firewall: bool,
+    /// Whether that rule covers the ports of shared builds too.
+    pub apps_firewall: bool,
     pub keys: Vec<Key>,
+    /// The builds shared, each with its port.
+    pub apps: Vec<apps::App>,
 }
 
 /// One key for devices, without the key itself.
@@ -234,6 +239,28 @@ impl Store {
         Ok(entry)
     }
 
+    /// Whether the key hashed as `hashed` still opens shared builds. The
+    /// limits a day are for the AI only.
+    pub fn opens(&self, hashed: &str, now: u64) -> bool {
+        self.keys
+            .iter()
+            .find(|k| k.hash == hashed)
+            .is_some_and(|k| !k.revoked && k.expires.is_none_or(|end| now < end))
+    }
+
+    /// The shared builds other devices can reach while sharing is on, each
+    /// with its address on the network.
+    pub fn open_apps(&self) -> Vec<(String, String)> {
+        if !self.on || self.apps.is_empty() {
+            return Vec::new();
+        }
+        let Some(ip) = gateway::network_address() else {
+            return Vec::new();
+        };
+        let address = |app: &apps::App| (app.name.clone(), format!("http://{ip}:{}", app.port));
+        self.apps.iter().map(address).collect()
+    }
+
     /// Counts a request with the key whose hash is `hashed`, from `address`.
     pub fn count(&mut self, hashed: &str, tokens: u64, address: &str, now: u64, day: i64) {
         if let Some(entry) = self.keys.iter_mut().find(|k| k.hash == hashed) {
@@ -341,6 +368,21 @@ mod tests {
         let id = store.keys[0].id.clone();
         store.find_mut(&id).unwrap().revoked = true;
         assert_eq!(store.check(&key, now, 1000).err(), Some(Refusal::Revoked));
+        assert!(!store.opens(&hash(&key), now));
+    }
+
+    #[test]
+    fn a_key_opens_builds_until_it_ends_whatever_its_limits() {
+        let (mut store, key) = store_with(NewKey {
+            days: Some(7),
+            requests_per_day: Some(1),
+            ..NewKey::default()
+        });
+        let (hashed, now) = (hash(&key), 1_000 * DAY);
+        store.count(&hashed, 10, "192.0.2.20", now, 1000);
+        assert!(store.check(&key, now, 1000).is_err());
+        assert!(store.opens(&hashed, now) && !store.opens(&hashed, now + 7 * DAY));
+        assert!(!store.opens("other", now));
     }
 
     #[test]

@@ -4,7 +4,7 @@
 
 # haskone
 
-**快速的本地服务器，内置系统监控与本地 AI**
+**AI、应用与代码，同在一处**
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">

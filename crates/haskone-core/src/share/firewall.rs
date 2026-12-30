@@ -1,6 +1,6 @@
 //! The firewall rule that lets devices on the network reach the sharing
-//! gateway: inbound TCP on its port, for the program that runs it, on
-//! private networks only. Adding it needs administrator rights, so the
+//! gateway: inbound TCP on its port, and on those of shared builds once
+//! there is one, for the program that runs it, on private networks only. Adding it needs administrator rights, so the
 //! system asks the owner first (UAC, `Platform::run_elevated`); it is
 //! added only when the owner turns sharing on.
 
@@ -12,14 +12,21 @@ use haskone_platform::Platform;
 pub const RULE: &str = concat!(haskone_brand::product!(), " AI sharing");
 
 /// The PowerShell script that replaces the rule with one for `program` on
-/// `port` (one administrator prompt for both steps).
-pub fn script(program: &Path, port: u16) -> String {
+/// `port`, and on the shared builds' ports with `apps` (one administrator
+/// prompt for both steps).
+pub fn script(program: &Path, port: u16, apps: bool) -> String {
     let literal = |text: &str| format!("'{}'", text.replace('\'', "''"));
+    let range = super::apps::PORTS;
+    let ports = if apps {
+        format!("{port},'{}-{}'", range.start(), range.end())
+    } else {
+        port.to_string()
+    };
     format!(
         "$ErrorActionPreference = 'Stop'\n\
          Get-NetFirewallRule -DisplayName {rule} -ErrorAction SilentlyContinue | Remove-NetFirewallRule\n\
          New-NetFirewallRule -DisplayName {rule} -Direction Inbound -Action Allow -Protocol TCP \
-         -LocalPort {port} -Profile Private -Program {program} | Out-Null\n",
+         -LocalPort {ports} -Profile Private -Program {program} | Out-Null\n",
         rule = literal(RULE),
         program = literal(&program.to_string_lossy()),
     )
@@ -57,14 +64,14 @@ fn powershell() -> PathBuf {
 }
 
 /// Adds the rule, after the system asks the owner.
-pub fn add(platform: &dyn Platform, program: &Path, port: u16) -> Result<(), String> {
+pub fn add(platform: &dyn Platform, program: &Path, port: u16, apps: bool) -> Result<(), String> {
     let args = [
         "-NoProfile",
         "-NonInteractive",
         "-WindowStyle",
         "Hidden",
         "-EncodedCommand",
-        &encoded(&script(program, port)),
+        &encoded(&script(program, port, apps)),
     ]
     .map(str::to_owned);
     match platform.run_elevated(&powershell(), &args) {
@@ -86,9 +93,15 @@ mod tests {
 
     #[test]
     fn the_rule_is_for_one_program_one_port_and_private_networks() {
-        let text = script(Path::new(r"C:\Contoso's tools\haskone-dev.exe"), 31416);
+        let text = script(
+            Path::new(r"C:\Contoso's tools\haskone-dev.exe"),
+            31416,
+            false,
+        );
         assert!(text.contains(&format!("-DisplayName '{RULE}'")));
-        assert!(text.contains("-LocalPort 31416"));
+        assert!(text.contains("-LocalPort 31416 -Profile"));
+        let more = script(Path::new("x.exe"), 31416, true);
+        assert!(more.contains("-LocalPort 31416,'31420-31439' -Profile Private"));
         assert!(text.contains("-Profile Private"));
         assert!(text.contains("-Direction Inbound"));
         // A quote in the path is doubled inside PowerShell's literal.

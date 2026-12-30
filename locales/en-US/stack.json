@@ -18,6 +18,8 @@
   "restarts": "Restarts: {count}",
   "sites": "Builds",
   "toolSites": "Tools",
+  "sharedSites": "Shared apps",
+  "onNetwork": "On your network",
   "noSites": "No builds yet. Each folder in the builds folder becomes a build.",
   "open": "Open",
   "folder": "Folder",

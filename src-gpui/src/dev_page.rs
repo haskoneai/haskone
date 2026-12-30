@@ -430,6 +430,9 @@ pub struct DevSite {
     /// folder and the entries right inside it (`commands::dev_stack`); 0
     /// when unknown. The Welcome page lists the most recent.
     pub changed: u64,
+    /// Its address for other devices while it is shared on the network
+    /// (`haskone_core::share::apps`); empty while it is not.
+    pub shared: String,
 }
 
 /// One finding of the diagnosis, as `haskone-dev diagnose --json` gives it.

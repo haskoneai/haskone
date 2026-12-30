@@ -452,6 +452,31 @@ impl Stack {
             .collect()
     }
 
+    /// The builds that can be shared on the network (`share::apps`): those
+    /// in `www/`. phpMyAdmin is not one, it opens every database.
+    pub fn shareable(&self) -> Vec<crate::share::apps::Build> {
+        let www = self.www();
+        let (sites, _) = self.sites();
+        sites
+            .into_iter()
+            .filter(|s| s.folder.starts_with(&www) && s.name != tools::PHPMYADMIN)
+            .map(|s| crate::share::apps::Build {
+                kind: frameworks::detect(&s.folder),
+                name: s.name,
+            })
+            .collect()
+    }
+
+    /// The web server a shared build is asked from.
+    pub fn shared_web(&self) -> Option<crate::share::apps::Web> {
+        let (http, https) = self.web_ports()?;
+        Some(crate::share::apps::Web {
+            http,
+            https,
+            domain: self.domain().to_owned(),
+        })
+    }
+
     /// Writes the landing page for `http://localhost/` and gives its
     /// folder; none when it cannot be written (localhost then lists www/).
     fn write_landing(

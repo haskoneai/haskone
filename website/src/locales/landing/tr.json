@@ -12,10 +12,10 @@
     "Merhaba"
   ],
   "headline": [
-    "Sistem izleyicisi ve yerel yapay zekâyla",
-    "hızlı bir yerel sunucu"
+    "Yapay zekânız, uygulamalarınız",
+    "ve kodunuz için tek yer"
   ],
-  "lead": "Tek tıkla Apache veya Nginx, PHP ve MariaDB veya MySQL. Her projenin kendi .test adresi olur ve bir şey başlamazsa {product} nedenini söyler. Ücretsiz ve açık kaynak.",
+  "lead": "Bulut ve yerel yapay zekâ modelleriniz için tek adres. Projeleriniz için tek yerel sunucu. İkisini de ağınızdaki herkesle, her birine ayrı anahtarla paylaşın. Ücretsiz ve açık kaynak.",
   "primary": {
     "released": "Windows için indir",
     "soon": "Belgeleri okuyun"

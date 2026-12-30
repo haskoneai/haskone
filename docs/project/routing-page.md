@@ -13,6 +13,8 @@ The page stays behind **Labs** until the tabs below work.
 | **Keys** | Every sharing key: name, used today against its limits, totals, last used and from which address, end date, on or off | **New key** (name, end date, daily requests and tokens). The new key shows once, with a QR code that signs a phone in and **Copy for a guest**. Turn a key off or on, delete it |
 | **Devices** | Today's list, plus two columns: the key a device uses and its requests today. A device is matched to a key by the address the key was last used from | Rename (as today); **Make a key for this device**; turn its key off |
 
+The dashboard has a fifth part since 2026-12-30, **Apps**: the builds of the local server, each with a switch that shares it ([guide](../guide/ai.md#sharing-your-apps)). The app gets the same tab.
+
 ## What it does not do
 
 - It does not block a device from the network. That needs the router's admin access, which haskone does not have.

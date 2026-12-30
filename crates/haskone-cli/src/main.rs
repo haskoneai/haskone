@@ -395,6 +395,9 @@ fn start(root: &Path) -> Result<(), String> {
             if now != projects {
                 projects = now;
                 stack.refresh_landing();
+                if let Some(share) = &share {
+                    share.set_builds(stack.shareable());
+                }
             }
             live.write(&statuses, &projects);
         }
@@ -512,9 +515,11 @@ fn start_share(stack: &Stack, router: u16) -> Option<haskone_core::share::gatewa
         router,
         program: std::env::current_exe().unwrap_or_default(),
         offset: i64::from(offset),
+        web: stack.shared_web(),
     };
     match haskone_core::share::gateway::start(config) {
         Ok(gateway) => {
+            gateway.set_builds(stack.shareable());
             if gateway.sharing() {
                 println!("haskone AI is shared on the network.");
             }

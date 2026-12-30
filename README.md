@@ -4,7 +4,7 @@
 
 # haskone
 
-**A fast local server, with a system monitor and local AI built in**
+**One home for your AI, apps and code**
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">
@@ -31,9 +31,11 @@
 
 <br>
 
-haskone is a free, open-source local server for Windows, in the spirit of Laragon: Apache or Nginx, PHP and MariaDB or MySQL from one folder, with a site for every project at its own `.test` or `.localhost` address over HTTPS. Servers download and check themselves, every project can run its own PHP version, and one click opens a project in your editor.
+haskone brings your cloud and local AI models together behind one address, runs your projects on a local server, and lets you share both with the people on your network, each with a key of their own. It is free and open source.
 
-Built in, there is a fast system monitor (processes, performance history, services, file locks and connections) and local AI: chat with models that run on your own computer, and keep your AI tools in one place. You can see what your projects and your computer are doing without another app.
+The local server is in the spirit of Laragon: Apache or Nginx, PHP and MariaDB or MySQL from one folder, with a site for every project at its own `.test` or `.localhost` address over HTTPS. Servers download and check themselves, every project can run its own PHP version, and one click opens a project in your editor.
+
+Built in, there is a fast system monitor (processes, performance history, services, file locks and connections) and hask, a chat that talks to any of your models, also those that run on your own computer. You can see what your projects and your computer are doing without another app.
 
 Products, guides and news are on [hask.one](https://hask.one). The system monitor at haskone's core comes from an open-source project; see [Acknowledgements](#-acknowledgements).
 

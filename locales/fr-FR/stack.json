@@ -18,6 +18,8 @@
   "restarts": "Redémarrages : {count}",
   "sites": "Projets",
   "toolSites": "Outils",
+  "sharedSites": "Applications partagées",
+  "onNetwork": "Sur votre réseau",
   "noSites": "Aucun projet pour l’instant. Chaque dossier du dossier des projets devient un projet.",
   "open": "Ouvrir",
   "folder": "Dossier",

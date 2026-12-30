@@ -181,21 +181,30 @@ impl Desktop {
             controls: Vec::new(),
             empty: String::new(),
         }];
-        // The builds too, each a click from its page.
+        // The builds other devices can open, then the tools; all the
+        // builds have a tab of their own.
         let sites = addressed(view);
-        let builds: Vec<DeskRow> = sites
-            .iter()
-            .enumerate()
-            .filter(|(_, site)| is_build(site, view))
-            .map(|(index, site)| self.stack_build_row(index, site, view, cx))
-            .collect();
-        if !builds.is_empty() {
-            groups.push(DeskGroup {
-                title: label("stack.sites"),
-                rows: builds,
-                controls: Vec::new(),
-                empty: String::new(),
-            });
+        for (title, shared) in [("stack.sharedSites", true), ("stack.toolSites", false)] {
+            let rows: Vec<DeskRow> = sites
+                .iter()
+                .enumerate()
+                .filter(|(_, site)| {
+                    if shared {
+                        !site.shared.is_empty()
+                    } else {
+                        !is_build(site, view)
+                    }
+                })
+                .map(|(index, site)| self.stack_build_row(index, site, view, cx))
+                .collect();
+            if !rows.is_empty() {
+                groups.push(DeskGroup {
+                    title: label(title),
+                    rows,
+                    controls: Vec::new(),
+                    empty: String::new(),
+                });
+            }
         }
         let selected = self.desk("stack").selected.clone();
         let pane = selected.and_then(|key| {
@@ -530,7 +539,7 @@ impl Desktop {
         }
     }
 
-    /// A build in the Overview, in the servers' columns.
+    /// A shared build or a tool in the Overview, in the servers' columns.
     fn stack_build_row(
         &self,
         index: usize,
@@ -540,7 +549,13 @@ impl Desktop {
     ) -> DeskRow {
         let mut row = self.stack_site_row(index, site, view, cx);
         let framework = framework_name(&site.framework);
-        let facts = [framework, site.address.as_str()]
+        // Where other devices find it, when it is shared.
+        let address = if site.shared.is_empty() {
+            &site.address
+        } else {
+            &site.shared
+        };
+        let facts = [framework, address.as_str()]
             .into_iter()
             .filter(|fact| !fact.is_empty())
             .collect::<Vec<_>>()
@@ -564,6 +579,9 @@ impl Desktop {
     ) -> DeskPane {
         let php = view.services.iter().find(|s| s.id == "php");
         let mut facts = vec![(label("details.inspector.address"), site.address.clone())];
+        if !site.shared.is_empty() {
+            facts.push((label("stack.onNetwork"), site.shared.clone()));
+        }
         if !site.folder.is_empty() {
             facts.push((label("stack.folder"), site.folder.clone()));
         }

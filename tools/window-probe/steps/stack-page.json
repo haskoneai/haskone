@@ -67,6 +67,7 @@
             "sites": [
               {
                 "name": "contoso-shop",
+                "shared": "http://192.0.2.20:31420",
                 "folder": "D:\\Dev\\haskone\\www\\contoso-shop",
                 "address": "http://contoso-shop.localhost:8080",
                 "testAddress": "http://contoso-shop.test:8080",

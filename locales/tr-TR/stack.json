@@ -18,6 +18,8 @@
   "restarts": "Yeniden başlatma: {count}",
   "sites": "Projeler",
   "toolSites": "Araçlar",
+  "sharedSites": "Paylaşılan uygulamalar",
+  "onNetwork": "Ağınızda",
   "noSites": "Henüz proje yok. Projeler klasöründeki her klasör bir proje olur.",
   "open": "Aç",
   "folder": "Klasör",

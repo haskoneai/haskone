@@ -435,19 +435,52 @@
         el("div", {}, [
           el("h2", { text: s.on ? "Shared on this network" : "Not shared" }),
           el("p", { class: "yk-note", text: s.on
-            ? "Devices on your private network can use " + AI + " with a key from below."
-            : "Only this PC can use " + AI + " now." }),
+            ? "Devices on your private network can use " + AI + " and the apps you share, with a key from below."
+            : "Only this computer can use " + AI + " and your apps now." }),
         ]),
         toggle,
       ]),
       s.address ? el("div", { class: "yk-address" }, [
         el("div", {}, [el("span", { class: "yk-label", text: "Page for devices" }), el("code", { text: s.address })]),
-        el("div", {}, [el("span", { class: "yk-label", text: "Address for apps" }), el("code", { text: s.api })]),
+        el("div", {}, [el("span", { class: "yk-label", text: "Address for AI apps" }), el("code", { text: s.api })]),
       ]) : el("p", { class: "yk-note", text: "This PC is not on a private network, so there is nothing to share on." }),
       !s.firewall && !s.on ? el("p", { class: "yk-note", text:
         "The first time, Windows asks for administrator approval to let devices on private networks reach "
         + PRODUCT + " on port " + s.port + ". Public networks stay closed." }) : null,
       busyNote,
+    ]);
+  }
+
+  // The builds of the local server, each with its switch. A shared one has a
+  // port of its own on the network.
+  function appsCard() {
+    var s = sharedState, apps = s.apps || [];
+    var note = el("p", { class: "yk-note", role: "status", text: "" });
+    var rows = apps.map(function (app) {
+      var button = el("button", { type: "button", class: "yk-btn small" + (app.shared ? " quiet" : ""), text: app.shared ? "Stop sharing" : "Share" });
+      button.addEventListener("click", function () {
+        button.disabled = true;
+        if (!app.shared && s.on && !s.appsFirewall) note.textContent = "Windows is asking for administrator approval…";
+        shareCall("POST", "/apps/" + app.name + (app.shared ? "/unshare" : "/share")).then(function (data) {
+          sharedState = data; sharedError = "";
+        }, function (e) { sharedError = e.message; }).then(drawShared);
+      });
+      var state = !app.shared ? "Only here" : s.on ? "Shared" : "When sharing is on";
+      return el("tr", {}, [
+        el("td", {}, [el("div", { class: "yk-name", text: app.name })]),
+        el("td", {}, [el("span", { class: "yk-pill " + (app.shared && s.on ? "on" : "off"), text: state })]),
+        el("td", {}, [app.shared && app.address ? el("code", { text: app.address }) : null]),
+        el("td", { class: "yk-row-actions" }, [button]),
+      ]);
+    });
+    return el("section", { class: "yk-card" }, [
+      el("h2", { text: "Apps" }),
+      el("p", { class: "yk-note", text: "Your builds from the local server. A shared one shows on the page of everyone with a key, and opens at an address of its own. Database tools are never shared." }),
+      rows.length
+        ? el("div", { class: "yk-table-wrap" }, [el("table", { class: "yk-table" }, [el("tbody", {}, rows)])])
+        : el("p", { class: "yk-note", text: "No builds yet. Make one on the Localhost page in " + PRODUCT + "." }),
+      !s.appsFirewall && apps.length ? el("p", { class: "yk-note", text: "The first shared app makes Windows ask once more for administrator approval: each app needs a port, from 31420 to 31439, on private networks only." }) : null,
+      note,
     ]);
   }
 
@@ -557,10 +590,10 @@
     var children = [
       tabStrip(ROUTING_TABS),
       hero("Routing", "Let people and devices on your network use " + AI
-        + ", each with a key of their own, daily limits and an end date. Your own key never leaves this PC."),
+        + " and the apps you run, each with a key of their own, daily limits and an end date. Your own key never leaves this computer."),
     ];
     if (sharedError) children.push(el("p", { class: "yk-error", role: "alert", text: sharedError }));
-    if (sharedState) children.push(sharingCard(), newKeyCard(), keysCard());
+    if (sharedState) children.push(sharingCard(), appsCard(), newKeyCard(), keysCard());
     page.replaceChildren.apply(page, children);
   }
 

@@ -18,6 +18,8 @@
   "restarts": "重新啟動次數：{count}",
   "sites": "專案",
   "toolSites": "工具",
+  "sharedSites": "已共用的應用程式",
+  "onNetwork": "網路位址",
   "noSites": "還沒有專案。專案資料夾中的每個資料夾都會成為一個專案。",
   "open": "開啟",
   "folder": "資料夾",
