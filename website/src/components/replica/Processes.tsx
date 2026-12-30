@@ -534,7 +534,7 @@ export const Vitals = memo(function Vitals({ tick, interval, running, motion, on
   return (
     <div className="a-vitals" role="group" aria-label="系统概况">
       {cards.map((card) => {
-        const open = `在“性能”中查看${card.name}`;
+        const open = `在“资源”中查看${card.name}`;
         return (
           <button
             key={card.id}

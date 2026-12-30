@@ -467,7 +467,7 @@
     "collapseAll": "Згорнути все"
   },
   "vitals": {
-    "open": "Переглянути {device} у розділі «Продуктивність»",
+    "open": "Переглянути {device} у розділі «Ресурси»",
     "diskActive": "Активність {value}%",
     "netTitle": "R: отримано, S: надіслано",
     "netRates": "R: {received} S: {sent}"

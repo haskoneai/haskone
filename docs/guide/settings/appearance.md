@@ -92,7 +92,7 @@ Values that are invalid, out of range, or not changeable by themes (such as the 
 
 ## Interface font and monospaced font
 
-**Interface font** applies to all interface text, including large figures and tooltips on the overview band and Performance page. **Monospaced font** applies to paths, command lines, network addresses, and ports. Click the font name on either card to open the font picker dialog:
+**Interface font** applies to all interface text, including large figures and tooltips on the overview band and Resources page. **Monospaced font** applies to paths, command lines, network addresses, and ports. Click the font name on either card to open the font picker dialog:
 
 - The list shows fonts installed on this computer using their localized names for the current display language; the search box matches both English and localized font names. The first entry, **Default**, restores the theme font.
 - The monospaced font list contains only monospaced fonts. Symbol fonts and fonts without Latin letters are excluded.

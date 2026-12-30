@@ -65,7 +65,7 @@
     "needsService": "Zuerst den privilegierten Dienst installieren und starten. Ein vorhandener Dienst ohne Verbindung kann in den Einstellungen aktualisiert werden.",
     "configureService": "Dienst einrichten",
     "enable": "Kernelsensoren aktivieren",
-    "manage": "Messwerte werden unter Leistung angezeigt. Die Sensoren lassen sich unter Einstellungen → Berechtigungen deaktivieren; der gemeinsam genutzte Treiber bleibt installiert."
+    "manage": "Messwerte werden unter Ressourcen angezeigt. Die Sensoren lassen sich unter Einstellungen → Berechtigungen deaktivieren; der gemeinsam genutzte Treiber bleibt installiert."
   },
   "taskManager": {
     "title": "Task-Manager ersetzen (optional)",

@@ -65,7 +65,7 @@
     "needsService": "Installez et démarrez d’abord le service privilégié. Si un service existant ne se connecte pas, mettez-le à jour dans les paramètres.",
     "configureService": "Configurer le service",
     "enable": "Activer les capteurs du noyau",
-    "manage": "Consultez les mesures sur la page Performances et désactivez les capteurs dans Paramètres → Autorisations. Le pilote partagé reste installé lorsque les capteurs sont désactivés."
+    "manage": "Consultez les mesures sur la page Ressources et désactivez les capteurs dans Paramètres → Autorisations. Le pilote partagé reste installé lorsque les capteurs sont désactivés."
   },
   "taskManager": {
     "title": "Remplacer le Gestionnaire des tâches (facultatif)",

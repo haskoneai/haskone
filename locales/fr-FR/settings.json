@@ -105,7 +105,7 @@
     "searchTitle": "Rechercher",
     "search": "Rechercher dans la page actuelle, ou accéder à la recherche de processus lorsque la page n’a pas de champ de recherche. La touche / fonctionne également lorsque vous ne tapez pas, et sur la page Processus, la saisie d’une lettre ou d’un chiffre lance une recherche.",
     "runTask": "Lancez un programme ou ouvrez un fichier ou un dossier depuis n’importe quelle page. Inactif pendant la saisie.",
-    "pause": "Maintenez la touche enfoncée pour suspendre l’actualisation sur Processus ou Performances ; relâchez-la pour revenir à l’état précédent.",
+    "pause": "Maintenez la touche enfoncée pour suspendre l’actualisation sur Processus ou Ressources ; relâchez-la pour revenir à l’état précédent.",
     "end": "Terminez le processus ou le groupe d’applications sélectionné, avec confirmation.",
     "taskManager": "Ouvrez {product} lorsque le remplacement de Gestionnaire des tâches est activé.",
     "close": "Fermer l’aide",
@@ -903,6 +903,6 @@
   },
   "labs": {
     "title": "Labs",
-    "desc": "Affiche les fonctions encore en cours de développement : la page Appareils, et les onglets Modèles, Clés et Utilisation d'Intelligence."
+    "desc": "Affiche les fonctions encore en cours de développement : la page Routage, et les onglets Modèles, Clés et Utilisation d'Intelligence."
   }
 }

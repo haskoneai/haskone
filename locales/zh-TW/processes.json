@@ -430,7 +430,7 @@
     "collapseAll": "全部收合"
   },
   "vitals": {
-    "open": "在「效能」中檢視{device}",
+    "open": "在「資源」中檢視{device}",
     "diskActive": "活動 {value}%",
     "netTitle": "接收 / 傳送",
     "netRates": "收 {received} 發 {sent}"

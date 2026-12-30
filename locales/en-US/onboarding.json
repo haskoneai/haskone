@@ -65,7 +65,7 @@
     "needsService": "Install and start the privileged service first. An existing service that cannot connect can be updated in Settings.",
     "configureService": "Set up service",
     "enable": "Enable kernel sensors",
-    "manage": "View readings on the Performance page and turn sensors off in Settings → Permissions. Turning them off does not uninstall the shared driver."
+    "manage": "View readings on the Resources page and turn sensors off in Settings → Permissions. Turning them off does not uninstall the shared driver."
   },
   "taskManager": {
     "title": "Replace Task Manager (optional)",

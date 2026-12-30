@@ -8,11 +8,11 @@
   "page": {
     "welcome": "Hoş geldiniz",
     "processes": "İşlemler",
-    "performance": "Performans",
+    "performance": "Kaynaklar",
     "services": "Hizmetler",
     "startup": "Başlangıç",
     "network": "Bağlantılar",
-    "devices": "Cihazlar",
+    "devices": "Yönlendirme",
     "stack": "Localhost",
     "ai": "Zekâ",
     "history": "Zaman çizelgesi",
@@ -96,7 +96,7 @@
     "orderHeld": "Sıralama duraklatıldı",
     "orderHeldHint": "İşaretçi işlem listesinin üzerinde: değerler güncellenirken satırlar yerinde kalır ve işaretçi listeden ayrılınca yeniden sıralanır.",
     "paused": "Güncellemeler duraklatıldı",
-    "holdHint": "Kısa süreliğine duraklatmak için İşlemler veya Performans sayfasında Ctrl tuşunu basılı tutun",
+    "holdHint": "Kısa süreliğine duraklatmak için İşlemler veya Kaynaklar sayfasında Ctrl tuşunu basılı tutun",
     "interval": "Her {seconds} sn'de güncellenir",
     "version": "v{version}",
     "versionHint": "{product} {version} · {build}\nBu sürümdeki yenilikleri görmek için tıklayın; sürüm numarasını kopyalamak için sağ tıklayın"

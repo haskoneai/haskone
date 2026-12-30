@@ -467,7 +467,7 @@
     "collapseAll": "Свернуть всё"
   },
   "vitals": {
-    "open": "Показать {device} в разделе «Производительность»",
+    "open": "Показать {device} в разделе «Ресурсы»",
     "diskActive": "Активен {value} %",
     "netTitle": "↓ приём, ↑ отправка",
     "netRates": "↓ {received} ↑ {sent}"

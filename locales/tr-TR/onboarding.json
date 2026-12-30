@@ -65,7 +65,7 @@
     "needsService": "Önce ayrıcalıklı hizmeti yükleyip başlatın. Bağlanamayan mevcut bir hizmet Ayarlar'dan güncellenebilir.",
     "configureService": "Hizmeti ayarla",
     "enable": "Çekirdek sensörlerini etkinleştir",
-    "manage": "Değerleri Performans sayfasında görüntüleyin; sensörleri Ayarlar → İzinler'den kapatın. Kapatmak, paylaşılan sürücüyü kaldırmaz."
+    "manage": "Değerleri Kaynaklar sayfasında görüntüleyin; sensörleri Ayarlar → İzinler'den kapatın. Kapatmak, paylaşılan sürücüyü kaldırmaz."
   },
   "taskManager": {
     "title": "Görev Yöneticisi'ni değiştir (isteğe bağlı)",

@@ -70,7 +70,7 @@ Do not manually delete files in the driver store, service registry keys, or unin
 
 ## Sensor readings
 
-Once enabled, the CPU, Memory, Motherboard, and supported integrated GPU views on the Performance page add internal processor temperatures, power, voltages, per-core readings, and motherboard fan speeds; for metric sources and supported models, see [Kernel sensor readings](../hardware-data.md#kernel-sensor-readings) and [Consumer hardware compatibility](../hardware-data.md#consumer-hardware-compatibility).
+Once enabled, the CPU, Memory, Motherboard, and supported integrated GPU views on the Resources page add internal processor temperatures, power, voltages, per-core readings, and motherboard fan speeds; for metric sources and supported models, see [Kernel sensor readings](../hardware-data.md#kernel-sensor-readings) and [Consumer hardware compatibility](../hardware-data.md#consumer-hardware-compatibility).
 
 ## Hints When Readings Are Missing
 
@@ -85,7 +85,7 @@ While kernel sensors are reading normally, memory temperature reflects the state
 Where each hint appears:
 
 - The Taskbar monitor, Desktop monitor, and Detail cards display the status word in place of the value (with a dashed empty bar in the Desktop monitor's List style), while Detail cards explain the reason beneath the three stats and offer **Turn on** (or **Fix** when reading fails).
-- **Temperature** on the Performance page's CPU view shows the status word with a hover explanation and jumps to Settings on click. In **Overall utilization** view, a dismissible banner at the bottom of the page also explains what turning it on adds; once dismissed, it stays hidden for the same cause and reappears only if the cause changes (such as from Off to a read failure). **Logical processors** view shows no banner, leaving the height to the per-processor mini-charts.
+- **Temperature** on the Resources page's CPU view shows the status word with a hover explanation and jumps to Settings on click. In **Overall utilization** view, a dismissible banner at the bottom of the page also explains what turning it on adds; once dismissed, it stays hidden for the same cause and reappears only if the cause changes (such as from Off to a read failure). **Logical processors** view shows no banner, leaving the height to the per-processor mini-charts.
 - Under **Readings shown** for the Taskbar and Desktop monitors on the Components page, readings requiring kernel sensors carry the switch icon, and a note at the top of the card explains how they display until enabled.
 - Unrecorded kernel-sensor lanes on the Timeline page likewise offer **Turn on** or **Fix**.
 

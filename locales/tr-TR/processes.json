@@ -459,7 +459,7 @@
     "collapseAll": "Tümünü daralt"
   },
   "vitals": {
-    "open": "{device} cihazını Performans'ta görüntüle",
+    "open": "{device} cihazını Kaynaklar'da görüntüle",
     "diskActive": "Etkin %{value}",
     "netTitle": "A: alınan, G: gönderilen",
     "netRates": "A: {received} G: {sent}"

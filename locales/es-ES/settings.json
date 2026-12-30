@@ -105,7 +105,7 @@
     "searchTitle": "Buscar",
     "search": "Buscar en la página actual, o ir a la búsqueda de procesos cuando la página no tiene cuadro de búsqueda. La tecla / también funciona cuando no se escribe y, en la página Procesos, al escribir una letra o un dígito se inicia una búsqueda.",
     "runTask": "Inicie un programa o abra un archivo o una carpeta desde cualquier página. No funciona mientras escribe.",
-    "pause": "Mantenga presionado para pausar las actualizaciones de Procesos o Rendimiento; al soltar se recupera el estado anterior.",
+    "pause": "Mantenga presionado para pausar las actualizaciones de Procesos o Recursos; al soltar se recupera el estado anterior.",
     "end": "Finaliza el proceso o grupo de aplicaciones seleccionado, con confirmación.",
     "taskManager": "Abrir {product} cuando está activado «Sustituir el Administrador de tareas».",
     "close": "Cerrar referencia",
@@ -903,6 +903,6 @@
   },
   "labs": {
     "title": "Labs",
-    "desc": "Muestra funciones aún en desarrollo: la página Dispositivos y las pestañas Modelos, Claves y Uso de Inteligencia."
+    "desc": "Muestra funciones aún en desarrollo: la página Enrutamiento y las pestañas Modelos, Claves y Uso de Inteligencia."
   }
 }

@@ -8,11 +8,11 @@
   "page": {
     "welcome": "Boas-vindas",
     "processes": "Processos",
-    "performance": "Desempenho",
+    "performance": "Recursos",
     "services": "Serviços",
     "startup": "Inicialização",
     "network": "Conexões",
-    "devices": "Dispositivos",
+    "devices": "Roteamento",
     "stack": "Localhost",
     "ai": "Inteligência",
     "history": "Linha do tempo",
@@ -97,7 +97,7 @@
     "orderHeld": "Ordenação pausada",
     "orderHeldHint": "O ponteiro está sobre a lista de processos: as linhas mantêm sua posição enquanto os valores são atualizados, e serão reordenadas quando o ponteiro sair da lista.",
     "paused": "Atualizações pausadas",
-    "holdHint": "Segure Ctrl na página Processos ou Desempenho para pausar brevemente",
+    "holdHint": "Segure Ctrl na página Processos ou Recursos para pausar brevemente",
     "interval": "Atualiza a cada {seconds} s",
     "version": "v{version}",
     "versionHint": "{product} {version} · {build}\nClique para ver as novidades desta versão; clique com o botão direito para copiar o número da versão"

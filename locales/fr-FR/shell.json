@@ -8,11 +8,11 @@
   "page": {
     "welcome": "Accueil",
     "processes": "Processus",
-    "performance": "Performances",
+    "performance": "Ressources",
     "services": "Services",
     "startup": "Démarrage",
     "network": "Connexions",
-    "devices": "Appareils",
+    "devices": "Routage",
     "stack": "Localhost",
     "ai": "Intelligence",
     "history": "Chronologie",
@@ -97,7 +97,7 @@
     "orderHeld": "Tri suspendu",
     "orderHeldHint": "Le pointeur est sur la liste des processus : les lignes restent en place et les valeurs continuent d’être actualisées. Elles sont triées de nouveau dès que le pointeur quitte la liste.",
     "paused": "Actualisation suspendue",
-    "holdHint": "Maintenez Ctrl enfoncée sur les pages Processus et Performances pour suspendre brièvement",
+    "holdHint": "Maintenez Ctrl enfoncée sur les pages Processus et Ressources pour suspendre brièvement",
     "interval": "Actualisation toutes les {seconds} s",
     "version": "v{version}",
     "versionHint": "{product} {version} · {build}\nCliquez pour voir les nouveautés de cette version ; faites un clic droit pour copier le numéro de version"

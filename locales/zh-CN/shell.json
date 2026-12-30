@@ -8,11 +8,11 @@
   "page": {
     "welcome": "欢迎",
     "processes": "进程",
-    "performance": "性能",
+    "performance": "资源",
     "services": "服务",
     "startup": "启动",
     "network": "连接",
-    "devices": "设备",
+    "devices": "路由",
     "stack": "Localhost",
     "ai": "智能",
     "history": "时间线",
@@ -93,7 +93,7 @@
     "orderHeld": "排序已暂停",
     "orderHeldHint": "指针位于进程列表上，行位置保持不变，读数照常刷新；移出列表后按当前排序重新排列。",
     "paused": "已暂停刷新",
-    "holdHint": "在进程页和性能页按住 Ctrl 可临时暂停",
+    "holdHint": "在进程页和资源页按住 Ctrl 可临时暂停",
     "interval": "每 {seconds} 秒刷新",
     "version": "v{version}",
     "versionHint": "{product} {version} · {build}\n单击查看本版本的更新内容，右键复制版本号"

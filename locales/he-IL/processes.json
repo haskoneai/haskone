@@ -463,7 +463,7 @@
     "collapseAll": "כווץ הכל"
   },
   "vitals": {
-    "open": "הצג את {device} בביצועים",
+    "open": "הצג את {device} במשאבים",
     "diskActive": "פעיל {value}%",
     "netTitle": "ק: התקבל, ש: נשלח",
     "netRates": "ק: {received} ש: {sent}"

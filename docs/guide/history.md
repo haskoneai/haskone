@@ -31,7 +31,7 @@ By default, the chart displays one CPU lane, overlaying CPU temperature on the r
 
 ### Metric Pills
 
-Pills along the top show CPU, memory, disk, network, GPU (one per GPU on multi-GPU systems), and battery values at the inspected time. GPU numbering matches the **Performance** page; if a GPU has been removed or cannot be matched, its recorded model name is shown. Values use fixed widths so pills never shift while hovering the chart. In narrow windows where pills with values do not fit on one row, pills show names only and overflow scrolls horizontally with the mouse wheel.
+Pills along the top show CPU, memory, disk, network, GPU (one per GPU on multi-GPU systems), and battery values at the inspected time. GPU numbering matches the **Resources** page; if a GPU has been removed or cannot be matched, its recorded model name is shown. Values use fixed widths so pills never shift while hovering the chart. In narrow windows where pills with values do not fit on one row, pills show names only and overflow scrolls horizontally with the mouse wheel.
 
 To place a metric onto a lane using pills:
 

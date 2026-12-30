@@ -19,7 +19,7 @@ The table below lists haskone's main features and where to learn more:
 | Localhost | Apache or Nginx, PHP, MariaDB or MySQL and Node projects, with local domains, HTTPS, and issues named with their cause | [Dev stack](../guide/dev-stack.md) |
 | Intelligence | Chat with local or online models, manage models and keys, and see the tokens your coding agents used | [Intelligence](../guide/ai.md) |
 | Processes | View by apps, process tree, flat list, or distribution with search, sorting, and ending process trees; marks 32-bit, not-responding, and signature-problem programs beside their names | [Processes](../guide/processes.md) |
-| Performance | Per-core CPU usage, clock speed, temperature, and power, plus memory, disk, network, and GPU | [Performance](../guide/performance.md) |
+| Resources | Per-core CPU usage, clock speed, temperature, and power, plus memory, disk, network, and GPU | [Resources](../guide/performance.md) |
 | Timeline | Pick a time range and click any point on the chart to inspect the busiest processes at that moment | [Timeline](../guide/history.md) |
 | Services and startup | Start, stop, and delete services, change startup types; enable, disable, or delete startup apps | [Services and startup](../guide/services.md) |
 | Connections | Look up connections and owning processes by port, and close connections directly | [Connections](../guide/connections.md) |

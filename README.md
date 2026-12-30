@@ -64,7 +64,7 @@ See the [dev stack guide](docs/guide/dev-stack.md) for setup, ports and troubles
 <table>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/processes-en-dark.svg"><img src="docs/images/features/processes-en-light.svg" width="390" alt="The Processes page switches from the apps view to the process tree; a search for code then leaves Visual Studio Code and its child processes"></picture><br><b>Processes</b>: browse by app, process tree, or list; search, sort, and end a whole tree. Select multiple processes to end them or change priority together, choose CPU cores, inspect handles, modules, and threads, and spot suspected resource leaks.</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/performance-en-dark.svg"><img src="docs/images/features/performance-en-light.svg" width="390" alt="The Performance page shows CPU utilization, speed, temperature, and power, with a chart for each P-core and E-core"></picture><br><b>Performance</b>: per-core CPU load, speed, temperature, and power, network throughput, plus memory, disk (SMART), and GPU details</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/performance-en-dark.svg"><img src="docs/images/features/performance-en-light.svg" width="390" alt="The Resources page shows CPU utilization, speed, temperature, and power, with a chart for each P-core and E-core"></picture><br><b>Resources</b>: per-core CPU load, speed, temperature, and power, network throughput, plus memory, disk (SMART), and GPU details</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/history-en-dark.svg"><img src="docs/images/features/history-en-light.svg" width="390" alt="On the Timeline page, 3 days is chosen from the time range list, then two periods on the chart are clicked in turn, and the busiest processes in each are listed below"></picture><br><b>History</b>: choose a time range and click any moment on the chart to see the busiest processes at that time</td>
@@ -118,7 +118,7 @@ The **Intelligence** page shows and controls the AI on this PC in one place ([gu
 - **PC insights**: off by default; when on, AI clients on this PC can read its processes, performance and history, read-only.
 - **Pause all AI**: one button stops haskone's AI and its local models and turns off PC insights.
 
-The AI router (one address for every model, with keys and usage per provider) and the Devices page, which lists the other devices on your network that can use it, are still in progress: turn on **Labs** in Settings to try them.
+The AI router (one address for every model, with keys and usage per provider) and the Routing page, which lists the other devices on your network that can use it, are still in progress: turn on **Labs** in Settings to try them.
 
 ## 📦 Download
 
@@ -140,7 +140,7 @@ See [compatibility](docs/guide/hardware-data.md#system-compatibility) for tested
 | Switch pages | <kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd> |
 | Next / previous page | <kbd>Ctrl</kbd>+<kbd>Tab</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> |
 | Search the current page | <kbd>Ctrl</kbd>+<kbd>F</kbd> |
-| Temporarily pause updates | Hold <kbd>Ctrl</kbd>; release to resume (Processes and Performance) |
+| Temporarily pause updates | Hold <kbd>Ctrl</kbd>; release to resume (Processes and Resources) |
 | Open details | <kbd>Enter</kbd> |
 | End task | <kbd>Alt</kbd>+<kbd>E</kbd> or <kbd>Delete</kbd> (<kbd>Shift</kbd>+<kbd>Delete</kbd> skips the confirmation) |
 | Show or hide the window (global) | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Esc</kbd> |

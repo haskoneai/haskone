@@ -447,7 +447,7 @@
     "collapseAll": "모두 접기"
   },
   "vitals": {
-    "open": "성능에서 ‘{device}’ 보기",
+    "open": "리소스에서 ‘{device}’ 보기",
     "diskActive": "활성 시간 {value}%",
     "netTitle": "수신 및 송신 속도",
     "netRates": "수신 {received} 송신 {sent}"

@@ -65,7 +65,7 @@
     "needsService": "Instale e inicie o serviço privilegiado primeiro. Se um serviço existente não conseguir conectar, atualize-o em Configurações.",
     "configureService": "Configurar serviço privilegiado",
     "enable": "Ativar sensores do kernel",
-    "manage": "Visualize as leituras na página Desempenho e desative os sensores em Configurações → Permissões. Desativá-los não desinstala o driver compartilhado."
+    "manage": "Visualize as leituras na página Recursos e desative os sensores em Configurações → Permissões. Desativá-los não desinstala o driver compartilhado."
   },
   "taskManager": {
     "title": "Substituir o Gerenciador de Tarefas (opcional)",

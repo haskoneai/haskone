@@ -1,6 +1,6 @@
 # Metrics
 
-This page explains how key readings are calculated: Memory, GPU, per-process disk reads and writes, power usage estimation, and network rate units. For how these appear in the interface, see [Processes](processes.md) and [Performance](performance.md).
+This page explains how key readings are calculated: Memory, GPU, per-process disk reads and writes, power usage estimation, and network rate units. For how these appear in the interface, see [Processes](processes.md) and [Resources](performance.md).
 
 ## Memory Metrics
 
@@ -16,15 +16,15 @@ Category headers sum the private working sets of their member processes (for exa
 
 Full working sets include shared pages, so summing them directly would double-count memory shared across processes.
 
-Standby memory counts toward "Available". To inspect all system memory categories, use the composition bar in **Performance → Memory**; see [Memory](performance.md#memory). For collection sources, see [Hardware data](hardware-data.md).
+Standby memory counts toward "Available". To inspect all system memory categories, use the composition bar in **Resources → Memory**; see [Memory](performance.md#memory). For collection sources, see [Hardware data](hardware-data.md).
 
 ## GPU Metrics
 
 A process's GPU usage is its utilization on its busiest single engine. App groups and category headers first sum process contributions by full engine identity (adapter, physical GPU, and engine node) and then take the busiest node. Different GPUs and engine nodes are calculated separately, and same-named engines are distinguished by their node.
 
-System memory used by an integrated GPU counts as shared GPU memory; only memory reserved by firmware for the GPU counts as dedicated GPU memory. Shared resources can be attributed to multiple processes; check [Performance](performance.md#gpu) for total physical GPU usage.
+System memory used by an integrated GPU counts as shared GPU memory; only memory reserved by firmware for the GPU counts as dedicated GPU memory. Shared resources can be attributed to multiple processes; check [Resources](performance.md#gpu) for total physical GPU usage.
 
-Overall GPU utilization is based on Windows engine timing and is never lower than valid per-process engine readings; on NVIDIA GPUs, NVML core utilization supplements compute workloads without overwriting native engine curves. The Performance page displays the active source, and hovering the GPU figure in the overview band also shows its source.
+Overall GPU utilization is based on Windows engine timing and is never lower than valid per-process engine readings; on NVIDIA GPUs, NVML core utilization supplements compute workloads without overwriting native engine curves. The Resources page displays the active source, and hovering the GPU figure in the overview band also shows its source.
 
 When comparing against other tools, verify the adapter, engine, and sampling window, comparing video, 3D, and compute metrics separately.
 
@@ -53,4 +53,4 @@ Estimated levels represent relative consumption rather than measured wattage and
 
 ## Network Rate Units
 
-Network rates default to bytes per second (KB/s, MB/s) to match disk speeds, and can be switched to bits per second (Kbps, Mbps) in **Settings → Data and history** to match adapter link speeds and ISP plans. The overview band, process table, Details pane, and Timeline page follow this setting, while the Network view on the Performance page always displays both.
+Network rates default to bytes per second (KB/s, MB/s) to match disk speeds, and can be switched to bits per second (Kbps, Mbps) in **Settings → Data and history** to match adapter link speeds and ISP plans. The overview band, process table, Details pane, and Timeline page follow this setting, while the Network view on the Resources page always displays both.

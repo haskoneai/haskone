@@ -152,7 +152,7 @@ function useLater<T>(load: () => Promise<T>, needed: boolean, prefetch = true): 
 
 const pages: [Page, string, UiIcon][] = [
   ["processes", "进程", "processes"],
-  ["performance", "性能", "pulse"],
+  ["performance", "资源", "pulse"],
   ["services", "服务", "services"],
   ["startup", "启动", "power"],
   ["connections", "连接", "globe"],
@@ -2145,7 +2145,7 @@ export default function Replica({
                   className="a-refresh-pause"
                   aria-label={paused ? "继续刷新" : "暂停刷新"}
                   aria-pressed={paused}
-                  title={`${paused ? "继续刷新" : "暂停刷新"}\n在进程页和性能页按住 Ctrl 可临时暂停`}
+                  title={`${paused ? "继续刷新" : "暂停刷新"}\n在进程页和资源页按住 Ctrl 可临时暂停`}
                   data-tour="pause"
                   onClick={() => setPaused(!paused)}
                 >

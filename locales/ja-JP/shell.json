@@ -8,11 +8,11 @@
   "page": {
     "welcome": "ようこそ",
     "processes": "プロセス",
-    "performance": "パフォーマンス",
+    "performance": "リソース",
     "services": "サービス",
     "startup": "スタートアップ",
     "network": "接続",
-    "devices": "デバイス",
+    "devices": "ルーティング",
     "stack": "Localhost",
     "ai": "インテリジェンス",
     "history": "タイムライン",
@@ -95,7 +95,7 @@
     "orderHeld": "並べ替えを一時停止中",
     "orderHeldHint": "ポインターがプロセス一覧上にある間は行の位置を固定し、値は引き続き更新します。一覧から離れると現在の並べ替えで並べ直します。",
     "paused": "更新を一時停止中",
-    "holdHint": "プロセス ページとパフォーマンス ページでは Ctrl を押している間、更新を一時停止します",
+    "holdHint": "プロセス ページとリソース ページでは Ctrl を押している間、更新を一時停止します",
     "interval": "{seconds} 秒ごとに更新",
     "version": "v{version}",
     "versionHint": "{product} {version} · {build}\nクリックすると、このバージョンの新機能が表示されます。右クリックしてバージョン番号をコピーします"

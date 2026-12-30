@@ -64,7 +64,7 @@ haskone-dev --root D:\dev stop
 <table>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/processes-zh-CN-dark.svg"><img src="../docs/images/features/processes-zh-CN-light.svg" width="390" alt="进程页从应用视图切换到进程树，再搜索 code，只剩 Visual Studio Code 及其子进程"></picture><br><b>进程</b>：按应用、进程树或列表浏览，可搜索、排序与结束整个进程树。可多选进程一并结束或调整优先级，可指定 CPU 核心，查看句柄、模块与线程，并提示疑似资源泄漏。</td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/performance-zh-CN-dark.svg"><img src="../docs/images/features/performance-zh-CN-light.svg" width="390" alt="性能页显示 CPU 利用率、速度、温度与功耗，每个性能核与能效核各有一条曲线"></picture><br><b>性能</b>：逐核 CPU 负载、频率、温度与功耗，网络吞吐，以及内存、磁盘（SMART）与 GPU 详情</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/performance-zh-CN-dark.svg"><img src="../docs/images/features/performance-zh-CN-light.svg" width="390" alt="资源页显示 CPU 利用率、速度、温度与功耗，每个性能核与能效核各有一条曲线"></picture><br><b>资源</b>：逐核 CPU 负载、频率、温度与功耗，网络吞吐，以及内存、磁盘（SMART）与 GPU 详情</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/history-zh-CN-dark.svg"><img src="../docs/images/features/history-zh-CN-light.svg" width="390" alt="在时间线页的时间范围列表中选择 3 天，再依次单击曲线上的两个时段，下方列出各时段占用最高的进程"></picture><br><b>历史</b>：选择时间范围，单击曲线上任意时刻即可查看当时占用最高的进程</td>
@@ -140,7 +140,7 @@ AI 路由器（各模型共用一个地址，按服务商显示密钥与用量�
 | 切换页面 | <kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd> |
 | 下一个 / 上一个页面 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> |
 | 搜索当前页面 | <kbd>Ctrl</kbd>+<kbd>F</kbd> |
-| 临时暂停刷新 | 按住 <kbd>Ctrl</kbd>，松开后恢复（进程页、性能页） |
+| 临时暂停刷新 | 按住 <kbd>Ctrl</kbd>，松开后恢复（进程页、资源页） |
 | 打开详细信息 | <kbd>Enter</kbd> |
 | 结束进程 | <kbd>Alt</kbd>+<kbd>E</kbd> 或 <kbd>Delete</kbd>（<kbd>Shift</kbd>+<kbd>Delete</kbd> 跳过确认） |
 | 显示或隐藏窗口（全局） | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Esc</kbd> |

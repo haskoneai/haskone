@@ -1,10 +1,10 @@
-# Devices
+# Routing
 
-The Devices page is still in progress: it shows when [Labs](settings/monitoring.md#labs) is on in Settings. It lists the other devices on the local network as this PC knows them: routers, computers, phones, printers, TVs and anything else that has talked to it lately. haskone reads the list Windows already keeps (the neighbour table, what `arp -a` shows) with normal rights. It sends nothing to the devices and does not scan the network, unless you turn on [getting device details](#getting-device-details).
+The Routing page is still in progress: it shows when [Labs](settings/monitoring.md#labs) is on in Settings. It lists the other devices on the local network as this PC knows them: routers, computers, phones, printers, TVs and anything else that has talked to it lately. haskone reads the list Windows already keeps (the neighbour table, what `arp -a` shows) with normal rights. It sends nothing to the devices and does not scan the network, unless you turn on [getting device details](#getting-device-details).
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/guide/devices-en-dark.png">
-<img src="../../docs/images/guide/devices-en-light.png" alt="Devices page: cards for the devices online, the router, this PC's address and private addresses, above a list of the router, a laptop, a printer, phones, a TV, a speaker and a device not seen lately, each with its type, address, maker, hardware address and status">
+<img src="../../docs/images/guide/devices-en-light.png" alt="Routing page: cards for the devices online, the router, this PC's address and private addresses, above a list of the router, a laptop, a printer, phones, a TV, a speaker and a device not seen lately, each with its type, address, maker, hardware address and status">
 </picture>
 
 ## Cards

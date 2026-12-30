@@ -422,7 +422,7 @@
       "allNetworkRates": "应用速率按全部网卡合计。",
       "networkUnavailable": "暂无逐进程网络流量数据。",
       "more": "更多操作",
-      "performance": "在性能页打开",
+      "performance": "在资源页打开",
       "history": "查看时间线"
     },
     "swap": {

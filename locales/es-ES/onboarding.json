@@ -65,7 +65,7 @@
     "needsService": "Primero instale e inicie el servicio privilegiado. Si un servicio existente no se conecta, puede actualizarlo en Configuración.",
     "configureService": "Configurar servicio",
     "enable": "Activar sensores del kernel",
-    "manage": "Consulte las lecturas en Rendimiento y desactive los sensores en Configuración → Permisos. El controlador compartido permanece instalado al desactivarlos."
+    "manage": "Consulte las lecturas en Recursos y desactive los sensores en Configuración → Permisos. El controlador compartido permanece instalado al desactivarlos."
   },
   "taskManager": {
     "title": "Sustituir el Administrador de tareas (opcional)",

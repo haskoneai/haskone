@@ -8,7 +8,7 @@ haskone is a fork of [Argus](https://github.com/Ray-lea/Argus); most of these pa
 
 ## Getting started
 
-- [Quick start](start/quick-start.md): installation, first launch, and basic use of the Processes, Performance, and Timeline pages
+- [Quick start](start/quick-start.md): installation, first launch, and basic use of the Processes, Resources, and Timeline pages
 - [What is haskone](start/README.md): goals, main features, how it works, and license
 - [Installation and updates](start/install.md): system requirements, editions, installing, updating, uninstalling, and data locations
 - [Comparison with Windows Task Manager](start/comparison.md): shared features, differences, and when to use each
@@ -17,7 +17,7 @@ haskone is a fork of [Argus](https://github.com/Ray-lea/Argus); most of these pa
 
 - [Interface and navigation](guide/README.md): window layout, page overview, cross-page actions, keyboard shortcuts, and permissions
 - [Processes](guide/processes.md): views, grouping, columns, details, and process actions
-- [Performance](guide/performance.md): per-device charts and readings, plus memory, disk, and GPU details
+- [Resources](guide/performance.md): per-device charts and readings, plus memory, disk, and GPU details
 - [Services and startup](guide/services.md): managing services and startup apps, column widths, and deletion
 - [Connections](guide/connections.md): TCP and UDP endpoints, closing connections, and grouping by app
 - [Timeline](guide/history.md): recorded data, chart controls, storage location, and watching processes
@@ -35,7 +35,7 @@ haskone is a fork of [Argus](https://github.com/Ray-lea/Argus); most of these pa
   - [PC insights](guide/settings/ai-access.md): read-only queries from AI clients via MCP, client configuration, available data, and exclusions
   - [Rules](guide/settings/rules.md): automatically applying priority or efficiency mode when programs start
   - [Updates](guide/settings/updates.md): checking and installing updates, release notifications, star reminder, and upgrading from older versions
-- [Devices](guide/devices.md): the other devices on the local network, their makers and names, and where that information comes from
+- [Routing](guide/devices.md): the other devices on the local network, their makers and names, and where that information comes from
 - [Intelligence](guide/ai.md): AI programs, agent sessions and tokens, models, tools and connections on this computer, pausing all AI, and how activity is found
 - [Dev stack](guide/dev-stack.md): web servers, PHP and databases from one folder, sites and addresses, HTTPS certificates, and common problems
 - [Common errors](guide/troubleshooting.md): errors and fixes for folder permissions, the privileged service, and running as administrator, plus recording and startup problems caused by NVIDIA driver profiles

@@ -10,7 +10,7 @@ The switches, their state in a new installation and what each tab shows:
 | --- | --- | --- |
 | System monitor | On | Shows the tabs switched on below, or hides them all. Also in the page bar's **⋯** menu |
 | Processes | Off | Running programs, what they use, and ending them; see [Processes](../processes.md) |
-| Performance | On | Live charts of the processor, memory, disks, network and graphics; see [Performance](../performance.md) |
+| Resources | On | Live charts of the processor, memory, disks, network and graphics; see [Resources](../performance.md) |
 | Services | Off | Windows services; see [Services](../services.md#services-page) |
 | Startup | Off | Programs that start at sign-in; see [Startup](../services.md#startup-page) |
 | Connections | Off | Network connections and the programs that own them; see [Connections](../connections.md) |
@@ -18,7 +18,7 @@ The switches, their state in a new installation and what each tab shows:
 
 An installation in use from before these switches keeps every tab. Localhost, Intelligence, Components, Settings and About always stay.
 
-- Turning **System monitor** off keeps your choice of tabs for when you turn it on again. If no tab was chosen, Performance and Timeline come on.
+- Turning **System monitor** off keeps your choice of tabs for when you turn it on again. If no tab was chosen, Resources and Timeline come on.
 - Hiding the tab you are on takes you to the page set in [Open on](startup.md).
 - Whatever leads to a hidden tab still opens it, such as **Show in Processes**, a notification, or Ctrl+F on a page without a search box. Its tab stays until you leave it.
 - Ctrl+1 to Ctrl+9, Ctrl+0 and Ctrl+Tab count only the tabs shown.
@@ -27,7 +27,7 @@ An installation in use from before these switches keeps every tab. Localhost, In
 
 **Labs**, the last switch in this section, shows features still in progress. It is off by default. Turned on, it shows:
 
-- the [Devices](../devices.md) page;
+- the [Routing](../devices.md) page;
 - the **Models**, **Keys** and **Usage** tabs of the AI router on the [Intelligence](../ai.md) page. hask, the chat, stays without Labs: the Overview tab starts the router it talks through.
 
 As with the other switches, a link to a hidden page or tab still opens it, and what those features keep (devices seen, keys, usage) is kept while they are hidden.

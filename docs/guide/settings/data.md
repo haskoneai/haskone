@@ -53,7 +53,7 @@ When the window is minimized or hidden in the tray, haskone immediately releases
 
 Under Decimal SI, values sized in powers of 1024 are shown as their true decimal equivalents—for example, 16 GiB of memory displays as 17.2 GB, and a 2 GB retention limit displays as 2.1 GB; sector and cluster sizes display in bytes, such as 4096 B. Bit rates always count in multiples of 1000.
 
-**Network speed unit** switches between bytes per second (MB/s, matching disk speeds) and bits per second (Mbps, matching network link speeds and broadband plans) across the entire app. The Network view on the Performance page always displays both.
+**Network speed unit** switches between bytes per second (MB/s, matching disk speeds) and bits per second (Mbps, matching network link speeds and broadband plans) across the entire app. The Network view on the Resources page always displays both.
 
 ## History recording contents
 

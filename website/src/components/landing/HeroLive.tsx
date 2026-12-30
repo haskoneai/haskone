@@ -451,7 +451,7 @@ function Processes({ demo, moving }: PageProps) {
   );
 }
 
-const nav: [string, string?][] = [["Processes", "processes"], ["Performance"], ["Services"], ["Startup"], ["Connections"], ["Localhost", "localhost"], ["Intelligence", "intelligence"], ["Timeline"]];
+const nav: [string, string?][] = [["Processes", "processes"], ["Resources"], ["Services"], ["Startup"], ["Connections"], ["Localhost", "localhost"], ["Intelligence", "intelligence"], ["Timeline"]];
 const parents: Record<string, string> = { projects: "localhost", models: "intelligence" };
 const pages: Record<string, (props: PageProps) => ReactNode> = { localhost: Localhost, projects: Localhost, intelligence: Intelligence, models: Intelligence, processes: Processes };
 

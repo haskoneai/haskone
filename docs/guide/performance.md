@@ -1,10 +1,10 @@
-# Performance
+# Resources
 
-The Performance page displays live readings, curves, and specifications per device for CPU, Memory, Disks, Network adapters, GPUs, NPU, and Battery. This page explains device list controls, responsive layout, individual device views, memory, disk, and GPU details, and chart scales.
+The Resources page displays live readings, curves, and specifications per device for CPU, Memory, Disks, Network adapters, GPUs, NPU, and Battery. This page explains device list controls, responsive layout, individual device views, memory, disk, and GPU details, and chart scales.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/guide/performance-en-dark.png">
-<img src="../../docs/images/guide/performance-en-light.png" alt="Performance page: the device list on the left lists CPU, Memory, two disks, two network adapters, GPU, and Battery; the CPU view on the right shows 60-second utilization and kernel time curves, followed by utilization, speed, power readings, and processor specifications">
+<img src="../../docs/images/guide/performance-en-light.png" alt="Resources page: the device list on the left lists CPU, Memory, two disks, two network adapters, GPU, and Battery; the CPU view on the right shows 60-second utilization and kernel time curves, followed by utilization, speed, power readings, and processor specifications">
 </picture>
 
 ## Device List

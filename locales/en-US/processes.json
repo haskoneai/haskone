@@ -459,7 +459,7 @@
     "collapseAll": "Collapse all"
   },
   "vitals": {
-    "open": "View {device} in Performance",
+    "open": "View {device} in Resources",
     "diskActive": "Active {value}%",
     "netTitle": "R: received, S: sent",
     "netRates": "R: {received} S: {sent}"

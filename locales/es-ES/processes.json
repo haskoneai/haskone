@@ -463,7 +463,7 @@
     "collapseAll": "Contraer todo"
   },
   "vitals": {
-    "open": "Ver {device} en Rendimiento",
+    "open": "Ver {device} en Recursos",
     "diskActive": "Activo {value} %",
     "netTitle": "R: recibido, S: enviado",
     "netRates": "R: {received} S: {sent}"

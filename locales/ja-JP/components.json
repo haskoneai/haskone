@@ -422,7 +422,7 @@
       "allNetworkRates": "アプリの速度はすべてのネットワーク アダプターの合計です。",
       "networkUnavailable": "プロセスごとのネットワーク通信量を取得できません。",
       "more": "その他の操作",
-      "performance": "パフォーマンスで開く",
+      "performance": "リソースで開く",
       "history": "タイムラインを表示"
     },
     "swap": {

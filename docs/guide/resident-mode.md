@@ -75,7 +75,7 @@ Turning off **Hover card** falls back to the standard system tooltip showing CPU
 Right-clicking the tray icon (or pressing the Menu key while it has focus) opens the quick panel by default above the taskbar next to the tray icon:
 
 - Version number at the top; when an update is ready, an **Update** button opens the update dialog.
-- Four live cards for CPU, memory, GPU, and network, each with a 60-sample curve; click any card to jump to that device on the Performance page.
+- Four live cards for CPU, memory, GPU, and network, each with a 60-sample curve; click any card to jump to that device on the Resources page.
 - The three busiest processes by CPU; click any process to locate it on the Processes page.
 - Footer actions for **Open haskone**, Pause/Resume updates, **Tray settings** (opens Components), and **Exit haskone**.
 
@@ -119,10 +119,10 @@ When multiple GPUs, disks, network adapters, or motherboard fans are detected, e
 
 - Disks show drive letters (or "Disk N" when unmounted), model, and capacity; network adapters show connection name and adapter model; GPUs show name and dedicated VRAM.
 - The first row under Disk and Network is **Smart disk display** and **All network adapters**: rates are totals, while disk active time and temperature use the highest disk. With only one disk or network adapter, only this row appears.
-- The first row under Motherboard is **All motherboard fans** (taking the highest speed), followed by individual hardware channel numbers matching the **Performance** page. Stopped fans report no reading.
+- The first row under Motherboard is **All motherboard fans** (taking the highest speed), followed by individual hardware channel numbers matching the **Resources** page. Stopped fans report no reading.
 - The first GPU row is the default GPU (the one with the most dedicated VRAM), used by unspecified GPU readings.
 - Chosen devices are remembered by model and name across restarts and reconnects. Disconnected devices display a dash and keep a "Not connected" row in the table so you can deselect them. When only one device of that kind remains after a disconnect, readings assigned to it show as selected on that row and can be deselected directly.
-- Per-device readings prefix the device name on the Desktop monitor (such as "C: Temperature" or "UHD Graphics 770 Utilization") and use the device name as the rate heading; on the Taskbar monitor, they use drive letter, connection name, or GPU index. Multi-GPU numbering matches the **Performance** page, starting at `GPU0`.
+- Per-device readings prefix the device name on the Desktop monitor (such as "C: Temperature" or "UHD Graphics 770 Utilization") and use the device name as the rate heading; on the Taskbar monitor, they use drive letter, connection name, or GPU index. Multi-GPU numbering matches the **Resources** page, starting at `GPU0`.
 
 Reading order is configured independently for each monitor and saves immediately on drop:
 
@@ -311,7 +311,7 @@ Detail cards appear when hovering a reading on the Taskbar monitor or a device g
 
 Click an app to locate it on the Processes page. Hovering reveals `⋯`; click `⋯` or right-click to **Go to process**, **Open file location**, or end the process (**End all N processes** for multi-process apps, confirmed in the main window, or executed immediately when [**Confirm before ending a task**](settings/appearance.md) is off).
 
-Footer links **Open in Performance** (hidden for disconnected adapters) and **View history** jump to those pages. Hiding the Taskbar or Desktop monitor closes any open card.
+Footer links **Open in Resources** (hidden for disconnected adapters) and **View history** jump to those pages. Hiding the Taskbar or Desktop monitor closes any open card.
 
 ## Components Page
 

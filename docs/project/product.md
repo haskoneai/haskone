@@ -26,7 +26,7 @@ The first two readers come first when texts or features compete for room.
 | --- | --- | --- |
 | **Localhost** | Every build gets its own address | Apache or Nginx, PHP per build, MariaDB or MySQL, phpMyAdmin, Node builds, workers, local domains, HTTPS, issues with their cause, the import from Laragon |
 | **Local AI** (the Intelligence page) | AI on your own computer | hask (the chat), local models through llama.cpp, tokens and agent sessions, PC insights, Pause all AI; in Labs: free and paid online models, keys and haskone AI |
-| **System monitor** | See what your computer is doing | Processes, Performance, Services, Startup, Connections, Timeline, tray and monitors, rules, sensors |
+| **System monitor** | See what your computer is doing | Processes, Resources, Services, Startup, Connections, Timeline, tray and monitors, rules, sensors |
 
 **haskone Studio** and the editor list belong to Localhost: they open a build, they are not a fourth part.
 

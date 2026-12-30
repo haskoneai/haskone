@@ -299,7 +299,7 @@ The chosen mode is preserved across restarts. Drag the pane's left edge to resiz
 
 ### This PC
 
-When no process is selected, the pane shows **This PC**: processor, memory, storage, network, graphics, and battery. Click any hardware item to jump to that device on the **Performance** page.
+When no process is selected, the pane shows **This PC**: processor, memory, storage, network, graphics, and battery. Click any hardware item to jump to that device on the **Resources** page.
 
 The show/hide toggle beside the **This PC** heading hides only the hardware list while keeping the tips section and remembering its state; it does not affect viewing process details when a process is selected. After you click the close button at the top right of the tips, they no longer appear.
 
@@ -390,7 +390,7 @@ The **GPU** column shows the percentage of time a process uses its busiest GPU e
 
 Dedicated and shared GPU memory reflect Windows-reported per-process resident usage, with unavailable readings shown as "—".
 
-The GPU column tracks only GPUs listed on the Performance page. When no GPU is detected (such as a VM with only the Microsoft Basic Render Driver), the GPU column is hidden while keeping its selection state so it returns if a GPU appears.
+The GPU column tracks only GPUs listed on the Resources page. When no GPU is detected (such as a VM with only the Microsoft Basic Render Driver), the GPU column is hidden while keeping its selection state so it returns if a GPU appears.
 
 ## Network Column
 

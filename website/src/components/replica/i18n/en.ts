@@ -372,7 +372,6 @@ export const exact: Record<string, string> = {
   "石板灰": "Slate gray",
   "强调色": "Accent color",
   "进程": "Process",
-  "性能": "Performance",
   "服务": "Service",
   "启动": "Start",
   "连接": "Connections",
@@ -1004,7 +1003,7 @@ export const exact: Record<string, string> = {
   "切换到进程树，按父子关系查看": "Switch to the tree to see parents and children",
   "回到按应用分组": "Back to grouping by app",
   "按名称排序": "Sort by name",
-  "打开性能页": "Open Performance",
+  "打开资源页": "Open Resources",
   "CPU：利用率、频率、温度与功耗": "CPU: utilization, clock, temperature and power",
   "悬停曲线，查看任一时刻的读数": "Hover a curve to read any moment",
   "每个逻辑处理器一张曲线，区分性能核与能效核": "One curve per logical processor, P-cores and E-cores apart",
@@ -1347,10 +1346,10 @@ export const exact: Record<string, string> = {
   "演示窗口不会打开 Windows 任务管理器。": "The demo window doesn't open Windows Task Manager.",
   // Window chrome, Settings, About and their dialogs.
   "调整导航栏宽度": "Resize the navigation",
-  "在进程页和性能页按住 Ctrl 可临时暂停": "Hold Ctrl on the Processes or Performance page to pause briefly",
+  "在进程页和资源页按住 Ctrl 可临时暂停": "Hold Ctrl on the Processes or Resources page to pause briefly",
   "单击查看本版本的更新内容，右键复制版本号": "Click to see what’s new in this version; right-click to copy the version number",
   "临时暂停刷新": "Pause while held",
-  "在进程页或性能页按住时暂停刷新，松开后恢复原状态。": "Hold to pause updates on Processes or Performance; release to return to the previous state.",
+  "在进程页或资源页按住时暂停刷新，松开后恢复原状态。": "Hold to pause updates on Processes or Resources; release to return to the previous state.",
   "结束选中的进程或应用组，操作前确认。": "End the selected process or app group, with confirmation.",
   "在当前页面中搜索，当前页面无搜索框时转到进程搜索。未输入文字时，也可按 /；在进程页直接键入字母或数字也会开始搜索。": "Search the current page, or go to process search when the page has no search box. The / key also works when not typing, and on the Processes page typing a letter or digit starts a search.",
   "在任意页面启动程序，或打开文件、文件夹；输入文字时不生效。": "Start a program or open a file or folder from any page. Not while typing.",
@@ -1419,7 +1418,7 @@ export const exact: Record<string, string> = {
   "接下来可以选择内核传感器和系统任务管理器替换。": "The following steps offer kernel sensors and Task Manager replacement.",
   "需要安装或启动 PawnIO 时，将请求管理员授权。": "Administrator permission is requested when PawnIO needs to be installed or started.",
   "已开启": "Enabled",
-  "可在性能页查看读数，在“设置 → 权限”中关闭；关闭不卸载共享驱动。": "View readings on the Performance page and turn sensors off in Settings → Permissions. Turning them off does not uninstall the shared driver.",
+  "可在资源页查看读数，在“设置 → 权限”中关闭；关闭不卸载共享驱动。": "View readings on the Resources page and turn sensors off in Settings → Permissions. Turning them off does not uninstall the shared driver.",
   "此更改作用于整台电脑，其他账户仍打开 Windows 任务管理器；Argus 无法启动时改为打开 Windows 任务管理器。": "This applies to the whole PC; other accounts still open Windows Task Manager. If {product} can't start, Windows Task Manager opens instead.",
   "可随时在“设置 → 权限”中恢复；界面或服务无法运行时，还可使用独立的恢复程序。": "It can be turned off anytime in Settings → Permissions, and a standalone recovery tool works even when the interface or the service can't run.",
   "已替换为 Argus": "Replaced by {product}",
@@ -1816,8 +1815,8 @@ export const patterns: [string, string][] = [
     "Active {a}%"
   ],
   [
-    "在“性能”中查看{a}",
-    "View {a} in Performance"
+    "在“资源”中查看{a}",
+    "View {a} in Resources"
   ],
   [
     "发送 {a}，接收 {b}",

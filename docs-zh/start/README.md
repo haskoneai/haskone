@@ -19,7 +19,7 @@ haskone 的目标是快速、现代、信息丰富：多数页面切换与排序
 | Localhost | 运行 Apache 或 Nginx、PHP、MariaDB 或 MySQL 与 Node 项目，支持本地域名与 HTTPS，并指出问题的原因 | [开发环境](../guide/dev-stack.md) |
 | 智能 | 与本地或在线模型对话，管理模型与密钥，查看编程智能体的 token 用量 | [智能](../guide/ai.md) |
 | 进程 | 按应用、进程树、列表或分布查看，支持搜索、排序与结束进程树；名称旁标出 32 位、未响应与签名异常的程序 | [进程页](../guide/processes.md) |
-| 性能 | CPU 的每个核心、频率、温度与功耗，以及内存、磁盘、网络与 GPU | [性能页](../guide/performance.md) |
+| 资源 | CPU 的每个核心、频率、温度与功耗，以及内存、磁盘、网络与 GPU | [资源页](../guide/performance.md) |
 | 时间线 | 选择时间范围后单击曲线上的任一时刻，查看当时占用最高的进程 | [时间线](../guide/history.md) |
 | 服务与启动项 | 启停与删除服务、修改启动类型；启用、禁用或删除启动项 | [服务与启动项](../guide/services.md) |
 | 连接 | 按端口查找连接及所属进程，可直接断开连接 | [连接页](../guide/connections.md) |

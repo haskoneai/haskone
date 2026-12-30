@@ -1,10 +1,10 @@
-# 性能页
+# 资源页
 
-性能页按设备显示 CPU、内存、磁盘、网络、GPU、NPU 与电池的实时读数、曲线与规格。本页说明设备列表的操作、视图的布局、各设备视图的内容、内存与磁盘及 GPU 详情，以及曲线的量程。
+资源页按设备显示 CPU、内存、磁盘、网络、GPU、NPU 与电池的实时读数、曲线与规格。本页说明设备列表的操作、视图的布局、各设备视图的内容、内存与磁盘及 GPU 详情，以及曲线的量程。
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/guide/performance-dark.png">
-<img src="../../docs/images/guide/performance-light.png" alt="性能页：左侧的设备列表列出 CPU、内存、两块磁盘、两个网络适配器、GPU 与电池；右侧的 CPU 视图显示最近 60 秒的利用率与内核时间曲线，下方是利用率、速度、功耗等读数与处理器规格">
+<img src="../../docs/images/guide/performance-light.png" alt="资源页：左侧的设备列表列出 CPU、内存、两块磁盘、两个网络适配器、GPU 与电池；右侧的 CPU 视图显示最近 60 秒的利用率与内核时间曲线，下方是利用率、速度、功耗等读数与处理器规格">
 </picture>
 
 ## 设备列表

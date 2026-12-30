@@ -8,11 +8,11 @@
   "page": {
     "welcome": "Welcome",
     "processes": "Processes",
-    "performance": "Performance",
+    "performance": "Resources",
     "services": "Services",
     "startup": "Startup",
     "network": "Connections",
-    "devices": "Devices",
+    "devices": "Routing",
     "stack": "Localhost",
     "ai": "Intelligence",
     "history": "Timeline",
@@ -96,7 +96,7 @@
     "orderHeld": "Sorting paused",
     "orderHeldHint": "The pointer is over the process list: rows keep their places while readings update, and re-sort once the pointer leaves the list.",
     "paused": "Updates paused",
-    "holdHint": "Hold Ctrl on the Processes or Performance page to pause briefly",
+    "holdHint": "Hold Ctrl on the Processes or Resources page to pause briefly",
     "interval": "Updates every {seconds} s",
     "version": "v{version}",
     "versionHint": "{product} {version} · {build}\nClick to see what’s new in this version; right-click to copy the version number"

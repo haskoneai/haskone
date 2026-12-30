@@ -8,7 +8,7 @@ haskone 派生自 [Argus](https://github.com/Ray-lea/Argus)，本文档的大部
 
 ## 入门
 
-- [快速入门](start/quick-start.md)：安装与首次启动，以及进程、性能、时间线页的基本操作
+- [快速入门](start/quick-start.md)：安装与首次启动，以及进程、资源、时间线页的基本操作
 - [什么是 haskone](start/README.md)：定位、主要功能、工作方式与许可
 - [安装与更新](start/install.md)：系统要求、两种版本、安装、更新、卸载与数据位置
 - [与系统任务管理器对比](start/comparison.md)：共同功能、差异与适合的场合
@@ -17,7 +17,7 @@ haskone 派生自 [Argus](https://github.com/Ray-lea/Argus)，本文档的大部
 
 - [界面与操作](guide/README.md)：窗口布局、页面一览、跨页面的操作、键盘与权限
 - [进程](guide/processes.md)：视图、分组、列、详细信息与进程操作
-- [性能](guide/performance.md)：各设备的曲线、读数，以及内存、磁盘与 GPU 详情
+- [资源](guide/performance.md)：各设备的曲线、读数，以及内存、磁盘与 GPU 详情
 - [服务与启动项](guide/services.md)：服务与启动项的管理、列宽与删除
 - [连接](guide/connections.md)：TCP 与 UDP 端点、断开连接与按应用分组
 - [时间线](guide/history.md)：记录内容、图表操作、保存位置与观察进程
@@ -36,7 +36,7 @@ haskone 派生自 [Argus](https://github.com/Ray-lea/Argus)，本文档的大部
   - [规则](guide/settings/rules.md)：程序启动时自动设置优先级或效率模式
   - [更新](guide/settings/updates.md)：检查与安装更新、新版本的提示、Star 提醒与旧版升级
 - [开发环境](guide/dev-stack.md)：在一个文件夹中运行网站服务器、PHP 与数据库，站点与地址、HTTPS 证书及常见问题
-- [设备](guide/devices.md)：本地网络上的其他设备、其制造商与名称，以及这些信息的来源
+- [路由](guide/devices.md)：本地网络上的其他设备、其制造商与名称，以及这些信息的来源
 - [智能](guide/ai.md)：本机的 AI 程序、智能体会话与 token、模型、工具与连接，暂停所有 AI，以及活动的识别方式
 - [常见报错](guide/troubleshooting.md)：目录权限、特权服务与管理员运行的报错，以及 NVIDIA 驱动配置引起的录制与启动问题的处理方法
 - [统计口径](guide/metrics.md)：内存、GPU、磁盘计数与电源使用情况的统计方法

@@ -1,10 +1,10 @@
 # Hardware Data Sources and Limitations
 
-This page documents the sources, calculation methods, and limitations of hardware readings on the Performance page, along with supported Windows versions and consumer hardware coverage.
+This page documents the sources, calculation methods, and limitations of hardware readings on the Resources page, along with supported Windows versions and consumer hardware coverage.
 
 ## Data Sources
 
-By default, haskone reads from standard-user Windows APIs and graphics drivers. Enabling **Settings → Permissions → Kernel sensors** lets the privileged service supplement internal processor sensors via PawnIO. haskone requests authorization on demand to install or start the driver and saves the toggle state once ready. The Performance page displays whichever metrics your hardware actually provides.
+By default, haskone reads from standard-user Windows APIs and graphics drivers. Enabling **Settings → Permissions → Kernel sensors** lets the privileged service supplement internal processor sensors via PawnIO. haskone requests authorization on demand to install or start the driver and saves the toggle state once ready. The Resources page displays whichever metrics your hardware actually provides.
 
 ### CPU
 
@@ -49,7 +49,7 @@ Fallbacks when direct readings are missing:
 - Estimate from each logical processor's nominal clock and live performance percentage.
 - When Kernel sensors are enabled, fill missing entries from the corresponding physical core clock.
 - When overall speed is missing, average complete logical-processor readings.
-- Display "—" on the Performance page if speed remains unavailable.
+- Display "—" on the Resources page if speed remains unavailable.
 
 Effective clock on the Details subpage is calculated separately from APERF deltas, with per-core effective clock and C0 averaged across sibling SMT threads; baselines reset after sleep or counter resets.
 
@@ -61,7 +61,7 @@ Intel Core Ultra low-power efficiency cores (LP E-cores) are distinguished from 
 
 #### CPU Temperature
 
-CPU temperature comes from internal processor sensors and requires **Settings → Permissions → Kernel sensors**; when disabled or unavailable, status labels and action links appear as described in [Hints when readings are missing](settings/kernel-sensors.md#hints-when-readings-are-missing). The Performance page labels the active source, and the temperature curve records whichever reading each sample used: package temperature first, then highest core temperature.
+CPU temperature comes from internal processor sensors and requires **Settings → Permissions → Kernel sensors**; when disabled or unavailable, status labels and action links appear as described in [Hints when readings are missing](settings/kernel-sensors.md#hints-when-readings-are-missing). The Resources page labels the active source, and the temperature curve records whichever reading each sample used: package temperature first, then highest core temperature.
 
 On AMD Ryzen and Threadripper, brief misses in package, Tctl, or CCD temperatures hold their last valid reading for up to 3 seconds; in the tray or when minimized, the sampling interval is longer, and a single miss still keeps the previous reading.
 
@@ -84,7 +84,7 @@ Intel DTS provides core temperatures, thermal headroom, and throttling status; A
 
 AMD extended telemetry from exact-matched SMU tables includes core, SoC, and Misc voltages/VIDs/currents/VRM temperatures, FCLK/UCLK/MCLK, VDDP/VDDG, I/O die, and L3 temperatures. Rail power is computed by multiplying voltage and current from the same snapshot.
 
-**Internal sensors** on the Performance page groups readings by Power, Voltage, Clocks, and Temperatures, with **Per-core readings** listed separately (hover for source). When a thermal limit is detected, it also appears on CPU Overview.
+**Internal sensors** on the Resources page groups readings by Power, Voltage, Clocks, and Temperatures, with **Per-core readings** listed separately (hover for source). When a thermal limit is detected, it also appears on CPU Overview.
 
 #### Motherboard Sensors
 
@@ -124,7 +124,7 @@ The disk list is built independently of performance counters by combining device
 
 Empty removable card readers without media are excluded. When any disk has missing throughput counters, total disk throughput in the overview band stays unknown.
 
-If physical disk performance counters are unavailable, haskone tries reading counters from mounted volumes unambiguously belonging to that disk and labels the source on the Performance page:
+If physical disk performance counters are unavailable, haskone tries reading counters from mounted volumes unambiguously belonging to that disk and labels the source on the Resources page:
 
 - A single volume provides active time, read/write rates, and response time.
 - Multiple volumes sum read/write rates, weight response time by operation count, and leave active time blank.
@@ -165,7 +165,7 @@ Sources for GPU and NPU metrics:
 | --- | --- | --- |
 | GPU | D3DKMT, PnP driver properties, DXGI queries; AMD ADL2, Intel IGCL, NVIDIA NVML | Engine utilization, VRAM, temperature, clocks, and driver info; see [GPU readings](#gpu-readings) |
 | GPU power (watts) | NVIDIA NVML, AMD ADL2, Intel IGCL | Board or chip power; see [GPU power](#gpu-power) |
-| NPU | DXCore (`DXCORE_HARDWARE_TYPE_ATTRIBUTE_NPU`) and D3DKMT node timing | Performance page shows each hardware NPU adapter's name, busiest node utilization, and curve; idle shows 0%, missing shows "—" |
+| NPU | DXCore (`DXCORE_HARDWARE_TYPE_ATTRIBUTE_NPU`) and D3DKMT node timing | Resources page shows each hardware NPU adapter's name, busiest node utilization, and curve; idle shows 0%, missing shows "—" |
 | Per-process GPU | `GPU Engine` and `GPU Process Memory` performance counters (same source as Task Manager) | Per-engine utilization and GPU memory for every process with standard permissions |
 
 #### GPU Readings
@@ -180,7 +180,7 @@ Overall GPU utilization takes the busiest engine combined with valid per-process
 
 Temperature, fan speed, clocks, and voltage appear when supported by the driver without hiding valid 0 MHz or 0 V readings; invalid disconnected fan sentinels (such as `65,535 RPM`) are suppressed, and NVIDIA does not report voltage. Some drivers report power as a percentage of power budget (% TDP).
 
-**Performance → GPU → Details** displays fields according to the measurement points and windows reported by the driver, distinguishing zero values from missing data and separating idle clock policies from power or thermal limits:
+**Resources → GPU → Details** displays fields according to the measurement points and windows reported by the driver, distinguishing zero values from missing data and separating idle clock policies from power or thermal limits:
 
 - **AMD**: Hotspot, VRAM, GPU VR, VRAM VR, and SoC VR temperatures; fan speed ratio relative to maximum RPM; VRAM activity share; and limit reasons covering the last sampling interval.
 - **Intel**: Effective clock, VRAM temperature and voltage, VR temperature, and VRAM read/write bandwidth (from direct driver readings or cumulative byte and device-time deltas).
@@ -190,7 +190,7 @@ Temperature, fan speed, clocks, and voltage appear when supported by the driver 
 
 #### Low-Power GPUs
 
-When Windows powers down an idle GPU (such as a hybrid laptop's discrete GPU), haskone skips querying temperature, fan speed, clocks, voltage, and power so it does not wake the GPU. Those fields stay blank and **Power state** shows "Sleeping" on the Performance page, while utilization and VRAM continue working.
+When Windows powers down an idle GPU (such as a hybrid laptop's discrete GPU), haskone skips querying temperature, fan speed, clocks, voltage, and power so it does not wake the GPU. Those fields stay blank and **Power state** shows "Sleeping" on the Resources page, while utilization and VRAM continue working.
 
 Maximum core clock is a static hardware capability and keeps its last read value; if the GPU is already powered down at launch, it appears after the first wake.
 
@@ -225,7 +225,7 @@ The per-process network ETW session can be started by an elevated haskone instan
 
 #### Memory Module Parameters
 
-**Performance → Memory → Details** lists modules from SMBIOS Type 17 records, preferring firmware device locators for slot names and numbering sequentially when missing or duplicated. Firmware may list soldered onboard memory or unpopulated unrouted slots; entries with unknown capacity remain in the installed view.
+**Resources → Memory → Details** lists modules from SMBIOS Type 17 records, preferring firmware device locators for slot names and numbering sequentially when missing or duplicated. Firmware may list soldered onboard memory or unpopulated unrouted slots; entries with unknown capacity remain in the installed view.
 
 Speeds are shown in MT/s: configured speed and configured voltage reflect active firmware settings, while rated speed is module specification. Ranks gives the rank count, and data / total width show data bits vs. total bits including parity/ECC (active ECC operation must be verified separately).
 
@@ -247,7 +247,7 @@ Feature differences between Windows 10 and Windows 11:
 
 | Feature | Windows 10 22H2 | Windows 11 |
 | --- | --- | --- |
-| Processes, Performance, Services, Startup, Connections, and Timeline UI | Supported; admin actions follow account permissions or privileged service authorization | Same |
+| Processes, Resources, Services, Startup, Connections, and Timeline UI | Supported; admin actions follow account permissions or privileged service authorization | Same |
 | Per-process disk read/write | Requires authorized privileged service or administrator | Standard permissions supported on 24H2+; earlier builds require privileged service or administrator |
 | Per-process network traffic | Requires authorized privileged service or administrator | Same |
 | Kernel sensors | Supported x86_64 hardware; requires authorized privileged service and PawnIO 2.2.0+ | Same |

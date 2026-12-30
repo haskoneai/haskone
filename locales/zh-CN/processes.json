@@ -447,7 +447,7 @@
     "collapseAll": "折叠所有"
   },
   "vitals": {
-    "open": "在“性能”中查看{device}",
+    "open": "在“资源”中查看{device}",
     "diskActive": "活动 {value}%",
     "netTitle": "接收 / 发送",
     "netRates": "收 {received} 发 {sent}"

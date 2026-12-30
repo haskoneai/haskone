@@ -475,7 +475,7 @@
     "collapseAll": "طيّ الكل"
   },
   "vitals": {
-    "open": "عرض {device} في الأداء",
+    "open": "عرض {device} في الموارد",
     "diskActive": "نشط {value}%",
     "netTitle": "↓ مستلَم، ↑ مرسَل",
     "netRates": "↓ {received} ↑ {sent}"

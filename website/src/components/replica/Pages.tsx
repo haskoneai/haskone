@@ -1766,7 +1766,7 @@ export function Settings({
               onChange={(v) => set("startPage", v)}
               options={[
                 { value: "processes", label: "进程" },
-                { value: "performance", label: "性能" },
+                { value: "performance", label: "资源" },
                 { value: "services", label: "服务" },
                 { value: "startup", label: "启动" },
                 { value: "connections", label: "连接" },

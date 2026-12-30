@@ -318,7 +318,7 @@ export default function Welcome({
       <>
         <Heading icon="bolt" title="内核传感器（可选）" body="读取处理器内部传感器，补充温度与功耗数据。" />
         <Note>需要安装或启动 PawnIO 时，将请求管理员授权。</Note>
-        <State text="已开启" hint="可在性能页查看读数，在“设置 → 权限”中关闭；关闭不卸载共享驱动。" done />
+        <State text="已开启" hint="可在资源页查看读数，在“设置 → 权限”中关闭；关闭不卸载共享驱动。" done />
       </>
     ),
     taskManager: (

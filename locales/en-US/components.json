@@ -431,7 +431,7 @@
       "allNetworkRates": "Application rates are totals across all network adapters.",
       "networkUnavailable": "Per-process network traffic data is unavailable.",
       "more": "More actions",
-      "performance": "Open in Performance",
+      "performance": "Open in Resources",
       "history": "View timeline"
     },
     "swap": {

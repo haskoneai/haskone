@@ -455,7 +455,7 @@
     "collapseAll": "すべて折りたたむ"
   },
   "vitals": {
-    "open": "「パフォーマンス」で {device} を表示",
+    "open": "「リソース」で {device} を表示",
     "diskActive": "アクティブ {value}%",
     "netTitle": "R：受信、S：送信",
     "netRates": "R:{received} S:{sent}"

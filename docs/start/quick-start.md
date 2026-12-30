@@ -1,6 +1,6 @@
 # Quick start
 
-This guide walks through downloading, installing, and launching haskone for the first time, followed by basic tasks on the Processes, Performance, and Timeline pages and keeping haskone running in the background.
+This guide walks through downloading, installing, and launching haskone for the first time, followed by basic tasks on the Processes, Resources, and Timeline pages and keeping haskone running in the background.
 
 ## 1. Download and install
 
@@ -45,7 +45,7 @@ The window is divided into four areas from top to bottom:
 | Page area | Content of the active page; the page bar holds page-specific controls and the **More actions** menu |
 | Status bar | Version number, system counters, refresh controls, and permission indicator |
 
-haskone opens on the [Welcome](../guide/README.md#welcome) page. A new installation shows Welcome, Performance, Localhost, Intelligence and Timeline; switch on Processes, Services, Startup and Connections under **Settings → System monitor** (see [System monitor](../guide/settings/monitoring.md)). Press Ctrl+1 through Ctrl+9, or Ctrl+0 for the tenth, to jump directly to a tab, counting the ones shown, or press Ctrl+Tab and Ctrl+Shift+Tab to cycle forward and backward. See [Window layout](../guide/README.md#window-layout) for details on each area.
+haskone opens on the [Welcome](../guide/README.md#welcome) page. A new installation shows Welcome, Resources, Localhost, Intelligence and Timeline; switch on Processes, Services, Startup and Connections under **Settings → System monitor** (see [System monitor](../guide/settings/monitoring.md)). Press Ctrl+1 through Ctrl+9, or Ctrl+0 for the tenth, to jump directly to a tab, counting the ones shown, or press Ctrl+Tab and Ctrl+Shift+Tab to cycle forward and backward. See [Window layout](../guide/README.md#window-layout) for details on each area.
 
 ## 4. Inspect and end processes
 
@@ -65,9 +65,9 @@ Right-clicking a process also lets you change its priority, enable efficiency mo
 
 ## 5. Check performance
 
-Open the **Performance** page, then select CPU, Memory, Disk, Network, or GPU from the device list on the left. Right-click the CPU chart to switch between **Overall utilization** and **Logical processors**.
+Open the **Resources** page, then select CPU, Memory, Disk, Network, or GPU from the device list on the left. Right-click the CPU chart to switch between **Overall utilization** and **Logical processors**.
 
-Holding Ctrl pauses updates on the Processes and Performance pages, freezing the charts at that moment until you release the key.
+Holding Ctrl pauses updates on the Processes and Resources pages, freezing the charts at that moment until you release the key.
 
 ## 6. Review history
 

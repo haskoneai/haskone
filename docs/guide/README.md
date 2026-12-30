@@ -63,7 +63,7 @@ The Processes page can display an overview band above the list showing CPU, Memo
 
 Missing readings are omitted. In narrower cards, the numbers and secondary readings scale down automatically. When the Memory card cannot fit `/ total`, the unit shows only `GB`, while total capacity remains in the upper-right scale label. Each curve fills its card and fades out beneath the text. A thin top rule marks the upper scale limit, labeled in the top-right corner: 100% for utilization, total capacity for memory, and the current scale tier for disk and network.
 
-Hover over CPU temperature and power to see their sources. GPU power prefers watts and falls back to "% TDP" when only relative readings are available. Click any card to jump to the corresponding device on the **Performance** page.
+Hover over CPU temperature and power to see their sources. GPU power prefers watts and falls back to "% TDP" when only relative readings are available. Click any card to jump to the corresponding device on the **Resources** page.
 
 **Settings → Language and appearance → Process overview band** offers **Automatic** (default), **Always show**, and **Hidden**. Automatic mode collapses the band against a fixed height budget when window space is tight, while data collection continues in the background when hidden.
 
@@ -97,17 +97,17 @@ The portable version shows a one-time notice about edition differences and downl
 
 ## Pages
 
-The navigation bar lists the following pages in order. A new installation shows Welcome, Performance, Localhost, Intelligence, Timeline, Components, Settings and About; Processes, Services, Startup and Connections are switched on in [System monitor](settings/monitoring.md). An installation in use from before these switches keeps every tab. The shortcuts count the tabs shown; the table gives them with every tab on:
+The navigation bar lists the following pages in order. A new installation shows Welcome, Resources, Localhost, Intelligence, Timeline, Components, Settings and About; Processes, Services, Startup and Connections are switched on in [System monitor](settings/monitoring.md). An installation in use from before these switches keeps every tab. The shortcuts count the tabs shown; the table gives them with every tab on:
 
 | Page | Shortcut | Contents |
 | --- | --- | --- |
 | Welcome | Ctrl+1 | A greeting for the time of day, a summary of how the computer is doing, what needs attention, quick actions, cards for CPU, memory, up time, the local web stack, its issues and AI programs, the weather for a place you choose, and the builds changed most recently; see [Welcome](#welcome) |
 | Processes | Ctrl+2 | Running processes, the details pane, and process actions; see [Processes](processes.md) |
-| Performance | Ctrl+3 | Live readings, curves, and specifications per device, plus memory, disk, and GPU details; see [Performance](performance.md) |
+| Resources | Ctrl+3 | Live readings, curves, and specifications per device, plus memory, disk, and GPU details; see [Resources](performance.md) |
 | Services | Ctrl+4 | Start and stop services and change startup types; see [Services](services.md#services-page) |
 | Startup | Ctrl+5 | Enable or disable programs that start at sign-in; see [Startup](services.md#startup-page) |
 | Connections | Ctrl+6 | TCP / UDP endpoints and their owning processes; see [Connections](connections.md) |
-| Devices | Ctrl+7 | The other devices on the local network: address, maker, hardware address, whether they are online, and names you give them; see [Devices](devices.md) |
+| Routing | Ctrl+7 | The other devices on the local network: address, maker, hardware address, whether they are online, and names you give them; see [Devices](devices.md) |
 | Localhost | Ctrl+8 | The local web stack: servers, builds, issues, software and configuration; see [Dev stack](dev-stack.md) |
 | Intelligence | Ctrl+9 | AI programs, agent sessions and tokens, models and tools on this computer, and the switch that pauses all of it; see [Intelligence](ai.md) |
 | Timeline | Ctrl+0 | Recorded system readings and busiest processes over time; see [Timeline](history.md) |
@@ -138,9 +138,9 @@ Below the greeting are six cards; clicking a card opens its page:
 
 | Card | Shows | Opens |
 | --- | --- | --- |
-| CPU | Total usage and the number of processes | Performance |
-| Memory | Usage and used / total | Performance |
-| Up time | Time since Windows started | Performance |
+| CPU | Total usage and the number of processes | Resources |
+| Memory | Usage and used / total | Resources |
+| Up time | Time since Windows started | Resources |
 | Localhost | Servers running out of those installed | Localhost |
 | Issues | Problems the stack check found | Localhost |
 | Intelligence | AI programs running now | Intelligence |
@@ -222,7 +222,7 @@ Multiple connections from the same program on the same port share their note and
 
 Pausing updates freezes only the displayed UI data; history recording and rules continue normally, sampling every 5 seconds while paused. The pause/resume button is at the right end of the [Status bar](#status-bar).
 
-On the Processes or Performance page, hold Ctrl to temporarily pause updates while keeping curves frozen at that instant. Releasing Ctrl, switching to another window, or hiding the window ends the temporary pause.
+On the Processes or Resources page, hold Ctrl to temporarily pause updates while keeping curves frozen at that instant. Releasing Ctrl, switching to another window, or hiding the window ends the temporary pause.
 
 Manual pause state is preserved. Clicking the status bar pause button while holding Ctrl lets you choose whether to stay paused or resume after releasing Ctrl.
 
@@ -236,7 +236,7 @@ Common shortcuts are listed below:
 | Next / previous page | Ctrl+Tab / Ctrl+Shift+Tab (wraps around at both ends) |
 | Search | Ctrl+F or / (jumps to Processes when the current page has no search box); on the Processes page, start typing letters or digits directly, see [Search and filtering](processes.md#search-and-filtering) |
 | Run new task | Ctrl+N (inactive while typing in text fields) |
-| Temporarily pause updates | Hold Ctrl on the Processes or Performance page, release to resume; see [Pausing updates](#pausing-updates) |
+| Temporarily pause updates | Hold Ctrl on the Processes or Resources page, release to resume; see [Pausing updates](#pausing-updates) |
 | Select | ↑ ↓ |
 | Multi-select | On the Processes page: Ctrl+click, Shift+click, or Shift+↑ ↓; Ctrl+A selects all; see [Multi-select and batch actions](processes.md#multi-select-and-batch-actions) |
 | Collapse / expand | ← →; Enter or Space also works on group headers |
