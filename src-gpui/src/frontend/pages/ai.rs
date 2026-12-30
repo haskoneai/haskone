@@ -146,7 +146,7 @@ impl Desktop {
             (_, "keys") => self.ai_keys_actions(cx),
             _ => Vec::new(),
         };
-        actions.extend(self.ai_power(view.as_ref(), cx));
+        actions.extend(self.ai_power(view.as_ref(), Tone::Danger, cx));
         actions.extend(self.ai_actions(view.as_ref(), cx));
         let body = match current {
             "activity" => self.ai_activity_table(window, cx),
@@ -214,10 +214,11 @@ impl Desktop {
 
     /// Start or Stop for the AI servers, whichever their state calls for;
     /// neither while they are paused, when Resume is the way back, nor
-    /// without any installed.
+    /// without any installed. `stop` is the tone of Stop.
     pub(super) fn ai_power(
         &self,
         view: Option<&DevStackView>,
+        stop: Tone,
         cx: &mut Context<Self>,
     ) -> Option<AnyElement> {
         let view = view.filter(|v| v.has_ai() && !v.ai_paused)?;
@@ -229,13 +230,25 @@ impl Desktop {
                     PendingCommand::Unit("dev_ai_start" | "dev_ai_stop")
                 )
             });
+        // Named: Localhost has a Start and a Stop of its own.
+        let router = haskone_core::catalog::ai_router_name();
         let (id, text, glyph, tone) = if up {
-            ("ai-stop", "stack.stop", "StopIcon", Tone::Danger)
+            (
+                "ai-stop",
+                tr!("stack.stopNamed", name = router),
+                "StopIcon",
+                stop,
+            )
         } else {
-            ("ai-start", "stack.start", "PlayIcon", Tone::Accent)
+            (
+                "ai-start",
+                tr!("stack.startNamed", name = router),
+                "PlayIcon",
+                Tone::Accent,
+            )
         };
         let button = self
-            .btn(id, label(text), Some(glyph), tone)
+            .btn(id, text, Some(glyph), tone)
             .inert_dimmed(waiting)
             .on_click(cx.listener(move |this, _, window, cx| {
                 let command = if up {

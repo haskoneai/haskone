@@ -1,6 +1,6 @@
 //! The Intelligence page's Overview, laid out as the Performance page is:
 //! the AI programs that run as a list with a small live chart each, all of
-//! them together first, and the selected one's charts and figures beside
+//! them together last, and the selected one's charts and figures beside
 //! it. The charts move as the Performance page's do; their samples come
 //! from `ai_load`.
 
@@ -68,29 +68,33 @@ impl Desktop {
             .collect();
         let found = desk_table::order("", &lines, &tokens, None);
 
-        let mut rows = vec![(
+        let mut rows: Vec<_> = found
+            .into_iter()
+            .map(|at| {
+                let program = &programs[at];
+                (
+                    program_key(program),
+                    self.ai_program_icon(Some(program.known), program.pid, cx),
+                    called(program.known),
+                    program.known.id,
+                    Figures {
+                        cpu: program.cpu,
+                        memory: program.memory as f64,
+                    },
+                )
+            })
+            .collect();
+        if let Some(at) = rows.iter().position(|row| row.2 == router) {
+            rows[..=at].rotate_right(1);
+        }
+        // The sum of the rows comes under them.
+        rows.push((
             TOGETHER.to_owned(),
             self.glyph("SparkleIcon"),
             label("stack.ai.tab.allPrograms"),
             ALL,
             all,
-        )];
-        rows.extend(found.into_iter().map(|at| {
-            let program = &programs[at];
-            (
-                program_key(program),
-                self.ai_program_icon(Some(program.known), program.pid, cx),
-                called(program.known),
-                program.known.id,
-                Figures {
-                    cpu: program.cpu,
-                    memory: program.memory as f64,
-                },
-            )
-        }));
-        if let Some(at) = rows.iter().position(|row| row.2 == router) {
-            rows[..=at].rotate_right(1);
-        }
+        ));
         self.desk_drawn("ai", rows.iter().map(|row| row.0.clone()).collect());
 
         let selected = current.map_or_else(|| TOGETHER.to_owned(), program_key);

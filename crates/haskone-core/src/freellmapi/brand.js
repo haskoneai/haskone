@@ -36,6 +36,7 @@
   try {
     if (localStorage.getItem("playground.settingsOpen") === null) localStorage.setItem("playground.settingsOpen", "false");
   } catch (e) {}
+  var routed = false;
   var pushed = window.history.pushState, replaced = window.history.replaceState;
   function renamed(path, from, to) {
     for (var i = 0; i < ADDRESSES.length; i++) {
@@ -54,7 +55,11 @@
   ["pushState", "replaceState"].forEach(function (name) {
     var native = name === "pushState" ? pushed : replaced;
     window.history[name] = function (state, title, url) {
-      if (url == null) return native.call(window.history, state, title);
+      if (url == null) {
+        // How the router marks the entry it starts on.
+        routed = true;
+        return native.call(window.history, state, title);
+      }
       var to = new URL(String(url), window.location.href);
       if (to.origin === window.location.origin) url = renamed(to.pathname, 0, 1) + to.search + to.hash;
       native.call(window.history, state, title, url);
@@ -67,13 +72,20 @@
     setTimeout(showOurs, 0);
   }, true);
   // `/shared` was the Routing page's name until 2026-12-30.
-  readdress(window.location.pathname === "/" ? HOME_PATH : window.location.pathname === "/shared" ? ROUTING_PATH : shownPath());
-  // Once the dashboard has read it.
-  (function started() {
-    var root = document.getElementById("root");
-    if (root && root.childElementCount) setTimeout(showOurs, 0);
-    else setTimeout(started, 50);
-  })();
+  readdress(window.location.pathname === "/" ? renamed(HOME_PATH, 1, 0) : window.location.pathname === "/shared" ? ROUTING_PATH : renamed(window.location.pathname, 1, 0));
+  // Its router asks the document for its window right before it reads the
+  // address, and has read it by the end of that step: the address is the
+  // dashboard's own for that moment only, before anything is drawn.
+  Object.defineProperty(document, "defaultView", {
+    configurable: true,
+    get: function () {
+      if (!routed) {
+        readdress(shownPath());
+        queueMicrotask(showOurs);
+      }
+      return window;
+    }
+  });
   function go(path) {
     window.history.pushState(null, "", path);
     window.dispatchEvent(new PopStateEvent("popstate"));
@@ -226,6 +238,16 @@
     apply(choice());
   }
 
+  // Takes a part's texts and addresses out of the page. The elements stay,
+  // unseen: the dashboard's own script still counts on finding them.
+  function empty(part) {
+    part.style.display = "none";
+    var walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT, null), node;
+    while ((node = walker.nextNode())) if (node.nodeValue) node.nodeValue = "";
+    var links = part.matches("a[href]") ? [part] : part.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) links[i].removeAttribute("href");
+  }
+
   // FreeLLMAPI's paid service is not part of the product, nor are its website
   // and repository: links to them go, and the service's page leads home.
   function premium() {
@@ -237,8 +259,7 @@
     for (var i = 0; i < links.length; i++) {
       var href = links[i].getAttribute("href") || "";
       if (/(^|\/)premium\/?$/.test(href) || /freellmapi(\.co\b|$|[/.#?])/i.test(href)) {
-        var item = links[i].closest("li") || links[i];
-        item.style.display = "none";
+        empty(links[i].closest("li") || links[i]);
       }
     }
   }
@@ -253,9 +274,9 @@
       var block = blocks[i];
       if (!/^\s*npx\s+freellmapi\b/.test(block.textContent || "")) continue;
       var box = block.closest("pre") || block.parentElement || block;
+      empty(box);
       if (box.dataset.ykSetup) continue;
       box.dataset.ykSetup = "1";
-      box.style.display = "none";
       var card = box.closest('[data-slot="card"]');
       var tools = card ? CONNECTS.filter(function (name) { return card.textContent.indexOf(name) >= 0; }) : CONNECTS;
       if (card && !tools.length) {

@@ -288,12 +288,15 @@ impl Desktop {
             title: label("stack.ai.local.here"),
             rows: self.ai_model_rows(&models, running, cx),
             controls: Vec::new(),
-            empty: label(match engine {
-                Engine::Looking => "stack.ai.looking",
-                Engine::Ready => "stack.ai.noLocalModels",
-                Engine::Missing | Engine::Installing => "stack.ai.engineMissing",
-                Engine::Stopped | Engine::Paused => "stack.ai.local.startToSee",
-            }),
+            empty: match engine {
+                Engine::Looking => label("stack.ai.looking"),
+                Engine::Ready => label("stack.ai.noLocalModels"),
+                Engine::Missing | Engine::Installing => label("stack.ai.engineMissing"),
+                Engine::Stopped | Engine::Paused => tr!(
+                    "stack.ai.local.startToSee",
+                    router = haskone_core::catalog::ai_router_name()
+                ),
+            },
         });
         let kept: Vec<DeskRow> = runners
             .iter()
@@ -917,7 +920,10 @@ impl Desktop {
         ];
         more.extend(self.ai_fit_text(offer.size).map(|t| self.ai_pane_note(t)));
         if engine != Engine::Ready {
-            more.push(self.ai_pane_note(label("stack.ai.local.startToSee")));
+            more.push(self.ai_pane_note(tr!(
+                "stack.ai.local.startToSee",
+                router = haskone_core::catalog::ai_router_name()
+            )));
         }
         DeskPane {
             icon: self.stack_logo(friendly.logo, "ChipIcon"),

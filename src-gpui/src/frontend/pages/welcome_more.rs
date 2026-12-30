@@ -101,7 +101,7 @@ impl Desktop {
         let server = if running || can_stop {
             self.btn(
                 "welcome-stop",
-                label("stack.stop"),
+                tr!("stack.stopNamed", name = label("shell.page.stack")),
                 Some("StopIcon"),
                 Tone::Plain,
             )
@@ -119,7 +119,7 @@ impl Desktop {
         } else {
             self.btn(
                 "welcome-start",
-                label("stack.start"),
+                tr!("stack.startNamed", name = label("shell.page.stack")),
                 Some("PlayIcon"),
                 if can_start { Tone::Accent } else { Tone::Plain },
             )
@@ -175,6 +175,7 @@ impl Desktop {
             .flex_wrap()
             .gap(px(8.))
             .child(server)
+            .children(self.ai_power(view, Tone::Plain, cx))
             .child(open)
             .child(new)
             .child(ask)

@@ -454,7 +454,12 @@ impl Desktop {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let api = gateway.api.clone();
+        let tip = tr!(
+            "stack.ai.copyNote",
+            router = haskone_core::catalog::ai_router_name()
+        );
         self.btn_small(id, label("stack.ai.copy"), Some("CopyIcon"), Tone::Plain)
+            .tooltip(move |window, cx| crate::frontend::widgets::tooltip(tip.clone(), window, cx))
             .on_click(cx.listener(move |this, _, _, cx| {
                 // Fixture input must not overwrite the user's clipboard.
                 if this.options.fixture.is_none() {

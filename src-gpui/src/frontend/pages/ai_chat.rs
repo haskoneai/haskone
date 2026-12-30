@@ -376,7 +376,7 @@ impl Desktop {
         };
         let view = self.held.dev_stack.get();
         let power = (!ready && view.is_some_and(|v| !v.ai_running && !v.ai_starting))
-            .then(|| self.ai_power(view, cx))
+            .then(|| self.ai_power(view, Tone::Danger, cx))
             .flatten();
         let starts = STARTS.into_iter().map(|(key, glyph)| {
             let id = SharedString::from(format!("ai-chat-try-{key}"));

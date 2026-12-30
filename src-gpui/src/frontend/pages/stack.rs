@@ -230,7 +230,7 @@ impl Desktop {
         let mut actions = vec![
             self.btn(
                 "stack-start",
-                label("stack.start"),
+                tr!("stack.startNamed", name = label("shell.page.stack")),
                 Some("PlayIcon"),
                 start_tone,
             )
@@ -248,7 +248,7 @@ impl Desktop {
             .into_any_element(),
             self.btn(
                 "stack-stop",
-                label("stack.stop"),
+                tr!("stack.stopNamed", name = label("shell.page.stack")),
                 Some("StopIcon"),
                 stop_tone,
             )
