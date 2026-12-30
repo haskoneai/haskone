@@ -4,7 +4,7 @@
 //! Tools (the router and the AI tools installed, `ai_tools`) are tables.
 //! So are Models (the router's, `ai_models`, and those on this computer,
 //! `ai_local`) and the router's own tabs, Keys and Usage; hask, the chat, asks a model through
-//! it (`ai_router`). PC insights, what connected apps may read of this
+//! it (`ai_router`). System insights, what connected apps may read of this
 //! computer (`ai_access`), is cards. One button pauses all
 //! of it.
 
@@ -165,7 +165,7 @@ impl Desktop {
         self.desk_frame("ai", tabs, actions, body, cx)
     }
 
-    /// PC insights: its switch, state and setup, as cards.
+    /// System insights: its switch, state and setup, as cards.
     fn ai_access_page(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         let mut cards = Vec::new();
         self.ai_access_cards(&mut cards, window, cx);

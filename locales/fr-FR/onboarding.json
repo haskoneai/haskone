@@ -83,7 +83,7 @@
     "drop": "Déposez un fichier ou un dossier sur la fenêtre pour trouver les processus qui l’utilisent",
     "history": "La page Chronologie conserve l’utilisation des ressources et les processus les plus actifs à chaque instant ; Observer le processus, dans le menu contextuel d’un processus, enregistre en continu les mesures de ce programme",
     "localhost": "Ouvrez Localhost pour installer un serveur web, PHP et une base de données pour vos projets",
-    "ai": "Une fois Intelligence → Infos PC activé, les clients IA de cet ordinateur peuvent lire les processus, les performances et l’historique via MCP",
+    "ai": "Une fois Intelligence → Infos système activé, les clients IA de cet ordinateur peuvent lire les processus, les performances et l’historique via MCP",
     "reopen": "Ce guide peut être rouvert à tout moment depuis la page À propos."
   }
 }

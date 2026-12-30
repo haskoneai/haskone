@@ -27,6 +27,7 @@ mod stack_domain;
 mod stack_editors;
 mod stack_logs;
 mod stack_new_project;
+mod stack_panels;
 mod stack_pool;
 mod stack_settings;
 mod stack_setup;

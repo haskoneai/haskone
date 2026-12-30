@@ -83,7 +83,7 @@
     "drop": "Arraste um arquivo ou pasta para a janela para encontrar os processos que o estão usando",
     "history": "A página Linha do tempo registra o uso de recursos e os processos mais ativos em cada momento; escolher “Observar processo” no menu de contexto de um processo mantém o registro contínuo das leituras desse programa",
     "localhost": "Em Localhost, configure um servidor web, PHP e um banco de dados para os projetos",
-    "ai": "Ao ativar Inteligência → Informações do PC, clientes de IA neste computador podem consultar processos, desempenho e histórico em modo somente leitura via MCP",
+    "ai": "Ao ativar Inteligência → Informações do sistema, clientes de IA neste computador podem consultar processos, desempenho e histórico em modo somente leitura via MCP",
     "reopen": "Este Guia de boas-vindas pode ser reaberto a qualquer momento na página Sobre."
   }
 }

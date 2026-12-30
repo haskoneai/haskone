@@ -216,13 +216,18 @@ impl Desktop {
         div()
             .flex()
             .gap(px(12.))
-            .child(self.ai_bars("requests", label("stack.ai.tab.requests"), &requests))
-            .child(self.ai_bars("tokens", label("stack.ai.tab.tokenColumn"), &tokens))
+            .child(self.bar_panel("ai-requests", label("stack.ai.tab.requests"), &requests))
+            .child(self.bar_panel("ai-tokens", label("stack.ai.tab.tokenColumn"), &tokens))
             .into_any_element()
     }
 
     /// A bar per hour or day; what failed is the part on top.
-    fn ai_bars(&self, id: &'static str, name: String, bars: &[(String, u64, u64)]) -> AnyElement {
+    pub(super) fn bar_panel(
+        &self,
+        id: &'static str,
+        name: String,
+        bars: &[(String, u64, u64)],
+    ) -> AnyElement {
         let p = self.nav.palette;
         let most = bars.iter().map(|(_, value, _)| *value).max().unwrap_or(0);
         // `2026-12-25T14:00:00` by its hour, a day by its month and day.
@@ -253,7 +258,7 @@ impl Desktop {
                 0.
             };
             div()
-                .id(SharedString::from(format!("ai-bar-{id}-{at}")))
+                .id(SharedString::from(format!("bar-{id}-{at}")))
                 .flex_1()
                 .h_full()
                 .flex()

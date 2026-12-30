@@ -33,7 +33,7 @@ export const STEP_RULES = [
   [/^src-gpui\/src\/frontend\/face\.rs$/, ["about-links", "onboarding-steps"]],
   [/^src-gpui\/src\/frontend\/pages\/about(?:\.rs$|\/)/, ["about-links", "about-scroll", "about-update-check", "diagnostic-summary"]],
   [/^src-gpui\/src\/frontend\/diagnostic_summary\.rs$/, ["diagnostic-summary"]],
-  [/^src-gpui\/src\/(frontend\/pages\/stack|frontend\/pages\/stack_table|frontend\/pages\/stack_versions|frontend\/pages\/stack_editors|frontend\/pages\/stack_settings|frontend\/pages\/stack_dash|frontend\/pages\/stack_pool|frontend\/pages\/stack_setup|frontend\/logos|commands\/dev_stack|commands\/dev_figures|commands\/dev_versions|commands\/dev_settings|commands\/dev_setup)\.rs$|^resources\/logos\//, ["stack-page"]],
+  [/^src-gpui\/src\/(frontend\/pages\/stack|frontend\/pages\/stack_table|frontend\/pages\/stack_versions|frontend\/pages\/stack_editors|frontend\/pages\/stack_settings|frontend\/pages\/stack_dash|frontend\/pages\/stack_pool|frontend\/pages\/stack_panels|frontend\/pages\/stack_setup|frontend\/logos|commands\/dev_stack|commands\/dev_figures|commands\/dev_versions|commands\/dev_settings|commands\/dev_setup)\.rs$|^resources\/logos\//, ["stack-page"]],
   [/^src-gpui\/src\/frontend\/pages\/(history|watch)\/|^crates\/argus-view-logic\/src\/history_series\.rs$/, ["history-page", "history-menus", "history-picker"]],
   [/^src-gpui\/src\/frontend\/(pages\/history\/(mod|readings|state)|pages\/performance\/rail_view|monitors)\.rs$|^crates\/(argus-core\/src\/history\/mod|argus-view-logic\/src\/monitor_projection)\.rs$/, ["gpu-numbering"]],
   [/^src-gpui\/src\/frontend\/pages\/history\/settings\.rs$/, ["history-settings", "setting-folds"]],

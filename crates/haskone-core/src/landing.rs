@@ -231,6 +231,15 @@ fn figure(id: &str, name: &str, at: usize, curve: Option<&str>) -> String {
     )
 }
 
+/// Marks the page this build writes. `status.json` carries it too, so a page
+/// left open in a browser loads the new one after an update.
+pub fn edition() -> String {
+    use std::hash::{Hash, Hasher};
+    let mut hasher = std::hash::DefaultHasher::new();
+    (SCRIPT, STYLE, env!("CARGO_PKG_VERSION")).hash(&mut hasher);
+    format!("{:016x}", hasher.finish())
+}
+
 /// The page as HTML.
 pub fn page(l: &Landing) -> String {
     let mut out = head();
@@ -295,7 +304,8 @@ pub fn page(l: &Landing) -> String {
     let names: Vec<&str> = l.projects.iter().map(|p| p.name.as_str()).collect();
     let _ = write!(
         out,
-        r#"<section id="projects" data-names="{}" data-domain="{}"><div class="bar"><h2>Builds<span class="count">{count}</span></h2><span class="path" title="{www}">Builds folder: {www}</span>"#,
+        r#"<section id="projects" data-edition="{}" data-names="{}" data-domain="{}"><div class="bar"><h2>Builds<span class="count">{count}</span></h2><span class="path" title="{www}">Builds folder: {www}</span>"#,
+        edition(),
         escape(&names.join("/")),
         escape(l.domain)
     );

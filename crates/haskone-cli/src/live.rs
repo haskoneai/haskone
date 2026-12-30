@@ -143,6 +143,7 @@ impl Live {
             "servers": servers,
             "ai": gateways,
             "projects": projects,
+            "edition": haskone_core::landing::edition(),
             "files": files,
         })
         .to_string();

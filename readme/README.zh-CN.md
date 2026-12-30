@@ -75,7 +75,7 @@ haskone-dev --root D:\dev stop
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/ports-zh-CN-dark.svg"><img src="../docs/images/features/ports-zh-CN-light.svg" width="390" alt="在连接页搜索 8080，找到监听该端口的进程与连接到它的进程，并关闭该连接"></picture><br><b>连接与端口</b>：按端口查找连接及其进程，并可关闭连接</td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/ai-zh-CN-dark.svg"><img src="../docs/images/features/ai-zh-CN-light.svg" width="806" alt="AI 客户端询问昨天下午电脑为何变慢，经 MCP 调用两个工具后作答；旁边的时间线页标出 15:05–15:20 并列出该时段占用最高的进程"></picture><br><b>电脑信息</b>：本机的 AI 客户端可经 MCP 读取进程、性能、历史、服务与启动项，只读且默认关闭（<a href="../docs-zh/guide/settings/ai-access.md">说明</a>）</td>
+<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/features/ai-zh-CN-dark.svg"><img src="../docs/images/features/ai-zh-CN-light.svg" width="806" alt="AI 客户端询问昨天下午电脑为何变慢，经 MCP 调用两个工具后作答；旁边的时间线页标出 15:05–15:20 并列出该时段占用最高的进程"></picture><br><b>系统信息</b>：本机的 AI 客户端可经 MCP 读取进程、性能、历史、服务与启动项，只读且默认关闭（<a href="../docs-zh/guide/settings/ai-access.md">说明</a>）</td>
 </tr>
 </table>
 
@@ -115,8 +115,8 @@ haskone-dev --root D:\dev stop
 - **正在运行的 AI**：AI 程序的 CPU、GPU 与内存占用，编程智能体的会话与 token 用量。
 - **hask**：与本地或在线模型对话。
 - **本地 AI**：经 llama.cpp 在本机运行模型。
-- **电脑信息**：默认关闭；开启后，本机的 AI 客户端可只读查询进程、性能与历史。
-- **暂停全部 AI**：一次停止 haskone 的 AI 及其本地模型，并关闭电脑信息。
+- **系统信息**：默认关闭；开启后，本机的 AI 客户端可只读查询进程、性能与历史。
+- **暂停全部 AI**：一次停止 haskone 的 AI 及其本地模型，并关闭系统信息。
 
 AI 路由器（各模型共用一个地址，按服务商显示密钥与用量）与列出网络中可使用它的其他设备的“设备”页仍在开发中：在设置中打开 **实验功能** 即可试用。
 

@@ -4,7 +4,7 @@ Status: draft, 2026-12-19. Brings together the phase 1 plan ([phase-1-plan.md](p
 
 ## Where things stand (2026-12-26)
 
-**Built:** the Localhost page and the `haskone-dev` command (Apache or Nginx, PHP, MariaDB or MySQL, Node apps, local domains, HTTPS, diagnosis), the Intelligence page (AI activity, hask, models, keys, usage, local AI, tools, PC insights), haskone Studio, one brand folder for names, logo and links, and the website in 11 languages. Details: [dev-stack.md](dev-stack.md), [studio.md](studio.md) (the Studio is its own project since 2026-12-27).
+**Built:** the Localhost page and the `haskone-dev` command (Apache or Nginx, PHP, MariaDB or MySQL, Node apps, local domains, HTTPS, diagnosis), the Intelligence page (AI activity, hask, models, keys, usage, local AI, tools, System insights), haskone Studio, one brand folder for names, logo and links, and the website in 11 languages. Details: [dev-stack.md](dev-stack.md), [studio.md](studio.md) (the Studio is its own project since 2026-12-27).
 
 ### Before a first release
 

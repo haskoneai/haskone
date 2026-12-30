@@ -20,6 +20,8 @@ const DAY: i64 = 24 * 3_600_000;
 pub struct Figures {
     /// Requests by the hour since midnight, up to now.
     pub hours: Vec<u64>,
+    /// Of those, the ones answered with an error, by the same hours.
+    pub failures: Vec<u64>,
     /// Of today's requests, those answered with an error.
     pub failed: u64,
     /// Bytes; none without a database server.
@@ -51,6 +53,7 @@ impl Reader {
         let hours = self.log.day(midnight(now, offset), now);
         Figures {
             hours: hours.iter().map(|hour| hour.requests).collect(),
+            failures: hours.iter().map(|hour| hour.failed).collect(),
             failed: hours.iter().map(|hour| hour.failed).sum(),
             database: sizes.database,
             disk: sizes.stack,

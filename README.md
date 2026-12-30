@@ -75,7 +75,7 @@ See the [dev stack guide](docs/guide/dev-stack.md) for setup, ports and troubles
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/ports-en-dark.svg"><img src="docs/images/features/ports-en-light.svg" width="390" alt="A search for 8080 on the Connections page finds the process listening on the port and the one connected to it, and the connection is closed"></picture><br><b>Connections and ports</b>: find connections and their processes by port, and close them</td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/ai-en-dark.svg"><img src="docs/images/features/ai-en-light.svg" width="806" alt="An AI client asks why the PC slowed down yesterday afternoon and answers after calling two tools over MCP; beside it, the Timeline page marks 15:05–15:20 and lists the busiest processes in that span"></picture><br><b>PC insights</b>: AI clients on this computer can read processes, performance, history, services and startup items through MCP, read-only and off by default (<a href="docs/guide/settings/ai-access.md">guide</a>)</td>
+<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/ai-en-dark.svg"><img src="docs/images/features/ai-en-light.svg" width="806" alt="An AI client asks why the PC slowed down yesterday afternoon and answers after calling two tools over MCP; beside it, the Timeline page marks 15:05–15:20 and lists the busiest processes in that span"></picture><br><b>System insights</b>: AI clients on this computer can read processes, performance, history, services and startup items through MCP, read-only and off by default (<a href="docs/guide/settings/ai-access.md">guide</a>)</td>
 </tr>
 </table>
 
@@ -115,8 +115,8 @@ The **Intelligence** page shows and controls the AI on this PC in one place ([gu
 - **What runs**: AI programs with their CPU, GPU and memory, the sessions of coding agents and the tokens they used.
 - **hask**: a chat with a local model or an online one.
 - **Local AI**: models that run on this PC through llama.cpp.
-- **PC insights**: off by default; when on, AI clients on this PC can read its processes, performance and history, read-only.
-- **Pause all AI**: one button stops haskone's AI and its local models and turns off PC insights.
+- **System insights**: off by default; when on, AI clients on this PC can read its processes, performance and history, read-only.
+- **Pause all AI**: one button stops haskone's AI and its local models and turns off System insights.
 
 The AI router (one address for every model, with keys and usage per provider) and the Routing page, which lists the other devices on your network that can use it, are still in progress: turn on **Labs** in Settings to try them.
 

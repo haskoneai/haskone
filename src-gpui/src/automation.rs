@@ -429,7 +429,7 @@ fn unreachable_reason(identifier: &str, code: u32) -> String {
     let p = haskone_brand::PRODUCT_NAME;
     match code {
         2 if crate::instance::running(identifier) => format!(
-            "PC insights is turned off in {p}. Turn it on in {p} on the Intelligence page (PC insights tab), then try again."
+            "System insights is turned off in {p}. Turn it on in {p} on the Intelligence page (System insights tab), then try again."
         ),
         2 => format!("{p} is not running. Start {p}, then try again."),
         121 | 231 | 1460 => format!("{p} is busy answering another request. Try again."),

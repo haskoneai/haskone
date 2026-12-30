@@ -43,7 +43,14 @@ impl Desktop {
             cpu: load.cpu_now(),
             memory: load.memory_now() as f64,
         };
-        let picked = self.desk("ai").selected.clone();
+        // haskone AI leads the list, and shows until another is picked.
+        let router = haskone_core::catalog::ai_router_name();
+        let own = |program: &&Program| called(program.known) == router;
+        let picked = self
+            .desk("ai")
+            .selected
+            .clone()
+            .or_else(|| programs.iter().find(own).map(program_key));
         let current = programs.iter().find(|p| Some(program_key(p)) == picked);
 
         // The search leaves out programs, never the row of all of them.
@@ -81,6 +88,9 @@ impl Desktop {
                 },
             )
         }));
+        if let Some(at) = rows.iter().position(|row| row.2 == router) {
+            rows[..=at].rotate_right(1);
+        }
         self.desk_drawn("ai", rows.iter().map(|row| row.0.clone()).collect());
 
         let selected = current.map_or_else(|| TOGETHER.to_owned(), program_key);
@@ -257,7 +267,7 @@ impl Desktop {
             )
             .child(anchor_probe(anchor, self.nav.anchors.clone()))
             .on_click(cx.listener(move |this, _, _, cx| {
-                let row = (key != TOGETHER).then(|| key.clone());
+                let row = Some(key.clone());
                 if this.desk_select("ai", row) {
                     cx.notify();
                 }

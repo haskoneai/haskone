@@ -789,7 +789,7 @@
       "text": "{product}'u yerel bir MCP sunucusu olarak (ad {name}, aktarım stdio, komut `{program}`, bağımsız değişkenler `{args}`) bu yapay zekâ istemcisinin MCP yapılandırmasına ekle ve değişikliğin geçerli olması için nasıl yeniden yükleneceğini açıkla."
     },
     "brief": "Bağlı yapay zekâ uygulamaları bu bilgisayarın ve yerel sunucunun durumunu okuyabilir, hiçbir şeyi değiştiremez. Kurulumları Zekâ sayfasındadır.",
-    "pauseDesc": "{router} ile yerel modellerini durdurur ve Bilgisayar bilgileri özelliğini kapatır. Kendi başlattığınız programlar çalışmayı sürdürür.",
+    "pauseDesc": "{router} ile yerel modellerini durdurur ve Sistem bilgileri özelliğini kapatır. Kendi başlattığınız programlar çalışmayı sürdürür.",
     "open": "Zekâ sayfasını aç"
   },
   "localhost": {

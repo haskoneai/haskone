@@ -83,7 +83,7 @@
     "drop": "Eine Datei oder einen Ordner auf das Fenster ziehen, um die verwendenden Prozesse zu finden",
     "history": "Die Zeitachse enthält die Ressourcennutzung und die jeweils aktivsten Prozesse; „Prozess beobachten“ im Kontextmenü eines Prozesses zeichnet dessen Werte laufend auf",
     "localhost": "Auf der Seite „Localhost“ lassen sich Webserver, PHP und Datenbank für Projekte einrichten",
-    "ai": "Unter Intelligenz → PC-Einblicke lässt sich KI-Clients auf diesem Computer erlauben, Prozesse, Leistung und Verlauf über MCP zu lesen",
+    "ai": "Unter Intelligenz → Systemeinblicke lässt sich KI-Clients auf diesem Computer erlauben, Prozesse, Leistung und Verlauf über MCP zu lesen",
     "reopen": "Diese Einführung lässt sich jederzeit auf der Seite Info erneut öffnen."
   }
 }

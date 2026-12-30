@@ -32,7 +32,7 @@ haskone is a fork of [Argus](https://github.com/Ray-lea/Argus); most of these pa
   - [Replace Task Manager](guide/settings/task-manager.md): enabling and restoring, antivirus interference, updates, and uninstalling
   - [Animations](guide/settings/animation.md): window transitions, interface and chart animations, hardware acceleration, and rendering GPU
   - [Data and history](guide/settings/data.md): refresh rate, units, and history contents, limits, and storage location
-  - [PC insights](guide/settings/ai-access.md): read-only queries from AI clients via MCP, client configuration, available data, and exclusions
+  - [System insights](guide/settings/ai-access.md): read-only queries from AI clients via MCP, client configuration, available data, and exclusions
   - [Rules](guide/settings/rules.md): automatically applying priority or efficiency mode when programs start
   - [Updates](guide/settings/updates.md): checking and installing updates, release notifications, star reminder, and upgrading from older versions
 - [Routing](guide/devices.md): the other devices on the local network, their makers and names, and where that information comes from

@@ -10,11 +10,11 @@ use super::*;
 use crate::app_command::{AppCommand, PendingCommand, RequestMeta};
 use crate::commands::{DevStackTarget, DevStackView};
 use crate::dev_page::{DevAiTool, DevGateway};
+use crate::frontend::face::Face;
 use crate::frontend::logos;
 use crate::frontend::widgets::{ButtonExt, ToastKind, Tone};
 use haskone_core::freellmapi;
 
-const ROUTER_KEY: &str = "router";
 const HASK_KEY: &str = "hask";
 
 /// How the router stands.
@@ -109,10 +109,7 @@ impl Desktop {
         if let Some((router, view)) = router.as_ref().zip(view.as_ref()) {
             groups.push(DeskGroup {
                 title: haskone_brand::PRODUCT_NAME.into(),
-                rows: vec![
-                    self.ai_router_row(&name, router, view, cx),
-                    self.ai_hask_row(router, cx),
-                ],
+                rows: vec![self.ai_hask_row(router, view, cx)],
                 controls: Vec::new(),
                 empty: String::new(),
             });
@@ -134,8 +131,8 @@ impl Desktop {
             }),
         });
         let selected = self.desk("ai").selected.clone().unwrap_or_default();
-        let pane = if selected == ROUTER_KEY {
-            router.as_ref().map(|r| self.ai_router_pane(&name, r, cx))
+        let pane = if selected == HASK_KEY {
+            router.as_ref().map(|r| self.ai_hask_pane(r))
         } else {
             tools
                 .into_iter()
@@ -158,91 +155,73 @@ impl Desktop {
         self.desk_table("ai", above, columns, groups, pane, window, cx)
     }
 
-    fn ai_router_row(
-        &self,
-        name: &str,
+    /// hask, the assistant built in: it needs no setup, and opens in its
+    /// tab. haskone AI, which it and the other agents answer through, is no
+    /// agent: while it does not run, this row says so and how to get it.
+    fn ai_hask_row(
+        &mut self,
         router: &Router,
         view: &DevStackView,
         cx: &mut Context<Self>,
     ) -> DeskRow {
-        let facts = match router.gateway {
-            Some(gateway) => {
-                let mut facts: Vec<String> = Vec::new();
-                facts.extend(gateway.models.map(|m| tr!("stack.ai.models", count = m)));
-                facts.push(gateway.api.clone());
-                facts.join(" · ")
-            }
-            None => router
-                .note
-                .clone()
-                .unwrap_or_else(|| label("stack.ai.routerSummary")),
-        };
-        let button = match router.gateway {
-            Some(gateway) => self.ai_dashboard("ai-router-open", gateway, Tone::Plain, cx),
-            None if !router.installed => {
-                let service = view.services.iter().find(|s| s.id == freellmapi::ID);
-                self.ai_install_button("ai-router-install", service, view.cli_found, cx)
-            }
-            None => None,
+        let ready = router.gateway.is_some();
+        let what = router
+            .note
+            .clone()
+            .filter(|_| !ready)
+            .unwrap_or_else(|| label("stack.ai.haskSummary"));
+        let button = if !ready && !router.installed {
+            let service = view.services.iter().find(|s| s.id == freellmapi::ID);
+            self.ai_install_button("ai-router-install", service, view.cli_found, cx)
+        } else {
+            Some(self.ai_hask_open(Tone::Plain, cx))
         };
         DeskRow {
             nested: false,
-            key: ROUTER_KEY.into(),
-            icon: self.brand_mark(),
-            name: name.to_owned(),
-            terms: vec![facts.clone()],
+            key: HASK_KEY.into(),
+            icon: self.ai_agent_face(cx),
+            name: haskone_brand::AI_NAME.to_owned(),
+            terms: vec![what.clone()],
             cells: vec![
-                DeskCell::text(facts),
-                router
-                    .gateway
-                    .and_then(|g| g.version.clone())
-                    .map_or_else(DeskCell::none, DeskCell::text),
-                DeskCell::state(router.state.clone(), router.tone),
+                DeskCell::text(what),
+                DeskCell::none(),
+                if ready {
+                    DeskCell::state(label("stack.ai.haskReady"), "ok")
+                } else {
+                    DeskCell::state(router.state.clone(), router.tone)
+                },
                 button.map_or_else(DeskCell::none, DeskCell::buttons),
             ],
             button: None,
         }
     }
 
-    /// hask, the assistant built in: it needs no setup, and opens in its tab.
-    fn ai_hask_row(&self, router: &Router, cx: &mut Context<Self>) -> DeskRow {
-        let what = label("stack.ai.haskSummary");
-        let open = self
-            .btn_small(
-                "ai-hask-open",
-                label("stack.open"),
-                Some("ChatIcon"),
-                Tone::Plain,
-            )
+    fn ai_hask_open(&self, tone: Tone, cx: &mut Context<Self>) -> AnyElement {
+        self.btn_small("ai-hask-open", label("stack.open"), Some("ChatIcon"), tone)
             .on_click(cx.listener(|this, _, window, cx| {
                 this.desk_open("ai", "chat", cx);
                 this.poll_ai_router(window, cx);
                 cx.notify();
             }))
-            .into_any_element();
-        DeskRow {
-            nested: false,
-            key: HASK_KEY.into(),
-            icon: self.glyph("ChatIcon"),
-            name: haskone_brand::AI_NAME.to_owned(),
-            terms: vec![what.clone()],
-            cells: vec![
-                DeskCell::text(what),
-                DeskCell::none(),
-                if router.gateway.is_some() {
-                    DeskCell::state(label("stack.ai.haskReady"), "ok")
-                } else {
-                    DeskCell::state(router.state.clone(), router.tone)
-                },
-                DeskCell::buttons(open),
-            ],
-            button: None,
-        }
+            .into_any_element()
     }
 
-    fn ai_router_pane(&self, name: &str, router: &Router, cx: &mut Context<Self>) -> DeskPane {
-        let mut facts = vec![(label("common.status"), router.state.clone())];
-        let mut more = Vec::new();
+    /// hask's face, alive, in the size of a row's icon. One of its own: the
+    /// chat's has another size.
+    fn ai_agent_face(&mut self, cx: &mut Context<Self>) -> AnyElement {
+        let still = self.options.fixture.is_some();
+        let face = self
+            .nav
+            .ai_router
+            .row_face
+            .get_or_insert_with(|| cx.new(|_| Face::new(still)))
+            .clone();
+        face.update(cx, |face, _| face.show(22., false));
+        face.into_any_element()
+    }
+
+    fn ai_hask_pane(&self, router: &Router) -> DeskPane {
+        let mut facts = Vec::new();
         if let Some(gateway) = router.gateway {
             facts.extend(
                 gateway
@@ -250,16 +229,17 @@ impl Desktop {
                     .map(|m| (label("stack.ai.local.models"), theme::count(m as f64))),
             );
             facts.push((label("stack.ai.apiAddress"), gateway.api.clone()));
-            let mut buttons = vec![self.ai_copy_address("ai-router-copy", gateway, cx)];
-            buttons.extend(self.ai_dashboard("ai-router-page", gateway, Tone::Accent, cx));
-            more.push(self.desk_buttons(buttons));
         }
-        more.push(self.ai_pane_note(label("stack.ai.routerSummary")));
+        let mut more = vec![self.ai_pane_note(label("stack.ai.haskSummary"))];
         more.extend(router.note.clone().map(|note| self.ai_pane_note(note)));
         DeskPane {
-            icon: self.brand_mark(),
-            name: name.to_owned(),
-            about: router.state.clone(),
+            icon: self.glyph("ChatIcon"),
+            name: haskone_brand::AI_NAME.to_owned(),
+            about: if router.gateway.is_some() {
+                label("stack.ai.haskReady")
+            } else {
+                router.state.clone()
+            },
             facts,
             more,
         }

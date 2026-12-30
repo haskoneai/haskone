@@ -25,12 +25,12 @@ The first two readers come first when texts or features compete for room.
 | Part | Promise | What backs it |
 | --- | --- | --- |
 | **Localhost** | Every build gets its own address | Apache or Nginx, PHP per build, MariaDB or MySQL, phpMyAdmin, Node builds, workers, local domains, HTTPS, issues with their cause, the import from Laragon |
-| **Local AI** (the Intelligence page) | AI on your own computer | hask (the chat), local models through llama.cpp, tokens and agent sessions, PC insights, Pause all AI; in Labs: free and paid online models, keys and haskone AI |
+| **Local AI** (the Intelligence page) | AI on your own computer | hask (the chat), local models through llama.cpp, tokens and agent sessions, System insights, Pause all AI; in Labs: free and paid online models, keys and haskone AI |
 | **System monitor** | See what your computer is doing | Processes, Resources, Services, Startup, Connections, Timeline, tray and monitors, rules, sensors |
 
 **haskone Studio** and the editor list belong to Localhost: they open a build, they are not a fourth part.
 
-What joins the parts is the reason for one app: an issue on Localhost names the program that holds the port, and an AI client can read the PC's readings when PC insights is on.
+What joins the parts is the reason for one app: an issue on Localhost names the program that holds the port, and an AI client can read the PC's readings when System insights is on.
 
 ## Names
 
@@ -44,7 +44,7 @@ What joins the parts is the reason for one app: an issue on Localhost names the 
 | hask | The chat in the app | A support bot |
 | Timeline | The page of recorded readings; the records themselves are still "history" | "History page" |
 | haskone AI | The local address that passes requests to models | "Router", "gateway" |
-| PC insights | AI clients reading this PC, off by default | "AI access" |
+| System insights | AI clients reading this PC, off by default | "AI access" |
 | haskone Studio | The editor that shows a site while an agent changes it | "Gui" |
 
 ## Claims
@@ -54,7 +54,7 @@ Say only what the app does today:
 - **Free and open source.** Every feature is included. Online models can cost money, billed by their providers.
 - **No account and no telemetry.**
 - **Private with a local model.** With an online model, the message goes to its provider. Never say that AI is always private.
-- **PC insights** is off by default and read-only.
+- **System insights** is off by default and read-only.
 - **Timeline** keeps 30 days by default.
 - **Response times** come from the Argus project's measurements ([comparison](../start/comparison.md)); name the source.
 

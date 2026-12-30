@@ -106,7 +106,9 @@
     "seeIssues": "Yapılabilecekleri gör",
     "databases": "Veritabanları",
     "disk": "Disk alanı",
-    "withoutProjects": "Projeler hariç"
+    "withoutProjects": "Projeler hariç",
+    "lastMinute": "Son dakika",
+    "memoryByServer": "Sunucuya göre bellek"
   },
   "installNewest": "{name} {version} sürümünü yükle",
   "trust": "Kullanıcınız için sunucunun sertifikasına güvenin. Windows onaylamanızı ister.",
@@ -136,7 +138,6 @@
   "ai": {
     "haskSummary": "Yerleşik asistan: modellerinizi kurulum gerektirmeden kullanır",
     "haskReady": "Hazır",
-    "routerSummary": "Tüm yapay zekânız için OpenAI uyumlu tek adres: ücretsiz kotalar, ücretli API anahtarları ve yerel modeller, otomatik yedeğe geçişle.",
     "notInstalled": "Yüklü değil",
     "off": "Kapalı",
     "withServer": "Yerel sunucuyla birlikte başlar.",
@@ -235,11 +236,11 @@
       "activity": "Etkinlik",
       "models": "Modeller",
       "tools": "Ajanlar",
-      "access": "Bilgisayar bilgileri",
+      "access": "Sistem bilgileri",
       "pause": "Tüm yapay zekâyı duraklat",
       "resume": "Yapay zekâyı sürdür",
-      "pauseNote": "Duraklatma, {router} ile yerel modellerini durdurur ve Bilgisayar bilgilerini kapatır. Kendi başlattığınız programlar çalışmaya devam eder ve burada listelenir.",
-      "pausedNote": "{router} ve yerel modelleri durduruldu, Bilgisayar bilgileri kapalı. Sürdürdüğünüzde önceden açık olanlar yeniden açılır.",
+      "pauseNote": "Duraklatma, {router} ile yerel modellerini durdurur ve Sistem bilgilerini kapatır. Kendi başlattığınız programlar çalışmaya devam eder ve burada listelenir.",
+      "pausedNote": "{router} ve yerel modelleri durduruldu, Sistem bilgileri kapalı. Sürdürdüğünüzde önceden açık olanlar yeniden açılır.",
       "programs": "Yapay zekâ programları",
       "requests": "İstekler",
       "sevenDays": "Son 7 gün",

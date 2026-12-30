@@ -1,4 +1,4 @@
-//! Intelligence in the settings: the switch of PC insights, whose details
+//! Intelligence in the settings: the switch of System insights, whose details
 //! and client setup are a tab of the Intelligence page, and the pause of all
 //! AI.
 use super::super::section_rail::SectionCard;

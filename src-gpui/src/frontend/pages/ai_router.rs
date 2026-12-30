@@ -29,6 +29,8 @@ pub(in crate::frontend) struct RouterView {
     pub chat_drawn: usize,
     /// hask's face, at the start of a chat and by an answer being written.
     pub face: Option<Entity<Face>>,
+    /// Another beside its name among the agents.
+    pub row_face: Option<Entity<Face>>,
     /// The chat polls faster while an answer is written.
     pub chat_polls: bool,
 }
@@ -45,6 +47,7 @@ impl Default for RouterView {
             chat_scroll: ScrollHandle::new(),
             chat_drawn: 0,
             face: None,
+            row_face: None,
             chat_polls: false,
         }
     }

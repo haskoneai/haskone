@@ -83,7 +83,7 @@
     "drop": "Arrastre un archivo o una carpeta a la ventana para encontrar los procesos que lo utilizan",
     "history": "Cronología conserva el uso de recursos y los procesos más activos en cada momento; Observar proceso, en el menú contextual de un proceso, registra de forma continua las lecturas de ese programa",
     "localhost": "En Localhost se configuran un servidor web, PHP y una base de datos para los proyectos",
-    "ai": "Al activar Inteligencia → Información del PC, los clientes de IA de este equipo pueden consultar, solo en lectura, procesos, rendimiento e historial mediante MCP",
+    "ai": "Al activar Inteligencia → Información del sistema, los clientes de IA de este equipo pueden consultar, solo en lectura, procesos, rendimiento e historial mediante MCP",
     "reopen": "Puede volver a abrir esta guía desde la página Acerca de."
   }
 }

@@ -76,6 +76,8 @@ pub(super) enum DeskShown {
     State(String, &'static str),
     /// Buttons: a click on them does not select the row.
     Buttons(AnyElement),
+    /// A drawing, such as a curve; it does not sort.
+    Drawing(AnyElement),
     /// A figure and the heat it takes (`theme::heat_alpha`).
     Heat(String, &'static str, f64),
 }
@@ -113,6 +115,13 @@ impl DeskCell {
         Self {
             shown: DeskShown::Heat(text, field, value),
             key: Key::Number(value),
+        }
+    }
+
+    pub fn drawing(drawing: AnyElement) -> Self {
+        Self {
+            shown: DeskShown::Drawing(drawing),
+            key: Key::None,
         }
     }
 
@@ -797,6 +806,9 @@ impl Desktop {
                                 .bg(self.tone_color(tone)),
                         )
                         .child(div().min_w_0().truncate().child(text)),
+                    DeskShown::Drawing(drawing) => {
+                        place.child(div().w_full().h(px(20.)).child(drawing))
+                    }
                     DeskShown::Buttons(buttons) => place.child(
                         div()
                             .id(SharedString::from(format!("{id}-buttons-{at}")))

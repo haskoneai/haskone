@@ -369,7 +369,10 @@
         // not reload over and over.
         var shown = document.getElementById("projects");
         var now = Array.isArray(data.projects) ? data.projects.join("/") : null;
-        if (shown && now !== null && now !== shown.getAttribute("data-names")) {
+        // Or haskone was updated: the open page is an older one.
+        var older = shown && data.edition && data.edition !== shown.getAttribute("data-edition");
+        if (older) now = (now || "") + "|" + data.edition;
+        if (shown && now !== null && (older || now !== shown.getAttribute("data-names"))) {
           var tried = null;
           try { tried = sessionStorage.getItem("haskone-landing-reload"); } catch (e) {}
           if (tried !== now) {

@@ -171,7 +171,8 @@ impl Desktop {
         let tiles = self.stack_tiles(view, cx);
         let tiles = self.desk_tiles("stack", tiles, window);
         above.extend(tiles);
-        let groups = vec![DeskGroup {
+        above.extend(self.stack_panels(&servers, view, window));
+        let mut groups = vec![DeskGroup {
             title: label("stack.servers"),
             rows: servers
                 .iter()
@@ -180,14 +181,34 @@ impl Desktop {
             controls: Vec::new(),
             empty: String::new(),
         }];
+        // The builds too, each a click from its page.
+        let sites = addressed(view);
+        let builds: Vec<DeskRow> = sites
+            .iter()
+            .enumerate()
+            .filter(|(_, site)| is_build(site, view))
+            .map(|(index, site)| self.stack_build_row(index, site, view, cx))
+            .collect();
+        if !builds.is_empty() {
+            groups.push(DeskGroup {
+                title: label("stack.sites"),
+                rows: builds,
+                controls: Vec::new(),
+                empty: String::new(),
+            });
+        }
         let selected = self.desk("stack").selected.clone();
         let pane = selected.and_then(|key| {
-            let unit = servers.iter().find(|u| server_key(&u.server.name) == key)?;
-            Some(self.stack_server_pane(unit, view, cx))
+            if let Some(unit) = servers.iter().find(|u| server_key(&u.server.name) == key) {
+                return Some(self.stack_server_pane(unit, view, cx));
+            }
+            let index = sites.iter().position(|site| site_key(&site.name) == key)?;
+            Some(self.stack_site_pane(index, &sites[index], view, cx))
         });
         let columns = vec![
             column(label("common.status"), Some(130.), false, 420.),
             column(label("performance.disk.page.details"), None, false, 560.),
+            column(label("stack.dash.lastMinute"), Some(150.), false, 900.),
             column(label("common.resource.cpu"), Some(84.), true, 640.),
             column(label("common.resource.memory"), Some(100.), true, 720.),
         ];
@@ -329,6 +350,11 @@ impl Desktop {
             cells: vec![
                 DeskCell::state(state, tone),
                 DeskCell::text(facts),
+                self.stack_server_curve(server)
+                    .filter(|_| load.is_some())
+                    .map_or_else(DeskCell::none, |curve| {
+                        DeskCell::drawing(curve.draw(5., self.nav.palette.cpu))
+                    }),
                 load.map_or_else(DeskCell::none, |l| {
                     DeskCell::heat(super::stack_dash::percent(l.cpu), "cpu", l.cpu)
                 }),
@@ -342,7 +368,7 @@ impl Desktop {
     }
 
     /// The logo of what a server runs; the product's own for its AI.
-    fn stack_server_icon(&self, name: &str, view: &DevStackView) -> AnyElement {
+    pub(super) fn stack_server_icon(&self, name: &str, view: &DevStackView) -> AnyElement {
         if name == haskone_core::freellmapi::PROGRAM {
             return widgets::logo(20.).into_any_element();
         }
@@ -502,6 +528,31 @@ impl Desktop {
             ],
             button: Some(open),
         }
+    }
+
+    /// A build in the Overview, in the servers' columns.
+    fn stack_build_row(
+        &self,
+        index: usize,
+        site: &DevSite,
+        view: &DevStackView,
+        cx: &mut Context<Self>,
+    ) -> DeskRow {
+        let mut row = self.stack_site_row(index, site, view, cx);
+        let framework = framework_name(&site.framework);
+        let facts = [framework, site.address.as_str()]
+            .into_iter()
+            .filter(|fact| !fact.is_empty())
+            .collect::<Vec<_>>()
+            .join(" · ");
+        row.cells.truncate(1);
+        row.cells.extend([
+            DeskCell::text(facts),
+            DeskCell::none(),
+            DeskCell::none(),
+            DeskCell::none(),
+        ]);
+        row
     }
 
     fn stack_site_pane(

@@ -1,6 +1,6 @@
 # Intelligence
 
-The Intelligence page shows and controls the AI on this computer in one place: the AI programs that run, what your coding agents did and how many tokens they used, the models and keys you use, and the AI tools installed. It has seven tabs: Overview, hask, Models, Usage, Activity, Agents and PC insights. The search box in the title bar filters the tab shown. Overview says first whether AI is on, off or paused.
+The Intelligence page shows and controls the AI on this computer in one place: the AI programs that run, what your coding agents did and how many tokens they used, the models and keys you use, and the AI tools installed. It has seven tabs: Overview, hask, Models, Usage, Activity, Agents and System insights. The search box in the title bar filters the tab shown. Overview says first whether AI is on, off or paused.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/guide/intelligence-en-dark.png">
@@ -9,15 +9,15 @@ The Intelligence page shows and controls the AI on this computer in one place: t
 
 ## Overview
 
-Overview is laid out like the [Resources](performance.md) page. On the left is a list: **All AI** first, then each AI program that runs, with its CPU, memory and a small live chart. On the right are the moving CPU, GPU and memory charts of the one selected, and its figures. For all programs together these include the tokens your coding agents used and the requests haskone AI served in the last seven days; for one program its processes, how long it has run, its tokens when it is a coding agent haskone can read, the AI services it is connected to, and **Show in Processes**. Click a row, or use ↑ and ↓; Esc goes back to all programs.
+Overview is laid out like the [Resources](performance.md) page. On the left is a list: haskone AI first while it runs, then **All AI** and each other AI program that runs, with its CPU, memory and a small live chart. On the right are the moving CPU, GPU and memory charts of the one selected, and its figures. For all programs together these include the tokens your coding agents used and the requests haskone AI served in the last seven days; for one program its processes, how long it has run, its tokens when it is a coding agent haskone can read, the AI services it is connected to, and **Show in Processes**. Click a row, or use ↑ and ↓; Esc goes back to the first row.
 
 The list knows coding agents (Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI, Qwen Code, OpenCode, Aider, Goose), assistant apps (Claude, ChatGPT, Copilot, Perplexity), editors (Cursor, Windsurf, Antigravity) and model runners (haskone AI, which counts the local servers the stack runs behind it, such as llama.cpp, then Ollama, LM Studio, KoboldCpp, Jan). The figures include everything the program started, such as a build that an agent runs. The charts start when the page opens, and have a gap for the time it was closed; for earlier readings use [Timeline](history.md).
 
 ## Pausing All AI
 
-**Pause all AI**, at the top right on every tab, stops haskone AI and its local models (llama.cpp, when the local server runs it) and turns off [PC insights](#pc-insights). Your web servers keep running, and so do programs you started yourself, such as Claude Code or Ollama; the page keeps listing them. Tools connected to haskone AI get no answer until you resume.
+**Pause all AI**, at the top right on every tab, stops haskone AI and its local models (llama.cpp, when the local server runs it) and turns off [System insights](#system-insights). Your web servers keep running, and so do programs you started yourself, such as Claude Code or Ollama; the page keeps listing them. Tools connected to haskone AI get no answer until you resume.
 
-**Resume AI** turns back on what was on before: PC insights stays off if it was off. The pause lasts across restarts of haskone and of the local server. The button shows once the local server is set up on the Localhost page.
+**Resume AI** turns back on what was on before: System insights stays off if it was off. The pause lasts across restarts of haskone and of the local server. The button shows once the local server is set up on the Localhost page.
 
 A local server that was started by an older haskone version ignores the pause until you stop and start it once.
 
@@ -29,7 +29,7 @@ hask, the chat on the **Chat** tab, talks to any model through haskone AI. How t
 
 The models haskone AI can use, in the cloud and on this computer, by kind: chat, images, speech, transcription, embeddings and others. Each has the logo of the company that makes it, or of the provider when haskone does not know the maker. **Ready to use** lists those with a working key, and the switch at the end of a row takes a model out of the rotation. **Needs an API key** lists the rest, with **Add key**. Click a row for its limits, its size and its name for other programs.
 
-**All**, **Cloud**, **Local**, **Free** and **Paid** choose which models show, by where they run or what they cost, with how many are ready. **Local** opens [the models on this computer](#local-models), and **Keys** [the keys](#keys) that reach the others. Many models are both free and paid: they have a free allowance, and the provider bills what goes beyond it if your account there can pay. The Cost column says **Free, then paid** for those. **Paid** also has the models of an address you added yourself, unless it is on this computer.
+**All**, **Cloud**, **Local**, **Free** and **Paid** choose which models show, by where they run or what they cost, with how many are ready. **Local** opens [the models on this computer](#local-models), and **Keys** [the keys](#keys) that reach the others. The list of models comes with haskone, and haskone AI keeps it up to date from the public lists of the providers you set up (see [Privacy](../../PRIVACY.md)). Many models are both free and paid: they have a free allowance, and the provider bills what goes beyond it if your account there can pay. The Cost column says **Free, then paid** for those. **Paid** also has the models of an address you added yourself, unless it is on this computer.
 
 haskone knows this from the provider, not from your account: whether you are billed depends on your plan there. Set a spending limit on the provider's website if you add a key that can pay.
 
@@ -44,12 +44,12 @@ Models **On volunteers' computers** run through AI Horde on the computers of peo
 | Group | What it has |
 | --- | --- |
 | On Hugging Face | The results of your search, once you typed in the box and pressed Enter or **Search**: free GGUF models, the most downloaded first, with the size of the usual file (Q4_K_M). A whole name such as `bartowski/Llama-3.2-1B-Instruct-GGUF:Q4_K_M` is downloaded at once |
-| On this PC | Your models, with **Load** and **Unload** to put one in memory or take it out. Click one to copy its name, open its page or remove it. **Chat**, at the top right, opens llama.cpp's own chat page |
+| On this computer | Your models, with **Load** and **Unload** to put one in memory or take it out. Click one to copy its name, open its page or remove it. **Chat**, at the top right, opens llama.cpp's own chat page |
 | In other apps | The models that other apps keep on this computer (see below) |
 | Suggested models | Known good models from small to large, for chat, coding, or text and images |
 | Other model runners | Ollama, LM Studio, Jan, GPT4All and KoboldCpp: **Running**, with the address other programs can use when they answer on one, or **Installed**, with **Open** to start the app |
 
-**Runs on** says before you download whether a model fits in your graphics card's memory (fast), needs the processor too (slower), or is too large for this PC.
+**Runs on** says before you download whether a model fits in your graphics card's memory (fast), needs the processor too (slower), or is too large for this computer.
 
 To use GGUF files you already have, set their folder as `models_dir` (see [llama.cpp](dev-stack.md#llamacpp-local-models)).
 
@@ -89,7 +89,7 @@ The [dashboard in the browser](#the-dashboard-in-the-browser) remains for what t
 
 ## The Dashboard in the Browser
 
-**Dashboard**, on the Overview and Agents tabs, opens haskone AI's own pages in the browser, signed in. They have four parts:
+**Dashboard**, on the Overview and Agents tabs, opens haskone AI's own pages in the browser, signed in. The address in the browser names the page, such as `/dashboard`, `/models/keys` or `/routing/agents`; addresses you saved before still work. The pages have four parts:
 
 - **Dashboard** greets you, says how many cloud, local, free and paid models are ready, has the address and key for your apps, shows whether you share haskone AI, and has the figures of what was asked.
 - **Models** has the same choices as the app, the other kinds of models, and **Keys** as its last tab.
@@ -146,11 +146,11 @@ Limits: a program known under another file name is not recognized. A connection 
 
 ## Agents
 
-The first rows are haskone AI, the router, with its state, address and dashboard, and [hask](../hask/README.md), the assistant that is built in and needs no setup. Below them are the AI coding tools and assistant apps installed on this computer, including Claude Code and Codex when only a code editor's extension brings them, with **Connect** for those that can use haskone AI. See [haskone AI (the AI router)](dev-stack.md#haskone-ai-the-ai-router).
+The first row is [hask](../hask/README.md), the assistant that is built in and needs no setup. hask and the tools below it get their answers through haskone AI; when that is not installed, hask's row has **Install**. Below it are the AI coding tools and assistant apps installed on this computer, including Claude Code and Codex when only a code editor's extension brings them, with **Connect** for those that can use haskone AI. See [haskone AI (the AI router)](dev-stack.md#haskone-ai-the-ai-router).
 
-## PC insights
+## System insights
 
-PC insights gives the AI app you already use the facts about this PC. An AI app can see what runs on your PC now, but not what happened before. haskone records that, so with **Let your AI apps answer questions about this PC** on, you can ask your AI app questions such as:
+System insights gives the AI app you already use the facts about this computer. An AI app can see what runs on your PC now, but not what happened before. haskone records that, so with **Let your AI apps answer questions about this computer** on, you can ask your AI app questions such as:
 
 - "Why was my PC slow at 3 pm?"
 - "Which program has used the most memory this week?"
@@ -158,4 +158,4 @@ PC insights gives the AI app you already use the facts about this PC. An AI app 
 - "Why doesn't my shop project open?"
 - "Which errors did PHP write in the last hour?"
 
-The app answers from haskone's readings and history, and from the state, issues and logs of the local web server. It can only read them, not end a process, start a server or change a setting. PC insights is off by default. For the setup and what can be read, see [PC insights](settings/ai-access.md).
+The app answers from haskone's readings and history, and from the state, issues and logs of the local web server. It can only read them, not end a process, start a server or change a setting. System insights is off by default. For the setup and what can be read, see [System insights](settings/ai-access.md).

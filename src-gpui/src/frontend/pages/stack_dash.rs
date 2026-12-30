@@ -296,6 +296,17 @@ impl Desktop {
             )
     }
 
+    /// A tile with its subject's icon in the corner.
+    fn dash_icon(&self, tile: Div, glyph: &'static str, color: Hsla) -> Div {
+        tile.relative().child(
+            div()
+                .absolute()
+                .top(px(9.))
+                .right(px(12.))
+                .child(icon(glyph, color).size(px(15.))),
+        )
+    }
+
     /// A tile that leads to a tab of the Localhost page.
     fn dash_link(&self, tile: Div, tab: &'static str, cx: &mut Context<Self>) -> AnyElement {
         let p = self.nav.palette;
@@ -361,15 +372,26 @@ impl Desktop {
             label("stack.dash.withoutProjects"),
             None,
         );
+        let found = self.held.dev_findings.get().is_some_and(|f| !f.is_empty());
+        let issues = self.dash_icon(
+            issues,
+            "DiagnoseIcon",
+            if found { p.danger } else { p.battery },
+        );
+        let projects = self.dash_icon(projects, "CodeIcon", p.accent);
         vec![
-            servers.into_any_element(),
-            cpu.into_any_element(),
-            memory.into_any_element(),
-            requests.into_any_element(),
+            self.dash_icon(servers, "ServerIcon", p.battery)
+                .into_any_element(),
+            self.dash_icon(cpu, "CpuIcon", p.cpu).into_any_element(),
+            self.dash_icon(memory, "MemoryIcon", p.memory)
+                .into_any_element(),
+            self.dash_icon(requests, "PulseIcon", p.accent)
+                .into_any_element(),
             self.dash_link(issues, "problems", cx),
             self.dash_link(projects, "projects", cx),
-            databases.into_any_element(),
-            disk.into_any_element(),
+            self.dash_icon(databases, "LayersIcon", p.network)
+                .into_any_element(),
+            self.dash_icon(disk, "DiskIcon", p.io).into_any_element(),
         ]
     }
 

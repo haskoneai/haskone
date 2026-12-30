@@ -83,7 +83,7 @@
     "drop": "Bir dosyayı veya klasörü kullanan işlemleri bulmak için onu pencereye bırakın",
     "history": "Zaman çizelgesi sayfası, kaynak kullanımını ve her andaki en yoğun işlemleri kaydeder; bir işlemin bağlam menüsündeki İşlemi izle, o programın değerlerini kaydetmeye devam eder",
     "localhost": "Projeler için web sunucusu, PHP ve veritabanı kurmak üzere Localhost sayfasını açın",
-    "ai": "Bu bilgisayardaki yapay zekâ istemcilerinin MCP üzerinden işlemleri, performansı ve geçmişi okumasına izin vermek için Zekâ → Bilgisayar bilgileri bölümündeki anahtarı açın",
+    "ai": "Bu bilgisayardaki yapay zekâ istemcilerinin MCP üzerinden işlemleri, performansı ve geçmişi okumasına izin vermek için Zekâ → Sistem bilgileri bölümündeki anahtarı açın",
     "reopen": "Bu rehber, Hakkında sayfasından istediğiniz zaman yeniden açılabilir."
   }
 }

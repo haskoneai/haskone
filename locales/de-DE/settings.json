@@ -754,8 +754,8 @@
     }
   },
   "ai": {
-    "title": "KI-Apps Fragen zu diesem PC beantworten lassen",
-    "desc": "Liefert Ihrer KI-App die Fakten zu diesem PC. Fragen Sie die App „Warum war mein PC um 15 Uhr langsam?“ oder „Warum öffnet sich mein Projekt nicht?“, und sie antwortet anhand der hier aufgezeichneten Daten: Prozesse, Leistung, Dienste, Autostartelemente sowie Status, Probleme und Protokolle des lokalen Servers. Sie kann nur lesen und nichts ändern.",
+    "title": "KI-Apps Fragen zu diesem Computer beantworten lassen",
+    "desc": "Liefert Ihrer KI-App die Fakten zu diesem Computer. Fragen Sie die App „Warum war mein Computer um 15 Uhr langsam?“ oder „Warum öffnet sich mein Projekt nicht?“, und sie antwortet anhand der hier aufgezeichneten Daten: Prozesse, Leistung, Dienste, Autostartelemente sowie Status, Probleme und Protokolle des lokalen Servers. Sie kann nur lesen und nichts ändern.",
     "scope": "Befehlszeilen, Kontonamen, Netzwerkverbindungen und Adressen werden nicht weitergegeben; Benutzerordner in Pfaden erscheinen als Umgebungsvariablen. In Serverprotokollen fehlen als Kennwort oder Schlüssel gekennzeichnete Werte, sie können aber andere Details Ihrer Projekte enthalten.",
     "guide": "Anleitung",
     "error": "Die Einstellung konnte nicht gespeichert werden: {error}",
@@ -788,8 +788,8 @@
       "what": "Anweisung",
       "text": "Fügen Sie {product} als lokalen MCP-Server (Name {name}, Transport stdio, Befehl `{program}`, Argumente `{args}`) zur MCP-Konfiguration dieses KI-Clients hinzu und erklären Sie, wie sie neu geladen wird, damit die Änderung wirksam wird."
     },
-    "brief": "Verbundene KI-Apps können den Zustand dieses PCs und des lokalen Servers lesen, aber nichts ändern. Eingerichtet werden sie auf der Seite „Intelligenz“.",
-    "pauseDesc": "Beendet {router} und die lokalen Modelle und schaltet PC-Einblicke aus. Selbst gestartete Programme laufen weiter.",
+    "brief": "Verbundene KI-Apps können den Zustand dieses Computers und des lokalen Servers lesen, aber nichts ändern. Eingerichtet werden sie auf der Seite „Intelligenz“.",
+    "pauseDesc": "Beendet {router} und die lokalen Modelle und schaltet Systemeinblicke aus. Selbst gestartete Programme laufen weiter.",
     "open": "Intelligenz öffnen"
   },
   "localhost": {
@@ -820,7 +820,7 @@
   "transfer": {
     "title": "Konfigurationsdatei",
     "desc": "Einstellungen und Oberflächeneinstellungen in eine Datei exportieren, um sie auf einem anderen Computer oder nach einer Neuinstallation zu importieren. {product} wird nach dem Import neu gestartet.",
-    "excluded": "Ohne Verlauf und gerätespezifische Einstellungen (Autostart bei der Anmeldung, Berechtigungen, PC-Einblicke, GPU, Ordner und Fensterpositionen).",
+    "excluded": "Ohne Verlauf und gerätespezifische Einstellungen (Autostart bei der Anmeldung, Berechtigungen, Systemeinblicke, GPU, Ordner und Fensterpositionen).",
     "export": "Exportieren…",
     "import": "Importieren…",
     "filter": "{product}-Konfiguration",

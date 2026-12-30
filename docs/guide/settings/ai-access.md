@@ -1,12 +1,12 @@
-# PC insights
+# System insights
 
-PC insights lets your AI app answer questions such as "Why was my PC slow at 3 pm?" or "Why doesn't my project open?" from what haskone records and from the local web server, which an AI app cannot see by itself. You ask your own AI app, the app asks haskone for facts, and the app writes the answer.
+System insights lets your AI app answer questions such as "Why was my PC slow at 3 pm?" or "Why doesn't my project open?" from what haskone records and from the local web server, which an AI app cannot see by itself. You ask your own AI app, the app asks haskone for facts, and the app writes the answer.
 
-This page describes the **PC insights** tab on the [Intelligence page](../ai.md) (its switch is also under **Settings → Intelligence**): allowing local AI clients to query haskone read-only over MCP, adding haskone to a client (either by letting the AI client configure itself or manually), what data can and cannot be queried, and messages returned when a query cannot be answered.
+This page describes the **System insights** tab on the [Intelligence page](../ai.md) (its switch is also under **Settings → Intelligence**): allowing local AI clients to query haskone read-only over MCP, adding haskone to a client (either by letting the AI client configure itself or manually), what data can and cannot be queried, and messages returned when a query cannot be answered.
 
 ## Switch and status
 
-**Let your AI apps answer questions about this PC** is off by default. When turned on, haskone creates a local named pipe accessible only to the current Windows user for AI clients to query; turning it off removes the pipe immediately. The pipe does not accept connections from other computers.
+**Let your AI apps answer questions about this computer** is off by default. When turned on, haskone creates a local named pipe accessible only to the current Windows user for AI clients to query; turning it off removes the pipe immediately. The pipe does not accept connections from other computers.
 
 AI clients can only read data—they cannot end processes or change services, startup items, the local web server, or settings. Process and performance readings come from the latest sample, history tools query saved records, and service, startup and local server tools read the current state on demand. Queries never trigger extra sampling in haskone.
 
@@ -18,13 +18,13 @@ AI clients launch `haskone.exe --mcp` over stdio. That process shows no window, 
 
 For AI clients that can run commands or edit files (such as coding assistants), let the client configure itself:
 
-1. On the **PC insights** tab of the Intelligence page, turn on **Let your AI apps answer questions about this PC**.
+1. On the **System insights** tab of the Intelligence page, turn on **Let your AI apps answer questions about this computer**.
 2. Click **Copy instruction** on the **Let the AI client set it up** card and send it to the AI client. The instruction specifies the server name `haskone`, stdio transport, program path, and arguments, asking the client to update its own MCP configuration.
 3. Reload MCP servers according to the client's instructions.
 
 If the client cannot edit its own configuration, add haskone manually:
 
-1. On the **PC insights** tab of the Intelligence page, turn on **Let your AI apps answer questions about this PC**.
+1. On the **System insights** tab of the Intelligence page, turn on **Let your AI apps answer questions about this computer**.
 2. Click **Copy configuration** on the **Client setup** card and merge the snippet into the AI client's MCP configuration file. If the client asks for a command only, click **Copy command**.
 3. Restart the AI client or reload its MCP servers.
 
@@ -73,9 +73,9 @@ If several adapters share a name, or the selected range recorded only one of the
 
 When haskone runs as administrator, responses include data readable with those permissions, such as scheduled tasks hidden from standard users.
 
-## Data excluded from PC insights
+## Data excluded from System insights
 
-The following data is never exposed through PC insights:
+The following data is never exposed through System insights:
 
 - Process command lines and user account names.
 - Network connections, IP addresses, and MAC addresses (server logs can contain addresses, see below).
@@ -96,7 +96,7 @@ When `haskone.exe --mcp` cannot obtain a response from haskone, it returns one o
 | Message | Cause | Action |
 | --- | --- | --- |
 | `haskone is not running.` | haskone is not running | Launch haskone |
-| `PC insights is turned off in haskone.` | **Let your AI apps answer questions about this PC** is off | Turn it on on the Intelligence page, or resume AI there if it is paused |
+| `System insights is turned off in haskone.` | **Let your AI apps answer questions about this computer** is off | Turn it on on the Intelligence page, or resume AI there if it is paused |
 | `haskone is busy answering another request.` | haskone is currently answering another client | Retry shortly |
 | `haskone did not answer: it answers only programs of the same Windows user that are not sandboxed.` | The AI client is running as a different Windows user, or inside a sandbox or low-integrity level | Launch the AI client outside the sandbox under the same Windows account as haskone |
 | `haskone answered in a form this program cannot read.` | After an update, the running haskone instance and `haskone.exe` are different versions | Restart haskone |

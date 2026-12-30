@@ -762,8 +762,8 @@
     }
   },
   "ai": {
-    "title": "Laisser vos applications IA répondre à des questions sur ce PC",
-    "desc": "Fournit à votre application IA les faits sur ce PC. Demandez-lui « Pourquoi mon PC était-il lent à 15 h ? » ou « Pourquoi mon projet ne s’ouvre-t-il pas ? » : elle répond à partir de ce qui est enregistré ici (processus, performances, services, éléments de démarrage, état, problèmes et journaux du serveur local). Elle peut seulement les lire, sans rien modifier.",
+    "title": "Laisser vos applications IA répondre à des questions sur cet ordinateur",
+    "desc": "Fournit à votre application IA les faits sur cet ordinateur. Demandez-lui « Pourquoi mon ordinateur était-il lent à 15 h ? » ou « Pourquoi mon projet ne s’ouvre-t-il pas ? » : elle répond à partir de ce qui est enregistré ici (processus, performances, services, éléments de démarrage, état, problèmes et journaux du serveur local). Elle peut seulement les lire, sans rien modifier.",
     "scope": "Les lignes de commande, noms de compte, connexions réseau et adresses ne sont pas fournis ; les dossiers utilisateur des chemins apparaissent sous forme de variables d’environnement. Les journaux du serveur omettent les valeurs signalées comme mots de passe ou clés, mais peuvent contenir d’autres détails de vos projets.",
     "guide": "Guide",
     "error": "Impossible d’enregistrer le paramètre : {error}",
@@ -796,8 +796,8 @@
       "what": "instruction",
       "text": "Ajoutez {product} comme serveur MCP local (nom {name}, transport stdio, commande `{program}`, arguments `{args}`) à la configuration MCP de ce client IA, puis expliquez comment la recharger pour que la modification prenne effet."
     },
-    "brief": "Les applications d’IA connectées peuvent lire l’état de ce PC et du serveur local, sans rien modifier. Leur configuration se fait sur la page Intelligence.",
-    "pauseDesc": "Arrête {router} et ses modèles locaux, et désactive Infos PC. Les programmes que vous avez lancés continuent de fonctionner.",
+    "brief": "Les applications d’IA connectées peuvent lire l’état de cet ordinateur et du serveur local, sans rien modifier. Leur configuration se fait sur la page Intelligence.",
+    "pauseDesc": "Arrête {router} et ses modèles locaux, et désactive Infos système. Les programmes que vous avez lancés continuent de fonctionner.",
     "open": "Ouvrir Intelligence"
   },
   "localhost": {
@@ -828,7 +828,7 @@
   "transfer": {
     "title": "Fichier de configuration",
     "desc": "Exporte les paramètres et les préférences de l’interface dans un fichier afin de les importer sur un autre ordinateur ou après une réinstallation. {product} redémarre après l’importation.",
-    "excluded": "N’inclut pas l’historique ni les réglages propres à cet ordinateur (démarrage à l’ouverture de session, autorisations, Infos PC, GPU, dossiers et positions des fenêtres).",
+    "excluded": "N’inclut pas l’historique ni les réglages propres à cet ordinateur (démarrage à l’ouverture de session, autorisations, Infos système, GPU, dossiers et positions des fenêtres).",
     "export": "Exporter…",
     "import": "Importer…",
     "filter": "Configuration {product}",

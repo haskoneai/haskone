@@ -83,7 +83,7 @@
     "drop": "Drop a file or folder onto the window to find the processes using it",
     "history": "The Timeline page records resource usage and the busiest processes at each moment; Watch process in a process's context menu keeps recording that program's readings",
     "localhost": "Open Localhost to set up a web server, PHP and a database for your projects",
-    "ai": "Turn on Intelligence → PC insights to let AI clients on this computer read processes, performance and history through MCP",
+    "ai": "Turn on Intelligence → System insights to let AI clients on this computer read processes, performance and history through MCP",
     "reopen": "This guide can be reopened anytime from the About page."
   }
 }

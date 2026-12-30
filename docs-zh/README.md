@@ -32,7 +32,7 @@ haskone 派生自 [Argus](https://github.com/Ray-lea/Argus)，本文档的大部
   - [动画](guide/settings/animation.md)：窗口过渡、界面与曲线动画，以及硬件加速和渲染 GPU
   - [数据与历史](guide/settings/data.md)：刷新间隔、单位，以及历史记录的内容、上限与保存位置
   - [系统监控](guide/settings/monitoring.md)：显示与隐藏监控本机的标签页
-  - [电脑信息](guide/settings/ai-access.md)：AI 客户端经 MCP 只读查询、客户端配置、可查询与不提供的数据
+  - [系统信息](guide/settings/ai-access.md)：AI 客户端经 MCP 只读查询、客户端配置、可查询与不提供的数据
   - [规则](guide/settings/rules.md)：程序启动时自动设置优先级或效率模式
   - [更新](guide/settings/updates.md)：检查与安装更新、新版本的提示、Star 提醒与旧版升级
 - [开发环境](guide/dev-stack.md)：在一个文件夹中运行网站服务器、PHP 与数据库，站点与地址、HTTPS 证书及常见问题

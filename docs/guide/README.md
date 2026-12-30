@@ -87,7 +87,7 @@ Onboarding walks through the following steps:
 7. Optional: Configure the privileged service and its authorized scope. You can install it here or skip and install it later in **Settings → Permissions**.
 8. Optional: Enable **Kernel sensors**. Enabling it automatically prepares the PawnIO driver.
 9. Choose whether to replace Windows Task Manager with haskone.
-10. Review common tips: shortcuts for switching pages and searching, context menus and multi-select, picking a window to locate its process, dropping files to check file locks, History and process observation, the local server on the Localhost page, and PC insights.
+10. Review common tips: shortcuts for switching pages and searching, context menus and multi-select, picking a window to locate its process, dropping files to check file locks, History and process observation, the local server on the Localhost page, and System insights.
 
 Minimized and tray refresh intervals default to 5 seconds and can be adjusted in [Data and history](settings/data.md#refresh-intervals) and on the [Components page](resident-mode.md#components-page).
 
@@ -290,7 +290,7 @@ Once `argus.log` exceeds 1 MiB, it rotates before writing the next entry, keepin
 Click **Copy diagnostic information** to copy a summary formatted for pasting into GitHub issues. The summary includes:
 
 - Full haskone version, Windows version, build, and installation type
-- Current permission level, detected privileged service and Task Manager replacement status, whether the local server runs, whether AI is paused and PC insights is on, kernel sensor setting and snapshot status, and snapshot timestamp (UTC)
+- Current permission level, detected privileged service and Task Manager replacement status, whether the local server runs, whether AI is paused and System insights is on, kernel sensor setting and snapshot status, and snapshot timestamp (UTC)
 - CPU and memory, GPUs and drivers, disk models and buses
 - Current display resolution, window client size, system and interface scale, font size, UI and monospace fonts, display language, and refresh interval
 

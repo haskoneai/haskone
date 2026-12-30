@@ -36,6 +36,6 @@ As with the other switches, a link to a hidden page or tab still opens it, and w
 
 The switches change what the window shows, not what haskone does in the background:
 
-- **Timeline** keeps recording while its tab is hidden. To stop recording, turn off **Record history** in [Data and history](data.md). [PC insights](ai-access.md) can then no longer answer questions about earlier readings.
+- **Timeline** keeps recording while its tab is hidden. To stop recording, turn off **Record history** in [Data and history](data.md). [System insights](ai-access.md) can then no longer answer questions about earlier readings.
 - [Rules](rules.md), the tray icon, the desktop and taskbar monitors and alerts go on.
-- [PC insights](ai-access.md), which lets AI clients ask about this PC, has its own switch on the Intelligence page.
+- [System insights](ai-access.md), which lets AI clients ask about this PC, has its own switch on the Intelligence page.
