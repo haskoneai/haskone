@@ -192,3 +192,13 @@ The user asked under which licenses, or alternatives, the full haskone can be re
 
 - The logos of 31 AI model families and providers come from `@lobehub/icons-static-svg` 1.107.0 (MIT), and OVH's from Simple Icons (CC0). They are built into the app and the web dashboard. For review: the marks are their owners' trademarks, used to name the models and services; whether LobeHub's MIT notice should be added to `THIRD-PARTY-NOTICES.txt`; and that some owners (Microsoft, IBM, OpenAI) asked Simple Icons to remove theirs. The list of files is in `resources/logos/README.md`.
 - **haskone AI's model list:** haskone ships its own (`crates/haskone-core/src/freellmapi/models.json`), and the router (FreeLLMAPI, MIT) no longer contacts `api.freellmapi.co`. For review: the first version of our list was made on 2026-12-30 from the list the router had already fetched from that service (models, providers, limits and ranks), without its notes on quirks and its fields about paid plans, and then checked against the public lists of OpenRouter, Kilo, NVIDIA and OVHcloud. Public sources (models.dev, OpenRouter, Hugging Face, Ollama) confirmed about 150 of the roughly 600 entries; the other providers publish no open list. To review: the terms of that service for reusing its data, database rights in such a list, and the terms of the public lists asked at run time.
+
+## Full IDE edition with Open VSX (planned 2026-12-30)
+
+Nothing is built or shipped yet; see [studio-ide-plan.md](studio-ide-plan.md). For review before it is:
+
+- **VS Code's source** (Code - OSS) is MIT. Microsoft's name, icon and own builds are not covered. The notices of its bundled components must ship with ours. VSCodium's build scripts would be reused in part; their license still has to be checked.
+- **Open VSX:** the free plan is "not intended for commercial offerings", and paid plans start at €100,000 a year (pricing page, read 2026-12-30). To review: whether a free IDE from a company that also sells other things counts as commercial, and the registry's terms of use, which could not be read here.
+- **Extensions** each have their own license. Claude Code's says "All rights reserved"; Codex and Intelephense point to license files not read here. Users would install them themselves. Shipping them, or copying them to a registry of our own, needs a check for each.
+- **Microsoft's Marketplace** and its proprietary extensions (Pylance, C/C++, Remote - SSH, the C# debugger) are not used.
+- **haskone's own code** in the extension: its license is open, and depends on whether any AGPL code from the app is reused in it.

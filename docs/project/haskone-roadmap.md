@@ -46,6 +46,7 @@ Status: draft, 2026-12-19. Brings together the phase 1 plan ([phase-1-plan.md](p
 ### Waiting for a decision
 
 - haskone Studio as an optional download in the installer.
+- A full IDE edition with extensions from Open VSX, starting with a haskone extension for existing editors ([studio-ide-plan.md](studio-ide-plan.md)).
 
 ## Modules
 
