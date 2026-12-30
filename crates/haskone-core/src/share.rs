@@ -20,7 +20,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 /// The port the gateway listens on, next to the router's.
-pub const DEFAULT_PORT: u16 = 31416;
+pub const DEFAULT_PORT: u16 = crate::ports::SHARE;
 /// What every sharing key starts with, so it is told from the router's.
 pub const PREFIX: &str = concat!("sk-", haskone_brand::stem!(), "-share-");
 

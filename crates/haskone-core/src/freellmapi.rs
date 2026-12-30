@@ -152,7 +152,7 @@ fn brand_script() -> String {
         .replace("__PRODUCT__", &json(haskone_brand::PRODUCT_NAME))
         .replace("__AI__", &json(haskone_brand::AI_NAME))
         .replace("__LOGO__", &json(haskone_brand::LOGO_SVG))
-        .replace("__SHARE_PORT__", &crate::share::DEFAULT_PORT.to_string())
+        .replace("__SHARE_PORT__", &crate::ports::SHARE.to_string())
 }
 
 /// What the key for apps starts with: `sk-`, which the router's log hides

@@ -36,6 +36,7 @@ mod restart;
 mod sampler;
 mod settings;
 mod shell;
+mod stack_logs;
 mod startup_timeline;
 mod subclass;
 #[cfg(target_os = "windows")]
@@ -457,7 +458,7 @@ pub fn run() -> anyhow::Result<()> {
     })));
     automation::set_local_source(automation::LocalSource {
         read: automation_server::read,
-        logs: automation_server::logs,
+        logs: stack_logs::logs,
     });
     if saved.ai_access {
         automation::apply(&host, true);

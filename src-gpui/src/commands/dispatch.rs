@@ -459,7 +459,7 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
             crate::weather::forecast(&place, fahrenheit),
         )),
         AppCommand::DevStackLogs { program, wrong } => Ok(AppReply::DevStackLogs(
-            crate::automation_server::log_look(host, &program, wrong),
+            crate::stack_logs::log_look(host, &program, wrong),
         )),
         AppCommand::DevAiRouter { range } => commands::dev_ai_router(host, &range)
             .map(AppReply::DevAiRouter)

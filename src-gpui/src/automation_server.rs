@@ -2,13 +2,7 @@
 //! (`argus_app::automation::local_server`), from what the Localhost page
 //! shows.
 
-use std::sync::LazyLock;
-
-use argus_app::automation::local_server::{
-    LocalIssue, LocalLogs, LocalProgram, LocalProject, LocalServer,
-};
-use argus_app::automation::log_look::{LogLook, LogReader};
-use haskone_core::stack::has_config;
+use argus_app::automation::local_server::{LocalIssue, LocalProgram, LocalProject, LocalServer};
 
 use crate::commands::{self, DevStackView};
 use crate::native_runtime::Host;
@@ -18,25 +12,6 @@ pub(crate) fn read(host: &Host, check: bool) -> Result<LocalServer, String> {
     commands::dev_stack(host, check)
         .map(told)
         .map_err(|_| "The local server's folder could not be read.".to_owned())
-}
-
-pub(crate) fn logs(host: &Host) -> Option<LocalLogs> {
-    let root = crate::dev_cli::root(host).ok()?;
-    has_config(&root).then(|| LocalLogs {
-        folder: root.join("logs"),
-        noise: haskone_core::landing::PATH,
-    })
-}
-
-/// What the Localhost page's log panel shows, of `program` or of all.
-pub(crate) fn log_look(host: &Host, program: &str, wrong: bool) -> LogLook {
-    static READER: LazyLock<LogReader> = LazyLock::new(LogReader::default);
-    /// As many as the panel lays out.
-    const MOST: usize = 150;
-    logs(host).map_or_else(LogLook::default, |logs| {
-        let folders = crate::automation::user_folders();
-        READER.look(&logs, &folders, program, wrong, MOST)
-    })
 }
 
 fn told(view: DevStackView) -> LocalServer {
