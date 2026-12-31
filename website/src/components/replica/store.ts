@@ -18,6 +18,7 @@ export type Page =
   | "devices"
   | "localhost"
   | "intelligence"
+  | "hask"
   | "history"
   | "components"
   | "settings"

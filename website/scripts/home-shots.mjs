@@ -2,6 +2,9 @@
 // (src/images/landing). The window's own title row is cut off: the page draws
 // one with the active brand's name and logo (components/landing/HeroTabs.tsx).
 //
+// The Processes page is the guide's overview picture (scripts/guide-shots.mjs):
+// its sample desktop has English names.
+//
 //   node scripts/ui-steps.mjs --language en-US website-home
 //   node website/scripts/home-shots.mjs
 import { createRequire } from "node:module";
@@ -20,7 +23,9 @@ const titleRow = 66,
 await mkdir(to, { recursive: true });
 for (const page of ["localhost", "projects", "intelligence", "models", "processes"])
   for (const theme of ["light", "dark"]) {
-    const picture = sharp(join(from, `${page}-${theme}.png`));
+    const picture = sharp(
+      page === "processes" ? join(repoRoot, `docs/images/screenshot-en-${theme}.png`) : join(from, `${page}-${theme}.png`),
+    );
     const { width, height } = await picture.metadata();
     const { size } = await picture
       .extract({ left: edge, top: titleRow, width: width - 2 * edge, height: height - titleRow - edge })

@@ -4,6 +4,7 @@ import "@/styles/hero-live-route.css";
 import { Icon } from "@/components/site/Icon";
 import { brand, branded, brandLogo } from "@/lib/brand";
 import logos from "../../../content/logos.json";
+import { HaskChat } from "./HaskChat";
 import { curvePath, EDGE, firstDemo, POINTS, processes, programs, servers, step, total, type Demo } from "./live-data";
 
 /*
@@ -101,6 +102,7 @@ interface PageProps {
   moving: boolean;
   power: () => void;
   pause: () => void;
+  ai: () => void;
 }
 
 const projects = [
@@ -122,7 +124,7 @@ function Localhost({ demo, page, go, moving, power }: PageProps) {
       <div className="lv-bar">
         <SubTabs page={page} go={go} items={[["Overview", "localhost"], ["Builds", "projects"], ["Issues"], ["Software"], ["Config"]]} />
         <button type="button" className={"lv-btn " + (on ? "is-stop" : "is-main")} aria-disabled={busy} onClick={power}>
-          {on ? "Stop" : "Start"}
+          {on ? "Stop" : "Start"} Localhost
         </button>
         {page === "projects" ? <span className="lv-btn is-main">New build</span> : <span className="lv-btn">Open in browser</span>}
         <span className="lv-btn">{page === "projects" ? "Open builds folder" : "Logs"}</span>
@@ -226,13 +228,14 @@ const models = [
   ["Qwen3 Coder", "qwen", "OpenRouter", "131.1K"],
 ];
 const orders = ["Balanced", "Smartest", "Fastest", "Most reliable", "My order"];
-function Intelligence({ demo, page, go, moving, pause }: PageProps) {
-  const [chosen, choose] = useState("all");
+function Intelligence({ demo, page, go, moving, pause, ai }: PageProps) {
+  const [chosen, choose] = useState("router");
   const [off, setOff] = useState<string[]>([]);
   const [order, setOrder] = useState(orders[0]);
-  const shown = programs.filter((program) => !(demo.paused && program.id === "router"));
+  const shown = programs.filter((program) => !((demo.paused || !demo.ai) && program.id === "router"));
   const picked = shown.some((program) => program.id === chosen) ? shown.filter((program) => program.id === chosen) : shown;
   const all = picked === shown;
+  const on = demo.ai && !demo.paused;
   const sum = (list: readonly (typeof programs)[number][], key: string) => total(demo, list.map((program) => key + program.id));
   const cpu = sum(picked, "a:"),
     memory = sum(picked, "am:");
@@ -249,8 +252,13 @@ function Intelligence({ demo, page, go, moving, pause }: PageProps) {
         <SubTabs
           page={page}
           go={go}
-          items={[["Overview", "intelligence"], [brand.aiName], ["Models", "models"], ["Usage"], ["Activity"], ["Agents"], ["System insights"]]}
+          items={[["Overview", "intelligence"], ["Models", "models"], ["Usage"], ["Activity"], ["Agents"], ["System insights"]]}
         />
+        {!demo.paused && (
+          <button type="button" className={"lv-btn " + (demo.ai ? "is-stop" : "is-main")} onClick={ai}>
+            {demo.ai ? "Stop" : "Start"} {brand.productName} AI
+          </button>
+        )}
         <button type="button" className={"lv-btn" + (demo.paused ? " is-main" : "")} onClick={pause}>
           {demo.paused ? "Resume AI" : "Pause all AI"}
         </button>
@@ -308,12 +316,12 @@ function Intelligence({ demo, page, go, moving, pause }: PageProps) {
       ) : (
         <>
           <p className="lv-state">
-            <Dot on={!demo.paused} wait={demo.paused} /> <b>{demo.paused ? "AI is paused" : "AI is on"}</b>
-            <span>{demo.paused ? "" : "http://127.0.0.1:31415/v1"}</span>
+            <Dot on={on} wait={demo.paused} /> <b>{demo.paused ? "AI is paused" : `${brand.productName} AI is ${on ? "on" : "off"}`}</b>
+            <span>{on ? "http://127.0.0.1:31415/v1" : demo.paused ? "" : "It starts and stops apart from Localhost."}</span>
           </p>
           <div className="lv-split">
             <div className="lv-list">
-              {[{ id: "all", name: "All AI" }, ...shown].map(({ id, name }) => {
+              {[...shown, { id: "all", name: "All AI" }].map(({ id, name }) => {
                 const list = id === "all" ? shown : shown.filter((program) => program.id === id);
                 const load = sum(list, "a:");
                 return (
@@ -451,9 +459,9 @@ function Processes({ demo, moving }: PageProps) {
   );
 }
 
-const nav: [string, string?][] = [["Processes", "processes"], ["Resources"], ["Services"], ["Startup"], ["Connections"], ["Localhost", "localhost"], ["Intelligence", "intelligence"], ["Timeline"]];
+const nav: [string, string?][] = [["Localhost", "localhost"], ["Intelligence", "intelligence"], [brand.aiName], ["Processes", "processes"], ["Resources"], ["Services"], ["Startup"], ["Connections"], ["Timeline"]];
 const parents: Record<string, string> = { projects: "localhost", models: "intelligence" };
-const pages: Record<string, (props: PageProps) => ReactNode> = { localhost: Localhost, projects: Localhost, intelligence: Intelligence, models: Intelligence, processes: Processes };
+const pages: Record<string, (props: PageProps) => ReactNode> = { localhost: Localhost, projects: Localhost, intelligence: Intelligence, models: Intelligence, hask: HaskChat, processes: Processes };
 
 export default function HeroLive({ page, go }: { page: string; go: Go }) {
   const [demo, act] = useReducer(step, null, firstDemo);
@@ -497,7 +505,7 @@ export default function HeroLive({ page, go }: { page: string; go: Go }) {
           )}
         </div>
         <div className="lv-page">
-          <Page demo={demo} page={page} go={go} moving={moving} power={() => act({ type: "power" })} pause={() => act({ type: "pause" })} />
+          <Page demo={demo} page={page} go={go} moving={moving} power={() => act({ type: "power" })} pause={() => act({ type: "pause" })} ai={() => act({ type: "ai" })} />
         </div>
         <div className="lv-foot">
           <span>Demo with made-up data</span>
@@ -515,10 +523,10 @@ export default function HeroLive({ page, go }: { page: string; go: Go }) {
 
 /**
  * One of the pages above inside the restored app replica (LiveApp.tsx): the
- * Localhost and Intelligence pages it lacks, with their own readings, which
+ * Localhost, Intelligence and hask pages it lacks, with their own readings, which
  * move only while the page can be seen.
  */
-export function LivePage({ start }: { start: "localhost" | "intelligence" }) {
+export function LivePage({ start }: { start: "localhost" | "intelligence" | "hask" }) {
   const [page, setPage] = useState<string>(start);
   const [demo, act] = useReducer(step, null, firstDemo);
   const [seen, setSeen] = useState(false);
@@ -547,7 +555,7 @@ export function LivePage({ start }: { start: "localhost" | "intelligence" }) {
     <div className="lv lv-embed" lang="en" ref={box}>
       <div className="lv-app">
         <div className="lv-page">
-          <Page demo={demo} page={page} go={setPage} moving={seen} power={() => act({ type: "power" })} pause={() => act({ type: "pause" })} />
+          <Page demo={demo} page={page} go={setPage} moving={seen} power={() => act({ type: "power" })} pause={() => act({ type: "pause" })} ai={() => act({ type: "ai" })} />
         </div>
       </div>
     </div>

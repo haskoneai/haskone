@@ -135,14 +135,14 @@ export default function Shortcuts({
           <div className="a-shortcut-cards">{cards}</div>
           <div className="a-shortcuts-pages-head">
             <b>切换页面</b>
-            <Keys keys={`Ctrl+1–${pages.length}`} />
+            <Keys keys={pages.length > 9 ? "Ctrl+0–9" : `Ctrl+1–${pages.length}`} />
           </div>
           <div className="a-shortcuts-pages">
             {pages.map(([id, name, icon], i) => (
               <span key={id}>
                 <Icon name={icon} size={15} />
                 <span data-i18n="nav">{name}</span>
-                <Keys keys={`Ctrl+${i + 1}`} />
+                <Keys keys={`Ctrl+${(i + 1) % 10}`} />
               </span>
             ))}
           </div>

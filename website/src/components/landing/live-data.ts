@@ -13,10 +13,10 @@ export const servers = [
   { id: "apache", name: "Apache HTTP Server", version: "2.4.72", detail: "Port 80", load: 0.4, swing: 1.1, memory: 26.6 },
 ] as const;
 export const programs = [
+  { id: "router", name: "{product} AI", load: 2, swing: 14, gpu: 2.6, memory: 0.04 },
   { id: "claude", name: "Claude Code", load: 9, swing: 18, gpu: 0.2, memory: 4.4 },
   { id: "openai", name: "Codex CLI", load: 1.5, swing: 8, gpu: 0.1, memory: 0.38 },
   { id: "cursor", name: "Cursor", load: 0.8, swing: 4, gpu: 1.2, memory: 0.92 },
-  { id: "router", name: "{product} AI", load: 2, swing: 14, gpu: 2.6, memory: 0.04 },
 ] as const;
 export const processes = [
   { id: "code", name: "Visual Studio Code", file: "Code.exe", pid: 9312, count: 15, load: 6, swing: 20, memory: 3.12 },
@@ -64,6 +64,8 @@ export interface Demo {
   uptime: number;
   /** Whether all AI is paused. */
   paused: boolean;
+  /** Whether haskone AI runs; it starts and stops apart from the servers. */
+  ai: boolean;
   requests: number;
   aiRequests: number;
   tokens: number;
@@ -102,12 +104,13 @@ export function firstDemo(): Demo {
     series: Record<string, number[]> = {};
   for (let i = n - POINTS + 1; i <= n; i++)
     for (const [key, value] of Object.entries(sample(i, up, false))) (series[key] ??= []).push(value);
-  return { n, power: "on", age: 0, up, uptime: 8040, paused: false, requests: 186, aiRequests: 1553, tokens: 5_512_400, series };
+  return { n, power: "on", age: 0, up, uptime: 8040, paused: false, ai: true, requests: 186, aiRequests: 1553, tokens: 5_512_400, series };
 }
 
-export type Action = { type: "tick" } | { type: "power" } | { type: "pause" };
+export type Action = { type: "tick" } | { type: "power" } | { type: "pause" } | { type: "ai" };
 export function step(demo: Demo, action: Action): Demo {
   if (action.type === "pause") return { ...demo, paused: !demo.paused };
+  if (action.type === "ai") return { ...demo, ai: !demo.ai };
   if (action.type === "power") {
     if (demo.power === "on") return { ...demo, power: "stopping", age: 0 };
     if (demo.power === "off") return { ...demo, power: "starting", age: 0, uptime: 0 };
@@ -123,7 +126,7 @@ export function step(demo: Demo, action: Action): Demo {
     up = servers.map((server, i) => up[i] && age < stopsAt[server.id]);
     if (!up.some(Boolean)) power = "off";
   }
-  const next = sample(n, up, demo.paused);
+  const next = sample(n, up, demo.paused || !demo.ai);
   const series = Object.fromEntries(Object.entries(demo.series).map(([key, values]) => [key, [...values.slice(1), next[key]]]));
   return {
     n,
@@ -132,8 +135,9 @@ export function step(demo: Demo, action: Action): Demo {
     up,
     uptime: power === "off" ? 0 : demo.uptime + 1,
     paused: demo.paused,
+    ai: demo.ai,
     requests: demo.requests + (power === "on" && noise("hits", n) > 0.5 ? 1 : 0),
-    aiRequests: demo.aiRequests + (!demo.paused && noise("asks", n) > 0.62 ? 1 : 0),
+    aiRequests: demo.aiRequests + (!demo.paused && demo.ai && noise("asks", n) > 0.62 ? 1 : 0),
     tokens: demo.tokens + Math.round(900 * noise("tokens", n)),
     series,
   };

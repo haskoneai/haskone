@@ -80,6 +80,7 @@ import {
   type SortKey,
   type View,
 } from "./Processes";
+import { brand } from "@/lib/brand";
 import { store, useShared, type Page } from "./store";
 import { exportTable, copyEntries, listCopy, rowCopy } from "./tableActions";
 import { Button, revealMenuRow, scaleOf, Segments, slideIn, useIsoLayoutEffect } from "./widgets";
@@ -154,6 +155,7 @@ const pages: [Page, string, UiIcon][] = [
   // Devices is a Labs page, off in a new installation (page_tabs.rs `LABS_PAGES`).
   ["localhost", "Localhost", "dashboard"],
   ["intelligence", "智能", "sparkle"],
+  ["hask", brand.aiName, "chat"],
   ["processes", "进程", "processes"],
   ["performance", "资源", "pulse"],
   ["services", "服务", "services"],
@@ -163,6 +165,8 @@ const pages: [Page, string, UiIcon][] = [
   // The site's demo leaves out Components and About (Argus's own pages).
   ["settings", "设置", "settings"],
 ];
+/** The pages haskone adds, drawn by landing/HeroLive.tsx. */
+const isLive = (page: Page) => page === "localhost" || page === "intelligence" || page === "hask";
 const critical = new Set([4, 148, 2864, 520, 812, 916, 904, 1004, 1068, 1088]);
 // Executables that host other programs: a rule on one reaches them all (dialogs.rs `SHARED_HOSTS`).
 const SHARED_HOSTS = new Set([
@@ -394,7 +398,7 @@ export default function Replica({
   const { Services, Startup, Connections, Devices, Settings, About, VisibilityDialog, Shortcuts, Welcome, WhatsNew } = later ?? {};
   const History = useLater(loadHistory, page === "history", false)?.default;
   const Components = useLater(loadComponents, page === "components", false)?.default;
-  const LivePage = useLater(loadLive, page === "localhost" || page === "intelligence")?.LivePage;
+  const LivePage = useLater(loadLive, isLive(page))?.LivePage;
   const Performance = useLater(loadPerformance, page === "performance", IS_PROD)?.default;
   const sampled = page === "processes" || page === "performance";
   // The clock runs on every page, as the app samples on every page: the About
@@ -1296,9 +1300,10 @@ export default function Replica({
     const target = event.target as HTMLElement;
     const typing = target.closest("input, textarea, [role=combobox], [role=menu]");
     if (event.key === "Control" && !event.repeat && sampled && !dialog) setCtrlHeld(true);
-    if (event.ctrlKey && !event.altKey && /^[1-9]$/.test(event.key)) {
+    if (event.ctrlKey && !event.altKey && /^[0-9]$/.test(event.key)) {
       event.preventDefault();
-      go(pages[Number(event.key) - 1][0]);
+      // 0 is the tenth page, as in the app.
+      go(pages[(Number(event.key) + 9) % 10][0]);
     } else if (event.ctrlKey && !event.altKey && event.key === "Tab" && !dialog) {
       // The next or previous page in the navigation's order, round from the
       // other end (most browsers keep Ctrl+Tab for their own tabs).
@@ -2019,7 +2024,7 @@ export default function Replica({
                   />
                 )}
                 {page === "components" && Components && <Components />}
-                {(page === "localhost" || page === "intelligence") && LivePage && <LivePage key={page} start={page} />}
+                {isLive(page) && LivePage && <LivePage key={page} start={page} />}
                 {page === "settings" && Settings && (
                   <Settings
                     pauseSorting={pauseSorting}
@@ -2602,7 +2607,7 @@ const Navigation = memo(function Navigation({
               role="tab"
               aria-selected={page === id}
               aria-current={page === id ? "page" : undefined}
-              title={`${label}（Ctrl+${i + 1}）`}
+              title={`${label}（Ctrl+${(i + 1) % 10}）`}
               data-tour={"nav-" + id}
               data-i18n="nav"
               onPointerEnter={IS_PROD ? () => preloadPage(id) : undefined}

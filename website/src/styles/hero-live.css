@@ -520,3 +520,174 @@ button.lv-tile:hover {
     overflow-x: auto;
   }
 }
+/* hask's page (HaskChat.tsx). */
+.lv-chat {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  min-height: 0;
+  padding: calc(var(--u) * 8) 0;
+  white-space: normal;
+}
+.lv-chat-start {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  gap: calc(var(--u) * 16);
+}
+.lv-chat h3 {
+  margin: 0;
+  font-family: inherit;
+  font-size: calc(var(--u) * 20);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.lv-face {
+  width: calc(var(--u) * 78);
+}
+.lv-face svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lv-starters {
+  display: grid;
+  grid-template-columns: repeat(2, calc(var(--u) * 250));
+  gap: calc(var(--u) * 10);
+}
+.lv-starters button {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 11);
+  height: calc(var(--u) * 42);
+  padding: 0 calc(var(--u) * 15);
+  border: 1px solid var(--lv-line);
+  border-radius: calc(var(--u) * 8);
+  background: var(--lv-card);
+  text-align: left;
+}
+.lv-starters button:hover {
+  background: var(--lv-raised);
+}
+.lv-starters svg {
+  color: var(--lv-accent);
+}
+.lv-chat-new {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--u) * 8);
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 7);
+}
+.lv-chat-list {
+  flex: 1;
+  width: calc(var(--u) * 790);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.lv-turn {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--u) * 8);
+  padding-bottom: calc(var(--u) * 20);
+}
+.lv-turn p {
+  margin: 0;
+  white-space: pre-line;
+}
+.lv-turn .lv-ask {
+  justify-self: end;
+  max-width: 80%;
+  padding: calc(var(--u) * 9) calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 11);
+  background: color-mix(in srgb, var(--lv-accent) 18%, var(--lv-card));
+}
+.lv-turn pre {
+  width: 100%;
+  margin: 0;
+  padding: calc(var(--u) * 12) calc(var(--u) * 16);
+  overflow-x: auto;
+  border: 1px solid var(--lv-line);
+  border-radius: calc(var(--u) * 7);
+  background: var(--lv-card);
+  color: var(--lv-ink);
+  font: calc(var(--u) * 12.5) / 1.5 "Cascadia Mono", Consolas, "Geist Mono Variable", monospace;
+}
+.lv-write {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: calc(var(--u) * 820);
+  border: 1px solid var(--lv-line);
+  border-radius: calc(var(--u) * 11);
+  background: var(--lv-raised);
+}
+.lv-write:focus-within {
+  border-color: var(--lv-accent);
+}
+.lv-write textarea {
+  width: 100%;
+  padding: calc(var(--u) * 14) calc(var(--u) * 18) 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  resize: none;
+}
+.lv-write textarea::placeholder {
+  color: var(--lv-ink-2);
+}
+.lv-write-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--u) * 8) calc(var(--u) * 9);
+}
+.lv-model {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 9);
+  padding: calc(var(--u) * 5) calc(var(--u) * 9);
+  border-radius: calc(var(--u) * 6);
+}
+.lv-model:hover {
+  background: var(--lv-bg);
+}
+.lv-offers {
+  position: absolute;
+  bottom: calc(100% - var(--u) * 40);
+  left: calc(var(--u) * 9);
+  display: grid;
+  width: calc(var(--u) * 290);
+  padding: calc(var(--u) * 5);
+  border: 1px solid var(--lv-line);
+  border-radius: calc(var(--u) * 8);
+  background: var(--lv-raised);
+  box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 24) rgb(0 0 0 / 0.18);
+}
+.lv-offers button {
+  padding: calc(var(--u) * 6) calc(var(--u) * 10);
+  border-radius: calc(var(--u) * 5);
+  text-align: left;
+}
+.lv-offers button:is(:hover, [aria-pressed="true"]) {
+  background: var(--lv-bg);
+}
+.lv-offers em {
+  display: block;
+  font-size: calc(var(--u) * 11.5);
+}
+.lv-chat-note {
+  margin: 0;
+  color: var(--lv-ink-2);
+  font-size: calc(var(--u) * 12);
+}
