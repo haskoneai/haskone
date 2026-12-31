@@ -293,7 +293,11 @@ impl Desktop {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let p = self.nav.palette;
-        let current = super::ai::strip_tab(self.desk(page).tab);
+        // Some of Intelligence's tabs show inside another.
+        let current = match self.desk(page).tab {
+            tab if page == "ai" => super::ai::strip_tab(tab),
+            tab => tab,
+        };
         let has_tabs = !tabs.is_empty();
         let track = div()
             .flex()

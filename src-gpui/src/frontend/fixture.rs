@@ -259,6 +259,9 @@ fn answer(answer: Answer, given: &Value) -> Result<Entry, Refused> {
         Answer::DevAiRouter => {
             answered::<crate::dev_page::DevAiRouter>(answer, given, AppReply::DevAiRouter)
         }
+        Answer::DevShare => {
+            answered::<crate::dev_page::DevShare>(answer, given, AppReply::DevShare)
+        }
         Answer::Updates => answered(answer, given, AppReply::UpdateStatus),
         Answer::Taskmgr => answered(answer, given, AppReply::TaskManagerStatus),
         Answer::Administrator => answered(answer, given, AppReply::AdministratorStatus),

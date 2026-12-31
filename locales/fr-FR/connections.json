@@ -72,7 +72,7 @@
     "processesNote": "Utilisent le réseau"
   },
   "devices": {
-    "search": "Rechercher des appareils",
+    "search": "Rechercher dans Routage",
     "group": "Sur ce réseau",
     "looking": "Recherche d’appareils…",
     "unsupported": "Ce système ne fournit pas la liste de ses voisins réseau.",

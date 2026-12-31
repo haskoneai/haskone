@@ -199,6 +199,18 @@ pub use haskone_core::ai_router::{
     ModelKind, RouterChange, RouterKey, RouterLook, RouterModel, RouterProvider,
 };
 pub use haskone_core::ai_usage::{UsageReport, UsageShare};
+pub use haskone_core::share::client::{ShareApp, ShareChange, ShareKey, ShareLook, ShareMade};
+
+/// Sharing with the network as the Routing page shows it
+/// (`commands::dev_share`).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct DevShare {
+    /// None when the gateway does not answer.
+    pub look: Option<ShareLook>,
+    /// The key just made, until the page is done with it.
+    pub made: Option<ShareMade>,
+}
 
 /// The AI router as the Models, Keys, Usage and Chat tabs show it
 /// (`commands::dev_ai_router`).

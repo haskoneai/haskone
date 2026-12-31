@@ -19,6 +19,7 @@ mod desk;
 mod details;
 pub(in crate::frontend) mod history;
 pub(in crate::frontend) mod performance;
+mod routing;
 pub(in crate::frontend) mod section_rail;
 mod settings;
 mod stack;
@@ -35,6 +36,7 @@ mod stack_table;
 pub(in crate::frontend) use ai_load::AiLoad;
 pub(in crate::frontend) use ai_router::RouterView;
 pub(in crate::frontend) use desk::Desk;
+pub(in crate::frontend) use routing::Routing;
 pub(in crate::frontend) use stack_dash::StackLoad;
 pub(in crate::frontend) use stack_logs::StackLogs;
 pub(in crate::frontend) use stack_settings::StackAutostart;
@@ -254,7 +256,7 @@ impl Desktop {
             Page::Settings => self.settings_view(window, cx),
             Page::About => self.about_view(window, cx),
             Page::Welcome => self.welcome_view(window, cx),
-            Page::Devices => self.devices_view(window, cx),
+            Page::Devices => self.routing_view(window, cx),
             Page::Services | Page::Startup | Page::Network => {
                 let table = self.table_view(window, cx);
                 let tiles = self.table_tiles(window);

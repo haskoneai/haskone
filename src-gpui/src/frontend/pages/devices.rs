@@ -1,4 +1,4 @@
-//! The Devices page: the other devices on the local network as this PC
+//! The Routing page's Devices tab: the other devices on the local network as this PC
 //! knows them (`net_devices` on the host), with cards for how many there
 //! are, the router and this PC, then a table with the selected device's
 //! pane. A device can be given a name of its own, kept in the preferences
@@ -50,6 +50,7 @@ impl Desktop {
             return;
         }
         self.nav.devices_asked = Some(Instant::now());
+        self.poll_share(window, cx);
         // The pane lists this PC's connections to the selected device.
         if self.desk(PAGE).selected.is_some() {
             self.request(
@@ -231,11 +232,12 @@ impl Desktop {
         )
     }
 
-    pub(in crate::frontend) fn devices_view(
+    /// The tab's buttons and its table.
+    pub(super) fn devices_view(
         &mut self,
         window: &mut Window,
         cx: &mut Context<Self>,
-    ) -> AnyElement {
+    ) -> (Vec<AnyElement>, AnyElement) {
         let look = self.held.net_devices.get().cloned();
         let answered = self.held.net_devices.came();
         let names = self.device_names();
@@ -279,6 +281,7 @@ impl Desktop {
             column(label("connections.devices.address"), Some(150.), false, 0.),
             column(label("connections.devices.maker"), Some(190.), false, 720.),
             column(label("connections.devices.mac"), Some(160.), false, 1000.),
+            column(label("stack.ai.keys.key"), Some(150.), false, 1160.),
             column(label("common.status"), Some(200.), false, 520.),
         ];
         let mut above: Vec<AnyElement> = self
@@ -295,8 +298,7 @@ impl Desktop {
         let get = (!self.device_discovery()).then(|| self.discovery_button(true, cx));
         above.push(self.device_note(label(note), get));
         let body = self.desk_table(PAGE, above, columns, groups, pane, window, cx);
-        let actions = self.device_actions(cx);
-        self.desk_frame(PAGE, Vec::new(), actions, body, cx)
+        (self.device_actions(cx), body)
     }
 
     fn device_tiles(
@@ -400,6 +402,8 @@ impl Desktop {
                     DeskCell::text(device.maker.clone())
                 },
                 DeskCell::text(device.mac.clone()),
+                self.device_key(device)
+                    .map_or_else(DeskCell::none, |k| DeskCell::text(k.name.clone())),
                 Self::device_state(device),
             ],
             terms,
@@ -485,7 +489,29 @@ impl Desktop {
                 super::details::date_time(at as f64),
             ));
         }
+        if let Some(key) = self.device_key(device) {
+            facts.push((label("stack.ai.keys.key"), key.name.clone()));
+            facts.push((
+                label("stack.share.requests"),
+                theme::count(key.usage.requests_today as f64),
+            ));
+        }
         let mut more = vec![self.device_rename(device, window, cx)];
+        if !device.router && self.share_look().is_some() && self.device_key(device).is_none() {
+            let new = self
+                .btn_small(
+                    "device-key",
+                    label("stack.share.deviceKey"),
+                    Some("KeyIcon"),
+                    Tone::Plain,
+                )
+                .on_click(cx.listener({
+                    let name = name.clone();
+                    move |this, _, window, cx| this.share_new_key(&name, window, cx)
+                }))
+                .into_any_element();
+            more.push(self.desk_buttons(vec![new]));
+        }
         if device.private_mac {
             more.push(self.desk_note(label("connections.devices.privateAbout"), false));
         }
@@ -500,6 +526,11 @@ impl Desktop {
             facts,
             more,
         }
+    }
+
+    /// The sharing key it used last.
+    fn device_key(&self, device: &NetDevice) -> Option<&crate::dev_page::ShareKey> {
+        super::routing::key_of(&self.share_look()?.keys, &device.addresses)
     }
 
     /// The programs on this PC with connections to `device`, each with

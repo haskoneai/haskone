@@ -44,6 +44,8 @@ pub(in crate::frontend) enum Answer {
     /// The AI router's models, keys, usage and conversation, read while one
     /// of their tabs shows.
     DevAiRouter,
+    /// Sharing with the network, read while the Routing page shows.
+    DevShare,
     /// What holds the files a search for lockers named.
     Lockers,
     /// The desktop's shell process.
@@ -80,7 +82,7 @@ pub(in crate::frontend) enum Answer {
 }
 
 /// The answers without a parameter, each with its name.
-const NAMED: [(Answer, &str); 34] = [
+const NAMED: [(Answer, &str); 35] = [
     (Answer::Inspector, "inspector"),
     (Answer::Settings, "settings"),
     (Answer::Info, "info"),
@@ -100,6 +102,7 @@ const NAMED: [(Answer, &str); 34] = [
     (Answer::Weather, "weather"),
     (Answer::NetDevices, "netDevices"),
     (Answer::DevAiRouter, "devAiRouter"),
+    (Answer::DevShare, "devShare"),
     (Answer::Lockers, "lockers"),
     (Answer::DesktopShell, "desktopShell"),
     (Answer::Debugger, "debugger"),

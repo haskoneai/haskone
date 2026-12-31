@@ -72,7 +72,7 @@
     "processesNote": "正在使用网络"
   },
   "devices": {
-    "search": "搜索设备",
+    "search": "搜索路由",
     "group": "此网络上",
     "looking": "正在查找设备…",
     "unsupported": "此系统不提供网络邻居列表。",

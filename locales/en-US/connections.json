@@ -72,7 +72,7 @@
     "processesNote": "Using the network"
   },
   "devices": {
-    "search": "Search devices",
+    "search": "Search Routing",
     "group": "On this network",
     "looking": "Looking for devices…",
     "unsupported": "This system does not give its list of network neighbours.",

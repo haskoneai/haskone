@@ -72,6 +72,7 @@ pub(in crate::frontend) fn polled(command: &str) -> bool {
             | "weather"
             | "net_devices"
             | "dev_ai_router"
+            | "dev_share"
             | "dev_stack_logs"
     )
 }

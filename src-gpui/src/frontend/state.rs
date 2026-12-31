@@ -259,6 +259,8 @@ pub(in crate::frontend) struct NavigationChromeState {
     pub devices_asked: Option<Instant>,
     /// The device being renamed, by hardware address.
     pub device_renaming: Option<String>,
+    /// A sharing key being made.
+    pub routing: super::pages::Routing,
     /// Made while drawing the welcome dialog, which borrows the desktop only.
     pub welcome_face: RefCell<Option<Entity<super::face::Face>>>,
     pub ui_scale: u32,

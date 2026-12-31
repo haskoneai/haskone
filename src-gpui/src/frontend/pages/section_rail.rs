@@ -1046,9 +1046,9 @@ impl Desktop {
 }
 
 /// Whether `page` has tabs that stand for its list of sections, its cards
-/// taking the whole width: Localhost and Intelligence.
+/// taking the whole width: Localhost, Intelligence and Routing.
 fn tabbed(page: &str) -> bool {
-    matches!(page, "stack" | "ai")
+    matches!(page, "stack" | "ai" | "devices")
 }
 
 /// The page `page` names, for the queries it keeps (`process.queries`).

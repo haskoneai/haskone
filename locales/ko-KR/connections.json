@@ -72,7 +72,7 @@
     "processesNote": "네트워크 사용 중"
   },
   "devices": {
-    "search": "기기 검색",
+    "search": "라우팅 검색",
     "group": "이 네트워크",
     "looking": "기기를 찾는 중…",
     "unsupported": "이 시스템은 네트워크 이웃 목록을 제공하지 않습니다.",

@@ -167,6 +167,11 @@ impl Desktop {
                 }
                 self.poll_page(window, cx);
             }
+            PendingCommand::Unit("dev_share_change") => {
+                // The change shows at once.
+                self.nav.devices_asked = None;
+                self.poll_page(window, cx);
+            }
             PendingCommand::Unit("dev_ai_router_key") => {
                 if let AppReply::Text(key) = reply {
                     self.copy_text(key.clone(), label("stack.ai.keys.appKey"), cx);

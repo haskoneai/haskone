@@ -478,6 +478,10 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
         AppCommand::DevAiRouterKey => commands::dev_ai_router_key(host)
             .map(AppReply::Text)
             .map_err(HostActionError::Message),
+        AppCommand::DevShare => Ok(AppReply::DevShare(commands::dev_share(host))),
+        AppCommand::DevShareChange { change } => commands::dev_share_change(host, change)
+            .map(|()| AppReply::Unit)
+            .map_err(HostActionError::Message),
         AppCommand::DevAiChat { step } => commands::dev_ai_chat(host, step)
             .map(|()| AppReply::Unit)
             .map_err(HostActionError::Message),

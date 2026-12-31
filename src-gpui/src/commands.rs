@@ -9,6 +9,7 @@ mod dev_ai_router;
 mod dev_figures;
 mod dev_settings;
 mod dev_setup;
+mod dev_share;
 mod dev_stack;
 mod dev_versions;
 mod dispatch;
@@ -34,6 +35,7 @@ pub use dev_ai_activity::{dev_ai_activity, dev_ai_pause};
 pub use dev_ai_router::{dev_ai_chat, dev_ai_router, dev_ai_router_change, dev_ai_router_key};
 pub use dev_settings::{dev_stack_new_project, dev_stack_pick_www, dev_stack_set};
 pub use dev_setup::{dev_stack_pick_root, dev_stack_setup};
+pub use dev_share::{dev_share, dev_share_change};
 pub use dev_stack::{
     DevAction, DevEditor, DevFinding, DevServer, DevSite, DevStackTarget, DevStackView,
     dev_ai_connect, dev_ai_model, dev_ai_model_search, dev_stack, dev_stack_fix, dev_stack_hosts,

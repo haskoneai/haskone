@@ -72,7 +72,7 @@
     "processesNote": "Nutzen das Netzwerk"
   },
   "devices": {
-    "search": "Geräte suchen",
+    "search": "Routing durchsuchen",
     "group": "In diesem Netzwerk",
     "looking": "Geräte werden gesucht …",
     "unsupported": "Dieses System stellt keine Liste der Netzwerknachbarn bereit.",

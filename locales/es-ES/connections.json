@@ -72,7 +72,7 @@
     "processesNote": "Usan la red"
   },
   "devices": {
-    "search": "Buscar dispositivos",
+    "search": "Buscar en Enrutamiento",
     "group": "En esta red",
     "looking": "Buscando dispositivos…",
     "unsupported": "Este sistema no proporciona su lista de vecinos de red.",

@@ -10,6 +10,7 @@
 //! what it holds never goes into the logs.
 
 pub mod apps;
+pub mod client;
 pub mod firewall;
 pub mod gateway;
 pub mod http;

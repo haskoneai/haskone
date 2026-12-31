@@ -138,6 +138,7 @@ pub(in crate::frontend) struct Held {
     pub(in crate::frontend) ai_activity: Heard<crate::dev_page::DevAiActivity>,
     /// The AI router, as its tabs last read it.
     pub(in crate::frontend) ai_router: Heard<crate::dev_page::DevAiRouter>,
+    pub(in crate::frontend) share: Heard<crate::dev_page::DevShare>,
     /// The Welcome page's weather; nothing while no place is chosen.
     pub(in crate::frontend) weather: Heard<crate::weather::WeatherView>,
     /// The Devices page's list; nothing where the system has no table.
@@ -183,6 +184,7 @@ impl Held {
             dev_logs: Heard::NotYet,
             ai_activity: Heard::NotYet,
             ai_router: Heard::NotYet,
+            share: Heard::NotYet,
             history_usage: Heard::NotYet,
             history_days: Heard::NotYet,
             history_events: Heard::NotYet,
@@ -218,6 +220,7 @@ impl Held {
                 self.net_devices.said(told.as_ref())
             }
             (Answer::DevAiRouter, AppReply::DevAiRouter(told)) => self.ai_router.said(Some(told)),
+            (Answer::DevShare, AppReply::DevShare(told)) => self.share.said(Some(told)),
             (Answer::DevStackLogs, AppReply::DevStackLogs(told)) => self.dev_logs.said(Some(told)),
             (Answer::HistoryUsage, AppReply::HistoryUsage(told)) => {
                 self.history_usage.said(Some(told))
@@ -274,6 +277,9 @@ impl Held {
             }
             (Answer::NetDevices, AppReply::NetDevices(told)) => {
                 self.net_devices = told.clone().into();
+            }
+            (Answer::DevShare, AppReply::DevShare(told)) => {
+                self.share = Heard::Told(told.clone());
             }
             (Answer::DevAiRouter, AppReply::DevAiRouter(told)) => {
                 self.ai_router = Heard::Told(told.clone());
@@ -332,6 +338,7 @@ impl Held {
             Answer::Weather => self.weather = Heard::NotYet,
             Answer::NetDevices => self.net_devices = Heard::NotYet,
             Answer::DevAiRouter => self.ai_router = Heard::NotYet,
+            Answer::DevShare => self.share = Heard::NotYet,
             Answer::DevStackLogs => self.dev_logs = Heard::NotYet,
             Answer::HistoryUsage => self.history_usage = Heard::NotYet,
             Answer::HistoryDays => self.history_days = Heard::NotYet,
@@ -375,6 +382,7 @@ impl Held {
             Answer::Weather => self.weather.came(),
             Answer::NetDevices => self.net_devices.came(),
             Answer::DevAiRouter => self.ai_router.came(),
+            Answer::DevShare => self.share.came(),
             Answer::DevStackLogs => self.dev_logs.came(),
             Answer::HistoryUsage => self.history_usage.came(),
             Answer::HistoryDays => self.history_days.came(),

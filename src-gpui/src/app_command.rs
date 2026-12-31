@@ -871,6 +871,11 @@ pub enum AppCommand {
     },
     /// The key apps use, for the clipboard.
     DevAiRouterKey,
+    /// Sharing with the network, for the Routing page.
+    DevShare,
+    DevShareChange {
+        change: crate::dev_page::ShareChange,
+    },
     DevAiChat {
         step: crate::dev_page::DevChatStep,
     },
@@ -1059,6 +1064,7 @@ pub enum AppReply {
     Weather(Option<crate::weather::WeatherView>),
     NetDevices(Option<argus_core::neighbours::NetLook>),
     DevAiRouter(crate::dev_page::DevAiRouter),
+    DevShare(crate::dev_page::DevShare),
     DevStackLogs(argus_app::automation::log_look::LogLook),
     Connections(Vec<Connection>),
     LockReport(LockReport),
@@ -1121,6 +1127,7 @@ impl AppReply {
             Self::Weather(v) => serde_json::to_value(v).expect("serializable weather"),
             Self::NetDevices(v) => serde_json::to_value(v).expect("serializable devices"),
             Self::DevAiRouter(v) => serde_json::to_value(v).expect("serializable AI router"),
+            Self::DevShare(v) => serde_json::to_value(v).expect("serializable sharing"),
             Self::DevStackLogs(v) => serde_json::to_value(v).expect("serializable logs"),
             Self::Connections(v) => serde_json::to_value(v).expect("serializable connections"),
             Self::LockReport(v) => serde_json::to_value(v).expect("serializable lock report"),
@@ -1272,6 +1279,9 @@ impl AppReply {
             "dev_ai_router" => serde_json::from_value(value)
                 .map(Self::DevAiRouter)
                 .map_err(|_| decode_err()),
+            "dev_share" => serde_json::from_value(value)
+                .map(Self::DevShare)
+                .map_err(|_| decode_err()),
             "dev_stack_logs" => serde_json::from_value(value)
                 .map(Self::DevStackLogs)
                 .map_err(|_| decode_err()),
@@ -1411,6 +1421,8 @@ impl AppCommand {
             Self::DevStackLogs { .. } => "dev_stack_logs",
             Self::DevAiRouterChange { .. } => "dev_ai_router_change",
             Self::DevAiRouterKey => "dev_ai_router_key",
+            Self::DevShare => "dev_share",
+            Self::DevShareChange { .. } => "dev_share_change",
             Self::DevAiChat { .. } => "dev_ai_chat",
             Self::DevAiPause { .. } => "dev_ai_pause",
             Self::DevStackVersion { .. } => "dev_stack_version",
