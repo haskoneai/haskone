@@ -16,6 +16,7 @@ The first tab says whether other devices can use haskone AI. haskone AI must be 
 - **Share on this network** and **Stop sharing** open and close it to the network. The first time, Windows asks for administrator approval.
 - **Address for other devices** opens hask's page for guests. While sharing is on, a **QR code** of it is next to it: scan it with a phone on the same network. The page asks for a key.
 - **Address for apps** is for programs that work with OpenAI's API. They need a key as well.
+- The addresses contain this PC's address on the network, which the router can change, for example after a restart. Links and apps set up earlier then stop working: use the address and QR code the page shows now. To keep one address, reserve it for this PC in your router's settings, often called DHCP reservation.
 
 The PC has to be on a private network. If Windows treats your network as public, change it in the network's properties in Windows Settings.
 
