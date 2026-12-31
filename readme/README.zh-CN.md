@@ -20,7 +20,7 @@
 <!-- sponsors:start · node scripts/sponsors.mjs -->
 <!-- sponsors:end -->
 
-[本地服务器](#-本地服务器) · [系统监控](#-系统监控) · [本地 AI](#-本地-ai) · [下载](#-下载) · [文档](#-文档) · [构建](#-从源码构建)
+[AI 与路由](#-ai-与路由) · [本地服务器](#-本地服务器) · [系统监控](#-系统监控) · [下载](#-下载) · [文档](#-文档) · [构建](#-从源码构建)
 
 </div>
 
@@ -31,11 +31,32 @@
 
 <br>
 
-haskone 是免费开源的 Windows 本地服务器，理念与 Laragon 相近：在一个文件夹中运行 Apache 或 Nginx、PHP 与 MariaDB 或 MySQL，每个项目都有自己的 `.test` 或 `.localhost` 地址，并经 HTTPS 访问。服务器自动下载并校验，每个项目可使用各自的 PHP 版本，一键即可在编辑器中打开项目。
+haskone 把云端与本地的 AI 模型集中到同一个地址，在本地服务器上运行你的项目，并可将两者共享给网络中的其他人，每人使用各自的密钥。haskone 免费且开源。
 
-它还内置了快速的系统监控（进程、性能历史、服务、文件占用与网络连接）和本地 AI：与在你自己电脑上运行的模型对话，并集中管理 AI 工具。无需另装应用即可了解项目与电脑的运行情况。
+本地服务器的理念与 Laragon 相近：在一个文件夹中运行 Apache 或 Nginx、PHP 与 MariaDB 或 MySQL，每个项目都有自己的 `.test` 或 `.localhost` 地址，并经 HTTPS 访问。服务器自动下载并校验，每个项目可使用各自的 PHP 版本，一键即可在编辑器中打开项目。
+
+haskone 还内置了 hask 与快速的系统监控：hask 可与你的任一模型对话，包括在本机运行的模型；系统监控涵盖进程、性能历史、服务、文件占用与网络连接。无需另装应用即可了解项目与电脑的运行情况。
 
 产品、指南与动态见 [hask.one](https://hask.one)。haskone 核心的系统监控来自一个开源项目，详见[致谢](#-致谢)。
+
+## 🧠 AI 与路由
+
+<table>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/guide/hask-dark.png"><img src="../docs/images/guide/hask-light.png" alt="hask 页，尚未提问：hask 的面孔、四种开头，以及带有模型选择的消息框"></picture></td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/guide/intelligence-dark.png"><img src="../docs/images/guide/intelligence-light.png" alt="智能页：左侧列出本机正在运行的 AI 程序，右侧为 haskone AI 的 CPU、GPU 与内存曲线"></picture></td>
+</tr>
+</table>
+
+**haskone AI** 让所有模型共用一个地址：既有添加了密钥的云端服务商，也有经 llama.cpp 在本机运行的模型。你的应用与编程智能体只需使用这一个地址，由 haskone AI 选择模型，也可自行指定。详见 [AI 说明](../docs-zh/guide/ai.md)。
+
+- **hask**：独立的对话页，可使用上述任一模型。
+- **智能**：本机 AI 程序的 CPU、GPU 与内存占用，编程智能体的会话与 token 用量，以及你的模型与服务商密钥。
+- **在网络中共享**：身边的人和设备可使用你的 AI 与你运行的应用，各用各的密钥，并可设置每日限额与截止日期。共享在浏览器中 haskone AI 控制台的“路由”页管理；你自己的密钥不会离开本机。
+- **单独启动**：haskone AI 与本地服务器各有启动和停止按钮，在各自的页面与“欢迎”页上均可操作。**暂停全部 AI** 一次停止 haskone 的 AI 及其本地模型。
+- **系统信息**：默认关闭；开启后，本机的 AI 客户端可只读查询进程、性能与历史。
+
+应用内的“路由”页列出网络中的设备，仍在开发中：在设置中打开 **实验功能** 即可试用。
 
 ## 🧰 本地服务器
 
@@ -107,18 +128,6 @@ haskone-dev --root D:\dev stop
 | 排查问题 | 文件占用、网络连接与端口、资源泄漏提示 | 无；网络连接与文件句柄需借助资源监视器 |
 
 以上为上游项目在空闲电脑上测得的中位数，从单击鼠标（冷启动从启动程序起）计至窗口显示完整的目标画面。完整对比与测试条件见[与系统任务管理器对比](../docs-zh/start/comparison.md)。
-
-## 🧠 本地 AI
-
-**智能**页集中显示和控制本机的 AI（[说明](../docs-zh/guide/ai.md)）：
-
-- **正在运行的 AI**：AI 程序的 CPU、GPU 与内存占用，编程智能体的会话与 token 用量。
-- **hask**：与本地或在线模型对话。
-- **本地 AI**：经 llama.cpp 在本机运行模型。
-- **系统信息**：默认关闭；开启后，本机的 AI 客户端可只读查询进程、性能与历史。
-- **暂停全部 AI**：一次停止 haskone 的 AI 及其本地模型，并关闭系统信息。
-
-AI 路由器（各模型共用一个地址，按服务商显示密钥与用量）与列出网络中可使用它的其他设备的“设备”页仍在开发中：在设置中打开 **实验功能** 即可试用。
 
 ## 📦 下载
 
@@ -227,5 +236,5 @@ haskone 是自由软件，以 [GNU Affero 通用公共许可证](../LICENSE)第 
 
 <div align="center">
 <br>
-<sub>haskone · 本地服务器、系统监控与本地 AI · © 2026 haskone 贡献者 · 基于 Argus，© 2026 Argus 贡献者</sub>
+<sub>haskone · AI 与路由、本地服务器与系统监控 · © 2026 haskone 贡献者 · 基于 Argus，© 2026 Argus 贡献者</sub>
 </div>

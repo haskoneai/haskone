@@ -20,7 +20,7 @@
 <!-- sponsors:start · node scripts/sponsors.mjs -->
 <!-- sponsors:end -->
 
-[Local server](#-local-server) · [System monitor](#-system-monitor) · [Local AI](#-local-ai) · [Download](#-download) · [Documentation](#-documentation) · [Build](#-build-from-source)
+[AI and routing](#-ai-and-routing) · [Local server](#-local-server) · [System monitor](#-system-monitor) · [Download](#-download) · [Documentation](#-documentation) · [Build](#-build-from-source)
 
 </div>
 
@@ -35,9 +35,28 @@ haskone brings your cloud and local AI models together behind one address, runs 
 
 The local server is in the spirit of Laragon: Apache or Nginx, PHP and MariaDB or MySQL from one folder, with a site for every project at its own `.test` or `.localhost` address over HTTPS. Servers download and check themselves, every project can run its own PHP version, and one click opens a project in your editor.
 
-Built in, there is a fast system monitor (processes, performance history, services, file locks and connections) and hask, a chat that talks to any of your models, also those that run on your own computer. You can see what your projects and your computer are doing without another app.
+Built in, there is hask, a chat that talks to any of your models, also those that run on your own computer, and a fast system monitor (processes, performance history, services, file locks and connections). You can see what your projects and your computer are doing without another app.
 
 Products, guides and news are on [hask.one](https://hask.one). The system monitor at haskone's core comes from an open-source project; see [Acknowledgements](#-acknowledgements).
+
+## 🧠 AI and routing
+
+<table>
+<tr>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/guide/hask-en-dark.png"><img src="docs/images/guide/hask-en-light.png" alt="The hask page before a question is asked: hask's face, four ways to begin a chat, and the message box with the choice of model"></picture></td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/guide/intelligence-en-dark.png"><img src="docs/images/guide/intelligence-en-light.png" alt="The Intelligence page: the AI programs running on this PC on the left, and charts of haskone AI's CPU, GPU and memory on the right"></picture></td>
+</tr>
+</table>
+
+**haskone AI** gives every model one address: cloud providers you add a key for, and models that run on this PC through llama.cpp. Your apps and coding agents use that one address, and haskone AI picks a model or uses the one you choose. The [AI guide](docs/guide/ai.md) covers all of it.
+
+- **hask**: a page of its own to chat with any of those models.
+- **Intelligence**: the AI programs on this PC with their CPU, GPU and memory, the sessions of coding agents and the tokens they used, your models and your provider keys.
+- **Sharing on your network**: people and devices nearby use your AI, and the apps you run, each with a key of its own that can have daily limits and an end date. You manage it on the Routing page of haskone AI's dashboard in the browser; your own key never leaves this PC.
+- **Starts on its own**: haskone AI and the local server each have a Start and a Stop, on their own pages and on the Welcome page. **Pause all AI** stops haskone's AI and its local models with one button.
+- **System insights**: off by default; when on, AI clients on this PC can read its processes, performance and history, read-only.
+
+The app's own Routing page lists the devices on your network. It is still in progress: turn on **Labs** in Settings to try it.
 
 ## 🧰 Local server
 
@@ -109,18 +128,6 @@ See the [dev stack guide](docs/guide/dev-stack.md) for setup, ports and troubles
 | Troubleshooting | File locks, connections and ports, resource leak alerts | None; connections and file handles need Resource Monitor |
 
 Times are medians measured by the upstream project on an idle PC, from the mouse click (for a cold start, from launching the program) until the window shows the complete target view. For the full comparison and test conditions, see [Comparison with Windows Task Manager](docs/start/comparison.md).
-
-## 🧠 Local AI
-
-The **Intelligence** page shows and controls the AI on this PC in one place ([guide](docs/guide/ai.md)):
-
-- **What runs**: AI programs with their CPU, GPU and memory, the sessions of coding agents and the tokens they used.
-- **hask**: a chat with a local model or an online one.
-- **Local AI**: models that run on this PC through llama.cpp.
-- **System insights**: off by default; when on, AI clients on this PC can read its processes, performance and history, read-only.
-- **Pause all AI**: one button stops haskone's AI and its local models and turns off System insights.
-
-The AI router (one address for every model, with keys and usage per provider) and the Routing page, which lists the other devices on your network that can use it, are still in progress: turn on **Labs** in Settings to try them.
 
 ## 📦 Download
 
@@ -231,5 +238,5 @@ haskone is free software, released under the [GNU Affero General Public License]
 
 <div align="center">
 <br>
-<sub>haskone · Local server, system monitor and local AI · © 2026 haskone contributors · Based on Argus, © 2026 Argus contributors</sub>
+<sub>haskone · AI and routing, local server and system monitor · © 2026 haskone contributors · Based on Argus, © 2026 Argus contributors</sub>
 </div>
