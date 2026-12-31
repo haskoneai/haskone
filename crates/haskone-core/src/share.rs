@@ -196,6 +196,16 @@ impl Store {
         (key, entry)
     }
 
+    /// Gives the entry `id` a new key, to show again for a device: its name,
+    /// limits, end and counts stay, and the old key stops working.
+    pub fn renew(&mut self, id: &str, random: &[u8; 32]) -> Option<(String, Key)> {
+        let entry = self.find_mut(id)?;
+        let key = key_from(random);
+        entry.hash = hash(&key);
+        entry.ends = key[key.len() - 4..].to_owned();
+        Some((key, entry.clone()))
+    }
+
     pub fn find(&self, id: &str) -> Option<&Key> {
         self.keys.iter().find(|k| k.id == id)
     }
@@ -343,6 +353,28 @@ mod tests {
         assert!(!saved.contains(&key));
         assert_eq!(store.keys[0].hash, hash(&key));
         assert_eq!(store.keys[0].ends, key[key.len() - 4..]);
+    }
+
+    #[test]
+    fn a_renewed_key_replaces_the_old_one_and_keeps_the_rest() {
+        let (mut store, old) = store_with(NewKey {
+            name: "Kitchen tablet".into(),
+            requests_per_day: Some(5),
+            ..NewKey::default()
+        });
+        let now = 1_000 * DAY;
+        store.count(&hash(&old), 10, "192.0.2.20", now, 1000);
+        let before = store.keys[0].clone();
+        let (new, entry) = store.renew(&before.id, &[9; 32]).unwrap();
+        assert_eq!(store.check(&old, now, 1000).err(), Some(Refusal::Unknown));
+        assert!(!store.opens(&hash(&old), now));
+        assert!(store.check(&new, now, 1000).is_ok());
+        assert_eq!(entry.ends, new[new.len() - 4..]);
+        assert_eq!((&entry.id, &entry.name), (&before.id, &before.name));
+        assert_eq!(entry.usage, before.usage);
+        assert_eq!(entry.requests_per_day, Some(5));
+        assert!(!serde_json::to_string(&store).unwrap().contains(&new));
+        assert!(store.renew("nope", &[3; 32]).is_none());
     }
 
     #[test]

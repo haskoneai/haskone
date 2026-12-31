@@ -551,6 +551,10 @@
       "ended": "Caducada"
     },
     "removeAsk": "Los dispositivos que usan la clave «{name}» dejarán de funcionar con ella. No se puede deshacer.",
+    "renew": "Nuevo código QR",
+    "renewTitle": "¿Crear un nuevo código QR?",
+    "renewAsk": "«{name}» recibe una clave nueva, que se muestra con su código QR. Los dispositivos que usan la clave anterior tendrán que volver a iniciar sesión.",
+    "renewNote": "La clave en sí no se guarda, por lo que su código QR no se puede volver a mostrar. Cree uno nuevo para iniciar sesión en un dispositivo.",
     "nameHint": "¿Para quién o qué es?",
     "requestsDay": "Solicitudes al día",
     "tokensDay": "Tokens al día",

@@ -613,12 +613,45 @@ impl Desktop {
                     cx,
                 )
             }));
+        let mut more = Vec::new();
+        let mut buttons = Vec::new();
+        // The key is not kept, so its code can only be made anew.
+        if key.works(at) {
+            more.push(self.ai_pane_note(label("stack.share.renewNote")));
+            let (id, name) = (key.id.clone(), key.name.clone());
+            let renew = self
+                .btn_small(
+                    "share-key-renew",
+                    label("stack.share.renew"),
+                    Some("KeyIcon"),
+                    Tone::Accent,
+                )
+                .child(anchor_probe("share-key-renew", self.nav.anchors.clone()))
+                .inert_dimmed(changing)
+                .on_click(cx.listener(move |this, _, window, cx| {
+                    let id = id.clone();
+                    this.ask(
+                        label("stack.share.renewTitle"),
+                        tr!("stack.share.renewAsk", name = name.clone()),
+                        label("stack.share.renew"),
+                        false,
+                        move |this, window, cx| {
+                            this.share_do(ShareChange::Renew { id: id.clone() }, window, cx)
+                        },
+                        window,
+                        cx,
+                    )
+                }));
+            buttons.push(renew.into_any_element());
+        }
+        buttons.push(remove.into_any_element());
+        more.push(self.desk_buttons(buttons));
         DeskPane {
             icon: self.glyph("KeyIcon"),
             name: key.name.clone(),
             about: format!("{} · …{}", label(state), key.ends),
             facts,
-            more: vec![self.desk_buttons(vec![remove.into_any_element()])],
+            more,
         }
     }
 

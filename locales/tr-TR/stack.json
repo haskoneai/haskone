@@ -549,6 +549,10 @@
       "ended": "Süresi doldu"
     },
     "removeAsk": "“{name}” anahtarını kullanan cihazlar artık onunla çalışmaz. Bu geri alınamaz.",
+    "renew": "Yeni QR kodu",
+    "renewTitle": "Yeni QR kodu oluşturulsun mu?",
+    "renewAsk": "“{name}” yeni bir anahtar alır ve anahtar QR koduyla birlikte gösterilir. Eski anahtarı kullanan cihazların yeniden oturum açması gerekir.",
+    "renewNote": "Anahtarın kendisi kaydedilmez, bu nedenle QR kodu yeniden gösterilemez. Bir cihazda oturum açmak için yenisini oluşturun.",
     "nameHint": "Kim veya ne için?",
     "requestsDay": "Günlük istek",
     "tokensDay": "Günlük token",

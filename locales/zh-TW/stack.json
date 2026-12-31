@@ -543,6 +543,10 @@
       "ended": "已到期"
     },
     "removeAsk": "使用金鑰「{name}」的裝置將無法再用它連線。此操作無法復原。",
+    "renew": "新增 QR 碼",
+    "renewTitle": "要新增 QR 碼嗎？",
+    "renewAsk": "「{name}」將取得新金鑰，並顯示其 QR 碼。使用舊金鑰的裝置需要重新登入。",
+    "renewNote": "金鑰本身不會儲存，因此無法再次顯示其 QR 碼。若要讓裝置登入，請新增 QR 碼。",
     "nameHint": "給誰或什麼裝置用？",
     "requestsDay": "每天請求數",
     "tokensDay": "每天權杖數",

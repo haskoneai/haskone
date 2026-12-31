@@ -39,6 +39,7 @@ fn guest_page() -> String {
     GUEST
         .replace("__PRODUCT__", haskone_brand::PRODUCT_NAME)
         .replace("__AI__", haskone_brand::AI_NAME)
+        .replace("__KEY__", super::PREFIX)
         .replace("__ACCENT_LIGHT__", ACCENT_LIGHT)
         .replace("__ON_ACCENT_LIGHT__", ON_ACCENT_LIGHT)
         .replace("__ACCENT_DARK__", ACCENT_DARK)
@@ -521,6 +522,27 @@ fn view(key: &super::Key, full: bool) -> Value {
     out
 }
 
+/// A QR code of `text` for the dashboard to draw: the squares of a side,
+/// and row after row 1 for each dark one.
+fn code(text: &str) -> Value {
+    super::client::qr(text).map_or(Value::Null, |(side, dark)| {
+        let dark: String = dark.iter().map(|d| if *d { '1' } else { '0' }).collect();
+        json!({ "side": side, "dark": dark })
+    })
+}
+
+/// The answer with a new key: the only time it is told. While sharing is
+/// on, with the code of the link that signs a device in.
+fn made(state: &State, key: &str, entry: &super::Key, port: u16) -> Value {
+    let link =
+        network_now(state).map(|ip| super::client::guest_link(&format!("http://{ip}:{port}"), key));
+    json!({
+        "key": key,
+        "entry": view(entry, true),
+        "code": link.map_or(Value::Null, |link| code(&link)),
+    })
+}
+
 /// The dashboard's own origins: the only pages that may manage keys.
 fn dashboard_origin(state: &State, origin: &str) -> bool {
     let router = state.config.router;
@@ -578,23 +600,27 @@ fn admin(
     match (request.method.as_str(), parts.as_slice()) {
         ("OPTIONS", _) => http::answer(stream, 204, "text/plain", &cors, b""),
         ("GET", []) => http::json(stream, 200, &cors, &overview(state, today)),
-        ("POST", ["keys"]) => {
-            let asked: NewKey = serde_json::from_slice(&request.body).unwrap_or_default();
+        // A new entry, or a new key for one there is.
+        ("POST", ["keys"] | ["keys", _, "renew"]) => {
             let mut random = [0u8; 32];
             if getrandom::fill(&mut random).is_err() {
                 return fail(stream, 500, "The system gave no randomness for a key.");
             }
             let mut store = state.store.lock().map_err(|_| io::Error::other("busy"))?;
-            let (key, entry) = store.make(&asked, &random, now);
+            let done = if let ["keys", id, _] = parts.as_slice() {
+                store.renew(id, &random)
+            } else {
+                let asked: NewKey = serde_json::from_slice(&request.body).unwrap_or_default();
+                Some(store.make(&asked, &random, now))
+            };
+            let Some((key, entry)) = done else {
+                drop(store);
+                return fail(stream, 404, "No such key.");
+            };
             let saved = store.save(&state.config.data);
             drop(store);
             match saved {
-                Ok(()) => http::json(
-                    stream,
-                    200,
-                    &cors,
-                    &json!({ "key": key, "entry": view(&entry, true) }),
-                ),
+                Ok(()) => http::json(stream, 200, &cors, &made(state, &key, &entry, port)),
                 Err(e) => fail(stream, 500, &e),
             }
         }
@@ -766,6 +792,7 @@ fn overview(state: &State, today: i64) -> Value {
         "port": port,
         "firewall": store.firewall,
         "address": would.map(|ip| format!("http://{ip}:{port}")),
+        "code": address.map_or(Value::Null, |ip| code(&format!("http://{ip}:{port}"))),
         "api": would.map(|ip| format!("http://{ip}:{port}/v1")),
         "keys": store.keys.iter().map(|k| view(k, true)).collect::<Vec<_>>(),
     })
@@ -1207,6 +1234,15 @@ mod end_to_end {
         assert!(page.contains(&format!("Set-Cookie: app{door}.PHPSESSID=x; HttpOnly")));
         let secret = format!("GET /.env HTTP/1.1\r\nCookie: {session}");
         assert!(call(door, &secret, "").starts_with("HTTP/1.1 404"));
+
+        // A new key for the entry takes the place of the old one at once.
+        let renew = format!("POST /haskone/share/keys/{}/renew HTTP/1.1", entry.id);
+        let renewed = call(port, &renew, "");
+        assert!(renewed.starts_with("HTTP/1.1 200") && !renewed.contains(&key));
+        assert!(call(door, &visit, "").starts_with("HTTP/1.1 302"));
+        assert!(call(port, &open, r#"{"app":"shop"}"#).starts_with("HTTP/1.1 401"));
+        let nobody = call(port, "POST /haskone/share/keys/nope/renew HTTP/1.1", "");
+        assert!(nobody.starts_with("HTTP/1.1 404"));
 
         // Turning the key off closes the build to its session at once.
         let off = format!("POST /haskone/share/keys/{}/revoke HTTP/1.1", entry.id);

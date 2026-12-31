@@ -551,6 +551,10 @@
       "ended": "Expirée"
     },
     "removeAsk": "Les appareils qui utilisent la clé « {name} » ne fonctionneront plus avec elle. Cette action est irréversible.",
+    "renew": "Nouveau code QR",
+    "renewTitle": "Créer un nouveau code QR ?",
+    "renewAsk": "« {name} » reçoit une nouvelle clé, affichée avec son code QR. Les appareils qui utilisent l’ancienne clé devront se reconnecter.",
+    "renewNote": "La clé elle-même n’est pas enregistrée : son code QR ne peut donc plus être affiché. Créez-en un nouveau pour connecter un appareil.",
     "nameHint": "Pour qui ou pour quoi ?",
     "requestsDay": "Requêtes par jour",
     "tokensDay": "Jetons par jour",

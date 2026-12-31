@@ -549,6 +549,10 @@
       "ended": "Abgelaufen"
     },
     "removeAsk": "Geräte, die den Schlüssel „{name}“ verwenden, funktionieren damit nicht mehr. Das lässt sich nicht rückgängig machen.",
+    "renew": "Neuer QR-Code",
+    "renewTitle": "Neuen QR-Code erstellen?",
+    "renewAsk": "„{name}“ erhält einen neuen Schlüssel, der mit seinem QR-Code angezeigt wird. Geräte mit dem alten Schlüssel müssen sich neu anmelden.",
+    "renewNote": "Der Schlüssel selbst wird nicht gespeichert, daher kann sein QR-Code nicht erneut angezeigt werden. Erstellen Sie einen neuen, um ein Gerät anzumelden.",
     "nameHint": "Für wen oder was?",
     "requestsDay": "Anfragen pro Tag",
     "tokensDay": "Token pro Tag",

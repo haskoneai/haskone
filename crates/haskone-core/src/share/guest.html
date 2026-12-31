@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#fbfbfb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#282828" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <title>__AI__ · __PRODUCT__</title>
 <style>
@@ -14,15 +16,28 @@
 body{margin:0;font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--card)}
 header b{font-size:16px}
-header .who{margin-left:auto;color:var(--muted);font-size:13px}
+header .who{margin-left:auto;color:var(--muted);font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header button{padding:6px 12px;font-size:13.5px}
+#details{display:none}
 .face{width:28px;height:28px;flex:none}
 .face.big{width:76px;height:76px;margin:0 auto 10px;display:block}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:20px;max-width:1180px;width:100%;margin:0 auto}
-@media (max-width:860px){main{grid-template-columns:1fr}}
+/* Signed in, the chat scrolls in itself and the message box stays in view. */
+body.in{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+body.in main{min-height:0;grid-template-rows:minmax(0,1fr)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
-.chat{display:flex;flex-direction:column;min-height:60vh}
+.chat{display:flex;flex-direction:column;min-height:0}
 .log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px}
 .msg{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.ai{white-space:normal}
+.msg.ai>*{margin:0 0 8px}
+.msg.ai>:last-child{margin-bottom:0}
+.msg.ai h3{font-size:1.05em;font-weight:650}
+.msg.ai ul,.msg.ai ol{padding-left:22px}
+.msg.ai pre{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;overflow-x:auto;overflow-wrap:normal}
+.msg.ai code{background:var(--bg)}
+.under{align-self:flex-start;margin:-6px 0 0 4px}
+.under button{background:transparent;color:var(--muted);font-size:12.5px;padding:4px 8px}
 .me{align-self:flex-end;background:var(--accent);color:var(--on)}
 .ai{align-self:flex-start;background:var(--bubble)}
 .err{align-self:center;color:var(--bad);font-size:13px}
@@ -47,7 +62,8 @@ button{font:inherit;border:0;border-radius:6px;padding:9px 16px;background:var(-
 button.quiet{background:transparent;color:var(--accent);border:1px solid var(--line)}
 button:disabled{opacity:.5;cursor:default}
 h2{font-size:14px;margin:0 0 10px}
-.side{display:flex;flex-direction:column;gap:16px}
+.side{display:flex;flex-direction:column;gap:16px;min-height:0;overflow-y:auto}
+.side>*{flex:none}
 .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:6px 0 4px}
 .row span:last-child{color:var(--muted)}
 .meter{height:6px;border-radius:3px;background:var(--bubble);overflow:hidden}
@@ -55,10 +71,10 @@ h2{font-size:14px;margin:0 0 10px}
 .meter i.full{background:var(--bad)}
 .note{font-size:13px;color:var(--muted);margin:8px 0 0}
 code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bubble);border-radius:6px;padding:2px 6px;word-break:break-all}
-.sign{max-width:420px;margin:12vh auto;text-align:center}
+.sign{width:100%;max-width:460px;margin:12vh auto;padding:0 20px;text-align:center}
 .sign form{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .apps{grid-column:1/-1}
-main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
+body.in main:has(.apps:not(.hidden)){grid-template-rows:auto minmax(0,1fr)}
 #appError:empty{display:none}
 .apps h2{margin-bottom:12px}
 .appgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
@@ -69,6 +85,32 @@ main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
 .appgrid b,.appgrid small{display:block;overflow:hidden;text-overflow:ellipsis}
 .appgrid b{font-weight:600}
 .appgrid small{color:var(--muted);font-size:12.5px}
+/* A phone or a narrow window: the chat fills the screen, with the message box
+   at its foot; the apps are a strip to swipe, the rest is behind Details. */
+@media (max-width:860px){
+#details{display:block}
+body.in main{display:flex;flex-direction:column;gap:0;padding:0;min-height:0}
+body.in .chat{flex:1;min-height:0;border:0;border-radius:0;background:transparent;padding:0}
+.log{padding:16px;overscroll-behavior:contain}
+.msg{max-width:92%}
+form.ask{margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card);align-items:flex-end}
+.apps{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 16px;flex:none}
+.apps h2{margin:0 0 6px;font-size:12.5px;color:var(--muted);font-weight:500}
+.appgrid{display:flex;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}
+.appgrid button{flex:none;max-width:70vw;padding:8px 14px 8px 8px}
+.appgrid i{width:30px;height:30px;font-size:15px}
+.side{display:none;padding:16px;overflow-y:auto;flex:1;min-height:0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+body.more .side{display:flex}
+body.more .chat,body.more .apps{display:none}
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles div{padding:8px 10px}
+.tries{flex-direction:column}
+textarea,input,select{font-size:16px}
+.sign{margin:7vh auto}
+}
+/* With the keyboard open or the phone on its side, the talk goes first. */
+@media (max-width:860px) and (max-height:480px){body:has(.msg) .apps{display:none}}
+@media (pointer:coarse){button,input,select{min-height:44px}.under button{min-height:36px}}
 .hidden{display:none!important}
 .blink{transform-box:fill-box;transform-origin:center;animation:blink 5.3s infinite}
 .look{animation:look 11s ease-in-out infinite}
@@ -82,6 +124,8 @@ main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
   <svg class="face" viewBox="0 0 100 100" aria-hidden="true"><use href="#hask"/></svg>
   <b>__AI__</b>
   <span class="who" id="who"></span>
+  <button type="button" class="quiet hidden" id="fresh">New chat</button>
+  <button type="button" class="quiet hidden" id="details" aria-expanded="false" aria-controls="side">Details</button>
 </header>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -99,9 +143,9 @@ main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
   <svg class="face big" viewBox="0 0 100 100" aria-hidden="true"><use href="#hask"/></svg>
   <p class="greet" data-greet></p>
   <h1 style="font-size:22px;margin:0">__AI__ on this network</h1>
-  <p class="note">Shared from a computer running __PRODUCT__. Enter the sharing key its owner gave you.</p>
-  <form id="signForm">
-    <input id="keyInput" autocomplete="off" spellcheck="false" placeholder="sk-…-share-…" aria-label="Sharing key">
+  <p class="note">Shared from a computer running __PRODUCT__. Scan the QR code or open the link its owner gave you, or paste the key here. It starts with <code>__KEY__</code>; the key's name does not work.</p>
+  <form id="signForm" novalidate>
+    <input id="keyInput" enterkeyhint="go" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="__KEY__…" aria-label="Sharing key">
     <button>Continue</button>
     <p class="note" id="signError" role="alert"></p>
   </form>
@@ -136,11 +180,11 @@ main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
       </div>
     </div>
     <form class="ask" id="askForm">
-      <textarea id="prompt" placeholder="Message __AI__…" aria-label="Message"></textarea>
+      <textarea id="prompt" rows="1" placeholder="Message __AI__…" aria-label="Message"></textarea>
       <button id="send">Send</button>
     </form>
   </section>
-  <aside class="side">
+  <aside class="side" id="side">
     <section class="card">
       <h2>Model</h2>
       <select id="model" aria-label="Model"><option value="auto">Automatic</option></select>
@@ -166,9 +210,14 @@ main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
 (function () {
   "use strict";
   var STORE = "haskone-share-key";
+  var KEY = "__KEY__";
   var key = null;
   var messages = [];
   var busy = false;
+  var stop = null;
+  // With a finger, focusing a box opens the keyboard over the page, and
+  // Enter there is for a new line.
+  var mouse = !window.matchMedia || matchMedia("(pointer:fine)").matches;
   var $ = function (id) { return document.getElementById(id); };
 
   // The greeting for the hour, with the app's parts of the day.
@@ -232,7 +281,9 @@ main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
   }
 
   function refresh() {
-    return fetch("/haskone/me", { headers: headers() }).then(function (answer) {
+    return fetch("/haskone/me", { headers: headers() }).catch(function () {
+      throw new Error("The computer that shares this does not answer now. Load the page again in a moment.");
+    }).then(function (answer) {
       return answer.json().then(function (body) {
         if (!answer.ok) throw new Error(body.error && body.error.message || "This key does not work here.");
         showUsage(body);
@@ -308,20 +359,112 @@ main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
       remember(value);
       $("sign").classList.add("hidden");
       $("app").classList.remove("hidden");
+      document.body.classList.add("in");
+      $("details").classList.remove("hidden");
       $("api").textContent = location.origin + "/v1";
       $("keyShown").textContent = value.slice(0, 14) + "…" + value.slice(-4);
       models();
       apps().then(returnTo);
-      $("prompt").focus();
+      if (mouse) $("prompt").focus();
     });
   }
+
+  function details(open) {
+    document.body.classList.toggle("more", open);
+    $("details").textContent = open ? "Back to chat" : "Details";
+    $("details").setAttribute("aria-expanded", String(open));
+  }
+  $("details").addEventListener("click", function () { details(!document.body.classList.contains("more")); });
+
+  function startOver() {
+    if (stop) stop.abort();
+    messages = [];
+    $("log").querySelectorAll(".msg,.under").forEach(function (node) { node.remove(); });
+    $("empty").classList.remove("hidden");
+    $("fresh").classList.add("hidden");
+  }
+  $("fresh").addEventListener("click", function () { startOver(); details(false); if (mouse) $("prompt").focus(); });
 
   function signIn(error) {
     key = null;
     $("app").classList.add("hidden");
     $("sign").classList.remove("hidden");
+    document.body.classList.remove("in");
+    details(false);
+    $("details").classList.add("hidden");
+    $("fresh").classList.add("hidden");
+    $("who").textContent = "";
     $("signError").textContent = error || "";
-    $("keyInput").focus();
+    if (mouse) $("keyInput").focus();
+  }
+
+  // An answer as the model formats it: paragraphs, headings, lists, code
+  // and bold. Built from text nodes only, so nothing in it can run.
+  function inline(parent, text) {
+    text.split(/(`[^`]+`|\*\*[^*]+\*\*)/).forEach(function (part) {
+      if (!part) return;
+      var tag = /^`[^`]+`$/.test(part) ? "code" : /^\*\*[^*]+\*\*$/.test(part) ? "strong" : null;
+      if (!tag) { parent.append(part); return; }
+      var node = document.createElement(tag);
+      node.textContent = tag === "code" ? part.slice(1, -1) : part.slice(2, -2);
+      parent.append(node);
+    });
+  }
+  function show(node, text) {
+    var out = [], block = null, code = null;
+    function add(tag) { var made = document.createElement(tag); out.push(made); return made; }
+    text.split("\n").forEach(function (line) {
+      if (/^\s*```/.test(line)) { code = code ? null : add("pre"); block = null; return; }
+      if (code) { code.append((code.textContent ? "\n" : "") + line); return; }
+      if (!line.trim()) { block = null; return; }
+      var head = /^#{1,6}\s+(.*)/.exec(line), item = /^\s*(?:[-*•]|(\d+)[.)])\s+(.*)/.exec(line);
+      if (head) { inline(add("h3"), head[1]); block = null; return; }
+      if (item) {
+        var list = item[1] ? "OL" : "UL";
+        if (!block || block.tagName !== list) block = add(list);
+        var li = document.createElement("li");
+        if (item[1]) li.value = Number(item[1]);
+        inline(li, item[2]); block.append(li);
+        return;
+      }
+      if (!block || block.tagName !== "P") block = add("p"); else block.append(document.createElement("br"));
+      inline(block, line);
+    });
+    node.replaceChildren.apply(node, out);
+  }
+
+  // Follows the answer, unless the reader has scrolled up.
+  function follow(change) {
+    var log = $("log"), low = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+    change();
+    if (low) log.scrollTop = log.scrollHeight;
+  }
+
+  // The clipboard's own way needs https, which this page does not have.
+  function copy(text) {
+    var box = document.createElement("textarea");
+    box.value = text; box.readOnly = true; box.style.cssText = "position:fixed;opacity:0";
+    document.body.append(box); box.select(); box.setSelectionRange(0, text.length);
+    var done = false;
+    try { done = document.execCommand("copy"); } catch (e) {}
+    box.remove();
+    return done;
+  }
+  function copyUnder(text) {
+    var row = document.createElement("div"); row.className = "under";
+    var button = document.createElement("button"); button.type = "button"; button.textContent = "Copy";
+    button.addEventListener("click", function () {
+      button.textContent = copy(text) ? "Copied" : "Could not copy";
+      setTimeout(function () { button.textContent = "Copy"; }, 1500);
+    });
+    row.append(button);
+    follow(function () { $("log").append(row); });
+  }
+
+  function fit() {
+    var box = $("prompt");
+    box.style.height = "auto";
+    box.style.height = Math.min(box.scrollHeight + 2, 150) + "px";
   }
 
   function bubble(kind, text) {
@@ -335,7 +478,10 @@ main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
   }
 
   function ask(text) {
-    busy = true; $("send").disabled = true;
+    busy = true; $("send").textContent = "Stop";
+    $("fresh").classList.remove("hidden");
+    var asking = stop = new AbortController();
+    var talk = messages;
     messages.push({ role: "user", content: text });
     bubble("me", text);
     var reply = bubble("ai", "…");
@@ -343,6 +489,7 @@ main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
     fetch("/v1/chat/completions", {
       method: "POST",
       headers: headers(),
+      signal: asking.signal,
       body: JSON.stringify({ model: $("model").value, stream: true, messages: messages }),
     }).then(function (answer) {
       if (!answer.ok) {
@@ -365,7 +512,7 @@ main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
             try {
               var chunk = JSON.parse(data);
               var delta = chunk.choices && chunk.choices[0] && chunk.choices[0].delta;
-              if (delta && delta.content) { said += delta.content; reply.textContent = said; $("log").scrollTop = $("log").scrollHeight; }
+              if (delta && delta.content) { said += delta.content; follow(function () { show(reply, said); }); }
             } catch (e) {}
           });
           return pump();
@@ -374,39 +521,56 @@ main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
       return pump();
     }).then(function () {
       if (!said) reply.textContent = "(no answer)";
-      messages.push({ role: "assistant", content: said });
+      talk.push({ role: "assistant", content: said });
+      if (said) copyUnder(said);
     }).catch(function (e) {
+      // A new chat was started meanwhile.
+      if (talk !== messages) return;
+      // Stopped: what came so far stays.
+      if (asking.signal.aborted && said) { talk.push({ role: "assistant", content: said }); copyUnder(said); return; }
       reply.remove();
-      messages.pop();
-      bubble("err", e.message);
+      talk.pop();
+      if (asking.signal.aborted) bubble("err", "Stopped.");
+      else bubble("err", e instanceof TypeError ? "The computer that shares this does not answer now. Try again in a moment." : e.message);
+      if (!$("prompt").value) { $("prompt").value = text; fit(); }
     }).then(function () {
-      busy = false; $("send").disabled = false;
+      if (stop !== asking) return;
+      busy = false; stop = null; $("send").textContent = "Send";
       refresh().catch(function () {});
     });
   }
 
   $("signForm").addEventListener("submit", function (event) {
     event.preventDefault();
-    var value = $("keyInput").value.trim();
+    // The whole link does as well as the key in it.
+    var typed = $("keyInput").value.trim(), link = /[#&]key=([^&\s]+)/.exec(typed);
+    var value = link ? link[1] : typed;
     if (!value) return;
+    if (value.indexOf(KEY) !== 0) {
+      signIn("That is not a key, but perhaps its name. Ask the owner for a new QR code: they make one in __PRODUCT__, on the Routing page under Keys.");
+      return;
+    }
     enter(value).catch(function (e) { signIn(e.message); });
   });
   $("askForm").addEventListener("submit", function (event) {
     event.preventDefault();
+    if (busy) { stop.abort(); return; }
     var text = $("prompt").value.trim();
-    if (!text || busy) return;
-    $("prompt").value = "";
+    if (!text) return;
+    $("prompt").value = ""; fit();
     ask(text);
   });
   $("tries").addEventListener("click", function (event) {
     if (event.target.tagName !== "BUTTON") return;
     $("prompt").value = event.target.textContent;
+    fit();
     $("prompt").focus();
   });
   $("prompt").addEventListener("keydown", function (event) {
-    if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); $("askForm").requestSubmit(); }
+    if (event.key === "Enter" && !event.shiftKey && mouse && !busy) { event.preventDefault(); $("askForm").requestSubmit(); }
   });
-  $("signOut").addEventListener("click", function () { remember(null); messages = []; signIn(); });
+  $("prompt").addEventListener("input", fit);
+  $("signOut").addEventListener("click", function () { remember(null); startOver(); signIn(); });
 
   // A key in the address (`#key=…`, from a link or QR code the owner
   // shared) signs in and is then taken out of the address.
@@ -415,7 +579,9 @@ main:has(.apps:not(.hidden)){grid-template-rows:auto 1fr}
   var wanted = asked ? asked[1] : null;
   if (linked || asked) window.history.replaceState(null, "", location.pathname);
   var first = linked ? decodeURIComponent(linked[1]) : stored();
-  if (first) enter(first).catch(function (e) { remember(null); signIn(e.message); });
+  // One that fails is kept: the computer may only be starting, or the
+  // owner may turn the key on again. The next one to work replaces it.
+  if (first) enter(first).catch(function (e) { signIn(e.message); });
   else signIn();
 })();
 </script>

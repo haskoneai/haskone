@@ -486,6 +486,18 @@
     return lines.join("\n");
   }
 
+  /** A QR code as the gateway gives it: `side` squares a row, 1 for a dark one. */
+  function qrCode(code, label) {
+    if (!code) return null;
+    var path = "";
+    for (var i = 0; i < code.dark.length; i++) {
+      if (code.dark[i] === "1") path += "M" + (i % code.side) + " " + Math.floor(i / code.side) + "h1v1h-1z";
+    }
+    var box = el("div", { class: "yk-qr", role: "img", "aria-label": label });
+    box.innerHTML = '<svg viewBox="0 0 ' + code.side + " " + code.side + '" shape-rendering="crispEdges"><path d="' + path + '"/></svg>';
+    return box;
+  }
+
   function copyButton(label, text) {
     var button = el("button", { type: "button", class: "yk-btn quiet", text: label });
     button.addEventListener("click", function () {
@@ -522,6 +534,10 @@
         el("div", {}, [el("span", { class: "yk-label", text: "Page for devices" }), el("code", { text: s.address })]),
         el("div", {}, [el("span", { class: "yk-label", text: "Address for AI apps" }), el("code", { text: s.api })]),
       ]) : el("p", { class: "yk-note", text: "This PC is not on a private network, so there is nothing to share on." }),
+      s.code ? el("div", { class: "yk-scan" }, [
+        qrCode(s.code, "QR code of the page for devices"),
+        el("p", { class: "yk-note", text: "Scan it with a phone on the same network. The page asks for a key; the QR code of a new key fills it in." }),
+      ]) : null,
       !s.firewall && !s.on ? el("p", { class: "yk-note", text:
         "The first time, Windows asks for administrator approval to let devices on private networks reach "
         + PRODUCT + " on port " + s.port + ". Public networks stay closed." }) : null,
@@ -597,6 +613,10 @@
     if (madeKey) {
       children.push(el("div", { class: "yk-made" }, [
         el("p", { text: "The key for “" + madeKey.entry.name + "”. It is shown only now: copy it before you leave this page." }),
+        madeKey.code ? el("div", { class: "yk-scan" }, [
+          qrCode(madeKey.code, "QR code that signs a device in with this key"),
+          el("p", { class: "yk-note", text: "Scan it with the phone to sign it in. Anyone with the code or the key can use it." }),
+        ]) : null,
         el("code", { text: madeKey.key }),
         el("div", { class: "yk-actions" }, [
           copyButton("Copy key", madeKey.key),
@@ -616,6 +636,19 @@
       shareCall("POST", "/keys/" + k.id + (k.revoked ? "/restore" : "/revoke")).then(function (data) {
         sharedState = data;
       }, function (e) { sharedError = e.message; }).then(drawShared);
+    });
+    // The key is not kept, so its code can only be made anew.
+    var renew = el("button", { type: "button", class: "yk-btn quiet small", text: "New QR code" });
+    renew.addEventListener("click", function () {
+      if (!window.confirm("Make a new QR code for “" + k.name + "”? It gets a new key. Devices that use the old one must sign in again.")) return;
+      renew.disabled = true;
+      shareCall("POST", "/keys/" + k.id + "/renew").then(function (data) {
+        madeKey = data;
+        return loadShared();
+      }, function (e) { sharedError = e.message; drawShared(); }).then(function () {
+        var made = document.querySelector(".yk-made");
+        if (made) made.scrollIntoView({ block: "center" });
+      });
     });
     var remove = el("button", { type: "button", class: "yk-btn quiet small danger", text: "Delete" });
     remove.addEventListener("click", function () {
@@ -645,7 +678,7 @@
           ? k.usage.addresses.length + " devices" + where : where.replace(" · ", "") }),
       ]),
       el("td", { text: k.expires ? stamp(k.expires) : "Never" }),
-      el("td", { class: "yk-row-actions" }, [toggle, remove]),
+      el("td", { class: "yk-row-actions" }, [k.revoked || ended ? null : renew, toggle, remove]),
     ]);
   }
 

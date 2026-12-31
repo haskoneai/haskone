@@ -551,6 +551,10 @@
       "ended": "Expirada"
     },
     "removeAsk": "Os dispositivos que usam a chave “{name}” deixarão de funcionar com ela. Não é possível desfazer.",
+    "renew": "Novo código QR",
+    "renewTitle": "Criar um novo código QR?",
+    "renewAsk": "“{name}” recebe uma nova chave, mostrada com o código QR. Os dispositivos que usam a chave antiga precisarão entrar novamente.",
+    "renewNote": "A chave em si não é salva, por isso o código QR não pode ser mostrado de novo. Crie um novo para conectar um dispositivo.",
     "nameHint": "Para quem ou para quê?",
     "requestsDay": "Solicitações por dia",
     "tokensDay": "Tokens por dia",

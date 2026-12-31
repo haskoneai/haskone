@@ -119,6 +119,10 @@ pub enum ShareChange {
         id: String,
         on: bool,
     },
+    /// A new key for an entry, in place of its old one.
+    Renew {
+        id: String,
+    },
     Remove {
         id: String,
     },
@@ -181,6 +185,7 @@ fn asks(change: &ShareChange) -> Option<(&'static str, String, Option<String>)> 
             "keys/{id}/{}",
             if *on { "restore" } else { "revoke" }
         )),
+        ShareChange::Renew { id } if plain(id) => post(format!("keys/{id}/renew")),
         ShareChange::Remove { id } if plain(id) => {
             Some(("DELETE", format!("/haskone/share/keys/{id}"), None))
         }
@@ -207,7 +212,9 @@ pub fn change(port: u16, change: &ShareChange) -> Result<Option<ShareMade>, Stri
         return Err(said);
     }
     Ok(match change {
-        ShareChange::Make { .. } => serde_json::from_str(&answer.body).ok(),
+        ShareChange::Make { .. } | ShareChange::Renew { .. } => {
+            serde_json::from_str(&answer.body).ok()
+        }
         _ => None,
     })
 }
@@ -246,6 +253,10 @@ mod tests {
         assert_eq!(
             asks(&on(false)).unwrap().1,
             "/haskone/share/keys/a1b2/revoke"
+        );
+        assert_eq!(
+            asks(&ShareChange::Renew { id: "a1b2".into() }).unwrap().1,
+            "/haskone/share/keys/a1b2/renew"
         );
         let (method, path, _) = asks(&ShareChange::Remove { id: "a1b2".into() }).unwrap();
         assert_eq!(

@@ -549,6 +549,10 @@
       "ended": "Ended"
     },
     "removeAsk": "Devices that use the key “{name}” stop working with it. This cannot be undone.",
+    "renew": "New QR code",
+    "renewTitle": "Make a new QR code?",
+    "renewAsk": "“{name}” gets a new key, shown with its QR code. Devices that use the old key have to sign in again.",
+    "renewNote": "The key itself is not saved, so its QR code cannot be shown again. Make a new one to sign in a device.",
     "nameHint": "Who or what is it for?",
     "requestsDay": "Requests a day",
     "tokensDay": "Tokens a day",

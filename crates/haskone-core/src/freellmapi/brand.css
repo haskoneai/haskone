@@ -102,6 +102,10 @@ main button.bg-foreground.text-background,main a.bg-foreground.text-background{b
 .yk-made{border:1px dashed color-mix(in srgb,var(--primary) 55%,var(--border));border-radius:.75rem;padding:.9rem;display:flex;flex-direction:column;gap:.6rem;background:color-mix(in srgb,var(--primary) 6%,transparent)}
 .yk-made p{margin:0;font-size:.875rem}
 .yk-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.yk-scan{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.yk-scan .yk-note{flex:1;min-width:12rem}
+.yk-qr{width:12rem;padding:.75rem;border-radius:.5rem;background:#fff;color:#000;flex:none}
+.yk-qr svg{display:block;width:100%;fill:currentColor}
 .yk-row-actions{white-space:nowrap;text-align:right}
 .yk-row-actions .yk-btn+.yk-btn{margin-left:.5rem}
 .yk-table-wrap{overflow-x:auto}
