@@ -8,7 +8,7 @@
   "tray": {
     "icon": {
       "title": "Tray icon",
-      "desc": "Every style except App icon shows live CPU usage. Trend, Share and Number change color by the CPU usage row in Thresholds; Runner's color shows memory use: amber from 70%, red from 90%.",
+      "desc": "Every style except App icon shows live CPU usage. Trend, Share and Number change color by the CPU Utilization row in Thresholds; Runner's color shows memory use: amber from 70%, red from 90%.",
       "logo": "App icon",
       "load": "Trend",
       "share": "Share",
@@ -45,9 +45,9 @@
     "closeQuit": {
       "title": "Exit {product}?",
       "body": {
-        "both": "The taskbar monitor and desktop monitor will close with Argus. Keep running turns on “Keep running in the background when closed”.",
-        "taskbar": "The taskbar monitor will close with Argus. Keep running turns on “Keep running in the background when closed”.",
-        "desktop": "The desktop monitor will close with Argus. Keep running turns on “Keep running in the background when closed”."
+        "both": "The taskbar monitor and desktop monitor will close with {product}. Keep running turns on “Keep running in the background when closed”.",
+        "taskbar": "The taskbar monitor will close with {product}. Keep running turns on “Keep running in the background when closed”.",
+        "desktop": "The desktop monitor will close with {product}. Keep running turns on “Keep running in the background when closed”."
       },
       "keep": "Keep running",
       "quit": "Exit anyway",
@@ -494,7 +494,7 @@
   },
   "thresholds": {
     "title": "High and critical",
-    "desc": "Shared by the desktop and taskbar monitors; the tray icon follows the CPU usage row, except Runner. Values turn amber at High and red at Critical; Hold sets how long a value must stay past the threshold first.",
+    "desc": "Shared by the desktop and taskbar monitors; the tray icon follows the CPU Utilization row, except Runner. Values turn amber at High and red at Critical; Hold sets how long a value must stay past the threshold first.",
     "reading": "Reading",
     "now": "Now",
     "high": "High",

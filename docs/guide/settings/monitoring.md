@@ -16,7 +16,7 @@ The switches, their state in a new installation and what each tab shows:
 | Connections | Off | Network connections and the programs that own them; see [Connections](../connections.md) |
 | Timeline | On | Past readings and what was busy then; see [Timeline](../history.md) |
 
-An installation in use from before these switches keeps every tab. Localhost, Intelligence, Components, Settings and About always stay.
+An installation in use from before these switches keeps every tab. The other tabs, such as Welcome, Localhost, Intelligence and hask, always stay.
 
 - Turning **System monitor** off keeps your choice of tabs for when you turn it on again. If no tab was chosen, Resources and Timeline come on.
 - Hiding the tab you are on takes you to the page set in [Open on](startup.md).

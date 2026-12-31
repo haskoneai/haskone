@@ -78,7 +78,7 @@ Each server is found in one of three ways:
 - **Unpacked by hand.** Unpack the official ZIP builds into `bin\apache\<version>\`, `bin\nginx\<version>\`, `bin\php\<version>\` and `bin\database\<version>\` (MariaDB or MySQL). The newest version folder is used.
 - **Elsewhere.** Set `home` in the server's section of `haskone.toml` to an existing install, for example `D:\laragon\bin\apache\httpd-2.4.66-win64-VS17`. Such folders are only read and run: configuration, data and logs always go to the stack folder.
 
-PHP runs as `php-cgi.exe`, which both the non-thread-safe (NTS) and thread-safe builds include; the catalog installs NTS builds.
+PHP runs as `php-cgi.exe`, which both the non-thread-safe (NTS) and thread-safe builds include; the catalog installs NTS builds. The same PHP version can run in Laragon or XAMPP at the same time: haskone's PHP keeps an opcode cache of its own.
 
 ### Starting and Stopping
 

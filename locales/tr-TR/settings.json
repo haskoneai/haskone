@@ -60,7 +60,7 @@
   },
   "monitoring": {
     "title": "Sistem izleyicisi",
-    "desc": "Bu bilgisayarı izleyen sekmeleri gösterir veya hepsini gizler. Localhost ve Zekâ her zaman kalır. Gizli bir sekmeye giden bağlantı onu yine açar.",
+    "desc": "Bu bilgisayarı izleyen sekmeleri gösterir veya hepsini gizler. Diğer sekmeler her zaman kalır. Gizli bir sekmeye giden bağlantı onu yine açar.",
     "processes": "Çalışan programlar, kullandıkları kaynaklar ve sonlandırılmaları.",
     "performance": "İşlemci, bellek, disk, ağ ve ekran kartının canlı grafikleri.",
     "services": "Windows hizmetleri: başlatın, durdurun ve başlangıç türünü değiştirin.",
@@ -230,7 +230,7 @@
     "install": {
       "title": "Ayrıcalıklı hizmet etkinleştirilsin mi?",
       "body": "Arka plan hizmeti Windows ile başlar ve geçerli Windows hesabının yeniden izin istemeden şunları yapmasını sağlar:\n· herhangi bir kullanıcının işlemlerini (kritik sistem işlemleri hariç) sonlandırma, askıya alma veya sürdürme ve önceliklerini, CPU çekirdeklerini ve verimlilik modlarını değiştirme;\n· güvenlik yazılımlarına ve Windows Update'e ait olanlar dahil herhangi bir Windows hizmetini başlatma, durdurma ve silme ve başlangıç türünü değiştirme;\n· herhangi bir IPv4 TCP bağlantısını kapatma ve her işlemin dosya kilitlerini, ağ trafiğini, disk okuma ve yazmalarını görme;\n· disk SMART ve çekirdek sensörü verilerini salt okunur olarak sorgulama.\n\nBu hesaptaki diğer programlar da bu hizmeti çağırabilir; bu kısmi yönetici hakları vermek anlamına gelir. Yalnızca kişisel hesabınıza yükleyin. Kurulum yönetici izni gerektirir ve Ayarlar'dan istediğiniz zaman kaldırılabilir.",
-      "portableWarning": "Windows kaldırma girdisi olmayan taşınabilir sürümü kullanıyorsunuz. Kurulum, Program Files\\Argus Privileged altında otomatik başlayan bir hizmet kaydeder; bu dosyayı silmeden önce hizmeti kaldırın veya Ayarlar'da “Sistem bileşenlerini temizle” seçeneğini kullanın. Günlük kullanım için yükleyici önerilir.",
+      "portableWarning": "Windows kaldırma girdisi olmayan taşınabilir sürümü kullanıyorsunuz. Kurulum, Program Files\\{product} Privileged altında otomatik başlayan bir hizmet kaydeder; bu dosyayı silmeden önce hizmeti kaldırın veya Ayarlar'da “Sistem bileşenlerini temizle” seçeneğini kullanın. Günlük kullanım için yükleyici önerilir.",
       "action": "Yükle ve etkinleştir"
     },
     "uninstall": {
@@ -539,7 +539,7 @@
       "downloadedOf": "{source} kaynağından {total} içinden {received} indirildi.",
       "checked": "Son denetim: {time}.",
       "checkedFrom": "Son denetim: {time}, {source} kaynağından.",
-      "source": "Güncellemeler GitHub Releases'ten veya resmi {product} yansısından gelir. {product}, yüklemeden önce yükleyici imzasını doğrular."
+      "source": "Güncellemeler GitHub Releases'ten gelir. {product}, yüklemeden önce yükleyici imzasını doğrular."
     },
     "restart": "Yeniden başlat ve güncelle",
     "download": "İndir",
@@ -562,13 +562,13 @@
     "route": {
       "label": "İndirme kaynağı",
       "desc": "GitHub proxy'leri üçüncü taraflarca işletilir ve bu bilgisayarın IP adresini ve indirdiği dosyaları görebilir. Yükleyiciler imza ve sürüm denetimlerinden geçmek zorundadır.",
-      "auto": "Otomatik (GitHub, resmi yansı, ardından proxy'ler)",
+      "auto": "Otomatik (GitHub, ardından proxy'ler)",
       "direct": "Yalnızca GitHub",
       "proxy": "Yalnızca GitHub proxy'si"
     },
     "proxy": {
       "label": "GitHub proxy'si",
-      "fallback": "GitHub ve resmi yansı kullanılamıyorsa {product} önce bu proxy'yi, ardından diğer yerleşik proxy'leri dener.",
+      "fallback": "GitHub kullanılamıyorsa {product} önce bu proxy'yi, ardından diğer yerleşik proxy'leri dener.",
       "only": "Tüm güncelleme istekleri bu proxy üzerinden geçer.",
       "custom": "Özel…"
     },
@@ -712,7 +712,7 @@
     "afterOnboarding": "Yetkilendirdikten sonra kuruluma devam edin. Kurulum bittiğinde {product} seçilen izinlerle yeniden başlar.",
     "portableConfirm": {
       "title": "Taşınabilir sürümde yönetici olarak çalıştırma açılsın mı?",
-      "body": "Bu seçenek Görev Zamanlayıcı'ya kalıcı bir görev kaydeder ve Program Files\\Argus Privileged altında korumalı bir kopya tutar. Taşınabilir sürümde kaldırma girdisi yoktur; bu dosyayı taşımadan veya silmeden önce kapatın ya da “Sistem bileşenlerini temizle” seçeneğini kullanın. Günlük kullanım için yükleyici önerilir.",
+      "body": "Bu seçenek Görev Zamanlayıcı'ya kalıcı bir görev kaydeder ve Program Files\\{product} Privileged altında korumalı bir kopya tutar. Taşınabilir sürümde kaldırma girdisi yoktur; bu dosyayı taşımadan veya silmeden önce kapatın ya da “Sistem bileşenlerini temizle” seçeneğini kullanın. Günlük kullanım için yükleyici önerilir.",
       "confirm": "Yine de aç"
     }
   },
@@ -828,7 +828,7 @@
     "exported": "Yapılandırma dosyası dışa aktarıldı.",
     "confirm": {
       "title": "Yapılandırmayı içe aktar",
-      "body": "Mevcut ayarlar ve arayüz tercihleri değiştirilecek, ardından {product} yeniden başlatılacaktır.\n\nArgus {version} sürümünden dışa aktarıldı, {time}",
+      "body": "Mevcut ayarlar ve arayüz tercihleri değiştirilecek, ardından {product} yeniden başlatılacaktır.\n\n{product} {version} sürümünden dışa aktarıldı, {time}",
       "action": "İçe aktar ve yeniden başlat"
     },
     "error": {

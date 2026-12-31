@@ -118,7 +118,7 @@ D:\dev\
 - **手动解压**：把官方 ZIP 包解压到 `bin\apache\<版本>\`、`bin\nginx\<版本>\`、`bin\php\<版本>\` 与 `bin\database\<版本>\`（MariaDB 或 MySQL），使用版本最新的文件夹。
 - **使用其他位置**：在 `haskone.toml` 对应小节中把 `home` 设为已有的安装位置，例如 `D:\laragon\bin\apache\httpd-2.4.66-win64-VS17`。这些文件夹只读取和运行，配置、数据与日志一律写入环境文件夹。
 
-`install phpmyadmin` 与 `install composer` 添加[相应的工具](#phpmyadmin-与-composer)，`haskone-dev setup` 安装上述五项中缺少的部分。PHP 以 `php-cgi.exe` 运行，非线程安全（NTS）与线程安全版本均包含该程序；从目录安装的是 NTS 版本。
+`install phpmyadmin` 与 `install composer` 添加[相应的工具](#phpmyadmin-与-composer)，`haskone-dev setup` 安装上述五项中缺少的部分。PHP 以 `php-cgi.exe` 运行，非线程安全（NTS）与线程安全版本均包含该程序；从目录安装的是 NTS 版本。同一 PHP 版本可同时在 Laragon 或 XAMPP 中运行：haskone 的 PHP 使用独立的操作码缓存。
 
 ### 启动与停止
 

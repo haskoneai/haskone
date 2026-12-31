@@ -60,7 +60,7 @@
   },
   "monitoring": {
     "title": "Moniteur système",
-    "desc": "Affiche les onglets qui surveillent ce PC, ou les masque tous. Localhost et Intelligence restent toujours. Un lien vers un onglet masqué l’ouvre quand même.",
+    "desc": "Affiche les onglets qui surveillent ce PC, ou les masque tous. Les autres onglets restent toujours. Un lien vers un onglet masqué l’ouvre quand même.",
     "processes": "Programmes en cours, leur consommation et leur arrêt.",
     "performance": "Graphiques en direct du processeur, de la mémoire, des disques, du réseau et de la carte graphique.",
     "services": "Services Windows : démarrer, arrêter et modifier leur démarrage.",
@@ -230,7 +230,7 @@
     "install": {
       "title": "Activer le service privilégié ?",
       "body": "Le service en arrière-plan démarre avec Windows et permet au compte Windows actuel, sans nouvelle autorisation, de :\n· terminer, suspendre ou reprendre les processus de tout utilisateur, sauf les processus système critiques, et modifier leur priorité, leurs cœurs du CPU et leur mode d’efficacité ;\n· démarrer, arrêter et supprimer tout service Windows et modifier son type de démarrage, y compris les services des logiciels de sécurité et de Windows Update ;\n· fermer toute connexion IPv4 TCP et consulter les fichiers utilisés, le trafic réseau et les lectures et écritures disque de tous les processus ;\n· consulter, en lecture seule, les données SMART des disques et les capteurs du noyau.\n\nLes autres programmes exécutés sous ce compte peuvent également appeler ce service, ce qui confère des droits d’administrateur partiels ; ne l’installez que sur un compte personnel. L’installation requiert une autorisation d’administrateur et peut être désinstallée à tout moment dans les paramètres.",
-      "portableWarning": "Vous utilisez la version portable, sans entrée de désinstallation Windows. L’installation enregistre un service à démarrage automatique dans Program Files\\Argus Privileged ; désinstallez le service ou utilisez « Nettoyer les composants système » dans les paramètres avant de supprimer ce fichier. L’installeur est recommandé au quotidien.",
+      "portableWarning": "Vous utilisez la version portable, sans entrée de désinstallation Windows. L’installation enregistre un service à démarrage automatique dans Program Files\\{product} Privileged ; désinstallez le service ou utilisez « Nettoyer les composants système » dans les paramètres avant de supprimer ce fichier. L’installeur est recommandé au quotidien.",
       "action": "Installer et activer"
     },
     "uninstall": {
@@ -324,7 +324,7 @@
     },
     "taskManager": {
       "title": "Fondu depuis les accès au Gestionnaire des tâches",
-      "desc": "Affiche la fenêtre en fondu lorsque Ctrl+Shift+Esc, le menu de la barre des tâches ou un autre accès au Gestionnaire des tâches ouvre Argus. Désactivé, la fenêtre apparaît immédiatement, même si le système est surchargé."
+      "desc": "Affiche la fenêtre en fondu lorsque Ctrl+Shift+Esc, le menu de la barre des tâches ou un autre accès au Gestionnaire des tâches ouvre {product}. Désactivé, la fenêtre apparaît immédiatement, même si le système est surchargé."
     }
   },
   "data": {
@@ -546,7 +546,7 @@
       "downloadedOf": "Téléchargé {received} de {total} à partir de {source}.",
       "checked": "Dernière vérification : {time}.",
       "checkedFrom": "Dernière vérification : {time}, de {source}.",
-      "source": "Les mises à jour proviennent de GitHub Releases ou du miroir officiel d’{product}. La signature du programme d’installation est vérifiée avant l’installation."
+      "source": "Les mises à jour proviennent de GitHub Releases. La signature du programme d’installation est vérifiée avant l’installation."
     },
     "restart": "Redémarrer et mettre à jour",
     "download": "Télécharger",
@@ -569,13 +569,13 @@
     "route": {
       "label": "Source de téléchargement",
       "desc": "Les proxys GitHub sont exploités par des tiers, qui peuvent voir l’adresse IP de ce PC et les fichiers téléchargés. Les programmes d’installation doivent passer la vérification de signature et de version.",
-      "auto": "Automatique (GitHub, miroir officiel, puis proxys)",
+      "auto": "Automatique (GitHub, puis proxys)",
       "direct": "GitHub uniquement",
       "proxy": "Via le proxy GitHub uniquement"
     },
     "proxy": {
       "label": "Proxy GitHub",
-      "fallback": "Si GitHub et le miroir officiel ne sont pas disponibles, {product} essaie ce proxy, puis les autres proxys intégrés.",
+      "fallback": "Si GitHub n’est pas disponible, {product} essaie ce proxy, puis les autres proxys intégrés.",
       "only": "Toutes les demandes de mise à jour passent par ce proxy.",
       "custom": "Personnalisé…"
     },
@@ -719,7 +719,7 @@
     "afterOnboarding": "Après l’autorisation, vous pouvez poursuivre le guide. {product} redémarre avec les droits choisis à la fin du guide.",
     "portableConfirm": {
       "title": "Activer l’exécution en tant qu’administrateur dans la version portable ?",
-      "body": "Cela enregistre une tâche persistante dans le Planificateur de tâches et conserve une copie protégée dans Program Files\\Argus Privileged. La version portable n’a pas d’entrée de désinstallation ; désactivez cette option ou utilisez « Nettoyer les composants système » avant de déplacer ou supprimer ce fichier. L’installeur est recommandé au quotidien.",
+      "body": "Cela enregistre une tâche persistante dans le Planificateur de tâches et conserve une copie protégée dans Program Files\\{product} Privileged. La version portable n’a pas d’entrée de désinstallation ; désactivez cette option ou utilisez « Nettoyer les composants système » avant de déplacer ou supprimer ce fichier. L’installeur est recommandé au quotidien.",
       "confirm": "Activer quand même"
     }
   },

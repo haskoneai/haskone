@@ -45,9 +45,9 @@
     "closeQuit": {
       "title": "¿Salir de {product}?",
       "body": {
-        "both": "El monitor en la barra de tareas y el monitor de escritorio se cerrarán con Argus. «Seguir ejecutando» activa «Seguir en segundo plano al cerrar la ventana».",
-        "taskbar": "El monitor en la barra de tareas se cerrará con Argus. «Seguir ejecutando» activa «Seguir en segundo plano al cerrar la ventana».",
-        "desktop": "El monitor de escritorio se cerrará con Argus. «Seguir ejecutando» activa «Seguir en segundo plano al cerrar la ventana»."
+        "both": "El monitor en la barra de tareas y el monitor de escritorio se cerrarán con {product}. «Seguir ejecutando» activa «Seguir en segundo plano al cerrar la ventana».",
+        "taskbar": "El monitor en la barra de tareas se cerrará con {product}. «Seguir ejecutando» activa «Seguir en segundo plano al cerrar la ventana».",
+        "desktop": "El monitor de escritorio se cerrará con {product}. «Seguir ejecutando» activa «Seguir en segundo plano al cerrar la ventana»."
       },
       "keep": "Seguir ejecutando",
       "quit": "Salir de todos modos",

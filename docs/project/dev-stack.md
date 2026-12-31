@@ -74,6 +74,7 @@ Design choices:
 - **Ports are checked first.** A taken port stops the start with the program that holds it and what can be done about it ([M4](#m4-diagnosis)).
 - **Database account.** `root` without a password, reachable only from this machine, as in Laragon and XAMPP.
 - **PHP extensions.** The ones Laravel, Symfony and WordPress expect are switched on when the PHP build has them, plus OPcache.
+- **An opcode cache per PHP.** On Windows all copies of one PHP version share an opcode cache, and a second copy of the same version, such as Laragon's, can fail to start with "Opcode handlers are unusable due to ASLR". Each generated `php.ini` therefore sets an `opcache.cache_id` of its own.
 
 ## Checked so far
 

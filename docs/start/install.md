@@ -63,7 +63,7 @@ During a fresh install, if the chosen location is not on a local fixed drive or 
 The installed version upgrades through in-app updates:
 
 - Automatic checks run about 1 minute after startup and once per day thereafter; you can also check manually in **Settings → Updates**.
-- Two update channels are available: Stable and Beta. When the download source is set to **Automatic**, haskone tries GitHub, the official haskone mirror, and an acceleration proxy in order.
+- Two update channels are available: Stable and Beta. When the download source is set to **Automatic**, haskone tries GitHub, then an acceleration proxy.
 - Both installers and release metadata are verified by cryptographic signature; packages that fail verification are not installed.
 
 See [Updates](../guide/settings/updates.md) for update settings and download sources, and [Upgrading from older versions and data](../guide/settings/updates.md#upgrading-from-older-versions-and-data) for data handling when upgrading from 0.x releases.

@@ -60,7 +60,7 @@
   },
   "monitoring": {
     "title": "System monitor",
-    "desc": "Shows the tabs that watch this PC, or hides them all. Localhost and Intelligence always stay. A link to a hidden tab still opens it.",
+    "desc": "Shows the tabs that watch this PC, or hides them all. The other tabs always stay. A link to a hidden tab still opens it.",
     "processes": "Running programs, what they use, and ending them.",
     "performance": "Live charts of the processor, memory, disks, network and graphics.",
     "services": "Windows services: start, stop and change how they start.",
@@ -230,7 +230,7 @@
     "install": {
       "title": "Enable the privileged service?",
       "body": "The background service starts with Windows and lets the current Windows account, without asking for permission again:\n· end, suspend or resume processes of any user (except critical system processes) and change their priority, CPU cores and efficiency mode;\n· start, stop and delete any Windows service and change its startup type, including services of security software and Windows Update;\n· close any IPv4 TCP connection, and see every process's file locks, network traffic, and disk reads and writes;\n· query disk SMART and kernel sensor data, read-only.\n\nOther programs under this account can also call the service, effectively granting partial administrator rights. Install it only on a personal account. Installation requires administrator permission and can be uninstalled anytime in Settings.",
-      "portableWarning": "You are running the portable build, which has no Windows uninstall entry. Installing registers an auto-start service under Program Files\\Argus Privileged; uninstall the service or use “Clean up system components” in Settings before deleting this file. The installer is recommended for daily use.",
+      "portableWarning": "You are running the portable build, which has no Windows uninstall entry. Installing registers an auto-start service under Program Files\\{product} Privileged; uninstall the service or use “Clean up system components” in Settings before deleting this file. The installer is recommended for daily use.",
       "action": "Install and enable"
     },
     "uninstall": {
@@ -324,7 +324,7 @@
     },
     "taskManager": {
       "title": "Fade in from Task Manager shortcuts",
-      "desc": "Fade the window in when Ctrl+Shift+Esc, the taskbar menu or another Task Manager shortcut opens Argus. When off, the window appears at once, even while the system is slow."
+      "desc": "Fade the window in when Ctrl+Shift+Esc, the taskbar menu or another Task Manager shortcut opens {product}. When off, the window appears at once, even while the system is slow."
     }
   },
   "data": {
@@ -539,7 +539,7 @@
       "downloadedOf": "Downloaded {received} of {total} from {source}.",
       "checked": "Last checked: {time}.",
       "checkedFrom": "Last checked: {time}, from {source}.",
-      "source": "Updates come from GitHub Releases or the official {product} mirror. {product} verifies the installer signature before installation."
+      "source": "Updates come from GitHub Releases. {product} verifies the installer signature before installation."
     },
     "restart": "Restart and update",
     "download": "Download",
@@ -562,13 +562,13 @@
     "route": {
       "label": "Download source",
       "desc": "GitHub proxies are run by third parties and can see this PC's IP address and the files it downloads. Installers must pass signature and version checks.",
-      "auto": "Automatic (GitHub, official mirror, then proxies)",
+      "auto": "Automatic (GitHub, then proxies)",
       "direct": "GitHub only",
       "proxy": "GitHub proxy only"
     },
     "proxy": {
       "label": "GitHub proxy",
-      "fallback": "If GitHub and the official mirror are unavailable, {product} tries this proxy, then the other built-in proxies.",
+      "fallback": "If GitHub is unavailable, {product} tries this proxy, then the other built-in proxies.",
       "only": "All update requests go through this proxy.",
       "custom": "Custom…"
     },
@@ -712,7 +712,7 @@
     "afterOnboarding": "Continue setup after authorizing. {product} restarts with the selected permissions when setup finishes.",
     "portableConfirm": {
       "title": "Enable running as administrator in portable build?",
-      "body": "This registers a persistent Task Scheduler entry and keeps a protected copy under Program Files\\Argus Privileged. The portable build has no Windows uninstall entry; turn this off or use “Clean up system components” before moving or deleting this file. The installer is recommended for daily use.",
+      "body": "This registers a persistent Task Scheduler entry and keeps a protected copy under Program Files\\{product} Privileged. The portable build has no Windows uninstall entry; turn this off or use “Clean up system components” before moving or deleting this file. The installer is recommended for daily use.",
       "confirm": "Enable anyway"
     }
   },

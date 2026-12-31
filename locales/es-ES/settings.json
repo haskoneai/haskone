@@ -60,7 +60,7 @@
   },
   "monitoring": {
     "title": "Monitor del sistema",
-    "desc": "Muestra las pestañas que supervisan este PC o las oculta todas. Localhost e Inteligencia siempre permanecen. Un enlace a una pestaña oculta la sigue abriendo.",
+    "desc": "Muestra las pestañas que supervisan este PC o las oculta todas. Las demás pestañas siempre permanecen. Un enlace a una pestaña oculta la sigue abriendo.",
     "processes": "Programas en ejecución, lo que consumen y cómo finalizarlos.",
     "performance": "Gráficos en directo del procesador, la memoria, los discos, la red y la tarjeta gráfica.",
     "services": "Servicios de Windows: iniciar, detener y cambiar cómo se inician.",
@@ -230,7 +230,7 @@
     "install": {
       "title": "¿Habilitar el servicio privilegiado?",
       "body": "El servicio en segundo plano se inicia con Windows y permite a la cuenta actual de Windows, sin volver a pedir autorización:\n· finalizar, suspender o reanudar procesos de cualquier usuario, excepto los críticos del sistema, y cambiar su prioridad, núcleos de CPU y modo de eficiencia;\n· iniciar, detener y eliminar cualquier servicio de Windows y cambiar su tipo de inicio, incluidos los del software de seguridad y Windows Update;\n· cerrar cualquier conexión IPv4 TCP y consultar los archivos en uso, el tráfico de red y las lecturas y escrituras de disco de todos los procesos;\n· consultar, en modo de solo lectura, los datos SMART de los discos y los sensores del núcleo.\n\nOtros programas de esta cuenta también podrán invocar el servicio, lo que equivale a otorgar permisos parciales de administrador; instálelo solo en una cuenta personal. La instalación requiere permisos de administrador y puede desinstalarse en cualquier momento en Configuración.",
-      "portableWarning": "Estás usando la versión portátil, que no tiene entrada de desinstalación en Windows. La instalación registra un servicio de inicio automático en Program Files\\Argus Privileged; desinstala el servicio o usa «Limpiar componentes del sistema» en Ajustes antes de eliminar este archivo. Para uso diario se recomienda el instalador.",
+      "portableWarning": "Estás usando la versión portátil, que no tiene entrada de desinstalación en Windows. La instalación registra un servicio de inicio automático en Program Files\\{product} Privileged; desinstala el servicio o usa «Limpiar componentes del sistema» en Ajustes antes de eliminar este archivo. Para uso diario se recomienda el instalador.",
       "action": "Instalar y habilitar"
     },
     "uninstall": {
@@ -324,7 +324,7 @@
     },
     "taskManager": {
       "title": "Fundido desde los accesos al Administrador de tareas",
-      "desc": "Muestra la ventana con un fundido cuando Ctrl+Shift+Esc, el menú de la barra de tareas u otro acceso al Administrador de tareas abre Argus. Desactivado, la ventana aparece al instante, incluso con el sistema sobrecargado."
+      "desc": "Muestra la ventana con un fundido cuando Ctrl+Shift+Esc, el menú de la barra de tareas u otro acceso al Administrador de tareas abre {product}. Desactivado, la ventana aparece al instante, incluso con el sistema sobrecargado."
     }
   },
   "data": {
@@ -546,7 +546,7 @@
       "downloadedOf": "Se han descargado {received} de {total} desde {source}.",
       "checked": "Última comprobación: {time}.",
       "checkedFrom": "Última comprobación: {time}, de {source}.",
-      "source": "Las actualizaciones proceden de GitHub Releases o del servidor espejo oficial de {product}. Se verifica la firma del instalador antes de instalar."
+      "source": "Las actualizaciones proceden de GitHub Releases. Se verifica la firma del instalador antes de instalar."
     },
     "restart": "Reiniciar y actualizar",
     "download": "Descargar",
@@ -569,13 +569,13 @@
     "route": {
       "label": "Origen de descarga",
       "desc": "Los proxies de GitHub son operados por terceros y pueden conocer la dirección IP de este equipo y los archivos que descarga. Los instaladores deben superar la comprobación de firma y de versión.",
-      "auto": "Automático (GitHub, espejo oficial, luego proxies)",
+      "auto": "Automático (GitHub, luego proxies)",
       "direct": "GitHub solamente",
       "proxy": "Solo mediante proxy de GitHub"
     },
     "proxy": {
       "label": "Proxy de GitHub",
-      "fallback": "Si fallan GitHub y el servidor espejo oficial, {product} prueba este proxy y después los demás proxies integrados.",
+      "fallback": "Si falla GitHub, {product} prueba este proxy y después los demás proxies integrados.",
       "only": "Todas las solicitudes de actualización pasan por este proxy.",
       "custom": "Personalizado…"
     },
@@ -719,7 +719,7 @@
     "afterOnboarding": "Tras autorizar, puede continuar con la guía. Al finalizarla, {product} se reinicia para aplicar los permisos seleccionados.",
     "portableConfirm": {
       "title": "¿Activar la ejecución como administrador en la versión portátil?",
-      "body": "Esto registra una tarea persistente en el Programador de tareas y guarda una copia protegida en Program Files\\Argus Privileged. La versión portátil no tiene entrada de desinstalación en Windows; desactívala o usa «Limpiar componentes del sistema» antes de mover o eliminar este archivo. Para uso diario se recomienda el instalador.",
+      "body": "Esto registra una tarea persistente en el Programador de tareas y guarda una copia protegida en Program Files\\{product} Privileged. La versión portátil no tiene entrada de desinstalación en Windows; desactívala o usa «Limpiar componentes del sistema» antes de mover o eliminar este archivo. Para uso diario se recomienda el instalador.",
       "confirm": "Activar de todos modos"
     }
   },

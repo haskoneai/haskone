@@ -2,11 +2,15 @@
 //! these files itself on every start; users change ports and folders in
 //! `haskone.toml`, not here.
 
-use crate::CONFIG_FILE;
-/// The product the generated files name.
-const PRODUCT: &str = haskone_brand::PRODUCT_NAME;
 use std::fmt::Write;
 use std::path::Path;
+
+use sha2::{Digest, Sha256};
+
+use crate::CONFIG_FILE;
+
+/// The product the generated files name.
+const PRODUCT: &str = haskone_brand::PRODUCT_NAME;
 
 /// The environment variables that give sites and apps the database port:
 /// the current name, and the one sites written before the rename
@@ -442,6 +446,8 @@ pub struct Php<'a> {
     pub tmp: &'a Path,
     /// Extensions found in `ext/`, by name (`curl`, `pdo_mysql`, ...).
     pub available: &'a [String],
+    /// Where the text is written: it names the opcode cache.
+    pub config: &'a Path,
 }
 
 /// Extensions enabled when the PHP build has them: what Laravel, Symfony and
@@ -501,12 +507,26 @@ openssl.cafile = "{home}/extras/ssl/cacert.pem"
         }
     }
     if c.available.iter().any(|a| a == "opcache") {
-        let _ = writeln!(
-            out,
-            "zend_extension = opcache\nopcache.enable = 1\nopcache.validate_timestamps = 1\nopcache.revalidate_freq = 0"
-        );
+        out.push_str("zend_extension = opcache\n");
     }
+    // Written also without the DLL: from 8.5 the cache is part of PHP. On
+    // Windows every copy of one version shares a cache unless it has a name of
+    // its own, and a second copy (Laragon's, or another stack's) then stops
+    // with "Opcode handlers are unusable due to ASLR".
+    let _ = writeln!(
+        out,
+        "opcache.enable = 1\nopcache.validate_timestamps = 1\nopcache.revalidate_freq = 0\nopcache.cache_id = {}",
+        cache_id(c)
+    );
     out
+}
+
+/// A name for the opcode cache of one PHP under one settings file, the same
+/// on every start.
+fn cache_id(c: &Php) -> String {
+    let of = format!("{}\n{}", slash(c.home), slash(c.config)).to_lowercase();
+    let sum = Sha256::digest(of.as_bytes());
+    sum[..8].iter().map(|b| format!("{b:02x}")).collect()
 }
 
 /// Which database server a folder holds: the two differ in how a data folder
@@ -926,12 +946,34 @@ mod tests {
             logs: &p(r"C:\logs"),
             tmp: &p(r"C:\tmp"),
             available: &available,
+            config: &p(r"C:\etc\php.ini"),
         });
         assert!(text.contains("extension = curl\n"));
         assert!(!text.contains("extension = mbstring"));
         assert!(!text.contains("imagick"));
         assert!(text.contains("zend_extension = opcache"));
         assert!(text.contains("extension_dir = \"C:/php/ext\""));
+    }
+
+    #[test]
+    fn each_php_has_an_opcode_cache_of_its_own() {
+        let id = |home: &str, config: &str| {
+            // 8.5 has no DLL for the cache.
+            let text = php(&Php {
+                home: &p(home),
+                logs: &p(r"C:\logs"),
+                tmp: &p(r"C:\tmp"),
+                available: &[],
+                config: &p(config),
+            });
+            assert!(!text.contains("zend_extension"));
+            let line = text.lines().find(|l| l.starts_with("opcache.cache_id"));
+            line.unwrap().to_owned()
+        };
+        let first = id(r"C:\php", r"C:\a\php.ini");
+        assert_eq!(first, id(r"c:\PHP", r"C:\a\php.ini"));
+        assert_ne!(first, id(r"C:\php", r"C:\b\php.ini"));
+        assert_ne!(first, id(r"D:\php", r"C:\a\php.ini"));
     }
 
     #[test]

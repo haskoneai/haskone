@@ -60,7 +60,7 @@
   },
   "monitoring": {
     "title": "Systemmonitor",
-    "desc": "Zeigt die Tabs, die diesen PC überwachen, oder blendet alle aus. Localhost und Intelligenz bleiben immer. Ein Link zu einem ausgeblendeten Tab öffnet ihn weiterhin.",
+    "desc": "Zeigt die Tabs, die diesen PC überwachen, oder blendet alle aus. Die übrigen Tabs bleiben immer. Ein Link zu einem ausgeblendeten Tab öffnet ihn weiterhin.",
     "processes": "Laufende Programme, ihr Verbrauch und das Beenden.",
     "performance": "Live-Diagramme für Prozessor, Arbeitsspeicher, Datenträger, Netzwerk und Grafik.",
     "services": "Windows-Dienste: starten, beenden und Starttyp ändern.",
@@ -230,7 +230,7 @@
     "install": {
       "title": "Privilegierten Dienst aktivieren?",
       "body": "Der Hintergrunddienst startet mit Windows. Das aktuelle Windows-Konto kann damit ohne erneute Freigabe:\n· Prozesse beliebiger Benutzer beenden, anhalten oder fortsetzen, ausgenommen kritische Systemprozesse, und deren Priorität, CPU-Kerne und Effizienzmodus ändern;\n· beliebige Windows-Dienste starten, beenden und löschen und ihren Starttyp ändern, einschließlich Diensten von Sicherheitssoftware und Windows Update;\n· beliebige IPv4 TCP-Verbindungen schließen und Dateisperren, Netzwerkverkehr sowie Datenträger-Lese- und Schreibzugriffe aller Prozesse abfragen;\n· SMART-Daten der Datenträger und Kernelsensoren ausschließlich lesend abfragen.\n\nAndere Programme dieses Kontos können den Dienst ebenfalls nutzen, was teilweisen Administratorrechten entspricht. Installieren Sie ihn nur auf einem persönlichen Konto. Die Installation erfordert Administratorrechte und lässt sich jederzeit in den Einstellungen entfernen.",
-      "portableWarning": "Sie nutzen die portable Version ohne Windows-Deinstallationseintrag. Die Installation registriert einen Autostart-Dienst unter Program Files\\Argus Privileged; deinstallieren Sie den Dienst oder nutzen Sie „Systemkomponenten bereinigen“ in den Einstellungen, bevor Sie diese Datei löschen. Für den Alltag wird die installierte Version empfohlen.",
+      "portableWarning": "Sie nutzen die portable Version ohne Windows-Deinstallationseintrag. Die Installation registriert einen Autostart-Dienst unter Program Files\\{product} Privileged; deinstallieren Sie den Dienst oder nutzen Sie „Systemkomponenten bereinigen“ in den Einstellungen, bevor Sie diese Datei löschen. Für den Alltag wird die installierte Version empfohlen.",
       "action": "Installieren und aktivieren"
     },
     "uninstall": {
@@ -539,7 +539,7 @@
       "downloadedOf": "{received} von {total} von {source} heruntergeladen.",
       "checked": "Zuletzt überprüft: {time}.",
       "checkedFrom": "Zuletzt überprüft: {time}, von {source}.",
-      "source": "Updates kommen von GitHub-Releases oder dem offiziellen {product}-Spiegel. {product} überprüft die Signatur des Installationsprogramms vor der Installation."
+      "source": "Updates kommen von GitHub-Releases. {product} überprüft die Signatur des Installationsprogramms vor der Installation."
     },
     "restart": "Neu starten und aktualisieren",
     "download": "Herunterladen",
@@ -562,13 +562,13 @@
     "route": {
       "label": "Downloadquelle",
       "desc": "GitHub-Proxys werden von Dritten betrieben. Sie können die IP-Adresse dieses PCs und die heruntergeladenen Dateien sehen. Installationspakete müssen die Signatur- und Versionsprüfung bestehen.",
-      "auto": "Automatisch (GitHub, offizieller Spiegel, dann Proxys)",
+      "auto": "Automatisch (GitHub, dann Proxys)",
       "direct": "Nur GitHub",
       "proxy": "Nur über GitHub-Proxy"
     },
     "proxy": {
       "label": "GitHub-Proxy",
-      "fallback": "Wenn GitHub und der offizielle Spiegel nicht verfügbar sind, versucht {product} diesen Proxy und dann die anderen integrierten Proxys.",
+      "fallback": "Wenn GitHub nicht verfügbar ist, versucht {product} diesen Proxy und dann die anderen integrierten Proxys.",
       "only": "Alle Update-Anfragen laufen über diesen Proxy.",
       "custom": "Benutzerdefiniert…"
     },
@@ -712,7 +712,7 @@
     "afterOnboarding": "Setzen Sie die Einrichtung nach der Autorisierung fort. {product} startet mit den ausgewählten Berechtigungen neu, wenn das Setup abgeschlossen ist.",
     "portableConfirm": {
       "title": "Als Administrator ausführen in der portablen Version aktivieren?",
-      "body": "Dadurch wird eine dauerhafte Aufgabe in der Aufgabenplanung registriert und eine geschützte Kopie unter Program Files\\Argus Privileged abgelegt. Die portable Version hat keinen Deinstallationseintrag; deaktivieren Sie dies oder nutzen Sie „Systemkomponenten bereinigen“, bevor Sie die Datei verschieben oder löschen. Für den Alltag wird die installierte Version empfohlen.",
+      "body": "Dadurch wird eine dauerhafte Aufgabe in der Aufgabenplanung registriert und eine geschützte Kopie unter Program Files\\{product} Privileged abgelegt. Die portable Version hat keinen Deinstallationseintrag; deaktivieren Sie dies oder nutzen Sie „Systemkomponenten bereinigen“, bevor Sie die Datei verschieben oder löschen. Für den Alltag wird die installierte Version empfohlen.",
       "confirm": "Trotzdem aktivieren"
     }
   },

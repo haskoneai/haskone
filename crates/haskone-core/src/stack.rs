@@ -1485,6 +1485,7 @@ impl Stack {
                 logs,
                 tmp,
                 available: &available,
+                config: &config,
             }),
         )?;
         let config_arg = templates::slash(&config);

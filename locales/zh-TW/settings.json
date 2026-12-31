@@ -38,7 +38,7 @@
   },
   "monitoring": {
     "title": "系統監控",
-    "desc": "顯示或全部隱藏監控這台電腦的索引標籤。Localhost 與智慧一律保留。指向已隱藏索引標籤的連結仍可開啟它。",
+    "desc": "顯示或全部隱藏監控這台電腦的索引標籤。其他索引標籤一律保留。指向已隱藏索引標籤的連結仍可開啟它。",
     "processes": "執行中的程式及其使用量，並可結束程式。",
     "performance": "處理器、記憶體、磁碟、網路與顯示卡的即時圖表。",
     "services": "Windows 服務：啟動、停止與變更啟動類型。",
@@ -496,7 +496,7 @@
       "downloadedOf": "已下載 {received} / {total}，來自 {source}。",
       "checked": "上次檢查：{time}。",
       "checkedFrom": "上次檢查：{time}，來自 {source}。",
-      "source": "更新來自 GitHub Releases 或 {product} 官方鏡像，安裝前驗證安裝套件簽章。"
+      "source": "更新來自 GitHub Releases，安裝前驗證安裝套件簽章。"
     },
     "restart": "重新啟動並更新",
     "download": "前往下載",
@@ -519,13 +519,13 @@
     "route": {
       "label": "下載線路",
       "desc": "加速 Proxy 由第三方提供，可得知本機的 IP 位址及所下載的檔案；安裝套件須通過簽章與版本號驗證。",
-      "auto": "自動（GitHub、官方鏡像、加速 Proxy）",
+      "auto": "自動（GitHub、加速 Proxy）",
       "direct": "僅連線 GitHub",
       "proxy": "僅使用加速 Proxy"
     },
     "proxy": {
       "label": "加速 Proxy",
-      "fallback": "GitHub 和官方鏡像均連線失敗時，依序嘗試此 Proxy 和其他內建 Proxy。",
+      "fallback": "GitHub 連線失敗時，依序嘗試此 Proxy 和其他內建 Proxy。",
       "only": "所有更新請求均經由此 Proxy。",
       "custom": "自訂…"
     },
