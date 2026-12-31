@@ -131,7 +131,7 @@ Times are medians measured by the upstream project on an idle PC, from the mouse
 
 ## 📦 Download
 
-Download the installer or the portable version from [hask.one](https://hask.one) or this repository's [releases page](https://github.com/haskoneai/haskoneai/releases). Until the first release, [build it from source](#-build-from-source).
+Download the installer or the portable version from [hask.one](https://hask.one) or this repository's [releases page](https://github.com/haskoneai/haskone/releases). Until the first release, [build it from source](#-build-from-source).
 
 See [Installation and updates](docs/start/install.md) for the differences between the installed and portable versions, verifying downloads, and updating.
 

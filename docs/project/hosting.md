@@ -9,7 +9,7 @@ Where haskone's public pieces should live, and why. Recommendation written 2026-
 | Website (`hask.one`, `www.hask.one`) | The Next.js static export in `target/official-web/dist/site`: home page, docs, changelog | Static files, no server code |
 | Downloads (`dl.hask.one`) | Installer, portable ZIP, checksums | A few large files per release; every install and update fetches one |
 | Update feed (`update.hask.one`) | The signed update manifests the app checks once a day | Tiny files, many requests |
-| Source and releases | The repository, issues and release archives | GitHub, `github.com/haskoneai/haskoneai` |
+| Source and releases | The repository, issues and release archives | GitHub, `github.com/haskoneai/haskone` |
 | Stack downloads | Apache, PHP, MariaDB, Node and the other catalog entries | Fetched from each project's own site with a pinned SHA-256; haskone hosts none of them |
 
 ## Recommendation
@@ -37,5 +37,5 @@ Sources: Cloudflare's pages on [static asset billing](https://developers.cloudfl
 - Move `hask.one` to Cloudflare: add the site in the dashboard, then enter the two name servers Cloudflare gives at the domain's registrar. Until that is active, the site can only run on a `workers.dev` address.
 - The website itself (`site` and `www`) can go first. `downloads` and `updates` have nothing to serve before the first release.
 - Create the R2 bucket and the Cloudflare API token; the token lives in the CI secrets only (never in the repository).
-- Fill `brand.json` `repository` with `https://github.com/haskoneai/haskoneai` at the first release; the site's "unreleased" mode switches off with it. The repository is public since 2026-12-29, but without a release the site's download and update links would lead nowhere.
+- Fill `brand.json` `repository` with `https://github.com/haskoneai/haskone` at the first release; the site's "unreleased" mode switches off with it. The repository is public since 2026-12-29, but without a release the site's download and update links would lead nowhere.
 - The update signing keys must exist first (`docs/development/release.md#update-signing-keys`); until then the update feed has nothing to serve.

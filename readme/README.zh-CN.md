@@ -131,7 +131,7 @@ haskone-dev --root D:\dev stop
 
 ## 📦 下载
 
-可从 [hask.one](https://hask.one) 或本仓库的[发布页](https://github.com/haskoneai/haskoneai/releases)下载安装版或免安装版。首个版本发布前，请[从源码构建](#-从源码构建)。
+可从 [hask.one](https://hask.one) 或本仓库的[发布页](https://github.com/haskoneai/haskone/releases)下载安装版或免安装版。首个版本发布前，请[从源码构建](#-从源码构建)。
 
 安装版与免安装版的区别、下载校验与更新方法见[安装与更新](../docs-zh/start/install.md)。
 
