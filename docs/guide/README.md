@@ -131,7 +131,7 @@ The Welcome page is the first tab. At the top, the hask mark plays its animation
 
 Under the greeting, one line says what needs attention: servers of the local web stack that stopped with an error, issues the stack check found, or memory that is nearly full. Click it to open the page that has the details. When nothing needs attention, it says so with a check mark.
 
-The buttons below it do what people most often do from here: **Start** or **Stop** the local web stack, **Open in browser** (`http://localhost`), **New build**, which opens the Localhost page's Builds tab with the name box ready, and **hask**, which opens the chat on the Intelligence page.
+The buttons below it do what people most often do from here: **Start** or **Stop Localhost**, the local web stack, and **Start** or **Stop haskone AI** once it is installed, **Open in browser** (`http://localhost`), **New build**, which opens the Localhost page's Builds tab with the name box ready, and **hask**, which opens [the chat](../hask/README.md).
 
 ### Cards
 

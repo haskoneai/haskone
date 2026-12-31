@@ -34,6 +34,10 @@ export function guideFixture(fixture) {
     ioPriority: "normal",
     memoryPriority: "normal",
   });
+  // The app itself, under this product's name.
+  for (const p of processes)
+    for (const [key, value] of Object.entries(p))
+      if (typeof value === "string" && /argus/i.test(value)) p[key] = value.replaceAll(/argus/gi, "haskone");
   return fixture;
 }
 
@@ -55,20 +59,41 @@ function homeData(page) {
   return out;
 }
 
+// The Localhost page's stack with haskone AI running next to it, as Welcome
+// shows both.
+function withAi(steps) {
+  const ai = haskData().devStack;
+  return steps.map((step) => {
+    const stack = step.control?.data?.devStackFindings;
+    if (!stack) return step;
+    const both = { ...stack, aiRunning: true, servers: [...stack.servers, ...ai.servers] };
+    return { ...step, control: { ...step.control, data: { ...step.control.data, devStackFindings: both } } };
+  });
+}
+
+// hask's page before a question is asked: the models of the website's Models
+// picture, and no messages yet.
+function haskData() {
+  const home = JSON.parse(readFileSync(new URL("../../tools/window-probe/steps/website-home.json", import.meta.url), "utf8"));
+  const data = home.steps.map((step) => step.control?.data).find((data) => data?.devAiRouter?.chat);
+  if (!data) throw Error("website-home.json has no models for hask's page");
+  const { devStack, devAiRouter } = data;
+  return { devStack, devAiRouter: { ...devAiRouter, chat: { running: false, said: [] } } };
+}
+
 export function guideStepsFor(language = "zh-CN") {
   return {
     about:
-      "使用指南的截图（`scripts/guide-shots.mjs`）：以 README 的模拟桌面和 1280 × 800 的窗口，依次截取进程树（展开 Windows 资源管理器并选中 Microsoft Edge）、性能页的 CPU 概览、服务页、启动页、连接页、历史页、设置页，开发环境页与“智能”页（模拟数据取自 website-home）、“欢迎”页与“设备”页，以及托盘的快捷面板和桌面监控。",
+      "使用指南的截图（`scripts/guide-shots.mjs`）：以 README 的模拟桌面和 1280 × 800 的窗口，依次截取进程树（展开 Windows 资源管理器并选中 Microsoft Edge）、性能页的 CPU 概览、服务页、启动页、连接页、历史页、设置页，开发环境页、“智能”页与 hask 页（模拟数据取自 website-home）、“欢迎”页与“设备”页，以及托盘的快捷面板和桌面监控。",
     window: [1280, 800],
     steps: [
       // The navigation bar on top and the README's columns, which fit beside the details pane.
       {
         control: {
           page: "processes",
-          view: "tree",
+          view: "apps",
           navPosition: "top",
           details: true,
-          sort: "name",
           pointerOutside: true,
           preference: {
             processColumns: {
@@ -80,10 +105,15 @@ export function guideStepsFor(language = "zh-CN") {
         },
         wait: 1500,
       },
-      // Rows by name: Windows Explorer is row 6 in zh-CN (row 5 in en-US),
-      // and Microsoft Edge is its 6th child in zh-CN (5th in en-US).
-      { control: { foldRow: language === "en-US" ? 5 : 6 }, wait: 600 },
-      { control: { selectRow: language === "en-US" ? 10 : 12 }, wait: 1200, capture: "processes" },
+      // Sorted in a step of its own: one with the page change keeps the saved order.
+      // The overview is the first picture of the guide and the home page's.
+      { control: { sort: "name", pointerOutside: true }, wait: 900, capture: "overview" },
+      { control: { view: "tree", pointerOutside: true }, wait: 900 },
+      // Rows by name, counted from 0: Windows Explorer is row 2 in zh-CN (Latin
+      // names come first; row 5 in en-US), and Microsoft Edge its 4th child
+      // in zh-CN (5th in en-US).
+      { control: { foldRow: language === "en-US" ? 5 : 2 }, wait: 600 },
+      { control: { selectRow: language === "en-US" ? 10 : 6 }, wait: 1200, capture: "processes" },
       { control: { page: "performance" }, wait: 1200, capture: "performance" },
       { control: { page: "services" }, wait: 1000, capture: "services" },
       { control: { page: "startup" }, wait: 1000, capture: "startup" },
@@ -96,9 +126,10 @@ export function guideStepsFor(language = "zh-CN") {
       { control: { page: "ai", pointerOutside: true }, wait: 500 },
       ...homeData("ai"),
       { control: { pointerOutside: true }, wait: 900, capture: "intelligence" },
+      { control: { page: "chat", pointerOutside: true, data: haskData() }, wait: 1200, capture: "hask" },
       // The Intelligence data has no sites: give Welcome the Localhost builds back.
       { control: { page: "welcome", pointerOutside: true }, wait: 300 },
-      ...homeData("stack"),
+      ...withAi(homeData("stack")),
       { control: { pointerOutside: true }, wait: 5000, capture: "welcome" },
       { control: { page: "devices", pointerOutside: true }, wait: 1200, capture: "devices" },
       { control: { trayFlyout: "panel" }, wait: 900, captureFlyout: "tray-panel" },

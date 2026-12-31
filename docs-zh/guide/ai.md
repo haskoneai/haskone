@@ -6,7 +6,7 @@
 
 ## 概览
 
-概览首先显示 AI 处于开启、关闭还是暂停状态，布局与[资源](performance.md)页相同。左侧列表的第一项是运行中的 haskone AI，其后是**全部 AI** 与正在运行的其他 AI 程序，每项显示 CPU、内存与一条小曲线。右侧是所选项的 CPU、GPU 与内存实时曲线及读数。
+概览首先显示 AI 处于开启、关闭还是暂停状态，布局与[资源](performance.md)页相同。左侧列表的第一项是运行中的 haskone AI，其后是正在运行的其他 AI 程序，最后一项是其合计**全部 AI**，每项显示 CPU、内存与一条小曲线。右侧是所选项的 CPU、GPU 与内存实时曲线及读数。
 
 右侧的读数因所选项而异：
 
@@ -28,7 +28,9 @@ haskone AI 的读数包含开发环境在其后运行的本地服务器，例如
 
 ## 启动与停止 haskone AI
 
-每个标签右上角的**启动**与**停止**控制 haskone AI、其本地模型（llama.cpp）以及[在网络中共享](#在网络中共享)。haskone AI 与[本地服务器](dev-stack.md)分开运行：网站服务器停止时 AI 仍可使用，停止网站服务器也不影响 AI。关闭 haskone 后，两者继续运行。安装 haskone AI 或 llama.cpp 后显示这些按钮，托盘的快捷面板与菜单中也有。
+每个标签右上角的**启动 haskone AI** 与**停止 haskone AI** 控制 haskone AI、其本地模型（llama.cpp）以及[在网络中共享](#在网络中共享)。haskone AI 与[本地服务器](dev-stack.md)分开运行：网站服务器停止时 AI 仍可使用，停止网站服务器也不影响 AI。关闭 haskone 后，两者继续运行。安装 haskone AI 或 llama.cpp 后显示这些按钮，“欢迎”页以及托盘的快捷面板与菜单中也有。
+
+“概览”标签的**复制 API 地址**复制 `http://127.0.0.1:31415/v1`。将其粘贴到本机其他程序（例如编辑器或脚本）中要求填写 OpenAI 地址的位置后，程序即可使用 haskone AI 的模型；此外还需填写[应用使用的密钥](#密钥)。
 
 如需在打开应用时启动 haskone AI，在**设置 → 智能**中开启**随 haskone 启动 haskone AI**。两者分开之前已设置本地服务器随 haskone 启动时，此项已自动开启。
 
@@ -44,7 +46,12 @@ haskone AI 的读数包含开发环境在其后运行的本地服务器，例如
 
 ## hask
 
-hask 是应用内的对话，在导航栏中有单独的页面，经 haskone AI 与模型交流。haskone AI 未运行时，页面提供**启动**按钮。按 Enter 发送，按 Shift+Enter 换行。新聊天提供几种开头：单击后，问题的开头填入消息框，再补充完整即可发送。hask 的面孔会看向指针并眨眼；Windows 设为减少动画时保持静止。回答生成期间，回答旁显示一个小面孔。
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../docs/images/guide/hask-dark.png">
+<img src="../../docs/images/guide/hask-light.png" alt="hask 页，尚未提问：hask 的面孔、四种开头，以及带有模型选择的消息框">
+</picture>
+
+hask 是应用内的对话，在导航栏中有单独的页面，经 haskone AI 与模型交流。haskone AI 未运行时，页面提供**启动 haskone AI** 按钮。按 Enter 发送，按 Shift+Enter 换行。新聊天提供几种开头：单击后，问题的开头填入消息框，再补充完整即可发送。hask 的面孔会看向指针并眨眼；Windows 设为减少动画时保持静止。回答生成期间，回答旁显示一个小面孔。
 
 消息框左下角的按钮显示所用的模型。选择**自动**时，haskone AI 为每个问题挑选模型。列表列出全部可用的模型，并注明提供商与费用。可以按模型或提供商搜索，也可以只看免费或付费模型；方向键与 Enter 同样可用。**管理模型**打开“模型”标签。
 

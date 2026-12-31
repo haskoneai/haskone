@@ -255,7 +255,7 @@
        {
         "id": "llamacpp",
         "name": "llama.cpp",
-        "port": 31416,
+        "port": 31417,
         "api": "http://127.0.0.1:31416/v1",
         "dashboard": "http://127.0.0.1:31416",
         "models": 2,
@@ -522,6 +522,7 @@
       "setUp": true,
       "cliFound": true,
       "running": true,
+      "aiRunning": true,
       "servers": [
        {
         "name": "ai",
@@ -533,7 +534,7 @@
         "name": "llamacpp",
         "state": "running",
         "pid": 3190,
-        "port": 31416
+        "port": 31417
        }
       ],
       "sites": [],
@@ -613,7 +614,7 @@
        {
         "id": "llamacpp",
         "name": "llama.cpp",
-        "port": 31416,
+        "port": 31417,
         "api": "http://127.0.0.1:31416/v1",
         "dashboard": "http://127.0.0.1:31416",
         "models": 4,
@@ -963,6 +964,7 @@
       "setUp": true,
       "cliFound": true,
       "running": true,
+      "aiRunning": true,
       "servers": [
        {
         "name": "ai",
@@ -974,7 +976,7 @@
         "name": "llamacpp",
         "state": "running",
         "pid": 3190,
-        "port": 31416
+        "port": 31417
        }
       ],
       "sites": [],
@@ -1054,7 +1056,7 @@
        {
         "id": "llamacpp",
         "name": "llama.cpp",
-        "port": 31416,
+        "port": 31417,
         "api": "http://127.0.0.1:31416/v1",
         "dashboard": "http://127.0.0.1:31416",
         "models": 4,

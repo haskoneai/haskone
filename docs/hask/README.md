@@ -2,9 +2,14 @@
 
 hask is an AI assistant that talks to any model: free ones, paid ones with your own keys, or one that runs on your computer. Today it is the **hask** page in haskone, and it needs haskone AI, the model router that comes with haskone. An app of its own is planned; until then, getting haskone gets you hask.
 
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../docs/images/guide/hask-en-dark.png">
+<img src="../../docs/images/guide/hask-en-light.png" alt="The hask page before a question is asked: hask’s face, four ways to begin a chat, and the message box with the choice of model">
+</picture>
+
 ## Chatting
 
-Open **hask** in the navigation. While haskone AI is stopped, the page has a **Start** button for it. Enter sends the message, and Shift+Enter starts a new line. A new chat offers a few ways to begin: a click puts the start of the question into the message box, for you to finish. hask's face looks toward the pointer and blinks; it stays still when Windows is set to show fewer animations. While an answer is being written, a small face stands by it.
+Open **hask** in the navigation. While haskone AI is stopped, the page has a **Start haskone AI** button. Enter sends the message, and Shift+Enter starts a new line. A new chat offers a few ways to begin: a click puts the start of the question into the message box, for you to finish. hask's face looks toward the pointer and blinks; it stays still when Windows is set to show fewer animations. While an answer is being written, a small face stands by it.
 
 Each answer names the model that gave it. **Copy** and **Ask again** are under the answer: asking again replaces the last answer, with the model chosen now. **Stop** ends an answer that is being written, and **New chat** starts over.
 

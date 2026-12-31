@@ -51,7 +51,12 @@ for (const { code, suffix } of languages) {
     ]);
     const output = resolve("target/native-validation", label);
     for (const name of JSON.parse(readFileSync(resolve(output, "results.json"), "utf8")).captures)
-      captures.push([resolve(output, name), `docs/images/guide/${name.replace(/\.png$/, "")}${suffix}-${theme}.png`]);
+      captures.push([
+        resolve(output, name),
+        name === "overview.png"
+          ? `docs/images/screenshot${suffix}-${theme}.png`
+          : `docs/images/guide/${name.replace(/\.png$/, "")}${suffix}-${theme}.png`,
+      ]);
   }
 }
 mkdirSync("docs/images/guide", { recursive: true });
