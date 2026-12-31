@@ -81,10 +81,16 @@ function haskData() {
   return { devStack, devAiRouter: { ...devAiRouter, chat: { running: false, said: [] } } };
 }
 
+// The Routing page while haskone AI is shared: the sample of its own steps.
+function sharingData() {
+  const steps = JSON.parse(readFileSync(new URL("../../tools/window-probe/steps/devices-page.json", import.meta.url), "utf8")).steps;
+  return steps[0].control.data;
+}
+
 export function guideStepsFor(language = "zh-CN") {
   return {
     about:
-      "使用指南的截图（`scripts/guide-shots.mjs`）：以 README 的模拟桌面和 1280 × 800 的窗口，依次截取进程树（展开 Windows 资源管理器并选中 Microsoft Edge）、性能页的 CPU 概览、服务页、启动页、连接页、历史页、设置页，开发环境页、“智能”页与 hask 页（模拟数据取自 website-home）、“欢迎”页与“设备”页，以及托盘的快捷面板和桌面监控。",
+      "使用指南的截图（`scripts/guide-shots.mjs`）：以 README 的模拟桌面和 1280 × 800 的窗口，依次截取进程树（展开 Windows 资源管理器并选中 Microsoft Edge）、性能页的 CPU 概览、服务页、启动页、连接页、历史页、设置页，开发环境页、“智能”页与 hask 页（模拟数据取自 website-home）、“欢迎”页与“路由”页的“共享”和“设备”标签，以及托盘的快捷面板和桌面监控。",
     window: [1280, 800],
     steps: [
       // The navigation bar on top and the README's columns, which fit beside the details pane.
@@ -131,7 +137,8 @@ export function guideStepsFor(language = "zh-CN") {
       { control: { page: "welcome", pointerOutside: true }, wait: 300 },
       ...withAi(homeData("stack")),
       { control: { pointerOutside: true }, wait: 5000, capture: "welcome" },
-      { control: { page: "devices", pointerOutside: true }, wait: 1200, capture: "devices" },
+      { control: { page: "devices", pointerOutside: true, data: sharingData() }, wait: 1200, capture: "routing" },
+      { control: { clickAnchor: "devices-nav-devices", pointerOutside: true }, wait: 900, capture: "devices" },
       { control: { trayFlyout: "panel" }, wait: 900, captureFlyout: "tray-panel" },
       { control: { trayFlyout: "close" }, wait: 500 },
       {

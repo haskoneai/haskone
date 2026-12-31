@@ -114,7 +114,7 @@ haskone AI can serve other devices on your network: family members' laptops, sta
 
 ### Sharing Your Apps
 
-The builds you run on the [local server](dev-stack.md) can be shared the same way. On the **Routing** page, **Apps** lists them, each with **Share**. A shared app shows on the page of everyone who has a sharing key, and opens at an address of its own, such as `http://192.168.1.20:31420`. Up to 20 apps can be shared at a time.
+The builds you run on the [local server](dev-stack.md) can be shared the same way. The **Apps** tab of the [Routing](devices.md#apps) page lists them, each with a switch. A shared app shows on the page of everyone who has a sharing key, and opens at an address of its own, such as `http://192.168.1.20:31420`. Up to 20 apps can be shared at a time.
 
 - A device gets in with its sharing key only. Its daily limits count for AI, not for apps. Turning a key off, or its end date, closes the apps to that device at once.
 - The app never sees the key. It is asked by its own `.localhost` name, and links to its own addresses in its pages lead to the shared one.
@@ -123,15 +123,15 @@ The builds you run on the [local server](dev-stack.md) can be shared the same wa
 - Everyone with a key can open every shared app, and pages travel unencrypted in your network. An app sees its visitors as coming from this computer, with their address in `X-Forwarded-For`, so turn off debug pages that trust local visitors.
 - Live connections (WebSocket), such as the instant reload of a development server, do not work through a shared address.
 
-Sharing apps needs haskone AI, since its dashboard manages sharing, and the local server, which serves the apps. While the local server is stopped, a shared app says that it does not answer; it works again when the server runs.
+Sharing apps needs haskone AI, which runs the sharing, and the local server, which serves the apps. While the local server is stopped, a shared app says that it does not answer; it works again when the server runs.
 
 ### Managing Sharing
 
-Manage sharing on the **Routing** page of the [dashboard](#the-dashboard-in-the-browser):
+Manage sharing on the app's [Routing](devices.md) page, or on the **Routing** page of the [dashboard](#the-dashboard-in-the-browser):
 
 - **Share on this network** starts sharing. The first time, Windows asks for administrator approval to add a firewall rule that lets devices on **private** networks reach haskone on port 31416. Public networks stay closed. **Stop sharing** closes the port to the network again.
-- **New key** makes a key with a name, an end date (or never) and optional daily limits. The key is shown once. **Copy for a guest** copies a short note with a link that signs the device in, and the address and key for their own apps.
-- **Keys** lists every key with what it used today against its limits, its totals, when and from which addresses it was last used, and when it ends. **Turn off** stops a key without deleting it.
+- **New key** makes a key with a name, an end date (or never) and optional daily limits. The key is shown once. In the app, a QR code signs a phone in. In the dashboard, **Copy for a guest** copies a short note with a link that signs the device in, and the address and key for their own apps.
+- **Keys** lists every key with what it used today against its limits, its totals, when and from which addresses it was last used, and when it ends. A key can be turned off without deleting it.
 
 On another device, opening the address from the Routing page shows a guest version of hask. It greets the guest by the time of day and says how many models there are to choose from and what is left of the key's requests and tokens today. The apps you share are at the top. Beside the chat are the choice of model, the key's usage and when it ends, and the address and key for OpenAI-compatible apps. The dashboard itself opens only on the PC that shares. Opening the same address on that PC goes to the full dashboard.
 

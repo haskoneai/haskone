@@ -104,7 +104,7 @@ The navigation bar lists the following pages in order. A new installation shows 
 | Welcome | Ctrl+1 | A greeting for the time of day, a summary of how the computer is doing, what needs attention, quick actions, cards for CPU, memory, up time, the local web stack, its issues and AI programs, the weather for a place you choose, and the builds changed most recently; see [Welcome](#welcome) |
 | Localhost | Ctrl+2 | The local web stack: servers, builds, issues, software and configuration; see [Dev stack](dev-stack.md) |
 | Intelligence | Ctrl+3 | AI programs, agent sessions and tokens, models and tools on this computer, and the switch that pauses all of it; see [Intelligence](ai.md) |
-| Routing | Ctrl+4 | The other devices on the local network: address, maker, hardware address, whether they are online, and names you give them; see [Devices](devices.md) |
+| Routing | Ctrl+4 | Sharing haskone AI and your apps with the network, the keys for it, and the other devices on the network; see [Routing](devices.md) |
 | hask | Ctrl+5 | The chat with any model haskone AI can reach; see [hask](../hask/README.md) |
 | Processes | Ctrl+6 | Running processes, the details pane, and process actions; see [Processes](processes.md) |
 | Resources | Ctrl+7 | Live readings, curves, and specifications per device, plus memory, disk, and GPU details; see [Resources](performance.md) |

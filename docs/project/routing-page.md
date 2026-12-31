@@ -1,8 +1,8 @@
 # Routing page plan
 
-The Routing page (formerly Devices) becomes the place where haskone AI meets the local network. You can see who can use your AI, share it, hand out keys and look after the devices that use it. Today sharing lives only on the **Routing** page of the web dashboard (**Shared** until 2026-12-30) ([Sharing on your network](../guide/ai.md#sharing-on-your-network)), and the page lists only the devices on the network. This plan moves sharing into the app. The background is in [network-and-ai.md](network-and-ai.md) (steps 2, 4 and 6 of its order of work).
+The Routing page (formerly Devices) becomes the place where haskone AI meets the local network. You can see who can use your AI, share it, hand out keys and look after the devices that use it. Until 2026-12-30 sharing lived only on the **Routing** page of the web dashboard ([Sharing on your network](../guide/ai.md#sharing-on-your-network)), and the app's page listed only the devices on the network. The background is in [network-and-ai.md](network-and-ai.md) (steps 2, 4 and 6 of its order of work).
 
-The page stays behind **Labs** until the tabs below work.
+**State on 2026-12-30:** built, with the tabs Sharing (which took in the Overview), Keys, Apps and Devices ([guide](../guide/devices.md)). The page is still behind **Labs**; taking it out is the owner's decision.
 
 ## Tabs
 
@@ -23,7 +23,7 @@ The dashboard has a fifth part since 2026-12-30, **Apps**: the builds of the loc
 
 ## Technical notes
 
-- **Keys and usage:** the app reads and changes the store through `haskone_core::share` (`data/share/`), the same code the gateway uses. Open point: the gateway and the app can both write the store, so writes must go through one place, either a file lock or the gateway's local HTTP endpoints.
+- **Keys and usage:** the app reads and changes the store through `haskone_core::share` (`data/share/`), the same code the gateway uses. The app asks the gateway's local HTTP endpoints (`share::client`), so only the gateway writes the store. A new key is held in memory until **Done** and is never logged.
 - **QR codes:** a small QR crate (for example `qrcode`, MIT/Apache-2.0) gives the modules, and GPUI draws them as squares. No image files. After adding it, run `node scripts/notices.mjs`.
 - **Firewall:** same flow and consent as the dashboard's **Share on this network** (`share::firewall`): Windows asks for administrator approval once.
 - **Text:** all new text goes in `locales/` (a new `routing.json`, or the existing devices keys), in 14 languages.

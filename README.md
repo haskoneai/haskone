@@ -52,11 +52,11 @@ Products, guides and news are on [hask.one](https://hask.one). The system monito
 
 - **hask**: a page of its own to chat with any of those models.
 - **Intelligence**: the AI programs on this PC with their CPU, GPU and memory, the sessions of coding agents and the tokens they used, your models and your provider keys.
-- **Sharing on your network**: people and devices nearby use your AI, and the apps you run, each with a key of its own that can have daily limits and an end date. You manage it on the Routing page of haskone AI's dashboard in the browser; your own key never leaves this PC.
+- **Sharing on your network**: people and devices nearby use your AI, and the apps you run, each with a key of its own that can have daily limits and an end date. A QR code signs a phone in. Your own key never leaves this PC.
 - **Starts on its own**: haskone AI and the local server each have a Start and a Stop, on their own pages and on the Welcome page. **Pause all AI** stops haskone's AI and its local models with one button.
 - **System insights**: off by default; when on, AI clients on this PC can read its processes, performance and history, read-only.
 
-The app's own Routing page lists the devices on your network. It is still in progress: turn on **Labs** in Settings to try it.
+You manage sharing on the [Routing page](docs/guide/devices.md), which also lists the devices on your network. It is still in progress: turn on **Labs** in Settings to try it, or use the same page of haskone AI's dashboard in the browser.
 
 ## 🧰 Local server
 
