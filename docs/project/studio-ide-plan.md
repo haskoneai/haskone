@@ -121,7 +121,7 @@ Build the IDE only if all of these hold:
 - People use the extension and ask for more than it can do in their own editor.
 - Code signing works for haskone.
 
-**Step 0 on 2026-12-31:** the editor builds in 19 minutes, starts under haskone's name and logo, and installs extensions from Open VSX with their signatures checked. It takes 1.3 GB on disk and 1.3 to 1.5 GB of memory with a small folder, and starts in 8 to 17 seconds. Still open: the rest of the extensions, debugging, the page panel, the network check, the comparison with VSCodium and the move to the next upstream version. Details are in the project's `docs/code.md`.
+**Step 0 on 2026-12-31:** the editor builds in 19 minutes, starts under haskone's name and logo, and installs extensions from Open VSX with their signatures checked. It takes 1.3 GB on disk and 1.3 to 1.5 GB of memory with a small folder, and starts in 8 to 17 seconds. Still open: the rest of the extensions, debugging, the page panel, the network check, the comparison with VSCodium and the move to the next upstream version. Details are in the editor project's own notes (`code.md`).
 
 ## Upkeep
 
