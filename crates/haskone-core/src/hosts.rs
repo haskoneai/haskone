@@ -57,6 +57,10 @@ pub fn allowed(name: &str) -> bool {
 
 /// The hosts file with the managed block replaced by one listing `names`.
 /// Names that are not [`allowed`] are left out. With no names the block goes.
+///
+/// A file whose block already lists exactly these names comes back as it is,
+/// wherever the block stands: other programs add lines after it (AVG does so
+/// at every start), and the names work all the same.
 pub fn apply(text: &str, owner: &str, names: &[String]) -> String {
     let begin = begin_marker(owner);
     let end = end_marker(owner);
@@ -67,34 +71,48 @@ pub fn apply(text: &str, owner: &str, names: &[String]) -> String {
     let begins: Vec<String> = owners.iter().map(|o| begin_marker(o)).collect();
     let ends: Vec<String> = owners.iter().map(|o| end_marker(o)).collect();
     let newline = if text.contains("\r\n") { "\r\n" } else { "\n" };
+    let mut names: Vec<&String> = names.iter().filter(|n| allowed(n)).collect();
+    names.sort();
+    names.dedup();
+    let lines: Vec<String> = names
+        .iter()
+        .flat_map(|name| [format!("127.0.0.1 {name}"), format!("::1 {name}")])
+        .collect();
     let mut kept: Vec<&str> = Vec::new();
+    // The lines of the blocks, and which owners' blocks they are.
+    let mut listed: Vec<&str> = Vec::new();
+    let mut found: Vec<&str> = Vec::new();
     let mut inside = false;
     for line in text.lines() {
         let trimmed = line.trim();
         if begins.iter().any(|b| b == trimmed) {
             inside = true;
+            found.push(trimmed);
         } else if ends.iter().any(|e| e == trimmed) {
             inside = false;
-        } else if !inside {
+        } else if inside {
+            listed.push(trimmed);
+        } else {
             kept.push(line);
         }
+    }
+    if found == [begin.as_str()] && !inside && !lines.is_empty() && listed == lines {
+        return text.to_owned();
     }
     while kept.last().is_some_and(|l| l.trim().is_empty()) {
         kept.pop();
     }
     let mut out = kept.join(newline);
-    let mut names: Vec<&String> = names.iter().filter(|n| allowed(n)).collect();
-    names.sort();
-    names.dedup();
-    if !names.is_empty() {
+    if !lines.is_empty() {
         if !out.is_empty() {
             out.push_str(newline);
             out.push_str(newline);
         }
         out.push_str(&begin);
         out.push_str(newline);
-        for name in names {
-            out.push_str(&format!("127.0.0.1 {name}{newline}::1 {name}{newline}"));
+        for line in lines {
+            out.push_str(&line);
+            out.push_str(newline);
         }
         out.push_str(&end);
     }
@@ -163,6 +181,22 @@ mod tests {
             ]
         );
         assert!(!text.contains("github"));
+    }
+
+    #[test]
+    fn lines_added_after_the_block_leave_it_as_it_is() {
+        let ours = names(&["shop.test"]);
+        let later = apply(SYSTEM, "haskone", &ours) + "\r\n127.0.0.1 helper.internal # added";
+        assert_eq!(apply(&later, "haskone", &ours), later);
+        // A new name still gets in, and the other program's line stays.
+        let more = apply(&later, "haskone", &names(&["new.test", "shop.test"]));
+        assert_eq!(listed(&more, "haskone"), ["new.test", "shop.test"]);
+        assert!(more.contains("helper.internal # added"));
+        // A second block, or one cut off, is put right.
+        let double = later.clone() + "\r\n" + &apply("", "haskone", &ours);
+        assert_eq!(apply(&double, "haskone", &ours).matches("BEGIN").count(), 1);
+        let cut = later.replace("# END haskone sites", "");
+        assert_ne!(apply(&cut, "haskone", &ours), cut);
     }
 
     #[test]
