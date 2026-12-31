@@ -195,6 +195,7 @@ pub struct DevGateway {
     pub local_models: Vec<DevLocalModel>,
 }
 
+pub use haskone_core::ai_chats::SavedChat;
 pub use haskone_core::ai_router::{
     ModelKind, RouterChange, RouterKey, RouterLook, RouterModel, RouterProvider,
 };
@@ -224,16 +225,22 @@ pub struct DevAiRouter {
     /// The last look got no answer.
     pub failed: bool,
     pub chat: DevAiChat,
+    /// The saved chats, the latest first.
+    pub chats: Vec<SavedChat>,
 }
 
-/// The conversation on the Chat tab, kept in memory only. Questions and
-/// answers alternate.
+/// The conversation on hask's page, as it is written; the AI router keeps
+/// it (`haskone_core::ai_chats`).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct DevAiChat {
     pub said: Vec<DevAiSaid>,
     /// The last answer is still being written.
     pub running: bool,
+    /// The saved chat it is; none before it was saved.
+    pub id: Option<u64>,
+    /// The last try to save it failed.
+    pub unsaved: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -260,7 +267,16 @@ pub enum DevChatStep {
         model: String,
     },
     Stop,
+    /// A new chat; the one shown stays saved.
     Clear,
+    /// A saved chat, to read or go on with.
+    Open {
+        id: u64,
+    },
+    /// Deletes a saved chat.
+    Remove {
+        id: u64,
+    },
 }
 
 /// What AI does on this computer (`commands::dev_ai_activity`).

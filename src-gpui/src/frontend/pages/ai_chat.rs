@@ -1,8 +1,8 @@
 //! hask, the chat, on a page of its own (`Page::Chat`): a conversation with a model
 //! through the AI router, the one it picks or one the user chose
-//! (`ai_chat_models`). The host keeps the conversation in memory only and
-//! writes the answer into it as it arrives (`commands::dev_ai_chat`), so the
-//! page polls faster meanwhile.
+//! (`ai_chat_models`), beside the saved ones, which the dashboard shows too.
+//! The host saves the conversation and writes the answer into it as it
+//! arrives (`commands::dev_ai_chat`), so the page polls faster meanwhile.
 
 use super::*;
 use crate::app_command::{AppCommand, RequestMeta};
@@ -26,6 +26,9 @@ const STARTS: [(&str, &str); 4] = [
 const WRITING: std::time::Duration = std::time::Duration::from_millis(250);
 /// The width of the conversation's column.
 const COLUMN: f32 = 820.;
+/// The width of the saved chats, and of a window that shows them unasked.
+const CHATS: f32 = 230.;
+const CHATS_FROM: f32 = 960.;
 
 impl Desktop {
     /// The box, made when the tab first shows; Enter sends, Shift+Enter
@@ -122,9 +125,124 @@ impl Desktop {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
-        let body = self.ai_chat_page(window, cx);
-        let actions = self.ai_chat_actions(cx);
+        let page = self.ai_chat_page(window, cx);
+        let shown = self.ai_chats_shown(window);
+        let list = shown.then(|| self.ai_chats(cx));
+        let body = div()
+            .size_full()
+            .min_h_0()
+            .flex()
+            .children(list)
+            .child(div().flex_1().min_w_0().h_full().child(page))
+            .into_any_element();
+        let actions = self.ai_chat_actions(shown, cx);
         self.desk_frame("chat", Vec::new(), actions, body, cx)
+    }
+
+    fn ai_chats_shown(&self, window: &Window) -> bool {
+        let any = self
+            .held
+            .ai_router
+            .get()
+            .is_some_and(|r| r.look.is_some() && !r.chats.is_empty());
+        let wide = f32::from(window.viewport_size().width) >= CHATS_FROM;
+        any && self.nav.ai_router.chats.unwrap_or(wide)
+    }
+
+    /// The saved chats: a click opens one, the bin deletes it.
+    fn ai_chats(&self, cx: &mut Context<Self>) -> AnyElement {
+        let p = self.nav.palette;
+        let told = self.held.ai_router.get();
+        let open = told.and_then(|r| r.chat.id);
+        let chats = told.map_or(&[][..], |r| &r.chats);
+        let rows = chats.iter().map(|chat| {
+            let id = chat.id;
+            let on = open == Some(id);
+            let name = if chat.title.is_empty() {
+                label("stack.ai.talk.clear")
+            } else {
+                chat.title.clone()
+            };
+            let anchor = SharedString::from(format!("ai-chats-{id}"));
+            let asked = name.clone();
+            let row = gpui_kit::base::Button::new(anchor.clone())
+                .relative()
+                .flex_1()
+                .min_w_0()
+                .px(px(10.))
+                .py(px(6.))
+                .justify_start()
+                .rounded(px(6.))
+                .line_height(theme::line_height())
+                .when(!on, |b| b.hover(move |s| s.bg(p.hover)))
+                .accessibility_label(name.clone())
+                .child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .items_start()
+                        .min_w_0()
+                        .child(div().max_w_full().truncate().child(name))
+                        .child(
+                            div()
+                                .text_size(theme::font(11.))
+                                .text_color(p.muted)
+                                .child(super::settings::short_time(chat.updated)),
+                        ),
+                )
+                .child(anchor_probe(anchor, self.nav.anchors.clone()))
+                .on_click(cx.listener(move |this, _, window, cx| {
+                    if !on {
+                        this.ai_chat_step(DevChatStep::Open { id }, window, cx);
+                    }
+                }));
+            let remove = self
+                .btn_small(
+                    SharedString::from(format!("ai-chats-remove-{id}")),
+                    "",
+                    Some("TrashIcon"),
+                    Tone::Ghost,
+                )
+                .accessibility_label(tr!("stack.ai.talk.remove", name = asked.clone()))
+                .on_click(cx.listener(move |this, _, window, cx| {
+                    this.ask(
+                        label("stack.ai.talk.removeTitle"),
+                        tr!("stack.ai.talk.removeAsk", name = asked.clone()),
+                        label("common.delete"),
+                        true,
+                        move |this, window, cx| {
+                            this.ai_chat_step(DevChatStep::Remove { id }, window, cx)
+                        },
+                        window,
+                        cx,
+                    )
+                }));
+            div()
+                .flex()
+                .items_center()
+                .flex_shrink_0()
+                .pr(px(4.))
+                .rounded(px(6.))
+                .when(on, |d| d.bg(p.accent.opacity(0.14)))
+                .child(row)
+                .child(remove)
+        });
+        div()
+            .id("ai-chats")
+            .w(px(CHATS))
+            .flex_shrink_0()
+            .h_full()
+            .overflow_y_scroll()
+            .pl(px(12.))
+            .pr(px(8.))
+            .pb(px(10.))
+            .border_r_1()
+            .border_color(p.stroke)
+            .flex()
+            .flex_col()
+            .gap(px(2.))
+            .children(rows)
+            .into_any_element()
     }
 
     /// Opens the page, from wherever a link to it is.
@@ -133,13 +251,30 @@ impl Desktop {
         cx.notify();
     }
 
-    /// Over the conversation: a new one.
-    fn ai_chat_actions(&self, cx: &mut Context<Self>) -> Vec<AnyElement> {
+    /// Over the conversation: the saved ones, and a new one.
+    fn ai_chat_actions(&self, shown: bool, cx: &mut Context<Self>) -> Vec<AnyElement> {
         let told = self.held.ai_router.get();
-        if told.is_none_or(|r| r.chat.said.is_empty()) {
-            return Vec::new();
+        let mut actions = Vec::new();
+        if told.is_some_and(|r| r.look.is_some() && !r.chats.is_empty()) {
+            actions.push(
+                self.btn(
+                    "ai-chats-toggle",
+                    label("stack.ai.talk.chats"),
+                    Some("HistoryIcon"),
+                    Tone::Plain,
+                )
+                .child(anchor_probe("ai-chats-toggle", self.nav.anchors.clone()))
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    this.nav.ai_router.chats = Some(!shown);
+                    cx.notify();
+                }))
+                .into_any_element(),
+            );
         }
-        vec![
+        if told.is_none_or(|r| r.chat.said.is_empty()) {
+            return actions;
+        }
+        actions.push(
             self.btn(
                 "ai-chat-clear",
                 label("stack.ai.talk.clear"),
@@ -153,7 +288,8 @@ impl Desktop {
                 }
             }))
             .into_any_element(),
-        ]
+        );
+        actions
     }
 
     fn ai_chat_page(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
@@ -205,7 +341,10 @@ impl Desktop {
                 .into_any_element()
         };
         let composer = self.ai_chat_composer(&input, ready, running, window, cx);
-        let note = if self.ai_chat_model().is_some_and(|o| o.volunteers) {
+        let unsaved = self.held.ai_router.get().is_some_and(|r| r.chat.unsaved);
+        let note = if unsaved {
+            label("stack.ai.talk.unsaved")
+        } else if self.ai_chat_model().is_some_and(|o| o.volunteers) {
             label("stack.ai.routed.volunteersNote")
         } else {
             label("stack.ai.talk.note")

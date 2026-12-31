@@ -10,6 +10,7 @@ pub const CLI: &str = haskone_brand::cli!();
 
 pub mod ai;
 pub mod ai_chat;
+pub mod ai_chats;
 pub mod ai_connect;
 mod ai_costs;
 pub mod ai_link;

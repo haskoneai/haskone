@@ -123,8 +123,8 @@ const data: ProductData[] = [
       zh: "与任何模型对话的 AI 助手：免费模型、自己的密钥，或在电脑上运行的模型。",
     },
     summary: {
-      en: "Today {aiName} lives on the Intelligence page in {product}; an app of its own is coming later. It talks to the model you choose through {product} AI, and keeps the conversation in memory only.",
-      zh: "目前 {aiName} 位于 {product} 的“智能”页，独立应用稍后推出。它通过 {product} AI 与你选择的模型对话，对话只保存在内存中。",
+      en: "Today {aiName} lives on the Intelligence page in {product}; an app of its own is coming later. It talks to the model you choose through {product} AI, and saves your chats on your own computer.",
+      zh: "目前 {aiName} 位于 {product} 的“智能”页，独立应用稍后推出。它通过 {product} AI 与你选择的模型对话，对话保存在你自己的电脑上。",
     },
     points: [
       {

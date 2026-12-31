@@ -33,6 +33,8 @@ pub(in crate::frontend) struct RouterView {
     pub row_face: Option<Entity<Face>>,
     /// The chat polls faster while an answer is written.
     pub chat_polls: bool,
+    /// Whether the saved chats show, once the user chose; else by the width.
+    pub chats: Option<bool>,
 }
 
 impl Default for RouterView {
@@ -49,6 +51,7 @@ impl Default for RouterView {
             face: None,
             row_face: None,
             chat_polls: false,
+            chats: None,
         }
     }
 }

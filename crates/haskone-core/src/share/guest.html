@@ -62,6 +62,14 @@ button{font:inherit;border:0;border-radius:6px;padding:9px 16px;background:var(-
 button.quiet{background:transparent;color:var(--accent);border:1px solid var(--line)}
 button:disabled{opacity:.5;cursor:default}
 h2{font-size:14px;margin:0 0 10px}
+.past{display:flex;align-items:center;gap:4px;border-radius:6px}
+.past.on{background:var(--bubble)}
+.past button{background:transparent;color:var(--fg)}
+.past button:first-child{flex:1;min-width:0;text-align:left;padding:7px 10px}
+.past b,.past small{display:block;overflow:hidden;text-overflow:ellipsis}
+.past b{font-weight:500}
+.past small{color:var(--muted);font-size:12px}
+.past button:last-child{color:var(--muted);font-size:13px;padding:6px 10px}
 .side{display:flex;flex-direction:column;gap:16px;min-height:0;overflow-y:auto}
 .side>*{flex:none}
 .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:6px 0 4px}
@@ -86,7 +94,7 @@ body.in main:has(.apps:not(.hidden)){grid-template-rows:auto minmax(0,1fr)}
 .appgrid b{font-weight:600}
 .appgrid small{color:var(--muted);font-size:12.5px}
 /* A phone or a narrow window: the chat fills the screen, with the message box
-   at its foot; the apps are a strip to swipe, the rest is behind Details. */
+   at its foot; the apps are a strip to swipe, the rest is behind Menu. */
 @media (max-width:860px){
 #details{display:block}
 body.in main{display:flex;flex-direction:column;gap:0;padding:0;min-height:0}
@@ -125,7 +133,7 @@ textarea,input,select{font-size:16px}
   <b>__AI__</b>
   <span class="who" id="who"></span>
   <button type="button" class="quiet hidden" id="fresh">New chat</button>
-  <button type="button" class="quiet hidden" id="details" aria-expanded="false" aria-controls="side">Details</button>
+  <button type="button" class="quiet hidden" id="details" aria-expanded="false" aria-controls="side">Menu</button>
 </header>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -185,6 +193,12 @@ textarea,input,select{font-size:16px}
     </form>
   </section>
   <aside class="side" id="side">
+    <section class="card hidden" id="chatsCard">
+      <h2>Your chats</h2>
+      <div id="chats"></div>
+      <p class="note">Saved in this browser only, not on the computer that shares this.</p>
+      <p class="note" id="chatsError" role="alert"></p>
+    </section>
     <section class="card">
       <h2>Model</h2>
       <select id="model" aria-label="Model"><option value="auto">Automatic</option></select>
@@ -355,8 +369,11 @@ textarea,input,select{font-size:16px}
 
   function enter(value) {
     key = value;
-    return refresh().then(function () {
+    return refresh().then(function (me) {
       remember(value);
+      owner = me.id;
+      drawChats();
+      if (!chat && !messages.length) try { openChat(sessionStorage.getItem(chatsKey())); } catch (e) {}
       $("sign").classList.add("hidden");
       $("app").classList.remove("hidden");
       document.body.classList.add("in");
@@ -369,16 +386,80 @@ textarea,input,select{font-size:16px}
     });
   }
 
+  // The chats of this key, kept in this browser. The key's entry names the
+  // list, so that a new key for the same person still finds it.
+  var CHATS = 50, chat = null, owner = null;
+  function chatsKey() { return "haskone-share-chats-" + owner; }
+  function chatsRead() {
+    try { var list = JSON.parse(localStorage.getItem(chatsKey())); return Array.isArray(list) ? list : []; } catch (e) { return []; }
+  }
+  function chatsWrite(list) {
+    // Full: the oldest go first, never the one just written.
+    for (;;) {
+      try { localStorage.setItem(chatsKey(), JSON.stringify(list)); return true; }
+      catch (e) { if (list.length < 2) return false; list = list.slice(0, -1); }
+    }
+  }
+  function keep(which, said) {
+    if (!which || which.gone || !owner) return;
+    var list = chatsRead().filter(function (c) { return c.id !== which.id; });
+    list.unshift({ id: which.id, title: said[0].content.trim().split("\n")[0].slice(0, 80), updated: Date.now(), messages: said });
+    $("chatsError").textContent = chatsWrite(list.slice(0, CHATS)) ? "" : "This chat could not be saved: the browser has no room, or allows no saving.";
+    drawChats();
+  }
+  // The chat that shows again when the page is loaded again.
+  function current(which) {
+    chat = which;
+    try { which ? sessionStorage.setItem(chatsKey(), which.id) : sessionStorage.removeItem(chatsKey()); } catch (e) {}
+    drawChats();
+  }
+  function drawChats() {
+    var list = owner ? chatsRead() : [];
+    $("chatsCard").classList.toggle("hidden", !list.length && !$("chatsError").textContent);
+    $("chats").replaceChildren.apply($("chats"), list.map(function (c) {
+      var row = document.createElement("div"); row.className = "past" + (chat && chat.id === c.id ? " on" : "");
+      var open = document.createElement("button"); open.type = "button";
+      var name = document.createElement("b"); name.textContent = c.title;
+      var time = document.createElement("small"); time.textContent = when(c.updated / 1000);
+      open.append(name, time);
+      open.addEventListener("click", function () { openChat(c.id); details(false); });
+      var bin = document.createElement("button"); bin.type = "button"; bin.textContent = "Delete";
+      bin.setAttribute("aria-label", "Delete " + c.title);
+      bin.addEventListener("click", function () {
+        if (!window.confirm("Delete “" + c.title + "”? This cannot be undone.")) return;
+        chatsWrite(chatsRead().filter(function (o) { return o.id !== c.id; }));
+        if (chat && chat.id === c.id) { chat.gone = true; startOver(); }
+        drawChats();
+      });
+      row.append(open, bin);
+      return row;
+    }));
+  }
+  function openChat(id) {
+    var found = chatsRead().filter(function (c) { return c.id === id; })[0];
+    if (!found) return;
+    startOver();
+    messages = found.messages;
+    messages.forEach(function (m) {
+      if (m.role === "user") bubble("me", m.content);
+      else { show(bubble("ai", ""), m.content); copyUnder(m.content); }
+    });
+    $("fresh").classList.remove("hidden");
+    current({ id: id });
+    $("log").scrollTop = $("log").scrollHeight;
+  }
+
   function details(open) {
     document.body.classList.toggle("more", open);
-    $("details").textContent = open ? "Back to chat" : "Details";
+    $("details").textContent = open ? "Back to chat" : "Menu";
     $("details").setAttribute("aria-expanded", String(open));
   }
   $("details").addEventListener("click", function () { details(!document.body.classList.contains("more")); });
 
   function startOver() {
-    if (stop) stop.abort();
+    if (stop) { stop.abort(); stop = null; busy = false; $("send").textContent = "Send"; }
     messages = [];
+    current(null);
     $("log").querySelectorAll(".msg,.under").forEach(function (node) { node.remove(); });
     $("empty").classList.remove("hidden");
     $("fresh").classList.add("hidden");
@@ -482,7 +563,12 @@ textarea,input,select{font-size:16px}
     $("fresh").classList.remove("hidden");
     var asking = stop = new AbortController();
     var talk = messages;
-    messages.push({ role: "user", content: text });
+    if (!chat) current({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) });
+    var mine = chat;
+    // A question that got no answer is not sent again beside the next.
+    if (talk.length && talk[talk.length - 1].role === "user") talk.pop();
+    talk.push({ role: "user", content: text });
+    keep(mine, talk);
     bubble("me", text);
     var reply = bubble("ai", "…");
     var said = "";
@@ -521,18 +607,21 @@ textarea,input,select{font-size:16px}
       return pump();
     }).then(function () {
       if (!said) reply.textContent = "(no answer)";
+      if (!said) return;
       talk.push({ role: "assistant", content: said });
-      if (said) copyUnder(said);
+      keep(mine, talk);
+      copyUnder(said);
     }).catch(function (e) {
-      // A new chat was started meanwhile.
+      // Stopped or broken off: what came so far stays.
+      if (said) { talk.push({ role: "assistant", content: said }); keep(mine, talk); }
+      // Another chat was opened meanwhile.
       if (talk !== messages) return;
-      // Stopped: what came so far stays.
-      if (asking.signal.aborted && said) { talk.push({ role: "assistant", content: said }); copyUnder(said); return; }
-      reply.remove();
-      talk.pop();
+      if (said) copyUnder(said);
+      if (asking.signal.aborted && said) return;
+      if (!said) reply.remove();
       if (asking.signal.aborted) bubble("err", "Stopped.");
       else bubble("err", e instanceof TypeError ? "The computer that shares this does not answer now. Try again in a moment." : e.message);
-      if (!$("prompt").value) { $("prompt").value = text; fit(); }
+      if (!said && !$("prompt").value) { $("prompt").value = text; fit(); }
     }).then(function () {
       if (stop !== asking) return;
       busy = false; stop = null; $("send").textContent = "Send";
@@ -570,7 +659,7 @@ textarea,input,select{font-size:16px}
     if (event.key === "Enter" && !event.shiftKey && mouse && !busy) { event.preventDefault(); $("askForm").requestSubmit(); }
   });
   $("prompt").addEventListener("input", fit);
-  $("signOut").addEventListener("click", function () { remember(null); startOver(); signIn(); });
+  $("signOut").addEventListener("click", function () { remember(null); startOver(); owner = null; drawChats(); signIn(); });
 
   // A key in the address (`#key=…`, from a link or QR code the owner
   // shared) signs in and is then taken out of the address.

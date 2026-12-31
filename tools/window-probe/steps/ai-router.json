@@ -226,7 +226,7 @@
             }
           },
           "devAiRouter": {
-            "look": {
+            "chats":[{"id":7,"title":"Speed up the orders query","updated":1798261800000},{"id":5,"title":"A polite reply to Contoso about the late delivery","updated":1798180200000},{"id":2,"title":"Explain a PHP warning","updated":1797913800000}],"look": {
               "strategy": "balanced",
               "appKey": "sk-haskone-••••••••4f2a",
               "free": [
@@ -589,7 +589,7 @@
                 }
               ]
             },
-            "chat": {
+            "chat": {"id": 7,
               "running": false,
               "said": [
                 {
@@ -797,7 +797,7 @@
         "theme": "light",
         "data": {
           "devAiRouter": {
-            "look": {
+            "chats":[{"id":7,"title":"Speed up the orders query","updated":1798261800000},{"id":5,"title":"A polite reply to Contoso about the late delivery","updated":1798180200000},{"id":2,"title":"Explain a PHP warning","updated":1797913800000}],"look": {
               "strategy": "balanced",
               "appKey": "sk-haskone-••••••••4f2a",
               "free": [

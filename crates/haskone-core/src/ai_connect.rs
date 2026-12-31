@@ -424,7 +424,7 @@ pub fn with_session<T>(port: u16, work: impl FnOnce(&str) -> T) -> Result<T, Str
     Ok(done)
 }
 
-fn unreachable() -> String {
+pub(crate) fn unreachable() -> String {
     "the AI router does not answer; start the local server".to_owned()
 }
 

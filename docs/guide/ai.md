@@ -103,7 +103,7 @@ The [dashboard in the browser](#the-dashboard-in-the-browser) remains for what t
 
 - **Dashboard** greets you, says how many cloud, local, free and paid models are ready, has the address and key for your apps, shows whether you share haskone AI, and has the figures of what was asked.
 - **Models** has the same choices as the app, the other kinds of models, and **Keys** as its last tab.
-- **hask** is the chat, laid out as in the app: ways to start, and the model picker in the message box. Your chats are on the left, saved on this PC. The settings, on the right, open with their button.
+- **hask** is the chat, laid out as in the app: ways to start, and the model picker in the message box. Your chats are on the left, saved on this PC; the app's hask page shows the same ones. The settings, on the right, open with their button.
 - **Routing** is who uses your AI: **Your network** for [sharing](#sharing-on-your-network) and **Agents** for the assistants and coding tools on this PC, hask first.
 
 Point at a part to see its pages. On the right are search (`Ctrl` + `K`), whether you share haskone AI, the light and dark switch, and a menu that copies the address and key for your apps and opens the dashboard's settings.
@@ -133,7 +133,7 @@ Manage sharing on the app's [Routing](devices.md) page, or on the **Routing** pa
 - **New key** makes a key with a name, an end date (or never) and optional daily limits. The key is shown once. In the app, a QR code signs a phone in. In the dashboard, **Copy for a guest** copies a short note with a link that signs the device in, and the address and key for their own apps.
 - **Keys** lists every key with what it used today against its limits, its totals, when and from which addresses it was last used, and when it ends. A key can be turned off without deleting it.
 
-On another device, opening the address from the Routing page shows a guest version of hask. It greets the guest by the time of day and says how many models there are to choose from and what is left of the key's requests and tokens today. The apps you share are at the top. Beside the chat are the choice of model, the key's usage and when it ends, and the address and key for OpenAI-compatible apps. The dashboard itself opens only on the PC that shares. Opening the same address on that PC goes to the full dashboard.
+On another device, opening the address from the Routing page shows a guest version of hask. It greets the guest by the time of day and says how many models there are to choose from and what is left of the key's requests and tokens today. The apps you share are at the top. The guest's chats are saved in the browser of that device only, up to 50 of them, separately for each key; the PC that shares does not keep them. Beside the chat are the saved chats, the choice of model, the key's usage and when it ends, and the address and key for OpenAI-compatible apps. The dashboard itself opens only on the PC that shares. Opening the same address on that PC goes to the full dashboard.
 
 Daily counts start again at local midnight. Sharing works while haskone AI runs, with or without the local server, and stays on when haskone AI starts again. The keys and their usage stay in the stack's data folder.
 

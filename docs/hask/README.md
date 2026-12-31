@@ -11,7 +11,9 @@ hask is an AI assistant that talks to any model: free ones, paid ones with your 
 
 Open **hask** in the navigation. While haskone AI is stopped, the page has a **Start haskone AI** button. Enter sends the message, and Shift+Enter starts a new line. A new chat offers a few ways to begin: a click puts the start of the question into the message box, for you to finish. hask's face looks toward the pointer and blinks; it stays still when Windows is set to show fewer animations. While an answer is being written, a small face stands by it.
 
-Each answer names the model that gave it. **Copy** and **Ask again** are under the answer: asking again replaces the last answer, with the model chosen now. **Stop** ends an answer that is being written, and **New chat** starts over.
+Each answer names the model that gave it. **Copy** and **Ask again** are under the answer: asking again replaces the last answer, with the model chosen now. **Stop** ends an answer that is being written, and **New chat** starts another.
+
+Your chats are listed on the left, the latest first. Click one to read it or go on with it; the bin beside it deletes it after asking. The [dashboard](../guide/ai.md#the-dashboard-in-the-browser) shows the same chats, so you can begin in one and go on in the other. In a narrow window the list is hidden: **Chats** shows and hides it.
 
 ## Choosing a Model
 
@@ -25,7 +27,7 @@ The switch at the top of the Intelligence page pauses all AI on this computer, h
 
 ## Privacy
 
-Your messages go to the provider of the model that answers, or stay on this computer when a local model answers. The conversation is kept in memory until you close haskone; it is not saved. Provider keys are stored encrypted by haskone AI on this computer and sent only to their provider. See the [privacy policy](../../PRIVACY.md).
+Your messages go to the provider of the model that answers, or stay on this computer when a local model answers. haskone AI saves your chats on this computer, not encrypted, until you delete them. Provider keys are stored encrypted by haskone AI on this computer and sent only to their provider. See the [privacy policy](../../PRIVACY.md).
 
 ## License
 

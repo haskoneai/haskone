@@ -5,14 +5,15 @@
 //!
 //! Reading takes a dozen requests, so a look runs on a thread of its own
 //! while one of those tabs polls, and each poll returns the last result at
-//! once. The conversation lives in memory only: it is neither saved nor
-//! logged, and no key reaches the page unmasked except the one the user
-//! copies.
+//! once. The conversation is saved as it goes, by the router on this
+//! computer (`ai_chats`), and never logged; no key reaches the page unmasked
+//! except the one the user copies.
 
-use std::sync::{Mutex, MutexGuard};
+use std::sync::{Arc, LazyLock, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
 use haskone_core::ai_chat::{self, Part, Said};
+use haskone_core::ai_chats::{self, Message, SavedChat, Unsaved};
 use haskone_core::ai_router::{self, RouterChange, RouterLook};
 use haskone_core::ai_usage::{self, UsageReport};
 use haskone_core::stack::Stack;
@@ -27,6 +28,7 @@ const FRESH: Duration = Duration::from_secs(15);
 struct Looks {
     router: Option<RouterLook>,
     usage: Option<UsageReport>,
+    chats: Vec<SavedChat>,
     failed: bool,
     started: Option<Instant>,
     /// The span of the look under way or done last.
@@ -37,6 +39,7 @@ struct Looks {
 static LOOKS: Mutex<Looks> = Mutex::new(Looks {
     router: None,
     usage: None,
+    chats: Vec::new(),
     failed: false,
     started: None,
     range: String::new(),
@@ -45,16 +48,28 @@ static LOOKS: Mutex<Looks> = Mutex::new(Looks {
 
 struct Chat {
     held: DevAiChat,
-    /// Raised by Stop and Clear: an answer of an earlier turn ends.
+    /// Raised by Stop, Clear and Open: an answer of an earlier turn ends.
     turn: u64,
+    slot: Arc<Mutex<Slot>>,
 }
 
-static CHAT: Mutex<Chat> = Mutex::new(Chat {
-    held: DevAiChat {
-        said: Vec::new(),
-        running: false,
-    },
-    turn: 0,
+/// Where a conversation is saved. Its own lock, so that a save that takes a
+/// while holds up neither the page nor another conversation.
+#[derive(Default)]
+struct Slot {
+    id: Option<u64>,
+    /// The turn saved last: an answer of an earlier one comes too late.
+    turn: u64,
+    /// Deleted by the user: nothing brings it back.
+    gone: bool,
+}
+
+static CHAT: LazyLock<Mutex<Chat>> = LazyLock::new(|| {
+    Mutex::new(Chat {
+        held: DevAiChat::default(),
+        turn: 0,
+        slot: Arc::default(),
+    })
 });
 
 fn held<T>(lock: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -92,12 +107,16 @@ pub fn dev_ai_router(host: &Host, range: &str) -> Result<DevAiRouter, String> {
             .name("ai-router".into())
             .spawn(move || {
                 let router = ai_router::look(port).ok();
+                let chats = router.as_ref().and_then(|_| ai_chats::list(port).ok());
                 let usage = (!range.is_empty() && router.is_some())
                     .then(|| ai_usage::report(port, &range, local_offset()))
                     .flatten();
                 let mut looks = held(&LOOKS);
                 looks.failed = router.is_none();
                 looks.router = router;
+                if let Some(chats) = chats {
+                    looks.chats = chats;
+                }
                 if usage.is_some() || looks.failed {
                     looks.usage = usage;
                 }
@@ -111,6 +130,7 @@ pub fn dev_ai_router(host: &Host, range: &str) -> Result<DevAiRouter, String> {
         look: looks.router.clone(),
         usage: looks.usage.clone().filter(|u| u.range == range),
         failed: looks.failed,
+        chats: looks.chats.clone(),
         chat: held(&CHAT).held.clone(),
     })
 }
@@ -171,7 +191,86 @@ pub fn dev_ai_router_key(host: &Host) -> Result<String, String> {
     ai_connect::unified_key(port(host)?)
 }
 
-/// Goes on with the conversation, stops the answer or starts over.
+/// Reads the list of saved chats again.
+fn list_chats(port: u16) {
+    if let Ok(chats) = ai_chats::list(port) {
+        held(&LOOKS).chats = chats;
+    }
+}
+
+/// Saves `said` where `slot` says. A chat deleted on the dashboard starts
+/// again as a new one only when something was `asked` in it since.
+fn keep(port: u16, slot: &Arc<Mutex<Slot>>, turn: u64, said: &[Message], asked: bool) {
+    let (id, failed) = {
+        let mut slot = held(slot);
+        if slot.gone || turn < slot.turn {
+            return;
+        }
+        slot.turn = turn;
+        let mut done = ai_chats::save(port, slot.id, said);
+        if asked && done == Err(Unsaved::Gone) {
+            done = ai_chats::save(port, None, said);
+        }
+        slot.id = done.ok().or(slot.id);
+        (slot.id, done == Err(Unsaved::Failed))
+    };
+    let mut chat = held(&CHAT);
+    if Arc::ptr_eq(&chat.slot, slot) {
+        chat.held.id = id;
+        chat.held.unsaved = failed;
+    }
+    drop(chat);
+    list_chats(port);
+}
+
+fn open(port: u16, id: u64) -> Result<(), String> {
+    let said = ai_chats::open(port, id)?
+        .into_iter()
+        .map(|m| DevAiSaid {
+            user: m.user,
+            text: m.text,
+            model: m.model,
+            error: String::new(),
+        })
+        .collect();
+    let mut chat = held(&CHAT);
+    chat.turn += 1;
+    chat.held = DevAiChat {
+        said,
+        id: Some(id),
+        ..DevAiChat::default()
+    };
+    chat.slot = Arc::new(Mutex::new(Slot {
+        id: Some(id),
+        ..Slot::default()
+    }));
+    Ok(())
+}
+
+fn clear(chat: &mut Chat) {
+    chat.turn += 1;
+    chat.held = DevAiChat::default();
+    chat.slot = Arc::default();
+}
+
+fn remove(port: u16, id: u64) -> Result<(), String> {
+    let shown = {
+        let mut chat = held(&CHAT);
+        (chat.held.id == Some(id)).then(|| {
+            let slot = chat.slot.clone();
+            clear(&mut chat);
+            slot
+        })
+    };
+    if let Some(slot) = shown {
+        held(&slot).gone = true;
+    }
+    ai_chats::remove(port, id)?;
+    list_chats(port);
+    Ok(())
+}
+
+/// Goes on with the conversation, stops the answer, or changes to another.
 pub fn dev_ai_chat(host: &Host, step: DevChatStep) -> Result<(), String> {
     match step {
         DevChatStep::Stop => {
@@ -181,11 +280,11 @@ pub fn dev_ai_chat(host: &Host, step: DevChatStep) -> Result<(), String> {
             Ok(())
         }
         DevChatStep::Clear => {
-            let mut chat = held(&CHAT);
-            chat.turn += 1;
-            chat.held = DevAiChat::default();
+            clear(&mut held(&CHAT));
             Ok(())
         }
+        DevChatStep::Open { id } => open(port(host)?, id),
+        DevChatStep::Remove { id } => remove(port(host)?, id),
         DevChatStep::Send { model, text } => send(port(host)?, model, text),
         DevChatStep::Retry { model } => {
             let port = port(host)?;
@@ -200,7 +299,7 @@ fn send(port: u16, model: String, text: String) -> Result<(), String> {
     if text.is_empty() {
         return Ok(());
     }
-    let (turn, said) = {
+    let (turn, said, slot, mut all) = {
         let mut chat = held(&CHAT);
         if chat.held.running {
             return Ok(());
@@ -211,10 +310,11 @@ fn send(port: u16, model: String, text: String) -> Result<(), String> {
             text,
             ..DevAiSaid::default()
         });
+        let all = messages(&chat.held.said);
         chat.held.said.push(DevAiSaid::default());
         chat.held.running = true;
         chat.turn += 1;
-        (chat.turn, said)
+        (chat.turn, said, chat.slot.clone(), all)
     };
     let model = if model.is_empty() {
         ai_connect::MODEL.to_owned()
@@ -224,6 +324,9 @@ fn send(port: u16, model: String, text: String) -> Result<(), String> {
     let spawned = std::thread::Builder::new()
         .name("ai-chat".into())
         .spawn(move || {
+            // The question is kept even when no answer comes.
+            keep(port, &slot, turn, &all, true);
+            let mut reply = Message::default();
             let mut part = |part: Option<Part>| {
                 let mut chat = held(&CHAT);
                 if chat.turn != turn {
@@ -231,8 +334,14 @@ fn send(port: u16, model: String, text: String) -> Result<(), String> {
                 }
                 if let Some(answer) = chat.held.said.last_mut() {
                     match part {
-                        Some(Part::Model(name)) => answer.model = name,
-                        Some(Part::Text(text)) => answer.text.push_str(&text),
+                        Some(Part::Model(name)) => {
+                            reply.model.clone_from(&name);
+                            answer.model = name;
+                        }
+                        Some(Part::Text(text)) => {
+                            reply.text.push_str(&text);
+                            answer.text.push_str(&text);
+                        }
                         None => {}
                     }
                 }
@@ -246,6 +355,12 @@ fn send(port: u16, model: String, text: String) -> Result<(), String> {
                 if let (Err(error), Some(answer)) = (done, chat.held.said.last_mut()) {
                     answer.error = error;
                 }
+            }
+            drop(chat);
+            // As far as it came, when it was stopped or broke off.
+            if !reply.text.is_empty() {
+                all.push(reply);
+                keep(port, &slot, turn, &all, false);
             }
         });
     if spawned.is_err() {
@@ -266,12 +381,24 @@ fn take_last(chat: &mut DevAiChat) -> Option<String> {
     Some(text)
 }
 
+/// The conversation to save: answers that never came are left out.
+fn messages(said: &[DevAiSaid]) -> Vec<Message> {
+    said.iter()
+        .filter(|s| !s.text.is_empty())
+        .map(|s| Message {
+            user: s.user,
+            text: s.text.clone(),
+            model: s.model.clone(),
+        })
+        .collect()
+}
+
 /// What the model is sent: the questions that were answered, their answers
-/// and the new question.
+/// and the new question. In a saved chat a question can stand alone.
 fn conversation(before: &[DevAiSaid], text: &str) -> Vec<Said> {
     let mut said: Vec<Said> = before
-        .chunks(2)
-        .filter(|pair| pair.len() == 2 && !pair[1].text.is_empty())
+        .windows(2)
+        .filter(|pair| pair[0].user && !pair[1].user && !pair[1].text.is_empty())
         .flatten()
         .map(|s| Said {
             user: s.user,
@@ -287,7 +414,7 @@ fn conversation(before: &[DevAiSaid], text: &str) -> Vec<Said> {
 
 #[cfg(test)]
 mod tests {
-    use super::{conversation, take_last};
+    use super::{conversation, messages, take_last};
     use crate::dev_page::{DevAiChat, DevAiSaid};
 
     #[test]
@@ -305,6 +432,7 @@ mod tests {
                 said(false, ""),
             ],
             running: true,
+            ..DevAiChat::default()
         };
         assert_eq!(take_last(&mut chat), None);
         chat.running = false;
@@ -321,12 +449,16 @@ mod tests {
             text: text.into(),
             ..DevAiSaid::default()
         };
+        // The first as a saved chat has it, the last as the page does.
         let before = [
+            said(true, "Alone"),
             said(true, "One"),
             said(false, "1"),
             said(true, "Lost"),
             said(false, ""),
         ];
+        let kept: Vec<String> = messages(&before).into_iter().map(|m| m.text).collect();
+        assert_eq!(kept, ["Alone", "One", "1", "Lost"]);
         let sent = conversation(&before, "Two");
         let texts: Vec<&str> = sent.iter().map(|s| s.text.as_str()).collect();
         assert_eq!(texts, ["One", "1", "Two"]);
