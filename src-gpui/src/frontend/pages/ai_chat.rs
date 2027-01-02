@@ -6,11 +6,12 @@
 
 use super::*;
 use crate::app_command::{AppCommand, RequestMeta};
-use crate::dev_page::{DevAiSaid, DevChatStep};
+use crate::dev_page::{DevAiSaid, DevChatStep, FoundChats, SavedChat};
 use crate::frontend::face::Face;
 use crate::frontend::layout::anchor_probe;
-use crate::frontend::widgets::{ButtonExt, Tone};
+use crate::frontend::widgets::{self, ButtonExt, Tone};
 use gpui_kit::component::input::{InputEvent, Textarea, TextareaState};
+use haskone_core::ai_chats::FoundChat;
 use haskone_core::model_names;
 
 /// The message box grows with its text up to this many lines.
@@ -29,6 +30,36 @@ const COLUMN: f32 = 820.;
 /// The width of the saved chats, and of a window that shows them unasked.
 const CHATS: f32 = 230.;
 const CHATS_FROM: f32 = 960.;
+/// The search of the saved chats, and how long typing rests before it runs.
+const FIND: &str = "aiChatsFind";
+const REST: std::time::Duration = std::time::Duration::from_millis(250);
+
+/// The chats the list shows: all of them, or those with the `words`. Until
+/// the search of what was said answers, the ones with them in the title.
+fn hits<'a>(
+    chats: &'a [SavedChat],
+    words: &str,
+    found: Option<&'a FoundChats>,
+) -> Vec<(&'a SavedChat, Option<&'a FoundChat>)> {
+    if words.is_empty() {
+        return chats.iter().map(|chat| (chat, None)).collect();
+    }
+    if let Some(found) = found.filter(|f| f.words == words) {
+        return chats
+            .iter()
+            .filter_map(|chat| Some((chat, Some(found.chats.iter().find(|f| f.id == chat.id)?))))
+            .collect();
+    }
+    let words: Vec<String> = words.split_whitespace().map(str::to_lowercase).collect();
+    chats
+        .iter()
+        .filter(|chat| {
+            let title = chat.title.to_lowercase();
+            words.iter().all(|w| title.contains(w))
+        })
+        .map(|chat| (chat, None))
+        .collect()
+}
 
 impl Desktop {
     /// The box, made when the tab first shows; Enter sends, Shift+Enter
@@ -97,7 +128,13 @@ impl Desktop {
         let chat = self.held.ai_router.get().map(|r| &r.chat);
         let running = chat.is_some_and(|c| c.running);
         let drawn = chat.map_or(0, |c| c.said.iter().map(|s| s.text.len() + 1).sum());
-        if self.nav.ai_router.chat_drawn != drawn {
+        // A chat opened from a search shows what was found.
+        let goes_to = self.nav.ai_router.goes_to;
+        if let Some((_, at)) = goes_to.filter(|(id, _)| chat.and_then(|c| c.id) == Some(*id)) {
+            self.nav.ai_router.goes_to = None;
+            self.nav.ai_router.chat_drawn = drawn;
+            self.nav.ai_router.chat_scroll.scroll_to_top_of_item(at);
+        } else if self.nav.ai_router.chat_drawn != drawn {
             self.nav.ai_router.chat_drawn = drawn;
             self.nav.ai_router.chat_scroll.scroll_to_bottom();
         }
@@ -127,7 +164,10 @@ impl Desktop {
     ) -> AnyElement {
         let page = self.ai_chat_page(window, cx);
         let shown = self.ai_chats_shown(window);
-        let list = shown.then(|| self.ai_chats(cx));
+        let list = shown.then(|| {
+            self.ai_chats_box(window, cx);
+            self.ai_chats(window, cx)
+        });
         let body = div()
             .size_full()
             .min_h_0()
@@ -149,14 +189,68 @@ impl Desktop {
         any && self.nav.ai_router.chats.unwrap_or(wide)
     }
 
-    /// The saved chats: a click opens one, the bin deletes it.
-    fn ai_chats(&self, cx: &mut Context<Self>) -> AnyElement {
+    /// The search of the saved chats, made when they first show.
+    fn ai_chats_box(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.overlay.forms.contains_key(FIND) {
+            return;
+        }
+        self.form(FIND, "", window, cx);
+        let Some(input) = self.overlay.forms.get(FIND).cloned() else {
+            return;
+        };
+        cx.subscribe_in(&input, window, |this, _, event, window, cx| {
+            if !matches!(event, InputEvent::Change) {
+                return;
+            }
+            this.nav.ai_router.finds += 1;
+            let asked = this.nav.ai_router.finds;
+            cx.spawn_in(window, async move |this, cx| {
+                cx.background_executor().timer(REST).await;
+                let _ = this.update_in(cx, |this, window, cx| {
+                    if this.nav.ai_router.finds == asked {
+                        let words = this.ai_chats_words(cx);
+                        this.ai_chat_step(DevChatStep::Find { words }, window, cx);
+                    }
+                });
+            })
+            .detach();
+            cx.notify();
+        })
+        .detach();
+    }
+
+    /// What the saved chats are searched for; empty: nothing.
+    fn ai_chats_words(&self, cx: &App) -> String {
+        let input = self.overlay.forms.get(FIND);
+        input.map_or_else(String::new, |input| {
+            input.read(cx).value().trim().to_owned()
+        })
+    }
+
+    /// The saved chats under their search: a click opens one, the bin
+    /// deletes it.
+    fn ai_chats(&self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         let p = self.nav.palette;
         let told = self.held.ai_router.get();
         let open = told.and_then(|r| r.chat.id);
         let chats = told.map_or(&[][..], |r| &r.chats);
-        let rows = chats.iter().map(|chat| {
+        let words = self.ai_chats_words(cx);
+        let found = told.and_then(|r| r.found.as_ref());
+        let hits = hits(chats, &words, found);
+        let none = hits.is_empty().then(|| {
+            div()
+                .px(px(10.))
+                .py(px(6.))
+                .text_color(p.muted)
+                .child(label("stack.ai.talk.noChats"))
+        });
+        let rows = hits.into_iter().map(|(chat, hit)| {
             let id = chat.id;
+            let at = hit.and_then(|h| h.at);
+            let under = hit
+                .map(|h| h.around.clone())
+                .filter(|around| !around.is_empty())
+                .unwrap_or_else(|| super::settings::short_time(chat.updated));
             let on = open == Some(id);
             let name = if chat.title.is_empty() {
                 label("stack.ai.talk.clear")
@@ -185,13 +279,17 @@ impl Desktop {
                         .child(div().max_w_full().truncate().child(name))
                         .child(
                             div()
+                                .max_w_full()
+                                .truncate()
                                 .text_size(theme::font(11.))
                                 .text_color(p.muted)
-                                .child(super::settings::short_time(chat.updated)),
+                                .child(under),
                         ),
                 )
                 .child(anchor_probe(anchor, self.nav.anchors.clone()))
                 .on_click(cx.listener(move |this, _, window, cx| {
+                    this.nav.ai_router.goes_to = at.map(|at| (id, at));
+                    cx.notify();
                     if !on {
                         this.ai_chat_step(DevChatStep::Open { id }, window, cx);
                     }
@@ -227,21 +325,40 @@ impl Desktop {
                 .child(row)
                 .child(remove)
         });
-        div()
+        let list = div()
             .id("ai-chats")
-            .w(px(CHATS))
-            .flex_shrink_0()
-            .h_full()
+            .flex_1()
+            .min_h_0()
             .overflow_y_scroll()
             .pl(px(12.))
             .pr(px(8.))
             .pb(px(10.))
+            .flex()
+            .flex_col()
+            .gap(px(2.))
+            .children(none)
+            .children(rows);
+        let find = self.overlay.forms.get(FIND).map(|input| {
+            self.text_field(
+                input,
+                widgets::input(input),
+                label("stack.ai.talk.findChats").into(),
+                true,
+                window,
+                cx,
+            )
+        });
+        div()
+            .w(px(CHATS))
+            .flex_shrink_0()
+            .h_full()
             .border_r_1()
             .border_color(p.stroke)
             .flex()
             .flex_col()
-            .gap(px(2.))
-            .children(rows)
+            .gap(px(8.))
+            .child(div().flex_shrink_0().pl(px(12.)).pr(px(8.)).children(find))
+            .child(list)
             .into_any_element()
     }
 
@@ -310,7 +427,14 @@ impl Desktop {
                 .enumerate()
                 .map(|(at, s)| {
                     let writing = (running && at == last).then(|| face.clone());
-                    self.ai_said(at, s, at == last, writing, cx)
+                    div()
+                        .flex_shrink_0()
+                        .w_full()
+                        .max_w(px(COLUMN))
+                        .mx_auto()
+                        .px(px(14.))
+                        .child(self.ai_said(at, s, at == last, writing, cx))
+                        .into_any_element()
                 })
                 .collect();
             let scroll = self.nav.ai_router.chat_scroll.clone();
@@ -323,19 +447,14 @@ impl Desktop {
                         .size_full()
                         .overflow_y_scroll()
                         .track_scroll(&scroll)
-                        .child(
-                            div()
-                                .w_full()
-                                .max_w(px(COLUMN))
-                                .mx_auto()
-                                .flex()
-                                .flex_col()
-                                .gap(px(20.))
-                                .px(px(14.))
-                                .pt(px(8.))
-                                .pb(px(24.))
-                                .children(messages),
-                        ),
+                        .flex()
+                        .flex_col()
+                        .gap(px(20.))
+                        .pt(px(8.))
+                        .pb(px(24.))
+                        // Its own children, one for each message: a search
+                        // scrolls to one (`goes_to`).
+                        .children(messages),
                 )
                 .child(scrollbar::scrollbar("ai-chat-scrollbar", &scroll, p.dark))
                 .into_any_element()
@@ -681,5 +800,42 @@ impl Desktop {
                 )
             })
             .into_any_element()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::hits;
+    use crate::dev_page::{FoundChats, SavedChat};
+    use haskone_core::ai_chats::FoundChat;
+
+    #[test]
+    fn the_list_follows_the_search() {
+        let chat = |id, title: &str| SavedChat {
+            id,
+            title: title.into(),
+            updated: 1,
+        };
+        let chats = [chat(3, "Orders query"), chat(2, "A reply"), chat(1, "Tea")];
+        let ids = |words: &str, found: Option<&FoundChats>| -> Vec<u64> {
+            hits(&chats, words, found)
+                .iter()
+                .map(|(c, _)| c.id)
+                .collect()
+        };
+        assert_eq!(ids("", None), [3, 2, 1]);
+        // By title until the answer for these words is here.
+        assert_eq!(ids("ORDERS", None), [3]);
+        let hit = |id| FoundChat {
+            id,
+            ..FoundChat::default()
+        };
+        let found = FoundChats {
+            words: "orders".into(),
+            chats: vec![hit(9), hit(2)],
+        };
+        assert_eq!(ids("order", Some(&found)), [3]);
+        // A chat deleted since does not come back.
+        assert_eq!(ids("orders", Some(&found)), [2]);
     }
 }

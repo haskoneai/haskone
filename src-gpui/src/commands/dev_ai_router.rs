@@ -13,7 +13,7 @@ use std::sync::{Arc, LazyLock, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
 use haskone_core::ai_chat::{self, Part, Said};
-use haskone_core::ai_chats::{self, Message, SavedChat, Unsaved};
+use haskone_core::ai_chats::{self, FoundChats, Message, SavedChat, Unsaved};
 use haskone_core::ai_router::{self, RouterChange, RouterLook};
 use haskone_core::ai_usage::{self, UsageReport};
 use haskone_core::stack::Stack;
@@ -71,6 +71,21 @@ static CHAT: LazyLock<Mutex<Chat>> = LazyLock::new(|| {
         slot: Arc::default(),
     })
 });
+
+/// The search of the saved chats: what it found, and its number, which a later
+/// one raises so that an earlier one ends.
+struct Search {
+    found: Option<FoundChats>,
+    turn: u64,
+}
+
+static SEARCH: Mutex<Search> = Mutex::new(Search {
+    found: None,
+    turn: 0,
+});
+
+/// The chats read for it, kept in memory only while something is searched.
+static READ: LazyLock<Mutex<ai_chats::Read>> = LazyLock::new(Mutex::default);
 
 fn held<T>(lock: &Mutex<T>) -> MutexGuard<'_, T> {
     lock.lock().unwrap_or_else(|e| e.into_inner())
@@ -131,6 +146,7 @@ pub fn dev_ai_router(host: &Host, range: &str) -> Result<DevAiRouter, String> {
         usage: looks.usage.clone().filter(|u| u.range == range),
         failed: looks.failed,
         chats: looks.chats.clone(),
+        found: held(&SEARCH).found.clone(),
         chat: held(&CHAT).held.clone(),
     })
 }
@@ -270,6 +286,34 @@ fn remove(port: u16, id: u64) -> Result<(), String> {
     Ok(())
 }
 
+fn find(host: &Host, words: &str) -> Result<(), String> {
+    let turn = {
+        let mut search = held(&SEARCH);
+        search.turn += 1;
+        if words.is_empty() {
+            search.found = None;
+        }
+        search.turn
+    };
+    let latest = || held(&SEARCH).turn == turn;
+    // One after the other: a later search goes on with what this one read.
+    let mut read = held(&READ);
+    if !latest() {
+        return Ok(());
+    }
+    if words.is_empty() {
+        *read = ai_chats::Read::new();
+        return Ok(());
+    }
+    let chats = held(&LOOKS).chats.clone();
+    let found = ai_chats::find(port(host)?, &chats, words, &mut read, &latest)?;
+    let mut search = held(&SEARCH);
+    if search.turn == turn {
+        search.found = found;
+    }
+    Ok(())
+}
+
 /// Goes on with the conversation, stops the answer, or changes to another.
 pub fn dev_ai_chat(host: &Host, step: DevChatStep) -> Result<(), String> {
     match step {
@@ -285,6 +329,7 @@ pub fn dev_ai_chat(host: &Host, step: DevChatStep) -> Result<(), String> {
         }
         DevChatStep::Open { id } => open(port(host)?, id),
         DevChatStep::Remove { id } => remove(port(host)?, id),
+        DevChatStep::Find { words } => find(host, words.trim()),
         DevChatStep::Send { model, text } => send(port(host)?, model, text),
         DevChatStep::Retry { model } => {
             let port = port(host)?;

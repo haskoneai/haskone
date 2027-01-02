@@ -423,6 +423,8 @@
       "answer": "回答",
       "note": "消息会发送给作答的提供商。聊天保存在这台电脑上。",
       "chats": "聊天",
+      "findChats": "搜索聊天",
+      "noChats": "未找到聊天",
       "unsaved": "无法保存此聊天。",
       "remove": "删除“{name}”",
       "removeTitle": "删除此聊天？",

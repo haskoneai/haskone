@@ -429,6 +429,8 @@
       "answer": "Yanıt",
       "note": "Mesajlar yanıtlayan sağlayıcıya gider. Sohbetler bu bilgisayara kaydedilir.",
       "chats": "Sohbetler",
+      "findChats": "Sohbetlerde ara",
+      "noChats": "Sohbet bulunamadı",
       "unsaved": "Bu sohbet kaydedilemedi.",
       "remove": "“{name}” sohbetini sil",
       "removeTitle": "Bu sohbet silinsin mi?",

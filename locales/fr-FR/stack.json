@@ -431,6 +431,8 @@
       "answer": "Réponse",
       "note": "Les messages vont au fournisseur qui répond. Les discussions sont enregistrées sur ce PC.",
       "chats": "Discussions",
+      "findChats": "Rechercher dans les discussions",
+      "noChats": "Aucune discussion trouvée",
       "unsaved": "Cette discussion n’a pas pu être enregistrée.",
       "remove": "Supprimer « {name} »",
       "removeTitle": "Supprimer cette discussion ?",

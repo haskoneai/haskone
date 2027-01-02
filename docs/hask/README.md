@@ -13,7 +13,7 @@ Open **hask** in the navigation. While haskone AI is stopped, the page has a **S
 
 Each answer names the model that gave it. **Copy** and **Ask again** are under the answer: asking again replaces the last answer, with the model chosen now. **Stop** ends an answer that is being written, and **New chat** starts another.
 
-Your chats are listed on the left, the latest first. Click one to read it or go on with it; the bin beside it deletes it after asking. The [dashboard](../guide/ai.md#the-dashboard-in-the-browser) shows the same chats, so you can begin in one and go on in the other. In a narrow window the list is hidden: **Chats** shows and hides it.
+Your chats are listed on the left, the latest first. Click one to read it or go on with it; the bin beside it deletes it after asking. **Search chats** above the list finds words in the titles and in what was said: the list shows only the chats with all the words in one message or in the title, with a little of the text around them, and a click opens the chat at that message. The search runs on this computer, and capitals make no difference. The [dashboard](../guide/ai.md#the-dashboard-in-the-browser) shows the same chats, so you can begin in one and go on in the other. In a narrow window the list is hidden: **Chats** shows and hides it.
 
 ## Choosing a Model
 

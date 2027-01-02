@@ -226,6 +226,7 @@
             }
           },
           "devAiRouter": {
+            "found":{"words":"sites","chats":[{"id":7,"at":1,"around":"…this in a terminal: haskone-dev sites It prints each site"}]},
             "chats":[{"id":7,"title":"Speed up the orders query","updated":1798261800000},{"id":5,"title":"A polite reply to Contoso about the late delivery","updated":1798180200000},{"id":2,"title":"Explain a PHP warning","updated":1797913800000}],"look": {
               "strategy": "balanced",
               "appKey": "sk-haskone-••••••••4f2a",
@@ -628,6 +629,26 @@
     },
     {
       "control": {
+        "formValues": {"aiChatsFind": "sites"}
+      },
+      "wait": 600,
+      "capture": "chat-find-light"
+    },
+    {
+      "control": {
+        "formValues": {"aiChatsFind": "zzzz"}
+      },
+      "wait": 600,
+      "capture": "chat-find-none-light"
+    },
+    {
+      "control": {
+        "formValues": {"aiChatsFind": ""}
+      },
+      "wait": 400
+    },
+    {
+      "control": {
         "clickAnchor": "ai-chat-model"
       },
       "wait": 600,
@@ -797,6 +818,7 @@
         "theme": "light",
         "data": {
           "devAiRouter": {
+            "found":{"words":"sites","chats":[{"id":7,"at":1,"around":"…this in a terminal: haskone-dev sites It prints each site"}]},
             "chats":[{"id":7,"title":"Speed up the orders query","updated":1798261800000},{"id":5,"title":"A polite reply to Contoso about the late delivery","updated":1798180200000},{"id":2,"title":"Explain a PHP warning","updated":1797913800000}],"look": {
               "strategy": "balanced",
               "appKey": "sk-haskone-••••••••4f2a",

@@ -197,7 +197,7 @@ pub struct DevGateway {
     pub local_models: Vec<DevLocalModel>,
 }
 
-pub use haskone_core::ai_chats::SavedChat;
+pub use haskone_core::ai_chats::{FoundChats, SavedChat};
 pub use haskone_core::ai_router::{
     ModelKind, RouterChange, RouterKey, RouterLook, RouterModel, RouterProvider,
 };
@@ -229,6 +229,8 @@ pub struct DevAiRouter {
     pub chat: DevAiChat,
     /// The saved chats, the latest first.
     pub chats: Vec<SavedChat>,
+    /// What the last search of them found; none while none is asked for.
+    pub found: Option<FoundChats>,
 }
 
 /// The conversation on hask's page, as it is written; the AI router keeps
@@ -278,6 +280,10 @@ pub enum DevChatStep {
     /// Deletes a saved chat.
     Remove {
         id: u64,
+    },
+    /// Looks for words in the saved chats; empty: no search any more.
+    Find {
+        words: String,
     },
 }
 

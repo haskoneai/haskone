@@ -35,6 +35,10 @@ pub(in crate::frontend) struct RouterView {
     pub chat_polls: bool,
     /// Whether the saved chats show, once the user chose; else by the width.
     pub chats: Option<bool>,
+    /// Counts what was typed in their search, to ask once it rests.
+    pub finds: u64,
+    /// The chat and the message in it to scroll to, once it is open.
+    pub goes_to: Option<(u64, usize)>,
 }
 
 impl Default for RouterView {
@@ -52,6 +56,8 @@ impl Default for RouterView {
             row_face: None,
             chat_polls: false,
             chats: None,
+            finds: 0,
+            goes_to: None,
         }
     }
 }

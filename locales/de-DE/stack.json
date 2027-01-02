@@ -429,6 +429,8 @@
       "answer": "Antwort",
       "note": "Nachrichten gehen an den Anbieter, der antwortet. Chats werden auf diesem PC gespeichert.",
       "chats": "Chats",
+      "findChats": "Chats durchsuchen",
+      "noChats": "Keine Chats gefunden",
       "unsaved": "Dieser Chat konnte nicht gespeichert werden.",
       "remove": "„{name}“ löschen",
       "removeTitle": "Diesen Chat löschen?",

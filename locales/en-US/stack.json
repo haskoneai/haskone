@@ -429,6 +429,8 @@
       "answer": "Answer",
       "note": "Messages go to the provider that answers. Chats are saved on this PC.",
       "chats": "Chats",
+      "findChats": "Search chats",
+      "noChats": "No chats found",
       "unsaved": "This chat could not be saved.",
       "remove": "Delete “{name}”",
       "removeTitle": "Delete this chat?",

@@ -431,6 +431,8 @@
       "answer": "Respuesta",
       "note": "Los mensajes van al proveedor que responde. Los chats se guardan en este PC.",
       "chats": "Chats",
+      "findChats": "Buscar en los chats",
+      "noChats": "No se han encontrado chats",
       "unsaved": "No se pudo guardar este chat.",
       "remove": "Eliminar «{name}»",
       "removeTitle": "¿Eliminar este chat?",

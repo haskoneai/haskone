@@ -407,6 +407,110 @@
     if (pick.children[1].textContent !== name) pick.children[1].textContent = name;
   }
 
+  // A search over the saved chats, as in the app (`ai_chats::find`): in the
+  // titles and in what was said. The list stays the dashboard's own; the
+  // chats without the words are hidden in it.
+  var finding = { words: "", rows: null, hits: {}, read: {}, turn: 0 };
+  function wordsOf(text) { return text.toLowerCase().split(/\s+/).filter(Boolean); }
+  function hasAll(text, words) {
+    var low = text.toLowerCase();
+    return words.every(function (w) { return low.indexOf(w) >= 0; });
+  }
+  function aroundOf(text, words) {
+    var low = text.toLowerCase();
+    var at = Math.min.apply(null, words.map(function (w) { return low.indexOf(w); }));
+    var from = Math.max(0, at - 24);
+    var gap = from ? text.slice(from, at).search(/\s/) : -1;
+    if (gap >= 0) from += gap + 1;
+    return (from ? "…" : "") + text.slice(from, from + 140).replace(/\s+/g, " ").trim();
+  }
+  function hitOf(row, words) {
+    var said = (finding.read[row.id] || {}).said || [];
+    for (var i = 0; i < said.length; i++) {
+      var text = said[i].isError ? "" : said[i].content;
+      if (typeof text === "string" && text && hasAll(text, words)) return { at: i, of: said.length, around: aroundOf(text, words) };
+    }
+    return hasAll(row.title || "", words) ? { at: -1 } : null;
+  }
+  function findChats(text) {
+    var turn = ++finding.turn;
+    finding.words = text.trim();
+    if (!finding.words) { finding.rows = null; finding.hits = {}; finding.read = {}; schedule(); return; }
+    setTimeout(function () {
+      if (turn !== finding.turn) return;
+      api("/api/conversations").then(function (rows) {
+        var late = rows.filter(function (r) { return (finding.read[r.id] || {}).updated !== r.updatedAt; });
+        // One after the other, and no more once something else is typed.
+        return late.reduce(function (before, row) {
+          return before.then(function () {
+            if (turn !== finding.turn) return;
+            return api("/api/conversations/" + row.id).then(function (whole) {
+              finding.read[row.id] = { updated: row.updatedAt, said: whole.messages || [] };
+            }, function () {});
+          });
+        }, Promise.resolve()).then(function () {
+          if (turn !== finding.turn) return;
+          var words = wordsOf(finding.words);
+          finding.hits = {};
+          rows.forEach(function (row) { finding.hits[row.id] = hitOf(row, words); });
+          finding.rows = rows;
+          schedule();
+        });
+      }).catch(function () {});
+    }, 250);
+    schedule();
+  }
+  // Shows the message found once its chat is open: the chat itself scrolls
+  // to its end first.
+  function showFound(hit) {
+    var tries = 0;
+    (function look() {
+      var said = document.querySelectorAll("main .max-w-3xl.space-y-4 > div");
+      if (said.length > hit.of && said[hit.at]) {
+        setTimeout(function () { said[hit.at].scrollIntoView({ block: "start" }); }, 500);
+      } else if (++tries < 40) setTimeout(look, 100);
+    })();
+  }
+  function chatFind() {
+    var list = chatPage() && document.querySelector("main .border-e .overflow-y-auto");
+    if (!list) return;
+    var items = list.querySelectorAll("ul > li");
+    var box = list.parentNode.querySelector(".yk-find");
+    if (!box) {
+      if (!items.length) return;
+      box = el("input", { type: "search", class: "yk-find", placeholder: "Search chats", "aria-label": "Search chats" });
+      box.value = finding.words;
+      box.addEventListener("input", function () { findChats(box.value); });
+      list.before(box);
+    }
+    // The rows read for the search, while they are still the list's.
+    var rows = finding.rows && finding.rows.length === items.length ? finding.rows : null;
+    var shown = 0;
+    for (var i = 0; i < items.length; i++) {
+      var title = items[i].querySelector("button > span.truncate");
+      var hit = !finding.words ? { at: -1 }
+        : rows ? finding.hits[rows[i].id]
+        : title && hasAll(title.textContent, wordsOf(finding.words)) ? { at: -1 } : null;
+      if (items[i].hidden === !!hit) items[i].hidden = !hit;
+      if (hit) shown++;
+      if (!title) continue;
+      var button = title.parentNode;
+      var around = (hit && hit.around) || "";
+      var line = button.querySelector(".yk-around");
+      if (!around) { if (line) line.remove(); }
+      else if (!line) button.append(el("span", { class: "yk-around", text: around }));
+      else if (line.textContent !== around) line.textContent = around;
+      button.ykHit = around ? hit : null;
+      if (!button.ykFinds) {
+        button.ykFinds = true;
+        button.addEventListener("click", function () { if (this.ykHit) showFound(this.ykHit); });
+      }
+    }
+    var none = list.querySelector(".yk-none-found");
+    if (shown || !items.length) { if (none) none.remove(); }
+    else if (!none) list.append(el("p", { class: "yk-none-found", text: "No chats found" }));
+  }
+
   // The Routing page: keys for other devices on the network, with their
   // limits, ends and usage, and the switch that shares haskone AI there.
   // It talks to the sharing gateway on this PC (haskone_core::share),
@@ -1354,6 +1458,7 @@
     setup();
     avatar();
     chatBox();
+    chatFind();
     shared();
     home();
     tabs();

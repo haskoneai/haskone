@@ -33,6 +33,31 @@ pub struct Message {
     pub model: String,
 }
 
+/// The chats a search found.
+#[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct FoundChats {
+    /// What was searched for, as typed.
+    pub words: String,
+    /// The latest first.
+    pub chats: Vec<FoundChat>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct FoundChat {
+    pub id: u64,
+    /// The message with the words, counted from 0; none when only the title
+    /// has them.
+    pub at: Option<usize>,
+    /// The words with a little of what stands around them.
+    pub around: String,
+}
+
+/// The chats read for a search, by id, with when each was last added to: the
+/// next letter typed reads only what has changed.
+pub type Read = std::collections::HashMap<u64, (i64, Vec<Message>)>;
+
 /// Why a chat could not be saved.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Unsaved {
@@ -143,6 +168,108 @@ fn title(said: &[Message]) -> String {
     format!("{}…", cut.trim_end())
 }
 
+/// The characters in lower case, one for one, so that places stay the same.
+fn lower(text: &str) -> Vec<char> {
+    text.chars()
+        .map(|c| c.to_lowercase().next().unwrap_or(c))
+        .collect()
+}
+
+fn place(text: &[char], word: &[char]) -> Option<usize> {
+    text.windows(word.len()).position(|part| part == word)
+}
+
+/// How much stands before the words and in all.
+const BEFORE: usize = 24;
+const AROUND: usize = 140;
+
+/// What is around the character `at` in `text`, in one line.
+fn around(text: &str, at: usize) -> String {
+    let chars: Vec<char> = text.chars().collect();
+    let mut from = at.saturating_sub(BEFORE);
+    // From the start of a word, when one is near.
+    if from > 0
+        && let Some(gap) = chars[from..at].iter().position(|c| c.is_whitespace())
+    {
+        from += gap + 1;
+    }
+    let part: String = chars[from..].iter().take(AROUND).collect();
+    let line = part.split_whitespace().collect::<Vec<_>>().join(" ");
+    if from > 0 { format!("…{line}") } else { line }
+}
+
+/// Where a chat has all the words: in one message, else in its title.
+fn has(title: &str, said: &[Message], words: &[Vec<char>]) -> Option<(Option<usize>, String)> {
+    for (at, message) in said.iter().enumerate() {
+        let text = lower(&message.text);
+        let places: Option<Vec<usize>> = words.iter().map(|w| place(&text, w)).collect();
+        if let Some(first) = places.and_then(|p| p.into_iter().min()) {
+            return Some((Some(at), around(&message.text, first)));
+        }
+    }
+    let title = lower(title);
+    words
+        .iter()
+        .all(|w| place(&title, w).is_some())
+        .then(|| (None, String::new()))
+}
+
+/// Looks for `text` in the titles and the messages of `chats`; capitals make
+/// no difference. None when `go_on` said that another search took its place.
+pub fn find(
+    port: u16,
+    chats: &[SavedChat],
+    text: &str,
+    read: &mut Read,
+    go_on: &dyn Fn() -> bool,
+) -> Result<Option<FoundChats>, String> {
+    let words: Vec<Vec<char>> = text.split_whitespace().map(lower).collect();
+    read.retain(|id, _| chats.iter().any(|c| c.id == *id));
+    if chats
+        .iter()
+        .any(|c| read.get(&c.id).is_none_or(|(at, _)| *at != c.updated))
+    {
+        let whole = with_session(port, |token| {
+            for chat in chats {
+                if read
+                    .get(&chat.id)
+                    .is_some_and(|(at, _)| *at == chat.updated)
+                {
+                    continue;
+                }
+                if !go_on() {
+                    return Some(false);
+                }
+                let answer = call(port, token, "GET", &format!("/{}", chat.id), None)?;
+                // One deleted meanwhile has nothing to find.
+                let said = if answer.status == 200 {
+                    said(&stored(&answer.body))
+                } else {
+                    Vec::new()
+                };
+                read.insert(chat.id, (chat.updated, said));
+            }
+            Some(true)
+        })?
+        .ok_or_else(unreachable)?;
+        if !whole {
+            return Ok(None);
+        }
+    }
+    let found = chats.iter().filter_map(|chat| {
+        let (at, around) = has(&chat.title, &read.get(&chat.id)?.1, &words)?;
+        Some(FoundChat {
+            id: chat.id,
+            at,
+            around,
+        })
+    });
+    Ok(Some(FoundChats {
+        words: text.to_owned(),
+        chats: found.collect(),
+    }))
+}
+
 /// Saves what was said as the chat `id`, or as a new one; its id.
 pub fn save(port: u16, id: Option<u64>, said: &[Message]) -> Result<u64, Unsaved> {
     let done = with_session(port, |token| {
@@ -194,7 +321,7 @@ pub fn remove(port: u16, id: u64) -> Result<(), String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Message, merged, rows, said, stored, title};
+    use super::{Message, has, lower, merged, rows, said, stored, title};
     use serde_json::json;
 
     fn message(user: bool, text: &str, model: &str) -> Message {
@@ -238,6 +365,39 @@ mod tests {
         assert!(again[1]["meta"].get("latency").is_none());
     }
 
+    #[test]
+    fn a_search_finds_all_words_in_one_message_or_the_title() {
+        let words = |text: &str| text.split_whitespace().map(lower).collect::<Vec<_>>();
+        let said = [
+            message(true, "Why is the Orders query slow?", ""),
+            message(false, "An index on the\n\ncustomer column helps it.", "a"),
+        ];
+        let find = |text: &str| has("Speed up a report", &said, &words(text));
+        assert_eq!(
+            find("QUERY orders"),
+            Some((Some(0), "Why is the Orders query slow?".into()))
+        );
+        assert_eq!(
+            find("customer"),
+            Some((Some(1), "An index on the customer column helps it.".into()))
+        );
+        assert_eq!(find("report"), Some((None, String::new())));
+        // The words of two messages are no match.
+        assert_eq!(find("orders customer"), None);
+    }
+
+    #[test]
+    fn what_is_found_shows_with_a_little_around_it() {
+        let said = [message(
+            true,
+            &format!("{}ÄRGER {}", "wort ".repeat(40), "und ".repeat(90)),
+            "",
+        )];
+        let (_, around) = has("", &said, &[lower("ärger")]).unwrap();
+        assert!(around.starts_with("…wort ") && around.contains("ÄRGER und"));
+        assert!(around.chars().count() <= super::AROUND + 1);
+    }
+
     /// Against the AI router that runs on this computer; it deletes the one
     /// chat it makes.
     #[test]
@@ -251,6 +411,12 @@ mod tests {
         let again = super::save(port, Some(id), &said);
         let read = super::open(port, id);
         let listed = super::list(port).unwrap();
+        let mut kept = super::Read::new();
+        let hit = super::find(port, &listed, "test CHAT", &mut kept, &|| true).unwrap();
+        let stopped = super::find(port, &listed, "x", &mut super::Read::new(), &|| false);
+        assert_eq!(stopped, Ok(None));
+        let hit = hit.unwrap().chats.into_iter().find(|c| c.id == id);
+        assert_eq!(hit.unwrap().at, Some(0));
         super::remove(port, id).unwrap();
         assert_eq!(again, Ok(id));
         assert_eq!(read.unwrap(), said);
