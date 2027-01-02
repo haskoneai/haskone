@@ -43,6 +43,22 @@ Status: draft, 2026-12-19. Brings together the phase 1 plan ([phase-1-plan.md](p
 3. The Devices page: devices on the local network ([network-and-ai.md](network-and-ai.md), step 2). The neighbour table reader is in `argus-core` (`neighbours.rs`).
 4. A website for several products (the haskone app, hask, more later). Each product has its own licence and an optional repository, since later products need not be open source.
 
+**Next for hask, in this order (set 2027-01-01):**
+
+The ideas come from a look at [LibreChat](https://github.com/LibreChat-AI/LibreChat), a self-hosted chat app for teams. None of its code is used: it needs Docker and several databases, and haskone stays one installer. Each step covers both places hask runs, the app's hask page and the dashboard, which share the saved chats.
+
+1. **Search saved chats:** a search box above the chat list finds words in titles and messages and opens the chat at the match. The search runs on this computer.
+2. **Attach files and images:** text files and PDFs as text, images only for models that can see them. Before sending, the page says that an attachment goes to the provider of the model that answers.
+3. **Export and import chats:** export one chat or all of them as Markdown or JSON; import haskone's own JSON and ChatGPT's export.
+4. **Branch a conversation:** continue from an earlier message in a copy, and keep the original.
+5. **Web search and MCP tools:** off until the user turns them on. Each tool asks before its first use, and answers show their sources.
+6. **Answers that survive a lost connection:** a phone that drops off the network gets the rest of the answer when it is back.
+
+Beside these:
+
+- A short guide for using LibreChat and similar chat apps with haskone AI's address, once it has been tried.
+- LibreChat's accounts and spending limits as a reference for the family and business controls.
+
 ### Waiting for a decision
 
 - Publishing Studio, so that **Get Studio** has something to download: a public repository, its first release, and `studio/latest.json` on the website.
