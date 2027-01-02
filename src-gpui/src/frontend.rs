@@ -6,6 +6,7 @@ mod backend;
 mod bounce;
 mod caption;
 mod charts;
+mod code_mark;
 mod collation;
 mod columns;
 mod command_backend;
@@ -48,7 +49,6 @@ use mirror::{PlacedAt, left_to_right, physical};
 mod shift;
 mod star;
 mod state;
-mod studio_mark;
 mod tables;
 mod test_control;
 mod theme;
@@ -306,8 +306,10 @@ pub(in crate::frontend) struct MenuItem {
 /// A logo a menu item shows (`MenuItem::logo`).
 #[derive(Clone)]
 pub(in crate::frontend) enum MenuLogo {
-    /// haskone Studio's mark (`studio_mark`), still.
-    Studio,
+    /// The product's logo, for what is part of it.
+    Product,
+    /// hask Code's mark (`code_mark`), still.
+    Code,
     /// A Simple Icons logo by name (`logos`), in its brand colour.
     Mark(&'static str),
     /// A full-colour picture by name (`logos::picture`), as it is.
@@ -710,7 +712,7 @@ impl Desktop {
             nav: state::NavigationChromeState {
                 palette,
                 title_face: None,
-                studio_mark: None,
+                code_mark: None,
                 about_face: None,
                 greeting_face: None,
                 welcome_scroll: ScrollHandle::new(),

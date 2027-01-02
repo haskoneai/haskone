@@ -5,7 +5,7 @@ use argus_view_logic::welcome::{Attention, Mood, Since, attention, most_recent};
 
 use super::*;
 use crate::app_command::{AppCommand, RequestMeta};
-use crate::dev_page::{DevSite, DevStackTarget};
+use crate::dev_page::{DevSite, DevStackTarget, DevStackView};
 use crate::frontend::widgets::{ButtonExt, Tone};
 
 /// How many recent builds the page lists.
@@ -200,11 +200,13 @@ impl Desktop {
         let now = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map_or(0, |d| d.as_secs());
-        let editor = self.preferred_editor(&view.editors);
+        let editor = self.preferred_editor(view);
         let rows: Vec<AnyElement> = order
             .iter()
             .enumerate()
-            .map(|(row, &index)| self.welcome_recent_row(row, &sites[index], now, &editor, cx))
+            .map(|(row, &index)| {
+                self.welcome_recent_row(row, &sites[index], now, &editor, view, cx)
+            })
             .collect();
         let all = self
             .btn(
@@ -266,6 +268,7 @@ impl Desktop {
         site: &DevSite,
         now: u64,
         editor: &crate::dev_page::DevEditor,
+        view: &DevStackView,
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let p = self.nav.palette;
@@ -302,12 +305,14 @@ impl Desktop {
         let edit = {
             let name = site.name.clone();
             let id = editor.id.clone();
+            let (text, waits) = self.editor_action(editor, view);
             self.btn_small(
                 SharedString::from(format!("welcome-recent-edit-{index}")),
-                tr!("stack.openIn", name = Self::editor_name(editor)),
+                text,
                 Some("CodeIcon"),
                 Tone::Plain,
             )
+            .inert_dimmed(waits)
             .on_click(cx.listener(move |this, _, window, cx| {
                 this.open_site_in(name.clone(), id.clone(), window, cx);
             }))

@@ -73,7 +73,7 @@
       ],
       "studio": [
         "用你喜欢的编辑器打开",
-        "每个项目都可以在 {product} Studio、VS Code、Cursor、PhpStorm 或你安装的其他编辑器中打开。"
+        "每个项目都可以在 Studio、VS Code、Cursor、PhpStorm 或你安装的其他编辑器中打开。"
       ]
     }
   },

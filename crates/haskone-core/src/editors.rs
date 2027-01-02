@@ -16,7 +16,10 @@ use serde::Deserialize;
 pub const STUDIO: &str = "studio";
 /// The terminal's id: listed last, and never the default.
 pub const TERMINAL: &str = "terminal";
-/// The name it is shown by.
+/// The id of the product's own code editor, hask Code: VS Code's source under
+/// our name, a program of its own.
+pub const CODE: &str = "code";
+/// The name the Studio is shown by.
 pub const STUDIO_NAME: &str = concat!(haskone_brand::product!(), " Studio");
 
 /// `[editors.<id>]` in `haskone.toml`.
@@ -81,6 +84,21 @@ struct Known {
 }
 
 const KNOWN: &[Known] = &[
+    Known {
+        id: CODE,
+        name: concat!(haskone_brand::ai_name!(), " Code"),
+        places: &[(
+            Base::LocalAppData,
+            concat!(
+                "Programs/",
+                haskone_brand::ai_name!(),
+                " Code/",
+                haskone_brand::ai_name!(),
+                " Code.exe"
+            ),
+        )],
+        args: &[],
+    },
     Known {
         id: "vscode",
         name: "VS Code",

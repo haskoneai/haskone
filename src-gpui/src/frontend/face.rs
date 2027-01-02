@@ -568,7 +568,7 @@ fn tile_path(at: &dyn Fn(f32, f32) -> Point<Pixels>) -> PathBuilder {
 }
 
 /// The tile alone, in the gradient of the time of day, for other marks on
-/// it (`studio_mark`).
+/// it (`code_mark`).
 pub(in crate::frontend) fn paint_tile(
     at: &dyn Fn(f32, f32) -> Point<Pixels>,
     dark: bool,

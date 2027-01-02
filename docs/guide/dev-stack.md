@@ -320,7 +320,7 @@ The import never runs or changes anything in the Laragon folder. Laragon's ports
 
 ## Opening a Site in an Editor
 
-Each build on the Localhost page's **Builds** tab has an **Open in…** button that opens its folder in a code editor. It opens the editor you picked last, for every site; the arrow beside it lists every editor found, to pick another. haskone finds these where their installers put them: haskone Studio, VS Code (and Insiders), Cursor, Windsurf, Google Antigravity, Kiro, Trae, VSCodium, Zed, PhpStorm, WebStorm, Sublime Text and Notepad++, each with its own icon, and Windows Terminal. The same menu opens the build's folder or its address in the browser. When none is found, the button reads **Get haskone Studio** and opens Studio's page on hask.one; while Studio is not installed, the menu offers the same.
+Each build on the Localhost page's **Builds** tab has an **Open in…** button that opens its folder in a code editor. It opens the editor you picked last, for every site; the arrow beside it lists every editor found, to pick another. haskone finds these where their installers put them: Studio, VS Code (and Insiders), Cursor, Windsurf, Google Antigravity, Kiro, Trae, VSCodium, Zed, PhpStorm, WebStorm, Sublime Text and Notepad++, each with its own icon, and Windows Terminal. The same menu opens the build's folder or its address in the browser. When none is found, the button reads **Get Studio**: it downloads Studio, shows the progress and opens the build in it. While Studio is not installed, the menu offers the same.
 
 The command line does the same: `haskone-dev editors` lists the editors found, and `haskone-dev open shop --in vscode` opens the `shop` site in one (without `--in`, the first found). An editor installed somewhere else, or one haskone does not know, is set in `haskone.toml`:
 
@@ -333,11 +333,11 @@ name = "Fleet"
 exe = 'D:\Tools\Fleet\Fleet.exe'
 ```
 
-## Editing a Site in haskone Studio
+## Editing a Site in Studio
 
-haskone Studio shows a running site in a preview, and the AI coding agent on your computer (Claude Code, Codex and others) changes the site's files when you point at part of the page and say what you want. It is a separate program: haskone's own build of the open-source app [Gui](https://github.com/brijr/gui), without Gui's accounts, usage data and updates. It is not in the installer yet; until it is, an installed Gui ([releases](https://github.com/brijr/gui/releases)) is opened in its place.
+Studio, haskone's visual editor, shows a running site in a preview, and the AI coding agent on your computer (Claude Code, Codex and others) changes the site's files when you point at part of the page and say what you want. It is part of haskone and opens in a window of its own. To keep the installer small, haskone downloads it (about 170 MB) the first time you choose **Get Studio**; there is no second installer. `haskone-dev install studio` does the same. Studio's first release is not out yet; until then the download says that it failed, and an installed [Gui](https://github.com/brijr/gui), the open-source app Studio is based on, is opened in its place.
 
-**Open in… → haskone Studio** on the page, or `haskone-dev studio shop` (or `gui shop`, as before), opens the `shop` site and shows it running straight away. There is no address or start command to enter. If the stack is not running, it is started in the background; the preview says it is waiting and shows the site as soon as it answers. The stack keeps running when you close the Studio, until `haskone-dev stop`; its output goes to `logs/start.log`. If the Studio is open already, the site opens in it as another tab.
+**Open in… → Studio** on the page, or `haskone-dev studio shop` (or `gui shop`, as before), opens the `shop` site and shows it running straight away. There is no address or start command to enter. If the stack is not running, it is started in the background; the preview says it is waiting and shows the site as soon as it answers. The stack keeps running when you close Studio, until `haskone-dev stop`; its output goes to `logs/start.log`. If Studio is open already, the site opens in it as another tab.
 
 The first time, the chat asks whether your agent may work in the project, because an agent loads the project's own settings, which can run commands. The site shows without that answer.
 

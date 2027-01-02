@@ -73,7 +73,7 @@
       ],
       "studio": [
         "Sevdiğiniz düzenleyicide açın",
-        "Her proje {product} Studio, VS Code, Cursor, PhpStorm veya yüklü başka bir düzenleyicide açılır."
+        "Her proje Studio, VS Code, Cursor, PhpStorm veya yüklü başka bir düzenleyicide açılır."
       ]
     }
   },

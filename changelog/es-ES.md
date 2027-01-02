@@ -16,7 +16,7 @@ Primera versión de haskone: un administrador de tareas rápido, un servidor web
 - **hask**: Converse con modelos de IA en la aplicación. Los modelos se pueden filtrar por gratuitos y de pago, y otras herramientas pueden usarlos todos con una sola dirección.
 - **IA local**: Busque, descargue y cargue modelos que se ejecutan en este PC, y compruebe si caben antes de descargarlos.
 - **Información del PC**: Permite que las aplicaciones de IA lean los procesos, el rendimiento, los servicios y el servidor local de este PC, sin poder cambiar nada. Desactivado de forma predeterminada.
-- **haskone Studio**: Abra un proyecto con un agente de programación y trabaje en una ventana aparte.
+- **Studio**: Abra un proyecto con un agente de programación y trabaje en una ventana aparte.
 - **Administrador de tareas**: Procesos, rendimiento, historial, servicios, elementos de inicio y los monitores del escritorio y de la barra de tareas.
 
 ### Limitaciones conocidas

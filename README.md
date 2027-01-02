@@ -76,7 +76,7 @@ Without `--root`, the stack folder is `HASKONE_DEV_ROOT`, else a `dev` folder in
 - **HTTPS**: a certificate authority made on your PC and limited to `.test` and `.localhost` signs each site's certificate; `haskone-dev trust` adds it to your user's trusted roots.
 - **Servers**: `install` downloads Apache, Nginx, PHP and MariaDB versions from their publishers and checks each against a pinned SHA-256; builds you already have (a Laragon or XAMPP folder) work too. Each site can run its own PHP version, and background workers such as queue workers run with the stack.
 - **From Laragon**: `haskone-dev import-laragon D:\laragon` takes over Laragon's servers, sites, settings and Procfile workers, and copies its databases, without changing the Laragon folder.
-- **With haskone Studio**: a site's **Open in** button, or `haskone-dev studio <site>`, opens it in [haskone Studio](https://hask.one/docs/studio/), where your own AI coding agent changes the page you point at.
+- **With Studio**: a site's **Open in** button, or `haskone-dev studio <site>`, opens it in haskone's visual editor, [Studio](https://hask.one/docs/studio/), where your own AI coding agent changes the page you point at.
 
 See the [dev stack guide](docs/guide/dev-stack.md) for setup, ports and troubleshooting.
 

@@ -243,9 +243,9 @@ pub(in crate::frontend) struct NavigationChromeState {
     /// on the welcome screen; made on first show.
     pub title_face: Option<Entity<super::face::Face>>,
     pub about_face: Option<Entity<super::face::Face>>,
-    /// haskone Studio's mark on the Localhost page's "Open in" button of the
+    /// hask Code's mark on the Localhost page's "Open in" button of the
     /// site row pointed at, by row, moving; made while pointed at.
-    pub studio_mark: Option<(usize, Entity<super::studio_mark::StudioMark>)>,
+    pub code_mark: Option<(usize, Entity<super::code_mark::CodeMark>)>,
     /// hask on the Welcome page, playing the intro each time it opens.
     pub greeting_face: Option<Entity<super::face::Face>>,
     /// The Welcome page's scroll, the page it last asked the stack's

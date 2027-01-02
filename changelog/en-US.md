@@ -16,7 +16,7 @@ The first haskone release: a fast task manager, a local web server and one place
 - **hask**: Chat with AI models in the app. Models can be filtered by free and paid, and other tools can use them all through one address.
 - **Local AI**: Find, download and load models that run on this PC, and see whether they fit before you download.
 - **System insights**: Let AI apps read about this PC's processes, performance, services and local server, without being able to change anything. Off by default.
-- **haskone Studio**: Open a build with a coding agent and work in a separate window.
+- **Studio**: Open a build with a coding agent and work in a separate window.
 - **Task manager**: Processes, performance, history, services, startup items, the desktop monitor and the taskbar monitor.
 
 ### Known limitations

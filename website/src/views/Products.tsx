@@ -8,7 +8,6 @@ import { SiteFrame } from "@/components/site/SiteFrame";
 import { SiteLink } from "@/components/site/SiteLink";
 import { Icon } from "@/components/site/Icon";
 import { Avatar } from "@/components/landing/Avatar";
-import { StudioMark } from "@/components/landing/StudioMark";
 
 const words = (lang: Language) => {
   const en = lang !== "zh";
@@ -41,12 +40,6 @@ function Mark({ product, size, big = false }: { product: Product; size: number; 
     return (
       <span className="prod-face" style={{ width: size, height: size }}>
         <Avatar schedule={big ? "statement" : "headline"} />
-      </span>
-    );
-  if (product.id === "studio")
-    return (
-      <span className="prod-face" style={{ width: size, height: size }}>
-        <StudioMark />
       </span>
     );
   return product.id === "haskone" ? (

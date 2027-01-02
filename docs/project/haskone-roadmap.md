@@ -4,7 +4,7 @@ Status: draft, 2026-12-19. Brings together the phase 1 plan ([phase-1-plan.md](p
 
 ## Where things stand (2026-12-26)
 
-**Built:** the Localhost page and the `haskone-dev` command (Apache or Nginx, PHP, MariaDB or MySQL, Node apps, local domains, HTTPS, diagnosis), the Intelligence page (AI activity, hask, models, keys, usage, local AI, tools, System insights), haskone Studio, one brand folder for names, logo and links, and the website in 11 languages. Details: [dev-stack.md](dev-stack.md), [studio.md](studio.md) (the Studio is its own project since 2026-12-27).
+**Built:** the Localhost page and the `haskone-dev` command (Apache or Nginx, PHP, MariaDB or MySQL, Node apps, local domains, HTTPS, diagnosis), the Intelligence page (AI activity, hask, models, keys, usage, local AI, tools, System insights), Studio, one brand folder for names, logo and links, and the website in 11 languages. Details: [dev-stack.md](dev-stack.md), [studio.md](studio.md) (the Studio is its own project since 2026-12-27).
 
 ### Before a first release
 
@@ -41,11 +41,11 @@ Status: draft, 2026-12-19. Brings together the phase 1 plan ([phase-1-plan.md](p
 1. Settings and Components search in the title bar, like the other pages.
 2. A Home page: a greeting by time of day, the weather, short reports on the PC and the stack, and hask.
 3. The Devices page: devices on the local network ([network-and-ai.md](network-and-ai.md), step 2). The neighbour table reader is in `argus-core` (`neighbours.rs`).
-4. A website for several products (the haskone app, haskone Studio, hask, more later). Each product has its own licence and an optional repository, since later products need not be open source.
+4. A website for several products (the haskone app, hask, more later). Each product has its own licence and an optional repository, since later products need not be open source.
 
 ### Waiting for a decision
 
-- haskone Studio as an optional download in the installer.
+- Publishing Studio, so that **Get Studio** has something to download: a public repository, its first release, and `studio/latest.json` on the website.
 - A full IDE edition with extensions from Open VSX, starting with a haskone extension for existing editors ([studio-ide-plan.md](studio-ide-plan.md)).
 
 ## Modules

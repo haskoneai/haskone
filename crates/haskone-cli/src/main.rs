@@ -9,6 +9,7 @@
 //! their files in `run/ai/`.
 
 use haskone_core::CLI;
+use haskone_core::editors::STUDIO;
 use haskone_core::stack::CONFIG_FILE;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -26,6 +27,7 @@ mod live;
 mod open;
 mod settings;
 mod sites;
+mod studio;
 mod tools;
 mod versions;
 
@@ -74,6 +76,8 @@ Commands:
   install <service> [version]
                  Download a version into bin/ and check its SHA-256
                  (the newest unless one is named; 8.4 takes the newest 8.4.x)
+  install studio [--open <site>]
+                 Download {product} Studio, and open a site in it
   use <service> <version> [--site <name>]
                  Run that version, or that PHP for one site (`use php
                  default --site <name>` gives the site the stack's PHP again)
@@ -166,6 +170,10 @@ fn main() -> ExitCode {
         Some("trust") => load(&root).and_then(|s| sites::trust(&s)),
         Some("untrust") => load(&root).and_then(|s| sites::untrust(&s)),
         Some("versions") => versions::versions(&root, args.get(1).map(String::as_str)),
+        Some("install") if args.get(1).is_some_and(|id| id == STUDIO) => {
+            let rest: Vec<&str> = args[2..].iter().map(String::as_str).collect();
+            studio::install(&root, &rest)
+        }
         Some("install") => versions::install(
             &root,
             args.get(1).map(String::as_str),

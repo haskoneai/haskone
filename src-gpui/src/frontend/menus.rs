@@ -1285,7 +1285,8 @@ impl Desktop {
                     MenuLogo::Image(image) => {
                         img(image).size(px(ICON)).flex_shrink_0().into_any_element()
                     }
-                    MenuLogo::Studio => super::studio_mark::still(ICON).into_any_element(),
+                    MenuLogo::Product => super::widgets::logo(ICON).into_any_element(),
+                    MenuLogo::Code => super::code_mark::still(ICON).into_any_element(),
                     MenuLogo::Mark(name) => super::logos::logo(name, &p).map_or_else(
                         || icon("CodeIcon", color).into_any_element(),
                         |mark| mark.size(px(ICON)).into_any_element(),

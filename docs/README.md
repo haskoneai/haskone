@@ -46,9 +46,9 @@ haskone is a fork of [Argus](https://github.com/Ray-lea/Argus); most of these pa
 
 - [hask](hask/README.md): the AI assistant, chatting, choosing a model, pausing, and privacy
 
-## haskone Studio
+## Studio
 
-- [haskone Studio](studio/README.md): the visual editor for sites, opening a site, coding agents, and privacy
+- [Studio](studio/README.md): haskone's visual editor for sites, opening a site, coding agents, and privacy
 
 ## Development guide
 

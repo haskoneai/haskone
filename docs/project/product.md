@@ -29,7 +29,7 @@ The first two readers come first when texts or features compete for room.
 | **Local AI** (the Intelligence page) | AI on your own computer | hask (the chat), local models through llama.cpp, tokens and agent sessions, System insights, Pause all AI; in Labs: free and paid online models, keys and haskone AI |
 | **System monitor** | See what your computer is doing | Processes, Resources, Services, Startup, Connections, Timeline, tray and monitors, rules, sensors |
 
-**haskone Studio** and the editor list belong to Localhost: they open a build, they are not a fourth part.
+**Studio** and the editor list belong to Localhost: they open a build, they are not a fourth part. Since 2027-01-01 Studio is a feature of haskone, downloaded on request, not a product beside it. The only separate program is **hask Code**, the full code editor ([plan](studio-ide-plan.md)), which is not announced yet.
 
 What joins the parts is the reason for one app: an issue on Localhost names the program that holds the port, and an AI client can read the PC's readings when System insights is on.
 
@@ -46,7 +46,8 @@ What joins the parts is the reason for one app: an issue on Localhost names the 
 | Timeline | The page of recorded readings; the records themselves are still "history" | "History page" |
 | haskone AI | The local address that passes requests to models | "Router", "gateway" |
 | System insights | AI clients reading this PC, off by default | "AI access" |
-| haskone Studio | The editor that shows a site while an agent changes it | "Gui" |
+| Studio | The visual editor inside haskone: it shows a site while an agent changes it | "Gui", "haskone Studio" (still the name of the program file and its folders) |
+| hask Code | The full code editor, a program of its own (not released) | "haskone Code", "Studio" |
 
 ## Claims
 

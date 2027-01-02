@@ -1,12 +1,10 @@
-//! haskone Studio's mark, as the website draws it
-//! (`website/src/components/landing/StudioMark.tsx`): hask's swept tile and
-//! its time-of-day gradient (`face`), with code in place of the face. At
+//! hask Code's mark: hask's swept tile and its time-of-day gradient (`face`), with code in place of the face. At
 //! rest it is "</>". Pointed at, the slash gives way to three lines of code
 //! typed between the brackets, which part a little, then the slash comes
 //! back; this repeats while the pointer stays on it.
 //!
 //! The still mark is an element (`still`); the moving one a view of its own
-//! (`StudioMark`), made only while pointed at, so the page around it is not
+//! (`CodeMark`), made only while pointed at, so the page around it is not
 //! drawn again for each picture. With reduced motion, and in tests, it stays
 //! still. Lengths are on the mark's 100 × 100 grid.
 
@@ -76,14 +74,14 @@ pub(in crate::frontend) fn still(size: f32) -> impl IntoElement {
 }
 
 /// The moving mark, made when pointed at.
-pub(in crate::frontend) struct StudioMark {
+pub(in crate::frontend) struct CodeMark {
     size: f32,
     still: bool,
     born: Instant,
     ticking: bool,
 }
 
-impl StudioMark {
+impl CodeMark {
     pub(in crate::frontend) fn new(size: f32, still: bool) -> Self {
         Self {
             size,
@@ -110,7 +108,7 @@ impl StudioMark {
     }
 }
 
-impl Render for StudioMark {
+impl Render for CodeMark {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let tests_move = super::face::LIVE_IN_TESTS.load(std::sync::atomic::Ordering::Relaxed);
         let live = (!self.still || tests_move) && !cx.reduce_motion();

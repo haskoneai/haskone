@@ -25,15 +25,14 @@ fn state(mark: Mark) -> &'static str {
     }
 }
 
-/// Every catalog server of the stack with its versions. An install whose
+/// The install of `id` under way, or the last one that failed. One whose
 /// command line has ended without saying why (closed, or the machine
-/// restarted) is forgotten, so the page never waits on it. Each site is
-/// told which installed PHP it runs (`DevSite::php_version`).
-pub(super) fn services(root: &Path, stack: &Stack, sites: &mut [DevSite]) -> Vec<DevService> {
-    let platform = haskone_platform::current();
-    let alive = |pid: u32| {
-        platform
-            .process_path(pid)
+/// restarted) is forgotten, so the page never waits on it.
+pub(super) fn installing(root: &Path, id: &str) -> Option<DevInstall> {
+    let progress = versions::read_progress(root, id)?;
+    let alive = || {
+        haskone_platform::current()
+            .process_path(progress.pid)
             .ok()
             .flatten()
             .is_some_and(|path| {
@@ -41,6 +40,21 @@ pub(super) fn services(root: &Path, stack: &Stack, sites: &mut [DevSite]) -> Vec
                     .is_some_and(|n| n.eq_ignore_ascii_case(CLI))
             })
     };
+    if progress.error.is_none() && !alive() {
+        versions::clear_progress(root, id);
+        return None;
+    }
+    Some(DevInstall {
+        version: progress.version,
+        done: progress.done,
+        total: progress.total,
+        error: progress.error,
+    })
+}
+
+/// Every catalog server of the stack with its versions. Each site is
+/// told which installed PHP it runs (`DevSite::php_version`).
+pub(super) fn services(root: &Path, stack: &Stack, sites: &mut [DevSite]) -> Vec<DevService> {
     let listed = versions::list(stack, &catalog::builtin(), &install::target());
     if let Some(php) = listed.iter().find(|service| service.folder == "php") {
         site_php_versions(stack, php, sites);
@@ -48,18 +62,7 @@ pub(super) fn services(root: &Path, stack: &Stack, sites: &mut [DevSite]) -> Vec
     listed
         .into_iter()
         .map(|service| {
-            let installing = versions::read_progress(root, &service.id).and_then(|progress| {
-                if progress.error.is_none() && !alive(progress.pid) {
-                    versions::clear_progress(root, &service.id);
-                    return None;
-                }
-                Some(DevInstall {
-                    version: progress.version,
-                    done: progress.done,
-                    total: progress.total,
-                    error: progress.error,
-                })
-            });
+            let installing = installing(root, &service.id);
             DevService {
                 versions: service
                     .rows

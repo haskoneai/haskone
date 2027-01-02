@@ -244,7 +244,7 @@ async function local() {
   }
   const moved = await readFile(join(dir, "_redirects"), "utf8");
   // Each old address also redirects as index.md, where requests for Markdown arrive.
-  for (const from of ["/questions/", "/zh/questions/", "/search/"].flatMap((path) => [path, path + "index.md"]))
+  for (const from of ["/questions/", "/zh/questions/", "/search/", "/products/studio/", "/de/changelog/studio/"].flatMap((path) => [path, path + "index.md"]))
     assert(
       moved.split("\n").some((line) => line.startsWith(from + " ")),
       "Missing redirect for " + from,

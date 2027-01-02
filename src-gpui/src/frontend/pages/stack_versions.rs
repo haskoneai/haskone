@@ -19,7 +19,7 @@ use haskone_core::part::Part;
 /// How long the card says an install is starting before the command line
 /// has written its first progress: past it, a launch that never came to
 /// anything no longer holds the buttons back.
-const START_GRACE: Duration = Duration::from_secs(15);
+pub(super) const START_GRACE: Duration = Duration::from_secs(15);
 
 impl Desktop {
     /// One card per server the catalog has, with the words the section
@@ -355,7 +355,7 @@ fn is_tool(id: &str) -> bool {
 }
 
 /// The install pill: how far the download is, then unpacking.
-fn install_state(install: Option<&DevInstall>) -> String {
+pub(super) fn install_state(install: Option<&DevInstall>) -> String {
     match install {
         Some(DevInstall {
             done,

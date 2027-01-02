@@ -38,6 +38,8 @@ interface ProductData {
   availability: Availability;
   /** The product it comes with for now, for `included`. */
   partOf?: ProductId;
+  /** A part of another product with a license of its own: only the legal page lists it, linking this page. */
+  page?: string;
   /** What it is based on, for the legal page. */
   basedOn?: { name: string; url: string; author?: string; license: License };
 }
@@ -65,6 +67,10 @@ const data: ProductData[] = [
         zh: "本地网站服务器：Apache 或 Nginx、PHP 与 MariaDB 或 MySQL，带本地域名与 HTTPS。",
       },
       {
+        en: "Studio, a visual editor: your running site next to a chat with your own coding agent.",
+        zh: "可视化编辑器 Studio：运行中的网站与你自己的编程智能体对话并排显示。",
+      },
+      {
         en: "In Labs: one address for AI models, with free and paid models, your own keys and models that run on your PC.",
         zh: "实验功能：AI 模型的统一地址，包括免费与付费模型、自己的密钥，以及在电脑上运行的模型。",
       },
@@ -84,33 +90,16 @@ const data: ProductData[] = [
   },
   {
     id: "studio",
-    name: `${brand.productName} Studio`,
+    name: "Studio",
     icon: "edit",
-    tagline: {
-      en: "A visual editor that shows your running app next to a chat with your own coding agent.",
-      zh: "可视化编辑器：正在运行的应用与你自己的编程智能体对话并排显示。",
-    },
-    summary: {
-      en: "Open a site from the Localhost page and change it by talking to the coding agent you already use, while the site updates beside the chat.",
-      zh: "从 Localhost 页打开网站，与你已在使用的编程智能体对话来修改它，网站在对话旁随时更新。",
-    },
-    points: [
-      {
-        en: "Opens a site from the Localhost page and shows it at once.",
-        zh: "从 Localhost 页打开网站并立即显示。",
-      },
-      {
-        en: "Works with the coding agent you already use, and finds the ones installed on your PC.",
-        zh: "使用你已在使用的编程智能体，并找到电脑上已安装的智能体。",
-      },
-      {
-        en: "Can use {product} AI as its agent, with any model it routes.",
-        zh: "可以把 {product} AI 用作智能体，使用它路由的任何模型。",
-      },
-    ],
+    page: "/docs/studio/",
+    tagline: { en: "Studio, a visual editor: your running site next to a chat with your own coding agent.", zh: "可视化编辑器 Studio：运行中的网站与你自己的编程智能体对话并排显示。" },
+    summary: { en: "Studio, a visual editor: your running site next to a chat with your own coding agent.", zh: "可视化编辑器 Studio：运行中的网站与你自己的编程智能体对话并排显示。" },
+    points: [],
     license: apache,
     source: "unpublished",
-    availability: "soon",
+    availability: "included",
+    partOf: "haskone",
     basedOn: { name: "Gui", url: "https://github.com/brijr/gui", author: "Bridger Tower", license: apache },
   },
   {
@@ -155,16 +144,19 @@ export interface Product extends Omit<ProductData, "tagline" | "summary" | "poin
   points: string[];
 }
 
-export const productIds = data.map((product) => product.id);
+export const productIds = data.filter((product) => !product.page).map((product) => product.id);
 
-/** The products in one language. */
-export const products = (lang: Language): Product[] =>
+/** The products in one language, and the parts of them that have a license of their own. */
+export const licensed = (lang: Language): Product[] =>
   data.map((product) => ({
     ...product,
     tagline: say(lang, product.tagline),
     summary: say(lang, product.summary),
     points: product.points.map((point) => say(lang, point)),
   }));
+
+/** The products in one language. */
+export const products = (lang: Language) => licensed(lang).filter((product) => !product.page);
 
 export const productOf = (lang: Language, id: ProductId) => products(lang).find((product) => product.id === id)!;
 

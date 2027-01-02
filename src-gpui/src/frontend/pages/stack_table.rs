@@ -304,10 +304,15 @@ impl Desktop {
             column(String::new(), Some(230.), false, 0.),
         ];
         let tiles = self.stack_project_tiles(view, cx);
-        let above = self
+        let mut above: Vec<AnyElement> = self
             .desk_tiles("stack", tiles, window)
             .into_iter()
             .collect();
+        let failed = view.studio_install.as_ref().and_then(|i| i.error.clone());
+        above.extend(failed.map(|reason| {
+            let text = tr!("stack.studioFailed", reason = reason);
+            self.desk_note(text, true)
+        }));
         self.desk_table("stack", above, columns, groups, pane, window, cx)
     }
 
@@ -533,7 +538,7 @@ impl Desktop {
                 DeskCell::text(framework),
                 DeskCell::text(served_by),
                 DeskCell::text(site.address.clone()),
-                DeskCell::buttons(self.stack_site_open_in(index, site, &view.editors, cx)),
+                DeskCell::buttons(self.stack_site_open_in(index, site, view, cx)),
             ],
             button: Some(open),
         }

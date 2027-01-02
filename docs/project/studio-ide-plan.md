@@ -1,6 +1,6 @@
-# Full IDE edition of haskone Studio
+# hask Code, the full code editor
 
-A plan for a full code editor under haskone's name, with extensions from Open VSX. It would stand beside [haskone Studio](studio.md), which stays the visual editor. Written 2026-12-30. Only the trial build (step 0) exists, and nothing outside this page should announce it yet.
+A plan for a full code editor under haskone's name, with extensions from Open VSX. It is a program of its own. [Studio](studio.md), the visual editor, is a feature of haskone. Written 2026-12-30. Only the trial build (step 0) exists, and nothing outside this page should announce it yet.
 
 ## Recommendation
 
@@ -37,7 +37,7 @@ Chosen: Code - OSS. Theia is the fallback if the trial build shows that the upke
 - haskone's theme, icon and greeting. No account, no usage data, no Copilot set up in advance.
 - An offer, never automatic, to bring over settings, shortcuts and the list of extensions from VS Code.
 
-**Not in the first version:** all of Studio's visual tools (voice, recordings, phone previews, starters), settings sync, remote development of our own, Linux and macOS. **Open in haskone Studio** covers the visual tools.
+**Not in the first version:** all of Studio's visual tools (voice, recordings, phone previews, starters), settings sync, remote development of our own, Linux and macOS. **Open in Studio** covers the visual tools.
 
 ## How it is built
 
@@ -154,7 +154,7 @@ This is the real price of the IDE, and it does not end.
 | Question | Suggestion |
 | --- | --- |
 | Free or paid? | Free and open source. Decide this first: it settles the Open VSX question |
-| Name | Keep **haskone Studio** for the visual editor and give the IDE a name of its own, such as **haskone Code** |
+| Name | **hask Code** (decided 2027-01-01; the trial was called haskone Code). It has the `</>` mark and icon that Studio had |
 | One program or two? | Two at first. Merge only if people use the page panel instead of Studio |
 | Where does the project live? | A new folder and repository beside Studio's, created only after the owner agrees |
 

@@ -16,7 +16,7 @@ Die erste Version von haskone: ein schneller Task-Manager, ein lokaler Webserver
 - **hask**: In der App mit KI-Modellen chatten. Modelle lassen sich nach kostenlos und kostenpflichtig filtern, und andere Tools können alle über eine Adresse nutzen.
 - **Lokale KI**: Modelle, die auf diesem PC laufen, suchen, herunterladen und laden – mit der Angabe vorab, ob sie passen.
 - **PC-Einblicke**: KI-Apps können Prozesse, Leistung, Dienste und den lokalen Server dieses PCs lesen, ohne etwas ändern zu können. Standardmäßig aus.
-- **haskone Studio**: Ein Projekt mit einem Programmieragenten öffnen und in einem eigenen Fenster arbeiten.
+- **Studio**: Ein Projekt mit einem Programmieragenten öffnen und in einem eigenen Fenster arbeiten.
 - **Task-Manager**: Prozesse, Leistung, Verlauf, Dienste, Autostart sowie Desktop- und Taskleistenanzeige.
 
 ### Bekannte Einschränkungen

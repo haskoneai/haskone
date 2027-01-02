@@ -1,12 +1,18 @@
-# haskone Studio
+# Studio
 
-haskone Studio is a visual editor for your sites. It shows a running site in a preview next to a chat with the AI coding agent you already use (Claude Code, Codex and others). Point at part of the page and say what you want, and the agent changes the site's files while the preview updates.
+Studio is haskone's visual editor for your sites. It shows a running site in a preview next to a chat with the AI coding agent you already use (Claude Code, Codex and others). Point at part of the page and say what you want, and the agent changes the site's files while the preview updates.
 
-The Studio is a separate program: haskone's own build of the open-source app [Gui](https://github.com/brijr/gui) by Bridger Tower, without Gui's accounts, usage data and updates. It is in development and not in the installer yet; until it is, haskone opens an installed Gui in its place. The start screen greets you by the time of day.
+Studio is part of haskone and opens in a window of its own. It is haskone's build of the open-source app [Gui](https://github.com/brijr/gui) by Bridger Tower, without Gui's accounts, usage data and updates. The start screen greets you by the time of day.
+
+## Getting Studio
+
+There is one installer, haskone's. Studio is about 170 MB, so haskone downloads it only when you ask: choose **Get Studio** under **Open in…** on the Localhost page, or run `haskone-dev install studio`. The button shows the progress, and the build opens in Studio when it is done. Studio goes into your user's programs folder and needs no administrator rights.
+
+Studio's first release is not out yet. Until then the download says that it failed, and haskone opens an installed Gui instead.
 
 ## Opening a Site
 
-On the Localhost page, **Open in… → haskone Studio** opens a site and shows it running straight away, with no address or start command to enter. `haskone-dev studio <site>` does the same from a terminal. If the stack is not running, it is started in the background. Details, including HTTPS in the preview and sites with a dev server, are in [Editing a site in haskone Studio](../guide/dev-stack.md#editing-a-site-in-haskone-studio).
+On the Localhost page, **Open in… → Studio** opens a site and shows it running straight away, with no address or start command to enter. `haskone-dev studio <site>` does the same from a terminal. If the stack is not running, it is started in the background. Details, including HTTPS in the preview and sites with a dev server, are in [Editing a site in Studio](../guide/dev-stack.md#editing-a-site-in-studio).
 
 ## Visual and Code
 
@@ -32,7 +38,7 @@ The Studio finds the coding agents installed on this computer, including the Cla
 
 ## Privacy
 
-What you write in the chat, and the files the agent reads for it, go to the provider of the model that answers. The Studio keeps its own settings in `%APPDATA%\haskone Studio`.
+What you write in the chat, and the files the agent reads for it, go to the provider of the model that answers. Studio keeps its own settings in `%APPDATA%\haskone Studio`.
 
 ## License
 

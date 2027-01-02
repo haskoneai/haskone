@@ -1,12 +1,12 @@
-# haskone Studio
+# Studio
 
-haskone Studio is the house editor: a visual editor that shows a project's running app next to a chat with the user's own coding agent. It is a changed copy of [Gui](https://github.com/brijr/gui) by Bridger Tower (Apache-2.0), with haskone's name, logo and colours.
+Studio is a feature of haskone (decided 2027-01-01; until then it was the separate product "haskone Studio", which is still the name of its program file and folders, so nothing has to move). It is the house editor: a visual editor that shows a project's running app next to a chat with the user's own coding agent. It is a changed copy of [Gui](https://github.com/brijr/gui) by Bridger Tower (Apache-2.0), with haskone's name, logo and colours.
 
 Since 2026-12-27 the Studio is its own project, `haskone-studio`, beside this repository. Its build, its changes to Gui, its checks, its publishing and its own documentation (studio.md in its docs folder) are kept in that project. Until then they were this repository's `studio/` folder. What stays here is how haskone finds, opens and installs the Studio.
 
 ## Brand
 
-The Studio takes its name, logo, icon and accent from `brands/<brand>/` and `resources/theme.json`. Its project keeps copies of them. When they change here (`node scripts/icons.mjs <brand>`, a new `theme.json`), copy `brand.json`, `logo.svg`, `theme.json`, `icons/` and `resources/theme.json` to the Studio project and rebuild it.
+Studio shows haskone's own logo and icon; the `</>` mark it had went to hask Code on 2027-01-01. It takes its name, logo, icon and accent from `brands/<brand>/` and `resources/theme.json`. Its project keeps copies of them. When they change here (`node scripts/icons.mjs <brand>`, a new `theme.json`), copy `brand.json`, `logo.svg`, `theme.json`, `icons/` and `resources/theme.json` to the Studio project and rebuild it.
 
 ## Finding the Studio
 
@@ -29,7 +29,7 @@ The Studio shows the address as soon as a web server answers there, and starts n
 
 ## Downloading on request
 
-An app that does not ship the Studio, such as haskone Lite, can install it when the user asks (`haskone_core::studio_install`). It reads `studio/latest.json` from the brand's website:
+There is one installer, haskone's. **Get Studio** on the Localhost page and the Welcome page runs `haskone-dev install studio --open <site>` (`crates/haskone-cli/src/studio.rs`), which writes its progress to `run/install-studio.json` and opens the site at the end. haskone Lite installs it the same way. Both use `haskone_core::studio_install`, which reads `studio/latest.json` from the brand's website:
 
 ```json
 {

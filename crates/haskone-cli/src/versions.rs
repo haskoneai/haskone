@@ -19,12 +19,12 @@ use haskone_core::xampp;
 use crate::{PLATFORM, load, running, running_part};
 
 /// Downloads over HTTPS with the system's TLS and proxy settings.
-struct Http {
+pub(crate) struct Http {
     client: reqwest::blocking::Client,
 }
 
 impl Http {
-    fn new() -> Result<Self, String> {
+    pub(crate) fn new() -> Result<Self, String> {
         let client = reqwest::blocking::Client::builder()
             .user_agent(concat!(
                 haskone_brand::token!(),
@@ -244,7 +244,7 @@ pub fn install(root: &Path, id: Option<&str>, wanted: Option<&str>) -> Result<()
 
 /// Leaves why an install failed in its progress file for the Localhost
 /// page, and returns the error.
-fn failed(root: &Path, id: &str, progress: &mut Progress, error: String) -> String {
+pub(crate) fn failed(root: &Path, id: &str, progress: &mut Progress, error: String) -> String {
     progress.error = Some(error.clone());
     let _ = versions::write_progress(root, id, progress);
     error

@@ -1,6 +1,6 @@
 # Terms of Use
 
-These terms cover the haskone apps (haskone, haskone Studio and hask) and the website [hask.one](https://hask.one/). They add to each app's license and do not replace it: where the two differ, the license applies.
+These terms cover the haskone apps (haskone, with Studio and hask) and the website [hask.one](https://hask.one/). They add to each app's license and do not replace it: where the two differ, the license applies.
 
 ## Using the Apps
 

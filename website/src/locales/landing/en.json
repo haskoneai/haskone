@@ -73,7 +73,7 @@
       ],
       "studio": [
         "Open it in the editor you like",
-        "Every project opens in {product} Studio, VS Code, Cursor, PhpStorm or another editor you have installed."
+        "Every project opens in Studio, VS Code, Cursor, PhpStorm or another editor you have installed."
       ]
     }
   },

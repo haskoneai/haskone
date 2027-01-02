@@ -70,7 +70,7 @@ export function MonitorStage({ words }: Words) {
 }
 
 export function StudioStage({ words }: Words) {
-  const editors = [`${brand.productName} Studio`, "VS Code", "Cursor", "PhpStorm"];
+  const editors = ["Studio", "VS Code", "Cursor", "PhpStorm"];
   return (
     <div className="ld-open">
       <span className="ld-chip is-main">

@@ -73,7 +73,7 @@
       ],
       "studio": [
         "好きなエディターで開く",
-        "どのプロジェクトも {product} Studio、VS Code、Cursor、PhpStorm、またはインストール済みの他のエディターで開けます。"
+        "どのプロジェクトも Studio、VS Code、Cursor、PhpStorm、またはインストール済みの他のエディターで開けます。"
       ]
     }
   },

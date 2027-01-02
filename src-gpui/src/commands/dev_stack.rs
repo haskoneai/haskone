@@ -98,11 +98,15 @@ pub fn dev_stack(host: &Host, diagnose: bool) -> Result<DevStackView, String> {
         // A few file checks: cheap enough for every poll, so an editor
         // installed meanwhile shows up.
         let editors = stack.editors();
-        // Each is shown with its program's own icon; haskone Studio with ours.
+        // Each is shown with its program's own icon; the Studio and hask
+        // Code with the marks drawn here.
         crate::editor_icons::read(
             editors
                 .iter()
-                .filter(|e| e.id != haskone_core::editors::STUDIO)
+                .filter(|e| {
+                    use haskone_core::editors::{CODE, STUDIO};
+                    e.id != STUDIO && e.id != CODE
+                })
                 .map(|e| (e.id.clone(), e.exe.clone())),
         );
         view.editors = editors
@@ -113,6 +117,7 @@ pub fn dev_stack(host: &Host, diagnose: bool) -> Result<DevStackView, String> {
             })
             .collect();
     }
+    view.studio_install = super::dev_versions::installing(&root, haskone_core::editors::STUDIO);
     view.ai_paused = haskone_core::ai_pause::read(&root.join("data")).is_some();
     if !view.set_up {
         view.found = super::dev_setup::found();
@@ -277,6 +282,15 @@ pub fn dev_stack_open(host: &Host, target: DevStackTarget) -> Result<(), String>
         },
         DevStackTarget::Runner(id) => super::dev_ai::open_runner(&id),
         DevStackTarget::Gui(site) => launch(&root, &["studio", &site]),
+        DevStackTarget::GetStudio(site) => {
+            if site.is_empty() || site.starts_with('-') {
+                return Err(argus_core::tr!("app.invalidRequest"));
+            }
+            // Forget a failed download's reason before the page looks again.
+            let studio = haskone_core::editors::STUDIO;
+            haskone_core::versions::clear_progress(&root, studio);
+            launch(&root, &["install", studio, "--open", &site])
+        }
         DevStackTarget::Editor { site, editor } => {
             // Names, never options: the command line takes them as words.
             if !super::dev_versions::plain(&editor) || site.is_empty() || site.starts_with('-') {

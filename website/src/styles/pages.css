@@ -1087,62 +1087,6 @@
 .prod-face {
   display: block;
 }
-/* haskone Studio's mark (StudioMark.tsx): still, it is "</>"; moving, the
-   slash draws in, gives way to three typed lines of code, and returns. */
-.studio-mark :is(.studio-slash, .studio-code path) {
-  stroke-dasharray: 1 1;
-}
-.studio-mark .studio-code path {
-  stroke-dashoffset: 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .studio-mark :is(.studio-left, .studio-right) {
-    animation: studio-bracket 8s var(--ease) infinite;
-  }
-  .studio-mark .studio-right {
-    animation-name: studio-bracket-right;
-  }
-  .studio-mark .studio-slash {
-    animation: studio-slash 8s ease-in-out infinite;
-  }
-  .studio-mark .studio-code path {
-    animation: studio-line-1 8s linear infinite;
-  }
-  .studio-mark .studio-code path:nth-child(2) {
-    animation-name: studio-line-2;
-  }
-  .studio-mark .studio-code path:nth-child(3) {
-    animation-name: studio-line-3;
-  }
-}
-@keyframes studio-slash {
-  0% { stroke-dashoffset: 1; opacity: 1; }
-  12%, 38% { stroke-dashoffset: 0; opacity: 1; }
-  44%, 100% { stroke-dashoffset: 0; opacity: 0; }
-}
-@keyframes studio-bracket {
-  0%, 40%, 92%, 100% { transform: translateX(0); }
-  46%, 86% { transform: translateX(-3px); }
-}
-@keyframes studio-bracket-right {
-  0%, 40%, 92%, 100% { transform: translateX(0); }
-  46%, 86% { transform: translateX(3px); }
-}
-@keyframes studio-line-1 {
-  0%, 46% { stroke-dashoffset: 1; opacity: 1; }
-  54%, 86% { stroke-dashoffset: 0; opacity: 1; }
-  92%, 100% { stroke-dashoffset: 0; opacity: 0; }
-}
-@keyframes studio-line-2 {
-  0%, 54% { stroke-dashoffset: 1; opacity: 1; }
-  62%, 86% { stroke-dashoffset: 0; opacity: 1; }
-  92%, 100% { stroke-dashoffset: 0; opacity: 0; }
-}
-@keyframes studio-line-3 {
-  0%, 62% { stroke-dashoffset: 1; opacity: 1; }
-  68%, 86% { stroke-dashoffset: 0; opacity: 1; }
-  92%, 100% { stroke-dashoffset: 0; opacity: 0; }
-}
 .prod-glyph {
   display: inline-flex;
   align-items: center;

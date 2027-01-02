@@ -1391,6 +1391,783 @@
       "audit": true,
       "capture": "narrow-pane",
       "wait": 700
+    },
+    {
+      "control": {
+        "data": {
+          "devStackFindings": {
+            "root": "D:\\Dev\\haskone",
+            "setUp": true,
+            "cliFound": true,
+            "running": true,
+            "servers": [
+              {
+                "name": "php-1",
+                "state": "running",
+                "pid": 2071,
+                "port": 9100
+              },
+              {
+                "name": "php-2",
+                "state": "running",
+                "pid": 8264,
+                "port": 9101
+              },
+              {
+                "name": "php-3",
+                "state": "running",
+                "pid": 4690,
+                "port": 9102
+              },
+              {
+                "name": "database",
+                "state": "running",
+                "pid": 3190,
+                "port": 3306
+              },
+              {
+                "name": "apache",
+                "state": "failed",
+                "reason": "Port 8080 is in use by contoso-agent.exe (PID 4120).",
+                "restarts": 3
+              },
+              {
+                "name": "worker: queue",
+                "state": "restarting",
+                "pid": 4690,
+                "restarts": 1
+              }
+            ],
+            "sites": [
+              {
+                "name": "contoso-shop",
+                "folder": "D:\\Dev\\haskone\\www\\contoso-shop",
+                "address": "http://contoso-shop.localhost:8080",
+                "testAddress": "http://contoso-shop.test:8080",
+                "php": "8.3",
+                "phpVersion": "8.3.38",
+                "framework": "laravel"
+              },
+              {
+                "name": "fabrikam-blog",
+                "folder": "D:\\Dev\\haskone\\www\\fabrikam-blog",
+                "address": "http://fabrikam-blog.localhost:8080",
+                "testAddress": "http://fabrikam-blog.test:8080",
+                "php": "",
+                "framework": "wordpress"
+              },
+              {
+                "name": "northwind-legacy",
+                "folder": "D:\\Dev\\haskone\\www\\northwind-legacy",
+                "address": "http://northwind-legacy.localhost:8080",
+                "testAddress": "http://northwind-legacy.test:8080",
+                "php": "7.4",
+                "phpMissing": true,
+                "framework": ""
+              },
+              {
+                "name": "phpmyadmin",
+                "folder": "D:\\Dev\\haskone\\bin\\phpmyadmin\\phpmyadmin-5.2.3",
+                "address": "http://phpmyadmin.localhost:8080",
+                "testAddress": "http://phpmyadmin.test:8080",
+                "php": "",
+                "framework": "phpmyadmin"
+              },
+              {
+                "name": "tailspin-web",
+                "folder": "D:\\Dev\\haskone\\www\\tailspin-web",
+                "address": "http://tailspin-web.localhost:8080",
+                "testAddress": "http://tailspin-web.test:8080",
+                "php": "",
+                "framework": "nextdotjs",
+                "appPort": 3100,
+                "appCommand": "npm run dev",
+                "appDetected": true
+              },
+              {
+                "name": "wingtip-ui",
+                "folder": "D:\\Dev\\haskone\\www\\wingtip-ui",
+                "address": "http://wingtip-ui.localhost:8080",
+                "testAddress": "http://wingtip-ui.test:8080",
+                "php": "",
+                "framework": "vite",
+                "appDetected": true
+              }
+            ],
+            "findings": [
+              {
+                "summary": "Apache cannot use port 8080: contoso-agent.exe (PID 4120) is listening on it.",
+                "details": [
+                  "Program: C:\\Program Files\\Contoso\\Agent\\contoso-agent.exe"
+                ],
+                "actions": [
+                  {
+                    "number": 1,
+                    "kind": "endProcess",
+                    "text": "End contoso-agent.exe (PID 4120)",
+                    "runs": true
+                  },
+                  {
+                    "number": 2,
+                    "kind": "usePort",
+                    "text": "Use port 8081 for Apache instead",
+                    "runs": true
+                  },
+                  {
+                    "number": 3,
+                    "kind": "manual",
+                    "text": "Change Contoso Agent's own port in its settings",
+                    "runs": false
+                  }
+                ]
+              },
+              {
+                "summary": "MariaDB or MySQL is not installed.",
+                "details": [
+                  "Or unpack a build into bin\\database\\<version> in the stack folder, set [database] home in haskone.toml, or turn it off with [database] enabled = false."
+                ],
+                "actions": [
+                  {
+                    "number": 4,
+                    "kind": "install",
+                    "text": "Install the newest MariaDB haskone knows (haskone-dev install mariadb).",
+                    "runs": true,
+                    "service": "mariadb"
+                  }
+                ]
+              },
+              {
+                "summary": "PHP is not installed.",
+                "details": [
+                  "Or unpack a build into bin\\php\\<version> in the stack folder, set [php] home in haskone.toml, or turn it off with [php] enabled = false."
+                ],
+                "actions": [
+                  {
+                    "number": 5,
+                    "kind": "install",
+                    "text": "Install the newest PHP haskone knows (haskone-dev install php).",
+                    "runs": true,
+                    "service": "php"
+                  }
+                ]
+              },
+              {
+                "summary": "Browsers warn on the stack's HTTPS addresses: its certificate authority is not trusted yet.",
+                "details": [],
+                "actions": [
+                  {
+                    "number": 6,
+                    "kind": "trust",
+                    "text": "Trust the stack's certificate authority for your user. Windows asks you to confirm.",
+                    "runs": true
+                  }
+                ]
+              }
+            ],
+            "database": "mariadb",
+            "settings": {
+              "httpPort": 8080,
+              "httpsPort": 8443,
+              "databasePort": 13307,
+              "www": "D:\\Dev\\haskone\\www",
+              "domain": "test"
+            },
+            "editors": [],
+            "services": [
+              {
+                "id": "php",
+                "name": "PHP",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "8.5.14",
+                    "state": "available"
+                  },
+                  {
+                    "name": "8.4.29",
+                    "state": "inUse"
+                  },
+                  {
+                    "name": "8.3.38",
+                    "state": "installed"
+                  },
+                  {
+                    "name": "8.2.37",
+                    "state": "available"
+                  }
+                ],
+                "installing": {
+                  "version": "8.5.14",
+                  "done": 13107200,
+                  "total": 31457280
+                }
+              },
+              {
+                "id": "apache",
+                "name": "Apache HTTP Server",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "2.4.72",
+                    "state": "inUse"
+                  }
+                ]
+              },
+              {
+                "id": "nginx",
+                "name": "Nginx",
+                "enabled": false,
+                "versions": [
+                  {
+                    "name": "1.31.11",
+                    "state": "available"
+                  },
+                  {
+                    "name": "1.30.9",
+                    "state": "available"
+                  }
+                ]
+              },
+              {
+                "id": "mariadb",
+                "name": "MariaDB",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "12.3.4",
+                    "state": "available"
+                  },
+                  {
+                    "name": "11.8.10",
+                    "state": "inUse"
+                  },
+                  {
+                    "name": "11.4.14",
+                    "state": "installed"
+                  }
+                ],
+                "installing": {
+                  "version": "12.3.4",
+                  "done": 0,
+                  "error": "the archive's SHA-256 does not match the catalog"
+                }
+              },
+              {
+                "id": "phpmyadmin",
+                "name": "phpMyAdmin",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "5.2.3",
+                    "state": "inUse"
+                  }
+                ]
+              },
+              {
+                "id": "composer",
+                "name": "Composer",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "2.11.4",
+                    "state": "available"
+                  }
+                ]
+              },
+              {
+                "id": "freellmapi",
+                "name": "haskone AI",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "0.16.84",
+                    "state": "inUse"
+                  }
+                ]
+              }
+            ],
+            "ai": [
+              {
+                "id": "freellmapi",
+                "name": "haskone AI",
+                "port": 31415,
+                "api": "http://127.0.0.1:31415/v1",
+                "dashboard": "http://127.0.0.1:31415",
+                "models": 79,
+                "router": true
+              },
+              {
+                "id": "llamacpp",
+                "name": "llama.cpp",
+                "port": 31416,
+                "api": "http://127.0.0.1:31416/v1",
+                "dashboard": "http://127.0.0.1:31416",
+                "models": 2,
+                "linked": true,
+                "localModels": [
+                  {
+                    "name": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M",
+                    "size": 4683073536,
+                    "loaded": true
+                  },
+                  {
+                    "name": "bartowski/Llama-3.2-1B-Instruct-GGUF:Q4_K_M",
+                    "size": 807694464
+                  }
+                ]
+              }
+            ],
+            "aiTools": [
+              {
+                "id": "claude-code",
+                "name": "Claude Code",
+                "maker": "Anthropic",
+                "kind": "cli",
+                "version": "2.0.14",
+                "hasSettings": true,
+                "connectable": true
+              },
+              {
+                "id": "codex",
+                "name": "Codex CLI",
+                "maker": "OpenAI",
+                "kind": "cli",
+                "version": "0.41.0",
+                "hasSettings": true,
+                "openaiCompatible": true,
+                "connectable": true,
+                "connected": true
+              },
+              {
+                "id": "claude-desktop",
+                "name": "Claude",
+                "maker": "Anthropic",
+                "kind": "app"
+              }
+            ],
+            "testNames": false,
+            "httpsTrusted": false,
+            "figures": {
+              "hours": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                14,
+                38,
+                61,
+                44,
+                27
+              ],
+              "failed": 3,
+              "database": 188743680,
+              "disk": 1288490188
+            },
+            "studioInstall": {
+              "version": "0.1.0",
+              "done": 64000000,
+              "total": 180000000
+            }
+          }
+        },
+        "pointerOutside": true
+      },
+      "wait": 700,
+      "settle": false,
+      "audit": true,
+      "capture": "studio-getting"
+    },
+    {
+      "control": {
+        "data": {
+          "devStackFindings": {
+            "root": "D:\\Dev\\haskone",
+            "setUp": true,
+            "cliFound": true,
+            "running": true,
+            "servers": [
+              {
+                "name": "php-1",
+                "state": "running",
+                "pid": 2071,
+                "port": 9100
+              },
+              {
+                "name": "php-2",
+                "state": "running",
+                "pid": 8264,
+                "port": 9101
+              },
+              {
+                "name": "php-3",
+                "state": "running",
+                "pid": 4690,
+                "port": 9102
+              },
+              {
+                "name": "database",
+                "state": "running",
+                "pid": 3190,
+                "port": 3306
+              },
+              {
+                "name": "apache",
+                "state": "failed",
+                "reason": "Port 8080 is in use by contoso-agent.exe (PID 4120).",
+                "restarts": 3
+              },
+              {
+                "name": "worker: queue",
+                "state": "restarting",
+                "pid": 4690,
+                "restarts": 1
+              }
+            ],
+            "sites": [
+              {
+                "name": "contoso-shop",
+                "folder": "D:\\Dev\\haskone\\www\\contoso-shop",
+                "address": "http://contoso-shop.localhost:8080",
+                "testAddress": "http://contoso-shop.test:8080",
+                "php": "8.3",
+                "phpVersion": "8.3.38",
+                "framework": "laravel"
+              },
+              {
+                "name": "fabrikam-blog",
+                "folder": "D:\\Dev\\haskone\\www\\fabrikam-blog",
+                "address": "http://fabrikam-blog.localhost:8080",
+                "testAddress": "http://fabrikam-blog.test:8080",
+                "php": "",
+                "framework": "wordpress"
+              },
+              {
+                "name": "northwind-legacy",
+                "folder": "D:\\Dev\\haskone\\www\\northwind-legacy",
+                "address": "http://northwind-legacy.localhost:8080",
+                "testAddress": "http://northwind-legacy.test:8080",
+                "php": "7.4",
+                "phpMissing": true,
+                "framework": ""
+              },
+              {
+                "name": "phpmyadmin",
+                "folder": "D:\\Dev\\haskone\\bin\\phpmyadmin\\phpmyadmin-5.2.3",
+                "address": "http://phpmyadmin.localhost:8080",
+                "testAddress": "http://phpmyadmin.test:8080",
+                "php": "",
+                "framework": "phpmyadmin"
+              },
+              {
+                "name": "tailspin-web",
+                "folder": "D:\\Dev\\haskone\\www\\tailspin-web",
+                "address": "http://tailspin-web.localhost:8080",
+                "testAddress": "http://tailspin-web.test:8080",
+                "php": "",
+                "framework": "nextdotjs",
+                "appPort": 3100,
+                "appCommand": "npm run dev",
+                "appDetected": true
+              },
+              {
+                "name": "wingtip-ui",
+                "folder": "D:\\Dev\\haskone\\www\\wingtip-ui",
+                "address": "http://wingtip-ui.localhost:8080",
+                "testAddress": "http://wingtip-ui.test:8080",
+                "php": "",
+                "framework": "vite",
+                "appDetected": true
+              }
+            ],
+            "findings": [
+              {
+                "summary": "Apache cannot use port 8080: contoso-agent.exe (PID 4120) is listening on it.",
+                "details": [
+                  "Program: C:\\Program Files\\Contoso\\Agent\\contoso-agent.exe"
+                ],
+                "actions": [
+                  {
+                    "number": 1,
+                    "kind": "endProcess",
+                    "text": "End contoso-agent.exe (PID 4120)",
+                    "runs": true
+                  },
+                  {
+                    "number": 2,
+                    "kind": "usePort",
+                    "text": "Use port 8081 for Apache instead",
+                    "runs": true
+                  },
+                  {
+                    "number": 3,
+                    "kind": "manual",
+                    "text": "Change Contoso Agent's own port in its settings",
+                    "runs": false
+                  }
+                ]
+              },
+              {
+                "summary": "MariaDB or MySQL is not installed.",
+                "details": [
+                  "Or unpack a build into bin\\database\\<version> in the stack folder, set [database] home in haskone.toml, or turn it off with [database] enabled = false."
+                ],
+                "actions": [
+                  {
+                    "number": 4,
+                    "kind": "install",
+                    "text": "Install the newest MariaDB haskone knows (haskone-dev install mariadb).",
+                    "runs": true,
+                    "service": "mariadb"
+                  }
+                ]
+              },
+              {
+                "summary": "PHP is not installed.",
+                "details": [
+                  "Or unpack a build into bin\\php\\<version> in the stack folder, set [php] home in haskone.toml, or turn it off with [php] enabled = false."
+                ],
+                "actions": [
+                  {
+                    "number": 5,
+                    "kind": "install",
+                    "text": "Install the newest PHP haskone knows (haskone-dev install php).",
+                    "runs": true,
+                    "service": "php"
+                  }
+                ]
+              },
+              {
+                "summary": "Browsers warn on the stack's HTTPS addresses: its certificate authority is not trusted yet.",
+                "details": [],
+                "actions": [
+                  {
+                    "number": 6,
+                    "kind": "trust",
+                    "text": "Trust the stack's certificate authority for your user. Windows asks you to confirm.",
+                    "runs": true
+                  }
+                ]
+              }
+            ],
+            "database": "mariadb",
+            "settings": {
+              "httpPort": 8080,
+              "httpsPort": 8443,
+              "databasePort": 13307,
+              "www": "D:\\Dev\\haskone\\www",
+              "domain": "test"
+            },
+            "editors": [],
+            "services": [
+              {
+                "id": "php",
+                "name": "PHP",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "8.5.14",
+                    "state": "available"
+                  },
+                  {
+                    "name": "8.4.29",
+                    "state": "inUse"
+                  },
+                  {
+                    "name": "8.3.38",
+                    "state": "installed"
+                  },
+                  {
+                    "name": "8.2.37",
+                    "state": "available"
+                  }
+                ],
+                "installing": {
+                  "version": "8.5.14",
+                  "done": 13107200,
+                  "total": 31457280
+                }
+              },
+              {
+                "id": "apache",
+                "name": "Apache HTTP Server",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "2.4.72",
+                    "state": "inUse"
+                  }
+                ]
+              },
+              {
+                "id": "nginx",
+                "name": "Nginx",
+                "enabled": false,
+                "versions": [
+                  {
+                    "name": "1.31.11",
+                    "state": "available"
+                  },
+                  {
+                    "name": "1.30.9",
+                    "state": "available"
+                  }
+                ]
+              },
+              {
+                "id": "mariadb",
+                "name": "MariaDB",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "12.3.4",
+                    "state": "available"
+                  },
+                  {
+                    "name": "11.8.10",
+                    "state": "inUse"
+                  },
+                  {
+                    "name": "11.4.14",
+                    "state": "installed"
+                  }
+                ],
+                "installing": {
+                  "version": "12.3.4",
+                  "done": 0,
+                  "error": "the archive's SHA-256 does not match the catalog"
+                }
+              },
+              {
+                "id": "phpmyadmin",
+                "name": "phpMyAdmin",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "5.2.3",
+                    "state": "inUse"
+                  }
+                ]
+              },
+              {
+                "id": "composer",
+                "name": "Composer",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "2.11.4",
+                    "state": "available"
+                  }
+                ]
+              },
+              {
+                "id": "freellmapi",
+                "name": "haskone AI",
+                "enabled": true,
+                "versions": [
+                  {
+                    "name": "0.16.84",
+                    "state": "inUse"
+                  }
+                ]
+              }
+            ],
+            "ai": [
+              {
+                "id": "freellmapi",
+                "name": "haskone AI",
+                "port": 31415,
+                "api": "http://127.0.0.1:31415/v1",
+                "dashboard": "http://127.0.0.1:31415",
+                "models": 79,
+                "router": true
+              },
+              {
+                "id": "llamacpp",
+                "name": "llama.cpp",
+                "port": 31416,
+                "api": "http://127.0.0.1:31416/v1",
+                "dashboard": "http://127.0.0.1:31416",
+                "models": 2,
+                "linked": true,
+                "localModels": [
+                  {
+                    "name": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M",
+                    "size": 4683073536,
+                    "loaded": true
+                  },
+                  {
+                    "name": "bartowski/Llama-3.2-1B-Instruct-GGUF:Q4_K_M",
+                    "size": 807694464
+                  }
+                ]
+              }
+            ],
+            "aiTools": [
+              {
+                "id": "claude-code",
+                "name": "Claude Code",
+                "maker": "Anthropic",
+                "kind": "cli",
+                "version": "2.0.14",
+                "hasSettings": true,
+                "connectable": true
+              },
+              {
+                "id": "codex",
+                "name": "Codex CLI",
+                "maker": "OpenAI",
+                "kind": "cli",
+                "version": "0.41.0",
+                "hasSettings": true,
+                "openaiCompatible": true,
+                "connectable": true,
+                "connected": true
+              },
+              {
+                "id": "claude-desktop",
+                "name": "Claude",
+                "maker": "Anthropic",
+                "kind": "app"
+              }
+            ],
+            "testNames": false,
+            "httpsTrusted": false,
+            "figures": {
+              "hours": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                14,
+                38,
+                61,
+                44,
+                27
+              ],
+              "failed": 3,
+              "database": 188743680,
+              "disk": 1288490188
+            },
+            "studioInstall": {
+              "version": "0.1.0",
+              "done": 0,
+              "total": 180000000,
+              "error": "it is not available to download right now"
+            }
+          }
+        },
+        "pointerOutside": true
+      },
+      "wait": 700,
+      "settle": false,
+      "audit": true,
+      "capture": "studio-failed"
     }
   ]
 }

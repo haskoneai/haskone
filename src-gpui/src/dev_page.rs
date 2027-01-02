@@ -45,6 +45,8 @@ pub struct DevStackView {
     /// The code editors found to open sites in, haskone Studio first
     /// when it is installed (`haskone_core::editors`).
     pub editors: Vec<DevEditor>,
+    /// The Studio being downloaded, or why the last download failed.
+    pub studio_install: Option<DevInstall>,
     /// The ports and sites folder (`haskone_core::settings`); none until
     /// the stack is set up.
     pub settings: Option<DevSettings>,
@@ -565,6 +567,8 @@ pub enum DevStackTarget {
     Projects,
     /// A site in haskone Studio (Gui, github.com/brijr/gui), by its name.
     Gui(String),
+    /// Downloads the Studio, then opens the site in it, by its name.
+    GetStudio(String),
     /// A site's folder in a code editor (`DevEditor::id`).
     Editor { site: String, editor: String },
     /// The stack's logs folder.

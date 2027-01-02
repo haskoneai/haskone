@@ -16,7 +16,7 @@ haskone'un ilk sürümü: hızlı bir görev yöneticisi, yerel bir web sunucusu
 - **hask**: Uygulamada yapay zekâ modelleriyle sohbet edin. Modeller ücretsiz ve ücretli olarak süzülebilir; diğer araçlar da hepsini tek adresten kullanabilir.
 - **Yerel yapay zekâ**: Bu bilgisayarda çalışan modelleri bulun, indirin ve yükleyin. Uygun olup olmadıkları indirmeden önce belirtilir.
 - **Bilgisayar bilgileri**: Yapay zekâ uygulamalarının bu bilgisayarın işlemlerini, performansını, hizmetlerini ve yerel sunucusunu okumasını sağlar; hiçbir şeyi değiştiremezler. Varsayılan olarak kapalıdır.
-- **haskone Studio**: Bir projeyi kodlama aracısıyla açın ve ayrı bir pencerede çalışın.
+- **Studio**: Bir projeyi kodlama aracısıyla açın ve ayrı bir pencerede çalışın.
 - **Görev yöneticisi**: İşlemler, performans, geçmiş, hizmetler, başlangıç öğeleri, masaüstü izleyicisi ve görev çubuğu izleyicisi.
 
 ### Bilinen sınırlamalar

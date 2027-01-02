@@ -76,7 +76,7 @@ haskone-dev --root D:\dev stop
 - **HTTPS**：本机生成的证书颁发机构仅限 `.test` 与 `.localhost`，为每个站点签发证书；`haskone-dev trust` 将其加入当前用户的受信任根证书。
 - **服务器**：可在 Localhost 页或用 `haskone-dev install` 从发布方下载 Apache、Nginx、PHP 与 MariaDB，并核对固定的 SHA-256；也可使用已有的 Laragon 或 XAMPP 文件夹。每个站点可使用各自的 PHP 版本，队列等后台任务随环境一同运行。
 - **从 Laragon 迁移**：`haskone-dev import-laragon D:\laragon` 接管 Laragon 的服务器、站点、设置与 Procfile 后台任务，并复制其数据库，不改动 Laragon 文件夹。
-- **配合 haskone Studio**：站点的 **打开方式** 按钮或 `haskone-dev studio <站点>` 会在 [haskone Studio](https://hask.one/docs/studio/) 中打开站点，你自己的 AI 编程智能体可直接修改你所指的页面。
+- **配合 Studio**：站点的 **打开方式** 按钮或 `haskone-dev studio <站点>` 会在 haskone 的可视化编辑器 [Studio](https://hask.one/docs/studio/) 中打开站点，你自己的 AI 编程智能体可直接修改你所指的页面。
 
 安装、端口与问题排查见[开发环境说明](../docs-zh/guide/dev-stack.md)。
 

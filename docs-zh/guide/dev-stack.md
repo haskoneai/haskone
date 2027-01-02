@@ -442,11 +442,11 @@ haskone-dev app shop off
 
 ## 在编辑器中打开站点
 
-**项目**标签中的每个项目都有打开按钮，在代码编辑器中打开项目文件夹。按钮对所有站点使用上次选择的编辑器，旁边的箭头列出找到的全部编辑器，也可打开项目文件夹或在浏览器中打开地址。没有找到编辑器时，按钮显示**获取 haskone Studio**，并打开 hask.one 上的 Studio 页面；未安装 Studio 时，菜单中也提供同一项。
+**项目**标签中的每个项目都有打开按钮，在代码编辑器中打开项目文件夹。按钮对所有站点使用上次选择的编辑器，旁边的箭头列出找到的全部编辑器，也可打开项目文件夹或在浏览器中打开地址。没有找到编辑器时，按钮显示**获取 Studio**：下载 Studio，显示进度，并在其中打开项目；未安装 Studio 时，菜单中也提供同一项。
 
 haskone 在安装程序使用的位置查找以下编辑器，并显示各自的图标：
 
-- haskone Studio、VS Code（含 Insiders）、Cursor、Windsurf、Google Antigravity、Kiro 与 Trae。
+- Studio、VS Code（含 Insiders）、Cursor、Windsurf、Google Antigravity、Kiro 与 Trae。
 - VSCodium、Zed、PhpStorm、WebStorm、Sublime Text、Notepad++ 与 Windows Terminal。
 
 在命令行中，`haskone-dev editors` 列出找到的编辑器，`haskone-dev open shop --in vscode` 在指定编辑器中打开 `shop` 站点；不写 `--in` 时使用找到的第一个。安装在其他位置或 haskone 未知的编辑器在 `haskone.toml` 中设置：
@@ -460,11 +460,11 @@ name = "Fleet"
 exe = 'D:\Tools\Fleet\Fleet.exe'
 ```
 
-## 在 haskone Studio 中编辑站点
+## 在 Studio 中编辑站点
 
-haskone Studio 在预览中显示运行中的站点。指向页面的某一部分并说明需求后，本机的 AI 编程智能体（Claude Code、Codex 等）更改站点的文件。它是独立的程序，由 haskone 基于开源应用 [Gui](https://github.com/brijr/gui) 构建，不含 Gui 的账户、使用数据与更新功能。它尚未包含在安装程序中，在此之前改为打开已安装的 Gui（[下载](https://github.com/brijr/gui/releases)）。
+Studio 是 haskone 的可视化编辑器，在预览中显示运行中的站点。指向页面的某一部分并说明需求后，本机的 AI 编程智能体（Claude Code、Codex 等）更改站点的文件。它是 haskone 的一部分，在独立窗口中打开。为减小安装程序的体积，首次选择**获取 Studio** 时才下载（约 170 MB），无需另行安装；`haskone-dev install studio` 的作用相同。Studio 的首个版本尚未发布，在此之前下载会提示失败，并改为打开已安装的 [Gui](https://github.com/brijr/gui)，即 Studio 所基于的开源应用。
 
-在 Localhost 页的打开菜单中选择 haskone Studio，或运行 `haskone-dev studio shop`（原有的 `gui shop` 仍可用），`shop` 站点随即打开并显示运行中的页面，无需填写地址或启动命令。Studio 已打开时，站点在新标签页中打开。
+在 Localhost 页的打开菜单中选择 Studio，或运行 `haskone-dev studio shop`（原有的 `gui shop` 仍可用），`shop` 站点随即打开并显示运行中的页面，无需填写地址或启动命令。Studio 已打开时，站点在新标签页中打开。
 
 开发环境未运行时，在后台启动，预览在站点响应后显示页面。关闭 Studio 后，开发环境继续运行，直到执行 `haskone-dev stop`，其输出写入 `logs/start.log`。
 

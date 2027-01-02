@@ -159,7 +159,7 @@ function Localhost({ demo, page, go, moving, power }: PageProps) {
                 <em>{kind}</em>
                 <em>{runs}</em>
                 <em>https://{name}.test</em>
-                <span className="lv-btn is-small">Open in {brand.productName} Studio</span>
+                <span className="lv-btn is-small">Open in Studio</span>
               </div>
             ))}
           </div>

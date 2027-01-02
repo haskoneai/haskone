@@ -3,7 +3,7 @@
 import { brand, contactHref } from "@/lib/brand";
 import { localize } from "@/lib/site-i18n";
 import { localized, type Language } from "@/lib/site";
-import { productPath, products } from "@/lib/products";
+import { licensed, productPath } from "@/lib/products";
 import { SiteLink } from "@/components/site/SiteLink";
 
 const fill = (template: string, values: Record<string, string>) =>
@@ -45,7 +45,7 @@ export function Legal({ lang }: { lang: Language }) {
     contactTitle: en ? "Contact" : "联系",
     contact: en ? "For questions about licenses or these notices, write to {email}." : "有关许可证或这些声明的问题，请写信至 {email}。",
   });
-  const list = products(lang);
+  const list = licensed(lang);
   return (
     <div className="site-prose privacy-content legal-content">
       <h2>{t.licenses}</h2>
@@ -62,7 +62,7 @@ export function Legal({ lang }: { lang: Language }) {
           {list.map((product) => (
             <tr key={product.id}>
               <td data-label={t.product}>
-                <SiteLink lang={lang} href={localized(lang, productPath(product.id))}>
+                <SiteLink lang={lang} href={product.page ?? localized(lang, productPath(product.id))}>
                   {product.name}
                 </SiteLink>
               </td>
