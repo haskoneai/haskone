@@ -104,7 +104,7 @@ impl Desktop {
     }
 
     /// Text shown in a framed box below a card's title, as it will be copied.
-    fn ai_copied_text(&self, text: String, mono: bool) -> AnyElement {
+    pub(super) fn ai_copied_text(&self, text: String, mono: bool) -> AnyElement {
         let p = self.nav.palette;
         let body = div()
             .px(px(10.))

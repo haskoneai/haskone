@@ -790,6 +790,8 @@ impl Desktop {
         } else {
             more.push(self.ai_pane_note(label("stack.share.madeOff")));
         }
+        // Readable too, for a device that can neither scan nor paste.
+        more.push(self.ai_copied_text(key.clone(), true));
         let mut buttons = Vec::new();
         if let Some(link) = link {
             buttons.push(

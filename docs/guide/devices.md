@@ -25,7 +25,7 @@ The PC has to be on a private network. If Windows treats your network as public,
 Each person or device gets a key of its own. The table shows what each used today against its limits, when it was last used, when it ends and whether it works. The switch at the end of a row turns a key off and on again.
 
 - **New key** asks for a name, after how many days the key ends, and how many requests and tokens it can use a day. Leave a limit empty for none.
-- The new key shows **once**, with a QR code that opens the guest page with the key filled in. **Copy link** copies the same as a link, and **Copy key** the key alone. Anyone who has them can use the key, so give them only to the person they are for. **Done** hides the key.
+- The new key shows **once**, as text and as a QR code that opens the guest page with the key filled in. **Copy link** copies the same as a link, and **Copy key** the key alone. Anyone who has them can use the key, so give them only to the person they are for. **Done** hides the key.
 - Scan that QR code with the phone, or open the link on the other device. On the guest page you can also paste the key, which starts with `sk-haskone-share-`. The name you gave the key does not work there.
 - On a phone, the guest page puts the message box at the bottom and the shared apps in a strip to swipe. **Menu** holds the saved chats, the model, what the key has used and the address for apps.
 - haskone does not keep the key itself, so an old QR code cannot be shown again. To sign in another time, select the key and choose **New QR code**. The entry keeps its name, limits and totals but gets a new key, and devices that used the old one have to sign in again.
