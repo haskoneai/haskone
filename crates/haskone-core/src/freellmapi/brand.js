@@ -471,9 +471,116 @@
       } else if (++tries < 40) setTimeout(look, 100);
     })();
   }
+  // Chats as files: the gateway on this PC writes and reads them
+  // (haskone_core::chat_files).
+  var chatsSay = "";
+  var chatsWrong = false;
+  var chatsBusy = false;
+  var chatsNew = false;
+  function sayChats(text, wrong) { chatsSay = text; chatsWrong = !!wrong; schedule(); }
+  function chatsCall(path, options) {
+    return fetch(SHARE_API + "/chats" + path, options).then(function (answer) {
+      if (answer.ok) return answer;
+      return answer.json().catch(function () { return {}; }).then(function (data) {
+        throw new Error(data.error && data.error.message || "The request failed (" + answer.status + ").");
+      });
+    }, function () {
+      throw new Error("Chats cannot be exported or imported now. Stop and start " + AI + " in " + PRODUCT + ", then try again.");
+    });
+  }
+  function whileBusy(says, work) {
+    if (chatsBusy) return;
+    closePanel();
+    chatsBusy = true;
+    sayChats(says);
+    work().catch(function (e) { sayChats(e.message, true); }).then(function () { chatsBusy = false; schedule(); });
+  }
+  function chatRows() { return [].slice.call(document.querySelectorAll("main .border-e .overflow-y-auto ul > li")); }
+  function openChat() {
+    return chatRows().findIndex(function (row) { return row.firstElementChild && row.firstElementChild.classList.contains("bg-muted"); });
+  }
+  function fileName(title, form) {
+    var clean = (title || "").replace(/[\/\\:*?"<>|\x00-\x1f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 80).replace(/[. ]+$/, "");
+    var now = new Date();
+    var day = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+    return (clean ? "hask - " + clean : "hask chats " + day) + "." + form;
+  }
+  function exportChats(all, form) {
+    var at = openChat(), shown = chatRows().length;
+    whileBusy("Exporting…", function () {
+      var title = "";
+      return (all ? Promise.resolve("") : api("/api/conversations").then(function (rows) {
+        // The page's own list and the router's must be the same one.
+        if (!rows[at] || rows.length !== shown) throw new Error("The list of chats has changed. Reload the page, then try again.");
+        title = rows[at].title;
+        return "&id=" + rows[at].id;
+      })).then(function (id) { return chatsCall("?form=" + form + id); }).then(function (answer) { return answer.blob(); }).then(function (file) {
+        var link = el("a", { href: URL.createObjectURL(file), download: fileName(title, form) });
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(link.href); }, 60000);
+        sayChats("");
+      });
+    });
+  }
+  function importChats(file) {
+    whileBusy("Importing…", function () {
+      // The gateway takes no larger request.
+      if (file.size > 32 * 1024 * 1024) return Promise.reject(new Error("This file is larger than 32 MB. Import it on the hask page of the " + PRODUCT + " app instead."));
+      return chatsCall("", { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: file }).then(function (answer) { return answer.json(); }).then(function (done) {
+        chatsNew = chatsNew || done.new > 0;
+        sayChats(["Chats imported: " + done.new + ".", done.known ? "Already saved: " + done.known + "." : "", done.refused ? "Could not be imported: " + done.refused + "." : ""].filter(Boolean).join(" "));
+      });
+    });
+  }
+  function chatBar(list) {
+    var bar = list.parentNode.querySelector(".yk-chatbar");
+    if (!bar) {
+      var more = el("button", { type: "button", class: "yk-icon", "aria-label": "Export and import chats", title: "Export and import chats" }, [glyph("more")]);
+      var pick = el("input", { type: "file", accept: ".json,.zip", hidden: "" });
+      pick.addEventListener("change", function () {
+        var file = pick.files[0];
+        pick.value = "";
+        if (file) importChats(file);
+      });
+      var one = el("div", { class: "yk-group yk-one" }, [
+        actionRow("text", "Export this chat as Markdown", function () { exportChats(false, "md"); }),
+        actionRow("code", "Export this chat as JSON", function () { exportChats(false, "json"); }),
+      ]);
+      var all = el("div", { class: "yk-group yk-all" }, [
+        actionRow("text", "Export all chats as Markdown", function () { exportChats(true, "md"); }),
+        actionRow("code", "Export all chats as JSON", function () { exportChats(true, "json"); }),
+      ]);
+      var panel = el("div", { class: "yk-panel" }, [one, all, el("div", { class: "yk-group" }, [
+        actionRow("merge", "Import chats…", function () { closePanel(); pick.click(); }),
+      ])]);
+      bar = el("div", { class: "yk-chatbar" }, [more, panel, pick]);
+      disclose(bar, more, panel, false, function () {
+        one.hidden = openChat() < 0;
+        all.hidden = !chatRows().length;
+      });
+      list.before(bar);
+    }
+    bar.querySelector(".yk-icon").disabled = chatsBusy;
+    var note = list.parentNode.querySelector(".yk-chats-note");
+    if (!chatsSay) { if (note) note.remove(); return bar; }
+    if (!note) {
+      note = el("div", { class: "yk-files-note yk-chats-note", role: "status" }, [
+        el("span"), el("button", { type: "button", text: "Show them", on: { click: function () { window.location.reload(); } } }),
+      ]);
+      bar.after(note);
+    }
+    note.classList.toggle("wrong", chatsWrong);
+    if (note.firstChild.textContent !== chatsSay) note.firstChild.textContent = chatsSay;
+    // The page reads its list of chats only when it opens.
+    note.lastChild.hidden = !chatsNew || chatsBusy;
+    return bar;
+  }
   function chatFind() {
     var list = chatPage() && document.querySelector("main .border-e .overflow-y-auto");
     if (!list) return;
+    var bar = chatBar(list);
     var items = list.querySelectorAll("ul > li");
     var box = list.parentNode.querySelector(".yk-find");
     if (!box) {
@@ -481,7 +588,7 @@
       box = el("input", { type: "search", class: "yk-find", placeholder: "Search chats", "aria-label": "Search chats" });
       box.value = finding.words;
       box.addEventListener("input", function () { findChats(box.value); });
-      list.before(box);
+      bar.prepend(box);
     }
     // The rows read for the search, while they are still the list's.
     var rows = finding.rows && finding.rows.length === items.length ? finding.rows : null;

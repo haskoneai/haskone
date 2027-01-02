@@ -27,6 +27,20 @@ Attached files show above the message box until you send or remove them, and a l
 
 The dashboard takes the same files, with the **+** button in its message box.
 
+## Exporting and Importing Chats
+
+The **⋯** button at the top of the hask page saves chats as files and brings chats in:
+
+- **Export as Markdown** makes a text to read, print or paste elsewhere. In place of each picture it has a line that says so.
+- **Export as JSON** keeps everything, pictures included, and can be imported again, here or on another computer with haskone.
+- **Import chats…** takes haskone's own JSON export and ChatGPT's data export: choose the ZIP file ChatGPT gives you, or the `conversations.json` inside it. Nothing of the file leaves this computer.
+
+Both kinds of export take the chat shown or all chats. An exported file is not encrypted, so keep it where you would keep the chats themselves.
+
+An import adds to your chats and changes none of them. A chat that is already saved with the same title and the same messages is left out, so importing a file twice does no harm. Imported chats keep their order, but show the time of the import, because haskone AI sets that time itself. From ChatGPT come the questions and answers as its page last showed them, with the model that answered. Pictures, files and earlier versions of an answer stay behind.
+
+The dashboard has the same menu beside **Search chats**. It takes files up to 32 MB; import a larger one in the app, which reads up to 400 MB of chats. After an import there, **Show them** reloads the page with the new chats.
+
 ## Choosing a Model
 
 The button at the bottom left of the message box names the model asked. **Automatic** lets haskone AI pick one for each question. The list has every model that is ready, each with its providers and what it costs. Search it by model or provider, or show only free or paid models. The arrow keys and Enter work too. **Manage models** opens the Models tab.

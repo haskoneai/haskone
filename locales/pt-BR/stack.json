@@ -477,6 +477,26 @@
         "scanned": "“{name}” não tem texto, só imagens das páginas. Anexe imagens das páginas.",
         "unreadable": "Não foi possível ler “{name}”.",
         "unsupported": "“{name}” não é um arquivo de texto, um PDF nem uma imagem."
+      },
+      "files": {
+        "menu": "Exportar e importar conversas",
+        "markdown": "Exportar esta conversa como Markdown…",
+        "json": "Exportar esta conversa como JSON…",
+        "allMarkdown": "Exportar todas as conversas como Markdown…",
+        "allJson": "Exportar todas as conversas como JSON…",
+        "import": "Importar conversas…",
+        "filter": "Conversas (JSON ou ZIP)",
+        "you": "Você",
+        "picture": "Imagem: só está na exportação em JSON",
+        "exported": "Conversas exportadas: {count}.",
+        "imported": "Conversas importadas: {count}.",
+        "known": "Já salvas: {count}.",
+        "refused": "Não foi possível importar: {count}.",
+        "none": "Este arquivo não tem conversas para importar. Escolha uma exportação JSON do haskone ou o arquivo ZIP da exportação de dados do ChatGPT.",
+        "large": "Este arquivo contém mais de 400 MB de conversas, o que é demais para importar.",
+        "broken": "A importação parou antes do fim. Importe o arquivo de novo para trazer o restante.",
+        "unreadable": "Não foi possível abrir o arquivo.",
+        "unwritten": "Não foi possível salvar o arquivo nesse local."
       }
     },
     "withRouter": "Inicia com {router}.",

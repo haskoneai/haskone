@@ -71,7 +71,13 @@ pub enum Unsaved {
     Failed,
 }
 
-fn call(port: u16, token: &str, method: &str, path: &str, body: Option<&str>) -> Option<Answer> {
+pub(crate) fn call(
+    port: u16,
+    token: &str,
+    method: &str,
+    path: &str,
+    body: Option<&str>,
+) -> Option<Answer> {
     let path = format!("/api/conversations{path}");
     request(port, method, &path, Some(token), body, WAIT, MOST)
 }
@@ -83,7 +89,7 @@ pub fn list(port: u16) -> Result<Vec<SavedChat>, String> {
     Ok(rows(&answer.body))
 }
 
-fn rows(body: &str) -> Vec<SavedChat> {
+pub(crate) fn rows(body: &str) -> Vec<SavedChat> {
     let read: Vec<Value> = serde_json::from_str(body).unwrap_or_default();
     read.iter()
         .filter_map(|row| {
@@ -120,11 +126,11 @@ fn stored(body: &str) -> Vec<Value> {
 }
 
 /// Errors the dashboard keeps in a chat are no answers.
-fn is_error(message: &Value) -> bool {
+pub(crate) fn is_error(message: &Value) -> bool {
     message.get("isError").and_then(Value::as_bool) == Some(true)
 }
 
-fn said(messages: &[Value]) -> Vec<Message> {
+pub(crate) fn said(messages: &[Value]) -> Vec<Message> {
     messages
         .iter()
         .filter(|m| !is_error(m))
@@ -178,22 +184,29 @@ pub fn pictures(port: u16, pictures: &[Arc<str>]) -> Vec<Option<Arc<str>>> {
     if !pictures.iter().any(|p| p.starts_with(KEPT)) {
         return pictures.iter().cloned().map(Some).collect();
     }
-    let read = with_session(port, |token| {
-        let one = |p: &Arc<str>| {
-            let Some(sum) = p.strip_prefix(KEPT) else {
-                return Some(p.clone());
-            };
-            if !sum.bytes().all(|b| b.is_ascii_hexdigit()) {
-                return None;
-            }
-            let path = format!("/api/conversations/attachments/{sum}");
-            let (kind, bytes) = crate::ai::file(port, &path, token, MOST)?;
-            kind.starts_with("image/")
-                .then(|| data_url(&kind, &bytes).into())
+    with_session(port, |token| pictures_with(port, token, pictures))
+        .unwrap_or_else(|_| vec![None; pictures.len()])
+}
+
+/// [`pictures`] within a session there is.
+pub(crate) fn pictures_with(
+    port: u16,
+    token: &str,
+    pictures: &[Arc<str>],
+) -> Vec<Option<Arc<str>>> {
+    let one = |p: &Arc<str>| {
+        let Some(sum) = p.strip_prefix(KEPT) else {
+            return Some(p.clone());
         };
-        pictures.iter().map(one).collect()
-    });
-    read.unwrap_or_else(|_| vec![None; pictures.len()])
+        if !sum.bytes().all(|b| b.is_ascii_hexdigit()) {
+            return None;
+        }
+        let path = format!("/api/conversations/attachments/{sum}");
+        let (kind, bytes) = crate::ai::file(port, &path, token, MOST)?;
+        kind.starts_with("image/")
+            .then(|| data_url(&kind, &bytes).into())
+    };
+    pictures.iter().map(one).collect()
 }
 
 /// A picture as text, as the router takes it.
@@ -216,7 +229,7 @@ pub fn data_url(kind: &str, bytes: &[u8]) -> String {
 
 /// A chat's title: the first line of its first question, or the name of a
 /// file sent without words.
-fn title(said: &[Message]) -> String {
+pub(crate) fn title(said: &[Message]) -> String {
     let first = said.iter().find(|m| m.user).map_or("", |m| m.text.as_str());
     let first = match crate::attached::apart(first) {
         ("", files) => files.first().copied().unwrap_or(""),

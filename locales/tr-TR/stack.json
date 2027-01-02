@@ -475,6 +475,26 @@
         "scanned": "“{name}” metin içermiyor, yalnızca sayfalarının resimleri var. Bunun yerine sayfaların resimlerini ekleyin.",
         "unreadable": "“{name}” okunamadı.",
         "unsupported": "“{name}” bir metin dosyası, PDF veya resim değil."
+      },
+      "files": {
+        "menu": "Sohbetleri dışa ve içe aktar",
+        "markdown": "Bu sohbeti Markdown olarak dışa aktar…",
+        "json": "Bu sohbeti JSON olarak dışa aktar…",
+        "allMarkdown": "Tüm sohbetleri Markdown olarak dışa aktar…",
+        "allJson": "Tüm sohbetleri JSON olarak dışa aktar…",
+        "import": "Sohbetleri içe aktar…",
+        "filter": "Sohbetler (JSON veya ZIP)",
+        "you": "Siz",
+        "picture": "Resim: yalnızca JSON dışa aktarımında bulunur",
+        "exported": "Dışa aktarılan sohbetler: {count}.",
+        "imported": "İçe aktarılan sohbetler: {count}.",
+        "known": "Zaten kayıtlı: {count}.",
+        "refused": "İçe aktarılamadı: {count}.",
+        "none": "Bu dosyada içe aktarılacak sohbet yok. haskone'un JSON dışa aktarımını veya ChatGPT veri dışa aktarımındaki ZIP dosyasını seçin.",
+        "large": "Bu dosyada 400 MB'tan fazla sohbet var; bu, içe aktarmak için çok fazla.",
+        "broken": "İçe aktarma erken durdu. Kalanını almak için dosyayı yeniden içe aktarın.",
+        "unreadable": "Dosya açılamadı.",
+        "unwritten": "Dosya oraya kaydedilemedi."
       }
     },
     "withRouter": "{router} ile birlikte başlar.",

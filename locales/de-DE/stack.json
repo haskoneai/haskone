@@ -475,6 +475,26 @@
         "scanned": "„{name}“ enthält keinen Text, nur Bilder der Seiten. Hängen Sie stattdessen Bilder der Seiten an.",
         "unreadable": "„{name}“ konnte nicht gelesen werden.",
         "unsupported": "„{name}“ ist weder Textdatei noch PDF oder Bild."
+      },
+      "files": {
+        "menu": "Chats exportieren und importieren",
+        "markdown": "Diesen Chat als Markdown exportieren…",
+        "json": "Diesen Chat als JSON exportieren…",
+        "allMarkdown": "Alle Chats als Markdown exportieren…",
+        "allJson": "Alle Chats als JSON exportieren…",
+        "import": "Chats importieren…",
+        "filter": "Chats (JSON oder ZIP)",
+        "you": "Du",
+        "picture": "Bild: nur im JSON-Export enthalten",
+        "exported": "Exportierte Chats: {count}.",
+        "imported": "Importierte Chats: {count}.",
+        "known": "Bereits gespeichert: {count}.",
+        "refused": "Nicht importierbar: {count}.",
+        "none": "Diese Datei enthält keine Chats zum Importieren. Wähle einen JSON-Export von haskone oder die ZIP-Datei aus dem Datenexport von ChatGPT.",
+        "large": "Diese Datei enthält mehr als 400 MB an Chats. Das ist zu viel für einen Import.",
+        "broken": "Der Import wurde vorzeitig beendet. Importiere die Datei erneut, um den Rest zu holen.",
+        "unreadable": "Die Datei konnte nicht geöffnet werden.",
+        "unwritten": "Die Datei konnte dort nicht gespeichert werden."
       }
     },
     "withRouter": "Startet mit {router}.",

@@ -215,7 +215,17 @@ header.yk-own>div{height:52px;gap:20px}
 .yk-chat main .border-e .border-b>button:hover{background:color-mix(in srgb,var(--primary) 20%,transparent)}
 .yk-chat main .border-e .overflow-y-auto{padding:4px 8px 8px}
 .yk-chat main .border-e .overflow-y-auto::before{content:"Chats";display:block;padding:6px 8px 4px;font-size:.75rem;font-weight:600;color:var(--muted-foreground)}
-.yk-find{flex-shrink:0;margin:0 8px 4px;height:32px;padding:0 10px;font-size:.8125rem;color:var(--foreground);background:var(--background);border:1px solid var(--border);border-radius:8px;outline:none}
+.yk-chatbar{position:relative;z-index:2;display:flex;flex-shrink:0;justify-content:flex-end;gap:6px;margin:0 8px 4px}
+.yk-chatbar .yk-icon{flex:none}
+.yk-chatbar .yk-icon:disabled{opacity:.5;cursor:default}
+.yk-chatbar .yk-panel{top:calc(100% + 4px);width:100%}
+.yk-chatbar .yk-row{gap:8px;padding:7px 6px}
+.yk-chatbar .yk-row-text b{font-size:.8125rem}
+.yk-chatbar .yk-group:first-child,.yk-chatbar .yk-group[hidden]+.yk-group{border-top:0}
+.yk-chats-note{padding:0 14px}
+.yk-chats-note button:not([hidden]){display:block}
+.yk-chats-note button{color:var(--primary);text-decoration:underline;cursor:pointer}
+.yk-find{flex:1;min-width:0;height:32px;padding:0 10px;font-size:.8125rem;color:var(--foreground);background:var(--background);border:1px solid var(--border);border-radius:8px;outline:none}
 .yk-find:focus{border-color:color-mix(in srgb,var(--primary) 55%,var(--border))}
 .yk-find::placeholder{color:var(--muted-foreground)}
 .yk-files-note{margin:0 0 8px;font-size:.75rem;color:var(--muted-foreground)}

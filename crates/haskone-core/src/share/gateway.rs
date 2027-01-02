@@ -655,6 +655,19 @@ fn admin(
             Ok(text) => http::json(stream, 200, &cors, &json!({ "text": text })),
             Err(why) => fail(stream, 422, why),
         },
+        // The chats as a file, and chats from one, for the dashboard's chat
+        // page. Unlike the rest, only for that page itself.
+        ("GET" | "POST", ["chats"]) if origin.is_none() => {
+            fail(stream, 403, "Chats are exported from the dashboard.")
+        }
+        ("GET", ["chats"]) => match chats_out(state, &request.target) {
+            Ok((kind, text)) => http::answer(stream, 200, kind, &cors, text.as_bytes()),
+            Err(why) => fail(stream, 502, &why),
+        },
+        ("POST", ["chats"]) => match chats_in(state, &request.body) {
+            Ok(brought) => http::json(stream, 200, &cors, &json!(brought)),
+            Err(why) => fail(stream, 422, &why),
+        },
         ("POST", ["on"]) => match turn_on(state) {
             Ok(()) => http::json(stream, 200, &cors, &overview(state, today)),
             Err(e) => fail(stream, 409, &e),
@@ -683,6 +696,46 @@ fn admin(
         }
         _ => fail(stream, 404, "Not found."),
     }
+}
+
+/// The chat `id`, or all without one, in the `form` the address asks for.
+fn chats_out(state: &State, target: &str) -> Result<(&'static str, String), String> {
+    use crate::chat_files::{Form, Words, export};
+    let query = target.split_once('?').map_or("", |(_, q)| q);
+    let asked = |name: &str| {
+        let mut pairs = query.split('&').filter_map(|pair| pair.split_once('='));
+        pairs.find(|(key, _)| *key == name).map(|(_, value)| value)
+    };
+    let id = match asked("id").map(str::parse) {
+        None => None,
+        Some(Ok(id)) => Some(id),
+        // Never all of them in place of one.
+        Some(Err(_)) => return Err("There is no such chat.".into()),
+    };
+    let (kind, form) = match asked("form") {
+        Some("md") => ("text/markdown; charset=utf-8", Form::Markdown),
+        _ => ("application/json", Form::Json),
+    };
+    let words = Words {
+        you: "You".into(),
+        picture: "Picture: only an export as JSON holds it".into(),
+    };
+    export(state.config.router, id, form, &words).map(|(text, _)| (kind, text))
+}
+
+fn chats_in(state: &State, file: &[u8]) -> Result<crate::chat_files::Brought, String> {
+    use crate::chat_files::{NotBrought, import};
+    import(state.config.router, io::Cursor::new(file)).map_err(|why| match why {
+        NotBrought::NoChats => "This file has no chats to import. Choose haskone's own JSON \
+             export, or the ZIP file from ChatGPT's data export."
+            .into(),
+        NotBrought::Large => "This file holds more than 400 MB of chats.".into(),
+        NotBrought::Stopped(done) => format!(
+            "The import stopped after {} chats. Import the file again to get the rest.",
+            done.new
+        ),
+        NotBrought::Router(why) => why,
+    })
 }
 
 /// This program is the command line that reads a PDF.
@@ -1145,6 +1198,19 @@ mod end_to_end {
         assert!(dashboard.contains(&format!(
             "Access-Control-Allow-Origin: http://127.0.0.1:{router}"
         )));
+
+        // Chats as files are for the dashboard's page alone.
+        let chats = |method: &str, origin: &str, body: &str| {
+            let head = format!("{method} /haskone/share/chats HTTP/1.1{origin}");
+            call(port, &head, body)
+        };
+        let own = format!("\r\nOrigin: http://127.0.0.1:{router}");
+        assert!(chats("GET", "", "").starts_with("HTTP/1.1 403"));
+        assert!(chats("POST", "", "{}").starts_with("HTTP/1.1 403"));
+        let none = chats("POST", &own, "{}");
+        assert!(none.starts_with("HTTP/1.1 422") && none.contains("no chats to import"));
+        let other = format!("GET /haskone/share/chats?id=x HTTP/1.1{own}");
+        assert!(call(port, &other, "").contains("no such chat"));
 
         // This PC is sent to the full dashboard.
         let home = call(port, "GET / HTTP/1.1", "");

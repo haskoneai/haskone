@@ -477,6 +477,26 @@
         "scanned": "« {name} » ne contient pas de texte, seulement des images de ses pages. Joignez plutôt des images des pages.",
         "unreadable": "Impossible de lire « {name} ».",
         "unsupported": "« {name} » n’est ni un fichier texte, ni un PDF, ni une image."
+      },
+      "files": {
+        "menu": "Exporter et importer des discussions",
+        "markdown": "Exporter cette discussion en Markdown…",
+        "json": "Exporter cette discussion en JSON…",
+        "allMarkdown": "Exporter toutes les discussions en Markdown…",
+        "allJson": "Exporter toutes les discussions en JSON…",
+        "import": "Importer des discussions…",
+        "filter": "Discussions (JSON ou ZIP)",
+        "you": "Vous",
+        "picture": "Image : présente uniquement dans l’export JSON",
+        "exported": "Discussions exportées : {count}.",
+        "imported": "Discussions importées : {count}.",
+        "known": "Déjà enregistrées : {count}.",
+        "refused": "Importation impossible : {count}.",
+        "none": "Ce fichier ne contient aucune discussion à importer. Choisissez un export JSON de haskone ou le fichier ZIP de l’export de données de ChatGPT.",
+        "large": "Ce fichier contient plus de 400 MB de discussions, c’est trop pour un import.",
+        "broken": "L’import s’est arrêté avant la fin. Importez de nouveau le fichier pour récupérer le reste.",
+        "unreadable": "Impossible d’ouvrir le fichier.",
+        "unwritten": "Impossible d’enregistrer le fichier à cet endroit."
       }
     },
     "withRouter": "Démarre avec {router}.",

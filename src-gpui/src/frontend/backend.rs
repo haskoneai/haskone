@@ -1578,6 +1578,7 @@ impl Desktop {
             FrontendAction::OpenSiteIn { site, editor } => {
                 self.open_site_in(site, editor, window, cx);
             }
+            FrontendAction::ChatFiles(chosen) => self.ai_chat_file(chosen, window, cx),
             FrontendAction::SetDeviceHidden(value) => self.set_device_hidden(&value),
             FrontendAction::SetDeviceNameHidden(value) => self.set_device_name_hidden(&value),
             FrontendAction::RestoreDevices => self.restore_devices(),

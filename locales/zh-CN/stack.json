@@ -469,6 +469,26 @@
         "scanned": "“{name}”没有文字，只有页面的图片。请改为添加页面图片。",
         "unreadable": "无法读取“{name}”。",
         "unsupported": "“{name}”不是文本文件、PDF 或图片。"
+      },
+      "files": {
+        "menu": "导出与导入聊天",
+        "markdown": "将此聊天导出为 Markdown…",
+        "json": "将此聊天导出为 JSON…",
+        "allMarkdown": "将全部聊天导出为 Markdown…",
+        "allJson": "将全部聊天导出为 JSON…",
+        "import": "导入聊天…",
+        "filter": "聊天（JSON 或 ZIP）",
+        "you": "我",
+        "picture": "图片：仅包含在 JSON 导出中",
+        "exported": "已导出聊天：{count}。",
+        "imported": "已导入聊天：{count}。",
+        "known": "已有相同聊天：{count}。",
+        "refused": "无法导入：{count}。",
+        "none": "此文件中没有可导入的聊天。请选择 haskone 导出的 JSON，或 ChatGPT 数据导出的 ZIP 文件。",
+        "large": "此文件中的聊天超过 400 MB，无法导入。",
+        "broken": "导入提前中断。再次导入此文件即可补全其余聊天。",
+        "unreadable": "无法打开文件。",
+        "unwritten": "无法将文件保存到该位置。"
       }
     },
     "withRouter": "随 {router} 启动。",

@@ -5,6 +5,7 @@
 mod dev_ai;
 mod dev_ai_activity;
 mod dev_ai_attach;
+mod dev_ai_files;
 mod dev_ai_models;
 mod dev_ai_router;
 mod dev_figures;
@@ -33,6 +34,7 @@ use argus_core::{os_message, tr};
 use argus_service::{Operation, Reply, Routed};
 
 pub use dev_ai_activity::{dev_ai_activity, dev_ai_pause};
+pub use dev_ai_files::dev_ai_chat_file;
 pub use dev_ai_router::{dev_ai_chat, dev_ai_router, dev_ai_router_change, dev_ai_router_key};
 pub use dev_settings::{dev_stack_new_project, dev_stack_pick_www, dev_stack_set};
 pub use dev_setup::{dev_stack_pick_root, dev_stack_setup};

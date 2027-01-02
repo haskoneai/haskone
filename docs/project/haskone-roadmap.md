@@ -49,7 +49,7 @@ The ideas come from a look at [LibreChat](https://github.com/LibreChat-AI/LibreC
 
 1. ~~**Search saved chats**~~ (built 2027-01-01): a search box above the chat list finds words in titles and messages and opens the chat at the match. The search runs on this computer.
 2. ~~**Attach files and images**~~ (built 2027-01-02): text files and PDFs as text, images only for models that can see them. Before sending, the page says that an attachment goes to the provider of the model that answers. PDFs are read in a separate process, `haskone-dev pdf-text`. Left for later: the page that other devices open, and scanned PDFs (they need text recognition).
-3. **Export and import chats:** export one chat or all of them as Markdown or JSON; import haskone's own JSON and ChatGPT's export.
+3. ~~**Export and import chats**~~ (built 2027-01-02): one chat or all of them as Markdown or JSON; haskone's own JSON and ChatGPT's export come in (`haskone_core::chat_files`). Left for later: the pictures in ChatGPT's export, and the original dates, which the router's interface cannot set.
 4. **Branch a conversation:** continue from an earlier message in a copy, and keep the original.
 5. **Web search and MCP tools:** off until the user turns them on. Each tool asks before its first use, and answers show their sources.
 6. **Answers that survive a lost connection:** a phone that drops off the network gets the rest of the answer when it is back.

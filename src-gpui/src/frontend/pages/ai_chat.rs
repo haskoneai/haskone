@@ -379,7 +379,7 @@ impl Desktop {
         cx.notify();
     }
 
-    /// Over the conversation: the saved ones, and a new one.
+    /// Over the conversation: the saved ones, a new one, and the menu.
     fn ai_chat_actions(&self, shown: bool, cx: &mut Context<Self>) -> Vec<AnyElement> {
         let told = self.held.ai_router.get();
         let mut actions = Vec::new();
@@ -399,7 +399,12 @@ impl Desktop {
                 .into_any_element(),
             );
         }
+        // Without a router there is nothing to save or to bring chats to.
+        let more = told
+            .is_some_and(|r| r.look.is_some())
+            .then(|| self.ai_chat_more(cx));
         if told.is_none_or(|r| r.chat.said.is_empty()) {
+            actions.extend(more);
             return actions;
         }
         actions.push(
@@ -417,6 +422,7 @@ impl Desktop {
             }))
             .into_any_element(),
         );
+        actions.extend(more);
         actions
     }
 

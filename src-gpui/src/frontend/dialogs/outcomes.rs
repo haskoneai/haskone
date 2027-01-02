@@ -144,6 +144,7 @@ impl Desktop {
                 | "dev_ai_pause"
                 | "dev_ai_router_change"
                 | "dev_ai_chat"
+                | "dev_ai_chat_file"
                 | "dev_site_php"
                 | "dev_site_app"
                 | "dev_stack_set"

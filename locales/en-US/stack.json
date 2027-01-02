@@ -475,6 +475,26 @@
         "scanned": "“{name}” has no text, only pictures of its pages. Attach pictures of the pages instead.",
         "unreadable": "“{name}” could not be read.",
         "unsupported": "“{name}” is not a text file, a PDF or a picture."
+      },
+      "files": {
+        "menu": "Export and import chats",
+        "markdown": "Export this chat as Markdown…",
+        "json": "Export this chat as JSON…",
+        "allMarkdown": "Export all chats as Markdown…",
+        "allJson": "Export all chats as JSON…",
+        "import": "Import chats…",
+        "filter": "Chats (JSON or ZIP)",
+        "you": "You",
+        "picture": "Picture: only an export as JSON holds it",
+        "exported": "Chats exported: {count}.",
+        "imported": "Chats imported: {count}.",
+        "known": "Already saved: {count}.",
+        "refused": "Could not be imported: {count}.",
+        "none": "This file has no chats to import. Choose haskone's own JSON export, or the ZIP file from ChatGPT's data export.",
+        "large": "This file holds more than 400 MB of chats, which is too much to import.",
+        "broken": "The import stopped early. Import the file again to get the rest.",
+        "unreadable": "The file could not be opened.",
+        "unwritten": "The file could not be saved there."
       }
     },
     "withRouter": "Starts with {router}.",

@@ -337,6 +337,21 @@ pub enum DevChatStep {
     },
 }
 
+/// Chats as files (`commands::dev_ai_files`).
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum DevChatFile {
+    /// The saved chat `id`, or all of them.
+    Export {
+        id: Option<u64>,
+        form: haskone_core::chat_files::Form,
+        path: PathBuf,
+    },
+    Import {
+        path: PathBuf,
+    },
+}
+
 /// What AI does on this computer (`commands::dev_ai_activity`).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]

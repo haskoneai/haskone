@@ -99,7 +99,7 @@ fn held<T>(lock: &Mutex<T>) -> MutexGuard<'_, T> {
     lock.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-fn port(host: &Host) -> Result<u16, String> {
+pub(super) fn port(host: &Host) -> Result<u16, String> {
     let root = super::dev_stack::root(host)?;
     Stack::load(&root)
         .ok()
@@ -216,7 +216,7 @@ pub fn dev_ai_router_key(host: &Host) -> Result<String, String> {
 }
 
 /// Reads the list of saved chats again.
-fn list_chats(port: u16) {
+pub(super) fn list_chats(port: u16) {
     if let Ok(chats) = ai_chats::list(port) {
         held(&LOOKS).chats = chats;
     }

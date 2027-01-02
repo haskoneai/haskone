@@ -10,7 +10,7 @@ pub fn now_utc() -> String {
     format_utc(seconds)
 }
 
-fn format_utc(seconds: u64) -> String {
+pub(crate) fn format_utc(seconds: u64) -> String {
     let days = (seconds / 86_400) as i64;
     let rest = seconds % 86_400;
     let (year, month, day) = civil_from_days(days);

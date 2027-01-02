@@ -879,6 +879,10 @@ pub enum AppCommand {
     DevAiChat {
         step: crate::dev_page::DevChatStep,
     },
+    /// Chats with hask saved as a file, or brought in from one.
+    DevAiChatFile {
+        file: crate::dev_page::DevChatFile,
+    },
     /// Pause all AI (`on`), or bring back what the pause turned off.
     DevAiPause {
         on: bool,
@@ -1424,6 +1428,7 @@ impl AppCommand {
             Self::DevShare => "dev_share",
             Self::DevShareChange { .. } => "dev_share_change",
             Self::DevAiChat { .. } => "dev_ai_chat",
+            Self::DevAiChatFile { .. } => "dev_ai_chat_file",
             Self::DevAiPause { .. } => "dev_ai_pause",
             Self::DevStackVersion { .. } => "dev_stack_version",
             Self::DevSitePhp { .. } => "dev_site_php",

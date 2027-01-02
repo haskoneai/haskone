@@ -28,6 +28,7 @@ pub mod attached;
 pub mod board;
 pub mod catalog;
 pub mod certs;
+pub mod chat_files;
 mod clock;
 pub mod diagnosis;
 pub mod disk_use;

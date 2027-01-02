@@ -4,6 +4,7 @@ mod ai;
 mod ai_access;
 mod ai_activity;
 mod ai_chat;
+pub(in crate::frontend) mod ai_chat_export;
 mod ai_chat_files;
 mod ai_chat_models;
 mod ai_endpoint;

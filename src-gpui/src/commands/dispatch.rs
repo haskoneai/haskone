@@ -485,6 +485,9 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
         AppCommand::DevAiChat { step } => commands::dev_ai_chat(host, step)
             .map(|()| AppReply::Unit)
             .map_err(HostActionError::Message),
+        AppCommand::DevAiChatFile { file } => commands::dev_ai_chat_file(host, file)
+            .map(AppReply::Text)
+            .map_err(HostActionError::Message),
         AppCommand::DevAiPause { on } => commands::dev_ai_pause(host, on)
             .map(AppReply::Text)
             .map_err(HostActionError::Message),

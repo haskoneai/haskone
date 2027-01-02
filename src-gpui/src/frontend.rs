@@ -243,6 +243,8 @@ pub(in crate::frontend) enum FrontendAction {
         site: String,
         editor: String,
     },
+    /// Chats with hask as files, from its page's menu.
+    ChatFiles(pages::ai_chat_export::ChatFiles),
 }
 /// When the process page shows its details pane.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
