@@ -458,6 +458,23 @@
           "name": "Bir metni iyileştir",
           "text": "Anlamını koruyarak bu metni iyileştir: "
         }
+      },
+      "attach": {
+        "add": "Dosya ekle",
+        "remove": "“{name}” dosyasını kaldır",
+        "reading": "Okunuyor…",
+        "pasted": "Yapıştırılan resim",
+        "goes": "Eklenen dosyalar, yanıt veren modelin sağlayıcısına gider.",
+        "stays": "Bu model bu bilgisayarda çalışıyor, eklenen dosyalar burada kalır.",
+        "volunteers": "Bu model gönüllülerin bilgisayarlarında çalışır. Özel bir şey eklemeyin.",
+        "blind": "{model} resimleri göremez. Başka bir model veya Otomatik’i seçin.",
+        "tooMany": "Bir ileti en fazla {count} dosya alır.",
+        "large": "“{name}” eklenemeyecek kadar büyük.",
+        "long": "“{name}” bir iletinin alabileceğinden fazla metin içeriyor.",
+        "locked": "“{name}” parola istiyor, bu yüzden okunamıyor.",
+        "scanned": "“{name}” metin içermiyor, yalnızca sayfalarının resimleri var. Bunun yerine sayfaların resimlerini ekleyin.",
+        "unreadable": "“{name}” okunamadı.",
+        "unsupported": "“{name}” bir metin dosyası, PDF veya resim değil."
       }
     },
     "withRouter": "{router} ile birlikte başlar.",

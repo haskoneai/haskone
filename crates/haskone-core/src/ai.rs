@@ -178,6 +178,35 @@ pub fn request(
     parse(&raw)
 }
 
+/// Gets a file, such as a picture: its type and its bytes.
+pub(crate) fn file(port: u16, path: &str, token: &str, most: u64) -> Option<(String, Vec<u8>)> {
+    let mut raw = Vec::new();
+    asked(port, "GET", path, Some(token), None, Duration::from_secs(5))?
+        .take(most)
+        .read_to_end(&mut raw)
+        .ok()?;
+    parse_file(&raw)
+}
+
+fn parse_file(raw: &[u8]) -> Option<(String, Vec<u8>)> {
+    let end = raw.windows(4).position(|w| w == b"\r\n\r\n")?;
+    let head = std::str::from_utf8(&raw[..end]).ok()?;
+    if head.split_whitespace().nth(1)? != "200" {
+        return None;
+    }
+    let field = |name: &str| {
+        head.lines().find_map(|line| {
+            let (key, value) = line.split_once(':')?;
+            key.eq_ignore_ascii_case(name).then(|| value.trim())
+        })
+    };
+    let body = &raw[end + 4..];
+    // One that broke off is no file.
+    let whole = field("content-length").is_none_or(|n| n.parse() == Ok(body.len()));
+    let kind = field("content-type")?.split(';').next()?.trim();
+    whole.then(|| (kind.to_owned(), body.to_vec()))
+}
+
 /// Sends the request; the answer is read from the connection returned.
 pub(crate) fn asked(
     port: u16,
@@ -249,8 +278,20 @@ fn unchunk(body: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{Answer, find, parse, unchunk};
+    use super::{Answer, find, parse, parse_file, unchunk};
     use std::collections::HashMap;
+
+    #[test]
+    fn a_file_keeps_its_bytes_and_type() {
+        let raw =
+            b"HTTP/1.1 200 OK\r\nContent-Type: image/png\r\nContent-Length: 3\r\n\r\n\xff\x00\x01";
+        assert_eq!(
+            parse_file(raw),
+            Some(("image/png".into(), vec![0xff, 0, 1]))
+        );
+        assert_eq!(parse_file(&raw[..raw.len() - 1]), None);
+        assert_eq!(parse_file(b"HTTP/1.1 404 Not Found\r\n\r\n"), None);
+    }
 
     fn ok(body: &str) -> Answer {
         Answer {

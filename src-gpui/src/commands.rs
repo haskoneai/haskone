@@ -4,6 +4,7 @@
 
 mod dev_ai;
 mod dev_ai_activity;
+mod dev_ai_attach;
 mod dev_ai_models;
 mod dev_ai_router;
 mod dev_figures;

@@ -458,6 +458,23 @@
           "name": "Improve some text",
           "text": "Improve this text and keep its meaning: "
         }
+      },
+      "attach": {
+        "add": "Attach files",
+        "remove": "Remove “{name}”",
+        "reading": "Reading…",
+        "pasted": "Pasted picture",
+        "goes": "Attached files go to the provider of the model that answers.",
+        "stays": "This model runs on this PC, so attached files stay here.",
+        "volunteers": "Volunteers’ computers run this model. Do not attach anything private.",
+        "blind": "{model} cannot see pictures. Choose another model or Automatic.",
+        "tooMany": "A message takes up to {count} files.",
+        "large": "“{name}” is too large to attach.",
+        "long": "“{name}” has more text than one message can take.",
+        "locked": "“{name}” needs a password, so it cannot be read.",
+        "scanned": "“{name}” has no text, only pictures of its pages. Attach pictures of the pages instead.",
+        "unreadable": "“{name}” could not be read.",
+        "unsupported": "“{name}” is not a text file, a PDF or a picture."
       }
     },
     "withRouter": "Starts with {router}.",

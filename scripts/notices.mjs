@@ -1,5 +1,5 @@
-// Collects the license texts of the third-party code shipped in argus.exe:
-// the Rust crates linked into it and the vendored components.
+// Collects the license texts of the third-party code shipped in argus.exe
+// and haskone-dev.exe: the Rust crates linked into them and the vendored components.
 // Writes THIRD-PARTY-NOTICES.txt; `--check` only reports whether it is current.
 // Needs the crate sources locally (any build or `cargo fetch` downloads them).
 // Usage: node scripts/notices.mjs [--check]
@@ -39,7 +39,7 @@ function licenseTexts(dir) {
     .filter(Boolean);
 }
 
-/** Crates linked into argus.exe: normal dependencies across supported Windows targets, without proc macros. */
+/** Crates linked into argus.exe and haskone-dev.exe: normal dependencies across supported Windows targets, without proc macros. */
 function crates() {
   const byId = new Map();
   for (const target of TARGETS) {
@@ -63,9 +63,11 @@ function crates() {
     const packages = new Map(metadata.packages.map((p) => [p.id, p]));
     const nodes = new Map(metadata.resolve.nodes.map((n) => [n.id, n]));
     const procMacro = (p) => p.targets.some((t) => t.kind.includes("proc-macro"));
-    const app = metadata.packages.find((p) => p.name === "argus" && p.source === null);
+    const shipped = ["argus", "haskone-cli"];
+    const programs = metadata.packages.filter((p) => shipped.includes(p.name) && p.source === null);
+    if (programs.length !== shipped.length) fail(`missing one of: ${shipped.join(", ")}`);
     const seen = new Set();
-    const stack = [app.id];
+    const stack = programs.map((p) => p.id);
     while (stack.length) {
       const id = stack.pop();
       if (seen.has(id)) continue;

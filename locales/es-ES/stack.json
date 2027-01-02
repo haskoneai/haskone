@@ -460,6 +460,23 @@
           "name": "Mejorar un texto",
           "text": "Mejora este texto sin cambiar su sentido: "
         }
+      },
+      "attach": {
+        "add": "Adjuntar archivos",
+        "remove": "Quitar «{name}»",
+        "reading": "Leyendo…",
+        "pasted": "Imagen pegada",
+        "goes": "Los archivos adjuntos se envían al proveedor del modelo que responde.",
+        "stays": "Este modelo se ejecuta en este PC, así que los archivos adjuntos se quedan aquí.",
+        "volunteers": "Este modelo se ejecuta en equipos de voluntarios. No adjuntes nada privado.",
+        "blind": "{model} no puede ver imágenes. Elige otro modelo o Automático.",
+        "tooMany": "Un mensaje admite hasta {count} archivos.",
+        "large": "«{name}» es demasiado grande para adjuntarlo.",
+        "long": "«{name}» tiene más texto del que admite un mensaje.",
+        "locked": "«{name}» necesita una contraseña, así que no se puede leer.",
+        "scanned": "«{name}» no tiene texto, solo imágenes de sus páginas. Adjunta imágenes de las páginas.",
+        "unreadable": "No se pudo leer «{name}».",
+        "unsupported": "«{name}» no es un archivo de texto, un PDF ni una imagen."
       }
     },
     "withRouter": "Se inicia con {router}.",

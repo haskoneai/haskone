@@ -995,6 +995,7 @@ mod tests {
         let said = [Said {
             user: true,
             text: "Reply with the word hello.".into(),
+            pictures: Vec::new(),
         }];
         let (mut named, mut text) = (false, String::new());
         ask(port, &next, ai_connect::MODEL, &said, &mut |part| {

@@ -4,6 +4,7 @@ mod ai;
 mod ai_access;
 mod ai_activity;
 mod ai_chat;
+mod ai_chat_files;
 mod ai_chat_models;
 mod ai_endpoint;
 mod ai_keys;

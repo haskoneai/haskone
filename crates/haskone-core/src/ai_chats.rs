@@ -3,6 +3,8 @@
 //! writes the same ones, so that a chat begun in one goes on in the other.
 //! What they say never goes into the logs.
 
+use std::sync::Arc;
+
 use serde_json::{Value, json};
 
 use crate::ai::{Answer, request};
@@ -31,6 +33,9 @@ pub struct Message {
     pub text: String,
     /// The model that answered, when known.
     pub model: String,
+    /// The pictures with a question: data URLs, or where the router keeps
+    /// them ([`picture`]).
+    pub pictures: Vec<Arc<str>>,
 }
 
 /// The chats a search found.
@@ -127,6 +132,12 @@ fn said(messages: &[Value]) -> Vec<Message> {
             user: m["role"] == "user",
             text: m["content"].as_str().unwrap_or_default().to_owned(),
             model: m["meta"]["model"].as_str().unwrap_or_default().to_owned(),
+            pictures: m["images"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(|p| p.as_str().map(Arc::from))
+                .collect(),
         })
         .collect()
 }
@@ -150,14 +161,67 @@ fn merged(held: &[Value], now: &[Message]) -> Vec<Value> {
             if !m.model.is_empty() {
                 new["meta"] = json!({ "model": m.model });
             }
+            if !m.pictures.is_empty() {
+                new["images"] = m.pictures.iter().map(|p| json!(**p)).collect();
+            }
             new
         })
         .collect()
 }
 
-/// A chat's title: the first line of its first question.
+/// What stands before the checksum of a picture the router keeps.
+const KEPT: &str = "attachment:";
+
+/// The pictures of a saved chat as data URLs, in the same order; none in
+/// place of one that is gone.
+pub fn pictures(port: u16, pictures: &[Arc<str>]) -> Vec<Option<Arc<str>>> {
+    if !pictures.iter().any(|p| p.starts_with(KEPT)) {
+        return pictures.iter().cloned().map(Some).collect();
+    }
+    let read = with_session(port, |token| {
+        let one = |p: &Arc<str>| {
+            let Some(sum) = p.strip_prefix(KEPT) else {
+                return Some(p.clone());
+            };
+            if !sum.bytes().all(|b| b.is_ascii_hexdigit()) {
+                return None;
+            }
+            let path = format!("/api/conversations/attachments/{sum}");
+            let (kind, bytes) = crate::ai::file(port, &path, token, MOST)?;
+            kind.starts_with("image/")
+                .then(|| data_url(&kind, &bytes).into())
+        };
+        pictures.iter().map(one).collect()
+    });
+    read.unwrap_or_else(|_| vec![None; pictures.len()])
+}
+
+/// A picture as text, as the router takes it.
+pub fn data_url(kind: &str, bytes: &[u8]) -> String {
+    const SIGNS: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = format!("data:{kind};base64,");
+    out.reserve(bytes.len().div_ceil(3) * 4);
+    for part in bytes.chunks(3) {
+        let n = part.iter().fold(0u32, |n, b| n << 8 | u32::from(*b)) << (8 * (3 - part.len()));
+        for at in 0..4 {
+            out.push(if at <= part.len() {
+                SIGNS[(n >> (18 - 6 * at)) as usize & 63] as char
+            } else {
+                '='
+            });
+        }
+    }
+    out
+}
+
+/// A chat's title: the first line of its first question, or the name of a
+/// file sent without words.
 fn title(said: &[Message]) -> String {
     let first = said.iter().find(|m| m.user).map_or("", |m| m.text.as_str());
+    let first = match crate::attached::apart(first) {
+        ("", files) => files.first().copied().unwrap_or(""),
+        (typed, _) => typed,
+    };
     let line = first.lines().map(str::trim).find(|l| !l.is_empty());
     let words: Vec<&str> = line.unwrap_or_default().split_whitespace().collect();
     let line = words.join(" ");
@@ -321,7 +385,7 @@ pub fn remove(port: u16, id: u64) -> Result<(), String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Message, has, lower, merged, rows, said, stored, title};
+    use super::{Message, data_url, has, lower, merged, rows, said, stored, title};
     use serde_json::json;
 
     fn message(user: bool, text: &str, model: &str) -> Message {
@@ -329,7 +393,28 @@ mod tests {
             user,
             text: text.into(),
             model: model.into(),
+            pictures: Vec::new(),
         }
+    }
+
+    #[test]
+    fn a_picture_becomes_text() {
+        assert_eq!(
+            data_url("image/png", b"Tea!"),
+            "data:image/png;base64,VGVhIQ=="
+        );
+        assert_eq!(data_url("image/png", b"Cup"), "data:image/png;base64,Q3Vw");
+    }
+
+    #[test]
+    fn a_new_question_keeps_its_pictures() {
+        let mut asked = message(true, "", "");
+        asked.pictures = vec!["data:image/png;base64,AA==".into()];
+        let out = merged(&[], &[asked]);
+        assert_eq!(out[0]["images"], json!(["data:image/png;base64,AA=="]));
+        // The router keeps the picture; the text alone tells the rest.
+        let held = [json!({ "role": "user", "content": "", "images": ["attachment:ab"] })];
+        assert_eq!(&*said(&held)[0].pictures[0], "attachment:ab");
     }
 
     #[test]
@@ -341,6 +426,8 @@ mod tests {
         let long = title(&[message(true, &"word ".repeat(40), "")]);
         assert!(long.chars().count() <= super::TITLE && long.ends_with('…'));
         assert_eq!(title(&[]), "");
+        let file = crate::attached::with_files("", [("notes.txt", "Tea")]);
+        assert_eq!(title(&[message(true, &file, "")]), "notes.txt");
     }
 
     #[test]

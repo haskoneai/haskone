@@ -124,6 +124,8 @@ product_icons! {
     "KeyIcon" => KeyRound,
     "UsageIcon" => ChartColumn,
     "DocumentIcon" => FileText,
+    "AttachIcon" => Paperclip,
+    "PictureIcon" => Image,
     "GuideIcon" => BookOpen,
     "IssueIcon" => CircleDot,
     "DiscussionIcon" => MessagesSquare,

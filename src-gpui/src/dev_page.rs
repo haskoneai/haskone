@@ -3,6 +3,9 @@
 //! from `commands` (which carries the requests out) so `app_command` and
 //! `commands` need not use each other's types.
 
+use std::path::PathBuf;
+use std::sync::Arc;
+
 use haskone_core::part::Part;
 use serde::{Deserialize, Serialize};
 
@@ -245,6 +248,19 @@ pub struct DevAiChat {
     pub id: Option<u64>,
     /// The last try to save it failed.
     pub unsaved: bool,
+    /// The files that go with the next question.
+    pub attached: Vec<DevAiFile>,
+    /// Files being read for it.
+    pub reading: bool,
+}
+
+/// A file attached to the next question.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct DevAiFile {
+    pub name: String,
+    /// The picture, small, as a data URL; empty: a text.
+    pub picture: String,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -255,6 +271,28 @@ pub struct DevAiSaid {
     /// The model that answered.
     pub model: String,
     pub error: String,
+    /// The names of the text files in the question.
+    pub files: Vec<String>,
+    /// Its pictures, small, as data URLs; empty: not read yet, or gone.
+    pub pictures: Vec<String>,
+    /// For the host alone.
+    #[serde(skip)]
+    pub whole: DevAiWhole,
+}
+
+/// A question with files as it is saved and sent.
+#[derive(Clone, Default, PartialEq)]
+pub struct DevAiWhole {
+    /// The text with the files in it; none: only what was typed.
+    pub text: Option<Arc<str>>,
+    pub pictures: Vec<Arc<str>>,
+}
+
+/// It holds what the files say.
+impl std::fmt::Debug for DevAiWhole {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("DevAiWhole")
+    }
 }
 
 /// What to do with the conversation. Not `Debug`: it carries the question.
@@ -269,6 +307,18 @@ pub enum DevChatStep {
     /// The last question again, in place of its answer.
     Retry {
         model: String,
+    },
+    /// Files for the next question.
+    Attach {
+        paths: Vec<PathBuf>,
+    },
+    /// A picture from the clipboard for it.
+    Paste {
+        picture: Vec<u8>,
+    },
+    /// Takes the file at this place away again.
+    Detach {
+        at: usize,
     },
     Stop,
     /// A new chat; the one shown stays saved.

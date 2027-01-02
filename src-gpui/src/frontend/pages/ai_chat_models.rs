@@ -44,6 +44,8 @@ pub(super) struct Offer {
     pub local: bool,
     /// Only volunteers' computers run it.
     pub volunteers: bool,
+    /// Some provider lets it see pictures.
+    pub sees: bool,
 }
 
 /// The chat models that can answer, volunteers' last.
@@ -60,6 +62,7 @@ pub(super) fn offers(models: &[RouterModel]) -> Vec<Offer> {
             known.cloud |= !model.local();
             known.local |= model.local();
             known.volunteers &= model.volunteers();
+            known.sees |= model.vision;
             if !known.providers.contains(&model.provider) {
                 known.providers.push(model.provider.clone());
             }
@@ -74,6 +77,7 @@ pub(super) fn offers(models: &[RouterModel]) -> Vec<Offer> {
             cloud: !model.local(),
             local: model.local(),
             volunteers: model.volunteers(),
+            sees: model.vision,
         });
     }
     // Stable: the router's order stays within each part.

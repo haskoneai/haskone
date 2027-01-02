@@ -89,7 +89,12 @@ impl Desktop {
         input
     }
 
-    fn ai_chat_step(&mut self, step: DevChatStep, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn ai_chat_step(
+        &mut self,
+        step: DevChatStep,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
         self.request(
             AppCommand::DevAiChat { step },
             None,
@@ -110,7 +115,7 @@ impl Desktop {
             .ai_router
             .get()
             .is_some_and(|r| r.look.is_some() && !r.chat.running);
-        if text.is_empty() || !ready {
+        if !ready || !self.ai_chat_sendable(text.is_empty()) {
             return;
         }
         input.update(cx, |state, cx| state.set_value("", window, cx));
@@ -176,7 +181,13 @@ impl Desktop {
             .child(div().flex_1().min_w_0().h_full().child(page))
             .into_any_element();
         let actions = self.ai_chat_actions(shown, cx);
-        self.desk_frame("chat", Vec::new(), actions, body, cx)
+        let page = self.desk_frame("chat", Vec::new(), actions, body, cx);
+        // Files dropped anywhere on the page go with the next question.
+        div()
+            .size_full()
+            .on_drop(cx.listener(Self::ai_chat_dropped))
+            .child(page)
+            .into_any_element()
     }
 
     fn ai_chats_shown(&self, window: &Window) -> bool {
@@ -460,8 +471,11 @@ impl Desktop {
                 .into_any_element()
         };
         let composer = self.ai_chat_composer(&input, ready, running, window, cx);
+        let blind = self.ai_chat_files_note().is_some_and(|(_, wrong)| wrong);
         let unsaved = self.held.ai_router.get().is_some_and(|r| r.chat.unsaved);
-        let note = if unsaved {
+        let note = if let Some((note, _)) = self.ai_chat_files_note() {
+            note
+        } else if unsaved {
             label("stack.ai.talk.unsaved")
         } else if self.ai_chat_model().is_some_and(|o| o.volunteers) {
             label("stack.ai.routed.volunteersNote")
@@ -491,7 +505,7 @@ impl Desktop {
                         div()
                             .text_center()
                             .text_size(theme::font(12.))
-                            .text_color(p.muted)
+                            .text_color(if blind { p.danger } else { p.muted })
                             .child(note),
                     ),
             )
@@ -535,11 +549,13 @@ impl Desktop {
                 Some("ChannelIcon"),
                 Tone::Accent,
             )
-            .inert_dimmed(blank || !ready)
+            .inert_dimmed(!ready || !self.ai_chat_sendable(blank))
             .on_click(cx.listener(|this, _, window, cx| this.ai_chat_send(window, cx)))
         };
         let list = self.ai_picker_list(window, cx);
         let button = self.ai_picker_button(ready, cx);
+        let attach = self.ai_chat_attach_button(ready, cx);
+        let files = self.ai_chat_files(cx);
         let target = input.clone();
         div()
             .relative()
@@ -558,10 +574,13 @@ impl Desktop {
                     .flex()
                     .flex_col()
                     .gap(px(8.))
+                    // A picture or files pasted; text goes to the box.
+                    .capture_action(cx.listener(Self::ai_chat_paste))
                     // Anywhere in the frame is the box.
                     .on_click(move |_, window, cx| {
                         target.update(cx, |state, cx| state.focus(window, cx));
                     })
+                    .children(files)
                     .child(
                         div()
                             .relative()
@@ -592,6 +611,7 @@ impl Desktop {
                             .flex()
                             .items_center()
                             .gap(px(8.))
+                            .child(attach)
                             .child(button)
                             .child(div().flex_1())
                             .child(send),
@@ -723,18 +743,22 @@ impl Desktop {
         let p = self.nav.palette;
         let writing = face.is_some();
         if said.user {
+            let text = (!said.text.is_empty()).then(|| {
+                div()
+                    .max_w(relative(0.8))
+                    .px(px(14.))
+                    .py(px(9.))
+                    .rounded(px(10.))
+                    .bg(p.accent.opacity(0.16))
+                    .child(said.text.clone())
+            });
             return div()
                 .flex()
-                .justify_end()
-                .child(
-                    div()
-                        .max_w(relative(0.8))
-                        .px(px(14.))
-                        .py(px(9.))
-                        .rounded(px(10.))
-                        .bg(p.accent.opacity(0.16))
-                        .child(said.text.clone()),
-                )
+                .flex_col()
+                .items_end()
+                .gap(px(6.))
+                .children(self.ai_said_files(said))
+                .children(text)
                 .into_any_element();
         }
         let known = model_names::friendly(&said.model);

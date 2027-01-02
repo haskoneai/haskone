@@ -45,7 +45,7 @@ export const STEP_RULES = [
   [/^src-gpui\/src\/frontend\/pages\/settings\/data\.rs$/, ["byte-units"]],
   [/^src-gpui\/src\/frontend\/pages\/settings\/monitoring\.rs$|^crates\/argus-view-logic\/src\/page_tabs\.rs$/, ["monitoring-tabs", "nav-icons"]],
   [/^src-gpui\/src\/frontend\/pages\/(ai|ai_activity|ai_live|ai_load|ai_local|ai_tools|settings\/ai)\.rs$|^src-gpui\/src\/commands\/(dev_ai|dev_ai_activity|dev_ai_models)\.rs$|^crates\/haskone-core\/src\/(ai_programs|ai_sessions|ai_tokens|llamacpp|local_runners|model_library|model_names)\.rs$/, ["ai-page"]],
-  [/^src-gpui\/src\/frontend\/pages\/(ai_router|ai_models|ai_keys|ai_usage|ai_chat)\.rs$|^src-gpui\/src\/commands\/dev_ai_router\.rs$|^crates\/argus-view-logic\/src\/usage_bars\.rs$|^crates\/haskone-core\/src\/(ai_chat|ai_costs|ai_logos|ai_router|ai_usage)\.rs$/, ["ai-router"]],
+  [/^src-gpui\/src\/frontend\/pages\/(ai_router|ai_models|ai_keys|ai_usage|ai_chat|ai_chat_files)\.rs$|^src-gpui\/src\/commands\/dev_ai_(router|attach)\.rs$|^crates\/argus-view-logic\/src\/usage_bars\.rs$|^crates\/haskone-core\/src\/(ai_chat|ai_costs|ai_logos|ai_router|ai_usage|attached)\.rs$/, ["ai-router"]],
   [/^src-gpui\/src\/frontend\/pages\/desk\.rs$|^crates\/argus-view-logic\/src\/desk_table\.rs$/, ["stack-page", "ai-page"]],
   [/^src-gpui\/src\/frontend\/pages\/(devices|routing)\.rs$|^src-gpui\/src\/commands\/dev_share\.rs$|^src-gpui\/src\/net_devices\.rs$|^crates\/argus-view-logic\/src\/net_devices\.rs$|^crates\/argus-core\/src\/(neighbours\.rs|makers\.txt)$/, ["devices-page"]],
   [/^src-gpui\/src\/frontend\/pages\/welcome_page\.rs$|^src-gpui\/src\/weather\.rs$|^crates\/argus-view-logic\/src\/welcome\.rs$/, ["welcome-page"]],

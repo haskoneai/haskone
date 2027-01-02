@@ -25,18 +25,23 @@ impl Slot {
 
 pub(super) struct Picker {
     _lease: Arc<()>,
-    result: smol::channel::Receiver<Option<PathBuf>>,
+    result: smol::channel::Receiver<Vec<PathBuf>>,
     kind: &'static str,
     started: Instant,
 }
 
 impl Picker {
     pub(super) async fn choose(&self) -> Option<PathBuf> {
-        let selected = self.result.recv().await.ok().flatten();
+        self.choose_all().await.into_iter().next()
+    }
+
+    /// Every file chosen; empty: canceled.
+    pub(super) async fn choose_all(&self) -> Vec<PathBuf> {
+        let selected = self.result.recv().await.unwrap_or_default();
         log::info!(
             "file dialog returned; kind={}; selected={}; elapsed_ms={}",
             self.kind,
-            selected.is_some(),
+            !selected.is_empty(),
             self.started.elapsed().as_millis()
         );
         selected

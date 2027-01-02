@@ -511,6 +511,87 @@
     else if (!none) list.append(el("p", { class: "yk-none-found", text: "No chats found" }));
   }
 
+  // Files in a chat. The page takes pictures and a few kinds of text by
+  // itself; a PDF becomes its text, which the gateway on this PC reads, and
+  // code, logs and the like become plain text, before the page sees them.
+  var PICTURES = /^image\/(png|jpeg|webp|gif)$/;
+  var TEXTS = /\.(txt|md|markdown|csv|tsv|json|log)$/i;
+  var filesError = "";
+  var filesBusy = 0;
+  function taken(file) {
+    return PICTURES.test(file.type) || /^text\/|^application\/json$/.test(file.type) || TEXTS.test(file.name);
+  }
+  function asText(file, text) { return new File([text], file.name, { type: "text/plain" }); }
+  function plainFile(file) {
+    if (taken(file)) return Promise.resolve(file);
+    if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) {
+      return fetch(SHARE_API + "/pdf", { method: "POST", headers: { "Content-Type": "application/pdf" }, body: file }).then(function (answer) {
+        return answer.json().then(function (data) {
+          if (!answer.ok) throw new Error(file.name + ": " + (data.error && data.error.message || "This PDF could not be read."));
+          return asText(file, data.text);
+        });
+      }, function () {
+        throw new Error("PDFs cannot be read now. Stop and start " + AI + " in " + PRODUCT + ", then try again.");
+      });
+    }
+    // The page says itself what is too large, or no text.
+    if (file.size > 512000) return Promise.resolve(file);
+    return file.text().then(function (text) { return text.indexOf("\0") < 0 ? asText(file, text) : file; });
+  }
+  function fileInput() { return chatPage() && document.querySelector('main input[type="file"][multiple]'); }
+  function giveFiles(event, list) {
+    var files = Array.prototype.slice.call(list || []);
+    var input = fileInput();
+    if (!input || event.ykDone || !files.length || files.every(taken)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    filesError = "";
+    filesBusy++;
+    schedule();
+    Promise.all(files.map(function (file) {
+      return plainFile(file).catch(function (e) { filesError = e.message; return null; });
+    })).then(function (ready) {
+      filesBusy--;
+      var give = new DataTransfer();
+      ready.forEach(function (file) { if (file) give.items.add(file); });
+      var target = fileInput();
+      if (give.files.length && target) {
+        target.files = give.files;
+        var change = new Event("change", { bubbles: true });
+        change.ykDone = true;
+        target.dispatchEvent(change);
+      }
+      schedule();
+    });
+  }
+  document.addEventListener("change", function (e) {
+    if (e.target === fileInput()) giveFiles(e, e.target.files);
+  }, true);
+  document.addEventListener("paste", function (e) { giveFiles(e, e.clipboardData && e.clipboardData.files); }, true);
+  document.addEventListener("drop", function (e) {
+    var input = fileInput();
+    if (!input || !input.parentNode.contains(e.target)) return;
+    giveFiles(e, e.dataTransfer && e.dataTransfer.files);
+    // The page ends its own mark for a drop only when it gets one.
+    if (e.defaultPrevented) input.parentNode.dispatchEvent(new DragEvent("dragleave", { bubbles: true }));
+  }, true);
+  /** Under the files: where they go, or why one could not be read. */
+  function chatFiles() {
+    var input = fileInput();
+    if (!input) return;
+    if (input.accept) input.removeAttribute("accept");
+    var any = input.parentNode.querySelector(":scope > .mb-2.flex-wrap > .rounded-lg");
+    var says = filesError || (filesBusy ? "Reading…" : any ? "Attached files go to the provider of the model that answers." : "");
+    var note = input.parentNode.querySelector(".yk-files-note");
+    if (!says) { if (note) note.remove(); return; }
+    if (!note) { note = el("p", { class: "yk-files-note", role: "status" }); input.before(note); }
+    note.classList.toggle("wrong", !!filesError);
+    if (note.textContent !== says) note.textContent = says;
+  }
+  document.addEventListener("input", function (e) {
+    if (filesError && e.target.tagName === "TEXTAREA") { filesError = ""; schedule(); }
+  }, true);
+
   // The Routing page: keys for other devices on the network, with their
   // limits, ends and usage, and the switch that shares haskone AI there.
   // It talks to the sharing gateway on this PC (haskone_core::share),
@@ -1459,6 +1540,7 @@
     avatar();
     chatBox();
     chatFind();
+    chatFiles();
     shared();
     home();
     tabs();

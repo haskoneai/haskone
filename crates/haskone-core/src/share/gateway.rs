@@ -649,6 +649,12 @@ fn admin(
                 (true, Err(e)) => fail(stream, 500, &e),
             }
         }
+        // The text of a PDF attached on the dashboard's chat page, which
+        // has no reader of its own; nothing of it is kept.
+        ("POST", ["pdf"]) => match pdf_text(&request.body) {
+            Ok(text) => http::json(stream, 200, &cors, &json!({ "text": text })),
+            Err(why) => fail(stream, 422, why),
+        },
         ("POST", ["on"]) => match turn_on(state) {
             Ok(()) => http::json(stream, 200, &cors, &overview(state, today)),
             Err(e) => fail(stream, 409, &e),
@@ -677,6 +683,19 @@ fn admin(
         }
         _ => fail(stream, 404, "Not found."),
     }
+}
+
+/// This program is the command line that reads a PDF.
+fn pdf_text(pdf: &[u8]) -> Result<String, &'static str> {
+    use crate::attached::NoText;
+    let cli = std::env::current_exe().map_err(|_| "This PDF could not be read.")?;
+    crate::attached::pdf_text(&cli, pdf.to_vec()).map_err(|why| match why {
+        NoText::Large => "This PDF is larger than 20 MB.",
+        NoText::Locked => "This PDF needs a password.",
+        NoText::Empty => "This PDF has no text, only pictures of its pages.",
+        NoText::Long => "This PDF has more text than one message can take.",
+        NoText::Unreadable => "This PDF could not be read.",
+    })
 }
 
 /// Shares a build: gives it a port, and opens it when sharing is on (the

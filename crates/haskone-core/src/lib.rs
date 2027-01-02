@@ -24,6 +24,7 @@ pub mod ai_tokens;
 pub mod ai_tools;
 pub mod ai_usage;
 pub mod apps;
+pub mod attached;
 pub mod board;
 pub mod catalog;
 pub mod certs;

@@ -39,6 +39,7 @@ pub(in crate::frontend) struct RouterView {
     pub finds: u64,
     /// The chat and the message in it to scroll to, once it is open.
     pub goes_to: Option<(u64, usize)>,
+    pub pictures: super::ai_chat_files::Pictures,
 }
 
 impl Default for RouterView {
@@ -58,6 +59,7 @@ impl Default for RouterView {
             chats: None,
             finds: 0,
             goes_to: None,
+            pictures: Default::default(),
         }
     }
 }

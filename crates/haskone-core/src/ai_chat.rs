@@ -5,6 +5,7 @@
 
 use std::io::{BufRead, BufReader, ErrorKind, Read};
 use std::net::TcpStream;
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
@@ -17,6 +18,22 @@ pub struct Said {
     /// By the user rather than the model.
     pub user: bool,
     pub text: String,
+    /// The pictures with a question, as data URLs.
+    pub pictures: Vec<Arc<str>>,
+}
+
+/// What the model is sent as the message: its text, or its parts when
+/// pictures come with it.
+fn content(said: &Said) -> Value {
+    if said.pictures.is_empty() {
+        return json!(said.text);
+    }
+    let text = (!said.text.is_empty()).then(|| json!({"type": "text", "text": said.text}));
+    let pictures = said
+        .pictures
+        .iter()
+        .map(|p| json!({"type": "image_url", "image_url": {"url": &**p}}));
+    text.into_iter().chain(pictures).collect()
 }
 
 /// What arrives while an answer is written.
@@ -45,7 +62,7 @@ pub fn ask(
 ) -> Result<(), String> {
     let messages: Vec<Value> = said
         .iter()
-        .map(|s| json!({"role": if s.user { "user" } else { "assistant" }, "content": s.text}))
+        .map(|s| json!({"role": if s.user { "user" } else { "assistant" }, "content": content(s)}))
         .collect();
     let body = json!({"model": model, "messages": messages, "stream": true}).to_string();
     let path = "/v1/chat/completions";
@@ -147,7 +164,7 @@ impl Lines {
 
 #[cfg(test)]
 mod tests {
-    use super::{Part, Said, ask, read};
+    use super::{Part, Said, ask, content, read};
     use std::io::{Read, Write};
     use std::net::TcpListener;
     use std::time::Duration;
@@ -175,7 +192,20 @@ mod tests {
         vec![Said {
             user: true,
             text: "Hello".into(),
+            pictures: Vec::new(),
         }]
+    }
+
+    #[test]
+    fn pictures_go_beside_the_text() {
+        let mut said = question().remove(0);
+        assert_eq!(content(&said), "Hello");
+        said.pictures = vec!["data:image/png;base64,AA==".into()];
+        let parts = content(&said);
+        assert_eq!(parts[0]["text"], "Hello");
+        assert_eq!(parts[1]["image_url"]["url"], "data:image/png;base64,AA==");
+        said.text.clear();
+        assert_eq!(content(&said).as_array().unwrap().len(), 1);
     }
 
     #[test]

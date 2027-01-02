@@ -48,7 +48,7 @@ Status: draft, 2026-12-19. Brings together the phase 1 plan ([phase-1-plan.md](p
 The ideas come from a look at [LibreChat](https://github.com/LibreChat-AI/LibreChat), a self-hosted chat app for teams. None of its code is used: it needs Docker and several databases, and haskone stays one installer. Each step covers both places hask runs, the app's hask page and the dashboard, which share the saved chats.
 
 1. ~~**Search saved chats**~~ (built 2027-01-01): a search box above the chat list finds words in titles and messages and opens the chat at the match. The search runs on this computer.
-2. **Attach files and images:** text files and PDFs as text, images only for models that can see them. Before sending, the page says that an attachment goes to the provider of the model that answers.
+2. ~~**Attach files and images**~~ (built 2027-01-02): text files and PDFs as text, images only for models that can see them. Before sending, the page says that an attachment goes to the provider of the model that answers. PDFs are read in a separate process, `haskone-dev pdf-text`. Left for later: the page that other devices open, and scanned PDFs (they need text recognition).
 3. **Export and import chats:** export one chat or all of them as Markdown or JSON; import haskone's own JSON and ChatGPT's export.
 4. **Branch a conversation:** continue from an earlier message in a copy, and keep the original.
 5. **Web search and MCP tools:** off until the user turns them on. Each tool asks before its first use, and answers show their sources.

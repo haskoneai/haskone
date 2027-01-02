@@ -25,6 +25,8 @@ pub(crate) enum Pick {
     Save,
     /// A file to open.
     File,
+    /// One or more files to open.
+    Files,
     /// A folder.
     Folder,
 }
@@ -97,6 +99,11 @@ pub(crate) fn show(
     elevated: bool,
     pick: Pick,
 ) -> Option<PathBuf> {
+    show_all(dialog, main, elevated, pick).into_iter().next()
+}
+
+/// The same, with every file chosen; empty: canceled.
+fn show_all(dialog: rfd::FileDialog, main: isize, elevated: bool, pick: Pick) -> Vec<PathBuf> {
     let own = if elevated {
         Owner::new()
             .inspect_err(|err| {
@@ -113,13 +120,14 @@ pub(crate) fn show(
         Some(owner) => dialog.set_parent(&Lent(owner)),
         None => dialog,
     };
-    let path = match pick {
-        Pick::Save => dialog.save_file(),
-        Pick::File => dialog.pick_file(),
-        Pick::Folder => dialog.pick_folder(),
+    let paths = match pick {
+        Pick::Save => dialog.save_file().into_iter().collect(),
+        Pick::File => dialog.pick_file().into_iter().collect(),
+        Pick::Files => dialog.pick_files().unwrap_or_default(),
+        Pick::Folder => dialog.pick_folder().into_iter().collect(),
     };
     drop(own);
-    path
+    paths
 }
 
 /// Shows `dialog` for `window` on a thread of its own; the receiver gets
@@ -129,13 +137,13 @@ pub(crate) fn start(
     elevated: bool,
     dialog: rfd::FileDialog,
     pick: Pick,
-) -> std::io::Result<smol::channel::Receiver<Option<PathBuf>>> {
+) -> std::io::Result<smol::channel::Receiver<Vec<PathBuf>>> {
     let main = crate::shell::hwnd_of(window).0 as isize;
     let (tx, rx) = smol::channel::bounded(1);
     std::thread::Builder::new()
         .name("argus-file-picker".into())
         .spawn(move || {
-            let _ = tx.send_blocking(show(dialog, main, elevated, pick));
+            let _ = tx.send_blocking(show_all(dialog, main, elevated, pick));
         })?;
     Ok(rx)
 }

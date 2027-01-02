@@ -25,6 +25,7 @@ mod diagnose;
 mod gui;
 mod live;
 mod open;
+mod pdf;
 mod settings;
 mod sites;
 mod studio;
@@ -134,6 +135,12 @@ pub(crate) static PLATFORM: LazyLock<Arc<dyn Platform>> =
 
 fn main() -> ExitCode {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
+    if args
+        .first()
+        .is_some_and(|a| a == haskone_core::attached::PDF_COMMAND)
+    {
+        return pdf::run();
+    }
     let mut root = None;
     if let Some(at) = args.iter().position(|a| a == "--root") {
         if at + 1 >= args.len() {

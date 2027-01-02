@@ -458,6 +458,23 @@
           "name": "Einen Text verbessern",
           "text": "Verbessere diesen Text, ohne den Sinn zu ändern: "
         }
+      },
+      "attach": {
+        "add": "Dateien anhängen",
+        "remove": "„{name}“ entfernen",
+        "reading": "Wird gelesen…",
+        "pasted": "Eingefügtes Bild",
+        "goes": "Angehängte Dateien gehen an den Anbieter des Modells, das antwortet.",
+        "stays": "Dieses Modell läuft auf diesem PC, angehängte Dateien bleiben also hier.",
+        "volunteers": "Dieses Modell läuft auf Computern von Freiwilligen. Hängen Sie nichts Privates an.",
+        "blind": "{model} kann keine Bilder sehen. Wählen Sie ein anderes Modell oder „Automatisch“.",
+        "tooMany": "Eine Nachricht nimmt bis zu {count} Dateien auf.",
+        "large": "„{name}“ ist zu groß zum Anhängen.",
+        "long": "„{name}“ enthält mehr Text, als eine Nachricht aufnehmen kann.",
+        "locked": "„{name}“ ist mit einem Kennwort geschützt und kann nicht gelesen werden.",
+        "scanned": "„{name}“ enthält keinen Text, nur Bilder der Seiten. Hängen Sie stattdessen Bilder der Seiten an.",
+        "unreadable": "„{name}“ konnte nicht gelesen werden.",
+        "unsupported": "„{name}“ ist weder Textdatei noch PDF oder Bild."
       }
     },
     "withRouter": "Startet mit {router}.",

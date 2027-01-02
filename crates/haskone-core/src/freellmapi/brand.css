@@ -218,6 +218,8 @@ header.yk-own>div{height:52px;gap:20px}
 .yk-find{flex-shrink:0;margin:0 8px 4px;height:32px;padding:0 10px;font-size:.8125rem;color:var(--foreground);background:var(--background);border:1px solid var(--border);border-radius:8px;outline:none}
 .yk-find:focus{border-color:color-mix(in srgb,var(--primary) 55%,var(--border))}
 .yk-find::placeholder{color:var(--muted-foreground)}
+.yk-files-note{margin:0 0 8px;font-size:.75rem;color:var(--muted-foreground)}
+.yk-files-note.wrong{color:var(--destructive)}
 .yk-around{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.75rem;color:var(--muted-foreground)}
 .yk-none-found{padding:6px 8px;font-size:.8125rem;color:var(--muted-foreground)}
 .yk-chat main .border-s .py-1:has(>span.truncate){padding:8px 8px 4px 14px}

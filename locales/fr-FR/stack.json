@@ -460,6 +460,23 @@
           "name": "Améliorer un texte",
           "text": "Améliore ce texte sans en changer le sens : "
         }
+      },
+      "attach": {
+        "add": "Joindre des fichiers",
+        "remove": "Retirer « {name} »",
+        "reading": "Lecture…",
+        "pasted": "Image collée",
+        "goes": "Les fichiers joints sont envoyés au fournisseur du modèle qui répond.",
+        "stays": "Ce modèle s’exécute sur ce PC : les fichiers joints restent ici.",
+        "volunteers": "Ce modèle s’exécute sur des ordinateurs de bénévoles. Ne joignez rien de privé.",
+        "blind": "{model} ne peut pas voir les images. Choisissez un autre modèle ou Automatique.",
+        "tooMany": "Un message accepte jusqu’à {count} fichiers.",
+        "large": "« {name} » est trop volumineux pour être joint.",
+        "long": "« {name} » contient plus de texte qu’un message ne peut en accepter.",
+        "locked": "« {name} » est protégé par un mot de passe et ne peut pas être lu.",
+        "scanned": "« {name} » ne contient pas de texte, seulement des images de ses pages. Joignez plutôt des images des pages.",
+        "unreadable": "Impossible de lire « {name} ».",
+        "unsupported": "« {name} » n’est ni un fichier texte, ni un PDF, ni une image."
       }
     },
     "withRouter": "Démarre avec {router}.",

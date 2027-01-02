@@ -16,10 +16,12 @@ use haskone_core::ai_chat::{self, Part, Said};
 use haskone_core::ai_chats::{self, FoundChats, Message, SavedChat, Unsaved};
 use haskone_core::ai_router::{self, RouterChange, RouterLook};
 use haskone_core::ai_usage::{self, UsageReport};
+use haskone_core::attached;
 use haskone_core::stack::Stack;
 use haskone_core::{ai_connect, ai_tools};
 
-use crate::dev_page::{DevAiChat, DevAiRouter, DevAiSaid, DevChatStep};
+use super::dev_ai_attach::{self, Attached};
+use crate::dev_page::{DevAiChat, DevAiFile, DevAiRouter, DevAiSaid, DevChatStep, ModelKind};
 use crate::native_runtime::Host;
 
 /// How long a look stands before a poll starts another.
@@ -51,6 +53,10 @@ struct Chat {
     /// Raised by Stop, Clear and Open: an answer of an earlier turn ends.
     turn: u64,
     slot: Arc<Mutex<Slot>>,
+    /// What `held.attached` names, in the same order.
+    files: Vec<Attached>,
+    /// The reads of files under way.
+    reads: usize,
 }
 
 /// Where a conversation is saved. Its own lock, so that a save that takes a
@@ -69,6 +75,8 @@ static CHAT: LazyLock<Mutex<Chat>> = LazyLock::new(|| {
         held: DevAiChat::default(),
         turn: 0,
         slot: Arc::default(),
+        files: Vec::new(),
+        reads: 0,
     })
 });
 
@@ -242,30 +250,100 @@ fn keep(port: u16, slot: &Arc<Mutex<Slot>>, turn: u64, said: &[Message], asked: 
 fn open(port: u16, id: u64) -> Result<(), String> {
     let said = ai_chats::open(port, id)?
         .into_iter()
-        .map(|m| DevAiSaid {
-            user: m.user,
-            text: m.text,
-            model: m.model,
-            error: String::new(),
-        })
-        .collect();
+        .map(as_shown)
+        .collect::<Vec<_>>();
+    let pictures = said.iter().any(|s| !s.pictures.is_empty());
     let mut chat = held(&CHAT);
-    chat.turn += 1;
-    chat.held = DevAiChat {
-        said,
-        id: Some(id),
-        ..DevAiChat::default()
-    };
+    begin(&mut chat);
+    chat.held.said = said;
+    chat.held.id = Some(id);
     chat.slot = Arc::new(Mutex::new(Slot {
         id: Some(id),
         ..Slot::default()
     }));
+    let slot = chat.slot.clone();
+    drop(chat);
+    if pictures {
+        // The words show meanwhile.
+        show_pictures(port, &slot);
+    }
     Ok(())
 }
 
-fn clear(chat: &mut Chat) {
+/// A saved message as the page shows it: the files of a question by name.
+fn as_shown(m: Message) -> DevAiSaid {
+    let mut said = DevAiSaid {
+        user: m.user,
+        model: m.model,
+        pictures: vec![String::new(); m.pictures.len()],
+        ..DevAiSaid::default()
+    };
+    said.whole.pictures = m.pictures;
+    let (typed, files) = if m.user {
+        attached::apart(&m.text)
+    } else {
+        (m.text.as_str(), Vec::new())
+    };
+    if files.is_empty() {
+        said.text = m.text;
+    } else {
+        said.text = typed.to_owned();
+        said.files = files.into_iter().map(str::to_owned).collect();
+        said.whole.text = Some(m.text.into());
+    }
+    said
+}
+
+/// Reads the pictures of a chat just opened, one message after the other.
+fn show_pictures(port: u16, slot: &Arc<Mutex<Slot>>) {
+    let mut at = 0;
+    loop {
+        let pictures = {
+            let chat = held(&CHAT);
+            if !Arc::ptr_eq(&chat.slot, slot) {
+                return;
+            }
+            let Some(said) = chat.held.said.get(at) else {
+                return;
+            };
+            said.whole.pictures.clone()
+        };
+        if !pictures.is_empty() {
+            let shown: Vec<String> = ai_chats::pictures(port, &pictures)
+                .into_iter()
+                .map(|p| {
+                    p.and_then(|p| dev_ai_attach::shown_of(&p))
+                        .unwrap_or_default()
+                })
+                .collect();
+            let mut chat = held(&CHAT);
+            if !Arc::ptr_eq(&chat.slot, slot) {
+                return;
+            }
+            // Asked again meanwhile, another message can stand here.
+            if let Some(said) = chat.held.said.get_mut(at)
+                && said.whole.pictures == pictures
+            {
+                said.pictures = shown;
+            }
+        }
+        at += 1;
+    }
+}
+
+/// Another conversation in place of this one; the files for the next
+/// question stay, as what is typed in the box does.
+fn begin(chat: &mut Chat) {
     chat.turn += 1;
-    chat.held = DevAiChat::default();
+    chat.held = DevAiChat {
+        attached: std::mem::take(&mut chat.held.attached),
+        reading: chat.held.reading,
+        ..DevAiChat::default()
+    };
+}
+
+fn clear(chat: &mut Chat) {
+    begin(chat);
     chat.slot = Arc::default();
 }
 
@@ -330,31 +408,180 @@ pub fn dev_ai_chat(host: &Host, step: DevChatStep) -> Result<(), String> {
         DevChatStep::Open { id } => open(port(host)?, id),
         DevChatStep::Remove { id } => remove(port(host)?, id),
         DevChatStep::Find { words } => find(host, words.trim()),
-        DevChatStep::Send { model, text } => send(port(host)?, model, text),
+        DevChatStep::Send { model, text } => {
+            let port = port(host)?;
+            let question = {
+                let mut chat = held(&CHAT);
+                if chat.held.running {
+                    return Ok(());
+                }
+                chat.held.attached.clear();
+                question(text.trim(), std::mem::take(&mut chat.files))
+            };
+            send(port, model, question)
+        }
         DevChatStep::Retry { model } => {
             let port = port(host)?;
-            let text = take_last(&mut held(&CHAT).held);
-            text.map_or(Ok(()), |text| send(port, model, text))
+            // The words alone would be another question.
+            let pictured = held(&CHAT)
+                .held
+                .said
+                .iter()
+                .rfind(|s| s.user)
+                .is_some_and(|s| !s.whole.pictures.is_empty());
+            if pictured && !sees(&model) {
+                return Err(argus_core::tr!("stack.ai.talk.attach.blind", model = model));
+            }
+            let last = take_last(&mut held(&CHAT).held);
+            last.map_or(Ok(()), |last| send(port, model, last))
+        }
+        DevChatStep::Attach { paths } => attach(
+            paths
+                .into_iter()
+                .map(|path| move || dev_ai_attach::read(&path)),
+        ),
+        DevChatStep::Paste { picture } => attach([move || {
+            dev_ai_attach::of(argus_core::tr!("stack.ai.talk.attach.pasted"), picture)
+        }]),
+        DevChatStep::Detach { at } => {
+            let mut chat = held(&CHAT);
+            if at < chat.files.len() {
+                chat.files.remove(at);
+                chat.held.attached.remove(at);
+            }
+            Ok(())
         }
     }
 }
 
-fn send(port: u16, model: String, text: String) -> Result<(), String> {
-    let text = text.trim().to_owned();
-    if text.is_empty() {
+/// Reads files for the next question, up to the first that cannot go with
+/// it; those before it stay attached.
+fn attach<R: FnOnce() -> Result<Attached, String>>(
+    files: impl IntoIterator<Item = R>,
+) -> Result<(), String> {
+    {
+        let mut chat = held(&CHAT);
+        chat.reads += 1;
+        chat.held.reading = true;
+    }
+    let mut done = Ok(());
+    for read in files {
+        done = held(&CHAT)
+            .files
+            .len()
+            .lt(&attached::MOST_FILES)
+            .then_some(())
+            .ok_or_else(too_many)
+            .and_then(|()| read())
+            .and_then(|file| add(&mut held(&CHAT), file));
+        if done.is_err() {
+            break;
+        }
+    }
+    let mut chat = held(&CHAT);
+    chat.reads -= 1;
+    chat.held.reading = chat.reads > 0;
+    done
+}
+
+fn too_many() -> String {
+    argus_core::tr!(
+        "stack.ai.talk.attach.tooMany",
+        count = attached::MOST_FILES.to_string()
+    )
+}
+
+fn add(chat: &mut Chat, file: Attached) -> Result<(), String> {
+    if chat.files.len() >= attached::MOST_FILES {
+        return Err(too_many());
+    }
+    let (mut text, mut pictures) = (0, 0);
+    for held in chat.files.iter().chain([&file]) {
+        match held {
+            Attached::Text { text: t, .. } => text += t.len(),
+            // Three bytes are four letters.
+            Attached::Picture { whole, .. } => pictures += whole.len() / 4 * 3,
+        }
+    }
+    if text > attached::MOST_TEXT {
+        return Err(argus_core::tr!(
+            "stack.ai.talk.attach.long",
+            name = file.name()
+        ));
+    }
+    if pictures > attached::MOST_PICTURES {
+        return Err(argus_core::tr!(
+            "stack.ai.talk.attach.large",
+            name = file.name()
+        ));
+    }
+    chat.held.attached.push(DevAiFile {
+        name: file.name().to_owned(),
+        picture: match &file {
+            Attached::Text { .. } => String::new(),
+            Attached::Picture { shown, .. } => shown.clone(),
+        },
+    });
+    chat.files.push(file);
+    Ok(())
+}
+
+/// What was typed, with the files that go with it.
+fn question(typed: &str, attached: Vec<Attached>) -> DevAiSaid {
+    let mut said = DevAiSaid {
+        user: true,
+        text: typed.to_owned(),
+        ..DevAiSaid::default()
+    };
+    let mut texts = Vec::new();
+    for file in attached {
+        match file {
+            Attached::Text { name, text } => texts.push((name, text)),
+            Attached::Picture { whole, shown, .. } => {
+                said.whole.pictures.push(whole);
+                said.pictures.push(shown);
+            }
+        }
+    }
+    if !texts.is_empty() {
+        let files = texts.iter().map(|(n, t)| (n.as_str(), t.as_str()));
+        said.whole.text = Some(attached::with_files(typed, files).into());
+        said.files = texts.into_iter().map(|(name, _)| name).collect();
+    }
+    said
+}
+
+/// Whether `model` takes pictures; the router's own choice does.
+fn sees(model: &str) -> bool {
+    model.is_empty()
+        || held(&LOOKS).router.as_ref().is_some_and(|look| {
+            look.models
+                .iter()
+                .any(|m| m.kind == ModelKind::Chat && m.model == model && m.vision)
+        })
+}
+
+fn whole(said: &DevAiSaid) -> &str {
+    said.whole.text.as_deref().unwrap_or(&said.text)
+}
+
+/// Something was said: an answer that never came says nothing.
+fn says(said: &DevAiSaid) -> bool {
+    !whole(said).is_empty() || !said.whole.pictures.is_empty()
+}
+
+fn send(port: u16, model: String, question: DevAiSaid) -> Result<(), String> {
+    if !says(&question) {
         return Ok(());
     }
-    let (turn, said, slot, mut all) = {
+    let sees = sees(&model);
+    let (turn, mut said, slot, mut all) = {
         let mut chat = held(&CHAT);
         if chat.held.running {
             return Ok(());
         }
-        let said = conversation(&chat.held.said, &text);
-        chat.held.said.push(DevAiSaid {
-            user: true,
-            text,
-            ..DevAiSaid::default()
-        });
+        let said = conversation(&chat.held.said, &question, sees);
+        chat.held.said.push(question);
         let all = messages(&chat.held.said);
         chat.held.said.push(DevAiSaid::default());
         chat.held.running = true;
@@ -371,6 +598,10 @@ fn send(port: u16, model: String, text: String) -> Result<(), String> {
         .spawn(move || {
             // The question is kept even when no answer comes.
             keep(port, &slot, turn, &all, true);
+            for said in &mut said {
+                let pictures = ai_chats::pictures(port, &said.pictures);
+                said.pictures = pictures.into_iter().flatten().collect();
+            }
             let mut reply = Message::default();
             let mut part = |part: Option<Part>| {
                 let mut chat = held(&CHAT);
@@ -416,50 +647,52 @@ fn send(port: u16, model: String, text: String) -> Result<(), String> {
 }
 
 /// Takes the last question and its answer out, unless one is being written.
-fn take_last(chat: &mut DevAiChat) -> Option<String> {
+fn take_last(chat: &mut DevAiChat) -> Option<DevAiSaid> {
     let at = chat.said.iter().rposition(|s| s.user)?;
     if chat.running {
         return None;
     }
-    let text = chat.said[at].text.clone();
-    chat.said.truncate(at);
-    Some(text)
+    chat.said.truncate(at + 1);
+    chat.said.pop()
 }
 
 /// The conversation to save: answers that never came are left out.
 fn messages(said: &[DevAiSaid]) -> Vec<Message> {
     said.iter()
-        .filter(|s| !s.text.is_empty())
+        .filter(|s| says(s))
         .map(|s| Message {
             user: s.user,
-            text: s.text.clone(),
+            text: whole(s).to_owned(),
             model: s.model.clone(),
+            pictures: s.whole.pictures.clone(),
         })
         .collect()
 }
 
 /// What the model is sent: the questions that were answered, their answers
-/// and the new question. In a saved chat a question can stand alone.
-fn conversation(before: &[DevAiSaid], text: &str) -> Vec<Said> {
-    let mut said: Vec<Said> = before
+/// and the new question. In a saved chat a question can stand alone. A model
+/// that takes no pictures gets the words alone.
+fn conversation(before: &[DevAiSaid], question: &DevAiSaid, sees: bool) -> Vec<Said> {
+    before
         .windows(2)
         .filter(|pair| pair[0].user && !pair[1].user && !pair[1].text.is_empty())
         .flatten()
+        .chain([question])
         .map(|s| Said {
             user: s.user,
-            text: s.text.clone(),
+            text: whole(s).to_owned(),
+            pictures: if sees {
+                s.whole.pictures.clone()
+            } else {
+                Vec::new()
+            },
         })
-        .collect();
-    said.push(Said {
-        user: true,
-        text: text.to_owned(),
-    });
-    said
+        .collect()
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{conversation, messages, take_last};
+    use super::{Attached, Chat, add, as_shown, conversation, messages, question, take_last};
     use crate::dev_page::{DevAiChat, DevAiSaid};
 
     #[test]
@@ -481,7 +714,7 @@ mod tests {
         };
         assert_eq!(take_last(&mut chat), None);
         chat.running = false;
-        assert_eq!(take_last(&mut chat).as_deref(), Some("Two"));
+        assert_eq!(take_last(&mut chat).unwrap().text, "Two");
         assert_eq!(chat.said.len(), 2);
         chat.said.clear();
         assert_eq!(take_last(&mut chat), None);
@@ -504,9 +737,63 @@ mod tests {
         ];
         let kept: Vec<String> = messages(&before).into_iter().map(|m| m.text).collect();
         assert_eq!(kept, ["Alone", "One", "1", "Lost"]);
-        let sent = conversation(&before, "Two");
+        let sent = conversation(&before, &said(true, "Two"), true);
         let texts: Vec<&str> = sent.iter().map(|s| s.text.as_str()).collect();
         assert_eq!(texts, ["One", "1", "Two"]);
         assert!(sent[2].user && !sent[1].user);
+    }
+
+    fn text(name: &str, text: &str) -> Attached {
+        Attached::Text {
+            name: name.into(),
+            text: text.into(),
+        }
+    }
+
+    fn picture(size: usize) -> Attached {
+        Attached::Picture {
+            name: "cat.png".into(),
+            whole: "x".repeat(size).into(),
+            shown: "small".into(),
+        }
+    }
+
+    #[test]
+    fn files_go_with_the_question_and_show_by_name() {
+        let asked = question("Why?", vec![text("error.log", "line 1"), picture(4)]);
+        assert_eq!((asked.text.as_str(), asked.files.len()), ("Why?", 1));
+        assert_eq!(asked.pictures, ["small"]);
+        let saved = messages(std::slice::from_ref(&asked)).remove(0);
+        assert!(saved.text.contains("error.log:") && saved.text.contains("line 1"));
+        // Opened again, it shows as it did; its picture follows.
+        let again = as_shown(saved);
+        assert_eq!((&again.text, &again.files), (&asked.text, &asked.files));
+        assert_eq!(again.whole, asked.whole);
+        let sent = conversation(&[], &asked, true).remove(0);
+        assert!(sent.text.contains("line 1") && sent.pictures.len() == 1);
+        let blind = conversation(&[], &asked, false).remove(0);
+        assert!(blind.text.contains("line 1") && blind.pictures.is_empty());
+        // A picture alone is a question too.
+        assert_eq!(messages(&[question("", vec![picture(4)])]).len(), 1);
+    }
+
+    #[test]
+    fn a_question_takes_only_so_much() {
+        let mut chat = Chat {
+            held: DevAiChat::default(),
+            turn: 0,
+            slot: Default::default(),
+            files: Vec::new(),
+            reads: 0,
+        };
+        add(&mut chat, text("a.txt", &"a".repeat(500_000))).unwrap();
+        add(&mut chat, text("b.txt", &"b".repeat(20_000))).unwrap_err();
+        add(&mut chat, picture(3_900_000)).unwrap();
+        add(&mut chat, picture(200_000)).unwrap_err();
+        for _ in 0..3 {
+            add(&mut chat, text("c.txt", "c")).unwrap();
+        }
+        add(&mut chat, text("d.txt", "d")).unwrap_err();
+        assert_eq!((chat.files.len(), chat.held.attached.len()), (5, 5));
     }
 }
