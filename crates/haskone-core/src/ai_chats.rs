@@ -382,6 +382,68 @@ pub fn save(port: u16, id: Option<u64>, said: &[Message]) -> Result<u64, Unsaved
     }
 }
 
+/// Saves `said`, the beginning of the chat `id`, as a chat of its own, which
+/// keeps what the dashboard added to it; the id of the new one.
+pub fn branch(port: u16, id: Option<u64>, said: &[Message]) -> Result<u64, String> {
+    let answer = with_session(port, |token| {
+        let list = rows(&call(port, token, "GET", "", None)?.body);
+        let from: Value = match id {
+            Some(id) => {
+                let held = call(port, token, "GET", &format!("/{id}"), None)?;
+                // Deleted meanwhile: what the page shows is enough.
+                serde_json::from_str(&held.body).unwrap_or_default()
+            }
+            None => Value::Null,
+        };
+        let name = from["title"].as_str().map(str::trim).unwrap_or_default();
+        let name = if name.is_empty() {
+            title(said)
+        } else {
+            name.to_owned()
+        };
+        let held: Vec<Value> = from["messages"].as_array().cloned().unwrap_or_default();
+        let mut body = json!({
+            "title": numbered(&name, &list),
+            "messages": merged(&held, said),
+            "model": from["model"].as_str().unwrap_or(crate::ai_connect::MODEL),
+        });
+        if from["systemPrompt"].is_string() {
+            body["systemPrompt"] = from["systemPrompt"].clone();
+        }
+        call(port, token, "POST", "", Some(&body.to_string()))
+    })?
+    .ok_or_else(unreachable)?;
+    serde_json::from_str::<Value>(&answer.body)
+        .ok()
+        .filter(|_| matches!(answer.status, 200 | 201))
+        .and_then(|v| v.get("id")?.as_u64())
+        .ok_or_else(|| {
+            format!(
+                "the AI router did not save the copy (HTTP {})",
+                answer.status
+            )
+        })
+}
+
+/// The title of a copy: with the next number that is free.
+fn numbered(title: &str, chats: &[SavedChat]) -> String {
+    let number = |title: &str| {
+        let (_, n) = title.strip_suffix(')')?.rsplit_once(" (")?;
+        n.parse::<u32>().ok().filter(|n| (2..1000).contains(n))
+    };
+    let base = match number(title) {
+        Some(_) => title.rsplit_once(" (").map_or(title, |(base, _)| base),
+        None => title,
+    };
+    // The router takes 200 units of UTF-16; no character has more than two.
+    let base: String = base.chars().take(95).collect();
+    let base = base.trim_end();
+    (2..)
+        .map(|n| format!("{base} ({n})"))
+        .find(|name| chats.iter().all(|c| c.title != *name))
+        .unwrap_or_default()
+}
+
 /// Deletes a chat; one already gone is as good.
 pub fn remove(port: u16, id: u64) -> Result<(), String> {
     let answer = with_session(port, |token| {
@@ -398,7 +460,9 @@ pub fn remove(port: u16, id: u64) -> Result<(), String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Message, data_url, has, lower, merged, rows, said, stored, title};
+    use super::{
+        Message, SavedChat, data_url, has, lower, merged, numbered, rows, said, stored, title,
+    };
     use serde_json::json;
 
     fn message(user: bool, text: &str, model: &str) -> Message {
@@ -496,6 +560,48 @@ mod tests {
         let (_, around) = has("", &said, &[lower("ärger")]).unwrap();
         assert!(around.starts_with("…wort ") && around.contains("ÄRGER und"));
         assert!(around.chars().count() <= super::AROUND + 1);
+    }
+
+    #[test]
+    fn a_copy_gets_the_next_free_number() {
+        let chat = |title: &str| SavedChat {
+            title: title.into(),
+            ..SavedChat::default()
+        };
+        assert_eq!(numbered("Tea", &[chat("Tea")]), "Tea (2)");
+        let chats = [chat("Tea"), chat("Tea (2)")];
+        assert_eq!(numbered("Tea", &chats), "Tea (3)");
+        assert_eq!(numbered("Tea (2)", &chats), "Tea (3)");
+        // A year is part of the name.
+        assert_eq!(numbered("Plan (2027)", &[]), "Plan (2027) (2)");
+        let long = numbered(&"😀".repeat(100), &[]);
+        assert!(long.encode_utf16().count() <= 200 && long.ends_with(" (2)"));
+    }
+
+    /// Against the AI router that runs on this computer; it deletes the two
+    /// chats it makes.
+    #[test]
+    #[ignore = "needs a running AI router"]
+    fn a_copy_leaves_the_first_chat_as_it_was() {
+        let port = 31415;
+        let whole = [
+            message(true, "Branch test", ""),
+            message(false, "Yes", "a"),
+            message(true, "More", ""),
+            message(false, "No", "b"),
+        ];
+        let id = super::save(port, None, &whole).unwrap();
+        let copy = super::branch(port, Some(id), &whole[..2]);
+        let first = super::open(port, id);
+        let second = copy.as_ref().map(|id| super::open(port, *id));
+        let listed = super::list(port).unwrap();
+        super::remove(port, id).unwrap();
+        let copy = *copy.as_ref().unwrap();
+        super::remove(port, copy).unwrap();
+        assert_eq!(first.unwrap(), whole);
+        assert_eq!(second.unwrap().unwrap(), whole[..2]);
+        let row = listed.iter().find(|c| c.id == copy).unwrap();
+        assert!(row.title.starts_with("Branch test ("), "{}", row.title);
     }
 
     /// Against the AI router that runs on this computer; it deletes the one

@@ -497,7 +497,8 @@
         "broken": "A importação parou antes do fim. Importe o arquivo de novo para trazer o restante.",
         "unreadable": "Não foi possível abrir o arquivo.",
         "unwritten": "Não foi possível salvar o arquivo nesse local."
-      }
+      },
+      "branch": "Continuar em uma cópia"
     },
     "withRouter": "Inicia com {router}.",
     "restartRouter": "Instalado enquanto {router} estava em execução: pare e inicie {router} para executá-lo.",

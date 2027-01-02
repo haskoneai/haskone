@@ -497,7 +497,8 @@
         "broken": "L’import s’est arrêté avant la fin. Importez de nouveau le fichier pour récupérer le reste.",
         "unreadable": "Impossible d’ouvrir le fichier.",
         "unwritten": "Impossible d’enregistrer le fichier à cet endroit."
-      }
+      },
+      "branch": "Continuer dans une copie"
     },
     "withRouter": "Démarre avec {router}.",
     "restartRouter": "Installé pendant que {router} fonctionnait : arrêtez puis redémarrez {router} pour l’exécuter.",

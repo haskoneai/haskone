@@ -534,6 +534,51 @@
       });
     });
   }
+  // A button by every answer goes on from there in a copy of the chat.
+  var CHAT_ID = "playground.conversationId";
+  function numbered(title, rows) {
+    var base = title.trim().replace(/ \((?:[2-9]|[1-9]\d{1,2})\)$/, "").slice(0, 190).trim(), n = 2;
+    while (rows.some(function (row) { return row.title === base + " (" + n + ")"; })) n++;
+    return base + " (" + n + ")";
+  }
+  // The messages alone: an empty element, for scrolling, ends the list.
+  function chatSaid() {
+    return [].slice.call(document.querySelectorAll("main .max-w-3xl.space-y-4 > .justify-start, main .max-w-3xl.space-y-4 > .justify-end"));
+  }
+  function branchChat(button) {
+    var shown = chatSaid();
+    var at = shown.findIndex(function (row) { return row.contains(button); });
+    var id = Number(localStorage.getItem(CHAT_ID));
+    whileBusy("Copying the chat…", function () {
+      if (!id || at < 0) return Promise.reject(new Error("This chat is not saved yet. Try again when its answer is complete."));
+      return Promise.all([api("/api/conversations/" + id), api("/api/conversations")]).then(function (told) {
+        var chat = told[0], answer = chat.messages[at];
+        if (chat.messages.length !== shown.length || !answer || answer.role !== "assistant") {
+          throw new Error("This chat is still being saved, or it changed elsewhere. Try again when its answer is complete, or reload the page.");
+        }
+        return api("/api/conversations", {
+          title: numbered(chat.title || "Chat", told[1]),
+          messages: chat.messages.slice(0, at + 1).filter(function (m) { return !m.isError; }),
+          model: chat.model, systemPrompt: chat.systemPrompt,
+        });
+      }).then(function (made) {
+        // The page opens the chat named here, and reads its list anew.
+        localStorage.setItem(CHAT_ID, String(made.id));
+        window.location.reload();
+      });
+    });
+  }
+  function chatBranch() {
+    if (!chatPage()) return;
+    var copies = document.querySelectorAll('main .max-w-3xl.space-y-4 button[aria-label="Copy reply"]');
+    for (var i = 0; i < copies.length; i++) {
+      var copy = copies[i];
+      if (copy.parentNode.querySelector(".yk-branch")) continue;
+      var button = el("button", { type: "button", class: copy.className + " yk-branch", "aria-label": "Continue in a copy", title: "Continue in a copy" }, [glyph("branch")]);
+      button.addEventListener("click", function () { branchChat(this); });
+      copy.parentNode.append(button);
+    }
+  }
   function chatBar(list) {
     var bar = list.parentNode.querySelector(".yk-chatbar");
     if (!bar) {
@@ -1037,6 +1082,7 @@
     code: "M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5",
     data: "M3 4c0-1.1 2.2-2 5-2s5 .9 5 2-2.2 2-5 2-5-.9-5-2zM3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2",
     text: "M4 2h5.5L13 5.5V13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM5.5 7h5M5.5 9.3h5M5.5 11.6h3",
+    branch: "M4.5 5.5v5M4.5 5.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM4.5 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM11.5 6.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM11.5 6.5c0 3-3 3-5.5 4",
     more: "M3.5 8h.01M8 8h.01M12.5 8h.01",
     down: "M4.5 6.5L8 10l3.5-3.5",
   };
@@ -1460,11 +1506,13 @@
   }
 
   // The dashboard's own API, signed in like its pages.
-  function api(path) {
+  function api(path, body) {
     var token = null;
     try { token = localStorage.getItem("freellmapi_dashboard_token"); } catch (e) {}
     if (!token) return Promise.reject(new Error("Not signed in."));
-    return fetched.call(window, path, { headers: { Authorization: "Bearer " + token } }).then(function (answer) {
+    var asked = { headers: { Authorization: "Bearer " + token } };
+    if (body) { asked.method = "POST"; asked.headers["Content-Type"] = "application/json"; asked.body = JSON.stringify(body); }
+    return fetched.call(window, path, asked).then(function (answer) {
       if (!answer.ok) throw new Error("The request failed (" + answer.status + ").");
       return answer.json();
     });
@@ -1647,6 +1695,7 @@
     avatar();
     chatBox();
     chatFind();
+    chatBranch();
     chatFiles();
     shared();
     home();

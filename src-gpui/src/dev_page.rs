@@ -327,6 +327,11 @@ pub enum DevChatStep {
     Open {
         id: u64,
     },
+    /// A copy of the conversation up to the answer at this place, to go on
+    /// with in its stead; the conversation itself stays as it is.
+    Branch {
+        at: usize,
+    },
     /// Deletes a saved chat.
     Remove {
         id: u64,

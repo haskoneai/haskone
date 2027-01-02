@@ -495,7 +495,8 @@
         "broken": "The import stopped early. Import the file again to get the rest.",
         "unreadable": "The file could not be opened.",
         "unwritten": "The file could not be saved there."
-      }
+      },
+      "branch": "Continue in a copy"
     },
     "withRouter": "Starts with {router}.",
     "restartRouter": "Installed while {router} was running: stop and start {router} to run it.",

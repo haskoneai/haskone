@@ -495,7 +495,8 @@
         "broken": "İçe aktarma erken durdu. Kalanını almak için dosyayı yeniden içe aktarın.",
         "unreadable": "Dosya açılamadı.",
         "unwritten": "Dosya oraya kaydedilemedi."
-      }
+      },
+      "branch": "Bir kopyada sürdür"
     },
     "withRouter": "{router} ile birlikte başlar.",
     "restartRouter": "{router} çalışırken yüklendi: çalıştırmak için {router} uygulamasını durdurup yeniden başlatın.",

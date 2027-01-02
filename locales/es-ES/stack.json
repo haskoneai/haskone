@@ -497,7 +497,8 @@
         "broken": "La importación se detuvo antes de terminar. Importa el archivo de nuevo para traer el resto.",
         "unreadable": "No se pudo abrir el archivo.",
         "unwritten": "No se pudo guardar el archivo ahí."
-      }
+      },
+      "branch": "Continuar en una copia"
     },
     "withRouter": "Se inicia con {router}.",
     "restartRouter": "Instalado mientras {router} estaba en ejecución: detén e inicia {router} para ejecutarlo.",

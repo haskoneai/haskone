@@ -782,6 +782,22 @@ impl Desktop {
                 cx.notify();
             }))
         });
+        let branch = (!writing && !said.text.is_empty()).then(|| {
+            let id = SharedString::from(format!("ai-chat-branch-{at}"));
+            self.btn_small(
+                id.clone(),
+                label("stack.ai.talk.branch"),
+                Some("BranchIcon"),
+                Tone::Ghost,
+            )
+            .child(anchor_probe(id, self.nav.anchors.clone()))
+            .on_click(cx.listener(move |this, _, window, cx| {
+                this.ai_chat_step(DevChatStep::Branch { at }, window, cx);
+                if let Some(input) = this.nav.ai_router.chat_box.clone() {
+                    input.update(cx, |state, cx| state.focus(window, cx));
+                }
+            }))
+        });
         let again = (last && !writing).then(|| {
             self.btn_small(
                 "ai-chat-again",
@@ -826,6 +842,7 @@ impl Desktop {
                         .flex()
                         .gap(px(4.))
                         .children(copy)
+                        .children(branch)
                         .children(again),
                 )
             })

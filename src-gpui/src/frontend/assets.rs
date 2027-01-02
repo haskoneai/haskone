@@ -108,6 +108,7 @@ product_icons! {
     "LatestIcon" => ArrowRight,
     "EndIcon" => CircleX,
     "BranchEndIcon" => ListX,
+    "BranchIcon" => GitBranch,
     "GaugeIcon" => Gauge,
     "TrayIcon" => PanelBottom,
     "ComponentsIcon" => Blocks,

@@ -270,6 +270,27 @@ fn open(port: u16, id: u64) -> Result<(), String> {
     Ok(())
 }
 
+/// Goes on with a copy of the conversation up to the answer `at`.
+fn branch(port: u16, at: usize) -> Result<(), String> {
+    let (slot, said) = {
+        let chat = held(&CHAT);
+        let Some(said) = up_to(&chat.held.said, at) else {
+            return Ok(());
+        };
+        (chat.slot.clone(), said)
+    };
+    let from = held(&slot).id;
+    let id = ai_chats::branch(port, from, &said)?;
+    list_chats(port);
+    open(port, id)
+}
+
+/// The conversation up to the answer `at`; none when none stands there.
+fn up_to(said: &[DevAiSaid], at: usize) -> Option<Vec<Message>> {
+    said.get(at).filter(|s| !s.user && says(s))?;
+    Some(messages(&said[..=at]))
+}
+
 /// A saved message as the page shows it: the files of a question by name.
 fn as_shown(m: Message) -> DevAiSaid {
     let mut said = DevAiSaid {
@@ -406,6 +427,7 @@ pub fn dev_ai_chat(host: &Host, step: DevChatStep) -> Result<(), String> {
             Ok(())
         }
         DevChatStep::Open { id } => open(port(host)?, id),
+        DevChatStep::Branch { at } => branch(port(host)?, at),
         DevChatStep::Remove { id } => remove(port(host)?, id),
         DevChatStep::Find { words } => find(host, words.trim()),
         DevChatStep::Send { model, text } => {
@@ -692,7 +714,9 @@ fn conversation(before: &[DevAiSaid], question: &DevAiSaid, sees: bool) -> Vec<S
 
 #[cfg(test)]
 mod tests {
-    use super::{Attached, Chat, add, as_shown, conversation, messages, question, take_last};
+    use super::{
+        Attached, Chat, add, as_shown, conversation, messages, question, take_last, up_to,
+    };
     use crate::dev_page::{DevAiChat, DevAiSaid};
 
     #[test]
@@ -718,6 +742,29 @@ mod tests {
         assert_eq!(chat.said.len(), 2);
         chat.said.clear();
         assert_eq!(take_last(&mut chat), None);
+    }
+
+    #[test]
+    fn a_copy_ends_with_the_answer_chosen() {
+        let said = |user, text: &str| DevAiSaid {
+            user,
+            text: text.into(),
+            ..DevAiSaid::default()
+        };
+        let all = [
+            said(true, "One"),
+            said(false, ""),
+            said(true, "Two"),
+            said(false, "2"),
+            said(true, "Three"),
+        ];
+        let kept = up_to(&all, 3).unwrap();
+        let texts: Vec<&str> = kept.iter().map(|m| m.text.as_str()).collect();
+        assert_eq!(texts, ["One", "Two", "2"]);
+        // A question, an answer that never came, and nothing at all.
+        for at in [0, 1, 9] {
+            assert_eq!(up_to(&all, at), None);
+        }
     }
 
     #[test]

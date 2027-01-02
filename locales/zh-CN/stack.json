@@ -489,7 +489,8 @@
         "broken": "导入提前中断。再次导入此文件即可补全其余聊天。",
         "unreadable": "无法打开文件。",
         "unwritten": "无法将文件保存到该位置。"
-      }
+      },
+      "branch": "在副本中继续"
     },
     "withRouter": "随 {router} 启动。",
     "restartRouter": "在 {router} 运行期间安装：停止并重新启动 {router} 即可运行。",

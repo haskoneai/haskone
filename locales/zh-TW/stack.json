@@ -489,7 +489,8 @@
         "broken": "匯入提前中斷。再次匯入此檔案即可補齊其餘聊天。",
         "unreadable": "無法開啟檔案。",
         "unwritten": "無法將檔案儲存到該位置。"
-      }
+      },
+      "branch": "在副本中繼續"
     },
     "withRouter": "隨 {router} 啟動。",
     "restartRouter": "在 {router} 執行期間安裝：停止並重新啟動 {router} 即可執行。",

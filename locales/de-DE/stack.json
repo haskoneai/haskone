@@ -495,7 +495,8 @@
         "broken": "Der Import wurde vorzeitig beendet. Importiere die Datei erneut, um den Rest zu holen.",
         "unreadable": "Die Datei konnte nicht geöffnet werden.",
         "unwritten": "Die Datei konnte dort nicht gespeichert werden."
-      }
+      },
+      "branch": "In einer Kopie fortsetzen"
     },
     "withRouter": "Startet mit {router}.",
     "restartRouter": "Installiert, während {router} lief: {router} beenden und neu starten, um es auszuführen.",
