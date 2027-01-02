@@ -4,7 +4,7 @@
 
 # haskone
 
-**One home for your AI, apps and code**
+**One home for your AI, apps and builds**
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">

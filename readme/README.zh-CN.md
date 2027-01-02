@@ -4,7 +4,7 @@
 
 # haskone
 
-**AI、应用与代码，同在一处**
+**AI、应用与项目，同在一处**
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">

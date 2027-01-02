@@ -597,7 +597,7 @@
     }
   },
   "about": {
-    "tagline": "Un seul endroit pour votre IA, vos apps et votre code.",
+    "tagline": "Un seul endroit pour votre IA, vos apps et vos projets.",
     "admin": "Exécuté en tant qu’administrateur.",
     "service": "Exécution en tant qu’utilisateur standard. Le service privilégié est connecté et effectue des actions nécessitant des droits d’administrateur.",
     "standard": "Exécution en tant qu’utilisateur standard. Les informations et les actions pour certains processus système sont limitées.",

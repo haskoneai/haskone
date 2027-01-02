@@ -590,7 +590,7 @@
     }
   },
   "about": {
-    "tagline": "Ein Zuhause für Ihre KI, Apps und Ihren Code.",
+    "tagline": "Ein Zuhause für Ihre KI, Apps und Projekte.",
     "admin": "Wird als Administrator ausgeführt.",
     "service": "Wird als Standardbenutzer ausgeführt. Der privilegierte Dienst ist verbunden und führt Aktionen aus, die Administratorrechte erfordern.",
     "standard": "Wird als Standardbenutzer ausgeführt. Informationen und Aktionen für einige Systemprozesse sind begrenzt.",

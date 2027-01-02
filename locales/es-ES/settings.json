@@ -597,7 +597,7 @@
     }
   },
   "about": {
-    "tagline": "Un solo hogar para tu IA, tus apps y tu código.",
+    "tagline": "Un solo hogar para tu IA, tus apps y tus proyectos.",
     "admin": "Ejecutándose como administrador.",
     "service": "Ejecutándose como usuario estándar. El servicio privilegiado está conectado y realiza acciones que necesitan derechos de administrador.",
     "standard": "Ejecutándose como usuario estándar. La información y las acciones para algunos procesos del sistema son limitadas.",

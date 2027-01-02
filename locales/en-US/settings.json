@@ -590,7 +590,7 @@
     }
   },
   "about": {
-    "tagline": "One home for your AI, apps and code.",
+    "tagline": "One home for your AI, apps and builds.",
     "admin": "Running as administrator.",
     "service": "Running as a standard user. The privileged service is connected and carries out actions that need administrator rights.",
     "standard": "Running as a standard user. Information and actions for some system processes are limited.",

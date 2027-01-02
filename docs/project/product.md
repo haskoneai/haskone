@@ -4,10 +4,10 @@ What haskone is, who it is for, and the words used to describe it. The website, 
 
 ## In one sentence
 
-haskone is a free, open-source home for your AI, apps and code: one address for cloud and local AI models, a local server for your projects, sharing of both on your network, and a system monitor that shows what every program is doing. Windows comes first; Linux and macOS are planned ([multi-os.md](multi-os.md)).
+haskone is a free, open-source home for your AI, apps and builds: one address for cloud and local AI models, a local server for your projects, sharing of both on your network, and a system monitor that shows what every program is doing. Windows comes first; Linux and macOS are planned ([multi-os.md](multi-os.md)).
 
-- **Headline:** One home for / your AI, apps and code (the tagline over two lines; chosen 2026-12-30)
-- **Tagline:** One home for your AI, apps and code.
+- **Headline:** One home for / your AI, apps and builds (the tagline over two lines; chosen 2027-01-01). The other languages say projects, their word for builds
+- **Tagline:** One home for your AI, apps and builds.
 - **Lead:** One address for your cloud and local AI models. One local server for your projects. Share both with everyone on your network, each with a key of their own.
 
 ## Who it is for
